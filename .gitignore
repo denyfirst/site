@@ -13,11 +13,6 @@ coverage.out
 *.p12
 *.pfx
 
-# Local tool settings: an allow list of shell commands in a public repository
-# is a line a pull request can add to.
-.claude/settings.local.json
-.claude/settings.json
-
 # Editors and systems
 .vscode/
 .idea/
