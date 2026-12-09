@@ -12,6 +12,10 @@ name: Porch
 #
 # This repository is public, so its logs are: the job prints a verdict per
 # check and never Porch's reports (details stays false).
+#
+# Mail is not checked from here. GitHub's runners do not reach port 25, and
+# Porch does not grade what it could not measure, so the mail check came
+# back ungraded every time, even with nothing wrong.
 
 on:
   schedule:
@@ -34,11 +38,11 @@ jobs:
       matrix:
         include:
           - domain: denyfirst.dev
-            checks: tls,web,mail,dns
+            checks: tls,web,dns
           - domain: mta-sts.denyfirst.dev
             checks: tls,web
     steps:
-      - uses: denyfirst/porch-action@2830cff449ef1840b1d3854d203da727ee27de37
+      - uses: denyfirst/porch-action@a8e2ea792b37f9dc9e617d9a5a82ef643720a7fd
         with:
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
