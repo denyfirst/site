@@ -1,0 +1,46 @@
+name: Porch
+
+# Porch checks this site from outside, the way anybody reaching it would:
+# by hand after a deploy (Actions, Porch, Run workflow) and every Monday.
+# A run that fails is the alert.
+#
+# The one action in this repository, and it is first party: denyfirst's own
+# porch-action, pinned by its full commit. Before it runs anything it checks
+# the Porch release's signed checksums against the release key it carries,
+# the same key as .allowed_signers here. It sends nothing to denyfirst and
+# needs no token.
+#
+# This repository is public, so its logs are: the job prints a verdict per
+# check and never Porch's reports (details stays false).
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: porch
+  cancel-in-progress: false
+
+jobs:
+  porch:
+    name: Porch (${{ matrix.domain }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - domain: denyfirst.dev
+            checks: tls,web,mail,dns
+          - domain: mta-sts.denyfirst.dev
+            checks: tls,web
+    steps:
+      - uses: denyfirst/porch-action@2830cff449ef1840b1d3854d203da727ee27de37
+        with:
+          domain: ${{ matrix.domain }}
+          secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
+          checks: ${{ matrix.checks }}
+          fail-on: weak
