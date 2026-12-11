@@ -15,7 +15,7 @@
 
 Not available yet, and no date is promised.
 {{range .Coming}}
-- {{.Name}}: {{.What}}
+- {{if .Page}}[{{.Name}}]({{$.SiteURL}}{{.Page}}){{else}}{{.Name}}{{end}}: {{.What}}
 {{- end}}
 
 ## Pages

@@ -1,0 +1,236 @@
+<!--
+  Borte's page, before its release. What it says about Borte is Borte's own
+  wording, from its README, its brand notes and its security invariants, and
+  TestTheBortePagesFactsAboutBorteHold reads each sentence and each test it
+  names against a checkout of Borte. The first thing it says is that Borte is
+  not released.
+-->
+<svg class="bt-sprite" aria-hidden="true">
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+  <symbol id="i-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 13v5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7"/><path d="M18 11.5c0 3-3 4-9.5 5.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/><path d="M12 16v4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/></symbol>
+</svg>
+
+<section class="hero bt-hero">
+  <div class="hero-main">
+    <div>
+      <p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>
+      <p class="bt-mark">borte<span class="bt-stop">.</span></p>
+      <h1>One door.<br><span class="hero-soft">Nothing else on the internet.</span></h1>
+      <div class="hero-bottom">
+        <p>Borte hides a small organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
+        <a class="button bt-button" href="#promises">What it promises</a>
+      </div>
+    </div>
+
+    <figure class="policy bt-door">
+      <div class="policy-bar" aria-hidden="true"><span class="terminal-dots"></span><span>who can reach what</span></div>
+      <div class="bt-door-body">
+        <p class="bt-door-side">The internet</p>
+        <ul class="bt-devices" aria-label="Who comes to the door">
+          <li class="bt-device"><svg class="bt-icon"><use href="#i-laptop"/></svg><span class="bt-device-name">Finance</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>enrolled laptop</span></li>
+          <li class="bt-device"><svg class="bt-icon"><use href="#i-phone"/></svg><span class="bt-device-name">Engineering</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>enrolled phone</span></li>
+          <li class="bt-device"><svg class="bt-icon"><use href="#i-laptop"/></svg><span class="bt-device-name">Contractor</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>until Friday</span></li>
+          <li class="bt-device bt-stranger"><svg class="bt-icon"><use href="#i-ban"/></svg><span class="bt-device-name">A scanner</span><span class="bt-device-note">no key, no answer</span></li>
+        </ul>
+        <svg class="bt-lines bt-lines-in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M12.5 0C12.5 55 50 45 50 100"/>
+          <path d="M37.5 0C37.5 55 50 45 50 100"/>
+          <path d="M62.5 0C62.5 55 50 45 50 100"/>
+          <path class="bt-line-flow" d="M12.5 0C12.5 55 50 45 50 100"/>
+          <path class="bt-line-flow" d="M37.5 0C37.5 55 50 45 50 100"/>
+          <path class="bt-line-flow" d="M62.5 0C62.5 55 50 45 50 100"/>
+          <path class="bt-line-refused" d="M87.5 0V62"/>
+        </svg>
+        <div class="bt-wall">
+          <p class="bt-port"><svg class="bt-icon"><use href="#i-keyhole"/></svg><span><strong>UDP 51820</strong> the one port the internet sees</span></p>
+        </div>
+        <svg class="bt-lines bt-lines-out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0C50 55 16.7 45 16.7 100"/>
+          <path d="M50 0V100"/>
+          <path d="M50 0C50 55 83.3 45 83.3 100"/>
+          <path class="bt-line-flow" d="M50 0C50 55 16.7 45 16.7 100"/>
+          <path class="bt-line-flow" d="M50 0V100"/>
+          <path class="bt-line-flow" d="M50 0C50 55 83.3 45 83.3 100"/>
+        </svg>
+        <ul class="bt-places" aria-label="What stays inside">
+          <li><svg class="bt-icon"><use href="#i-globe"/></svg>Web apps</li>
+          <li><svg class="bt-icon"><use href="#i-book"/></svg>The wiki</li>
+          <li><svg class="bt-icon"><use href="#i-git"/></svg>Git</li>
+          <li><svg class="bt-icon"><use href="#i-folder"/></svg>File servers</li>
+          <li><svg class="bt-icon"><use href="#i-database"/></svg>Databases</li>
+          <li><svg class="bt-icon"><use href="#i-terminal"/></svg>SSH, RDP</li>
+        </ul>
+        <p class="bt-door-side">Inside, where they are</p>
+      </div>
+      <figcaption>People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</figcaption>
+    </figure>
+  </div>
+  <nav class="hero-index" aria-label="On this page">
+    <span class="hero-index-label">On this page</span>
+    <a href="#hides"><span>01</span> What it hides</a>
+    <a href="#promises"><span>02</span> What it promises</a>
+    <a href="#internet"><span>03</span> What the internet sees</a>
+    <a href="#devices"><span>04</span> Your devices</a>
+    <a href="#release"><span>05</span> Release</a>
+  </nav>
+</section>
+
+<section class="band" id="hides">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">01 / What it hides</p>
+      <h2 class="band-title">Your services stay where they are.</h2>
+    </div>
+    <p class="band-note">Nothing moves to anybody&rsquo;s cloud. Borte becomes the only way in.</p>
+  </div>
+  <ul class="bt-hidden" aria-label="What Borte hides from the internet">
+    <li><svg class="bt-icon"><use href="#i-globe"/></svg><span>Web apps</span></li>
+    <li><svg class="bt-icon"><use href="#i-book"/></svg><span>The wiki</span></li>
+    <li><svg class="bt-icon"><use href="#i-git"/></svg><span>Git</span></li>
+    <li><svg class="bt-icon"><use href="#i-folder"/></svg><span>File servers</span></li>
+    <li><svg class="bt-icon"><use href="#i-database"/></svg><span>Databases</span></li>
+    <li><svg class="bt-icon"><use href="#i-terminal"/></svg><span>SSH</span></li>
+    <li><svg class="bt-icon"><use href="#i-monitor"/></svg><span>RDP</span></li>
+  </ul>
+  <p class="bt-name"><strong>Why &ldquo;Borte&rdquo;.</strong> In Norwegian <em>borte</em> means &ldquo;gone&rdquo;: what Borte does to an organisation&rsquo;s services, as far as the internet can tell. <em>B&ouml;rte</em> is Mongolian for &ldquo;blue-grey&rdquo;; <em>B&ouml;rte Chino</em>, the &ldquo;blue-grey wolf&rdquo;, is the ancestor in the Mongol origin story. A wolf at the door suits a door.</p>
+</section>
+
+<section class="band band-tint" id="promises">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">02 / What it promises</p>
+      <h2 class="band-title">Five promises, and what holds them.</h2>
+    </div>
+    <p class="band-note">Each names the tests in Borte&rsquo;s source that fail if it breaks. The source is published on the day Borte is released.</p>
+  </div>
+  <ol class="rules bt-promises">
+    <li>
+      <div class="rule-main">
+        <span class="rule-no" aria-hidden="true">01</span>
+        <div>
+          <h3>Only one UDP port faces the internet.</h3>
+          <p>No web page, no login portal, no certificate challenge, no metrics: the admin and unlock pages live inside the tunnel. A packet without a valid key gets no answer at all.</p>
+        </div>
+      </div>
+      <p class="rule-proof"><span class="rule-proof-label">Held by</span>
+      A scan of every TCP and UDP port of the gate&rsquo;s public address and of the tunnel&rsquo;s addresses gets no answer from Borte, not even a reset. <code>TestKernelLabShowsTheInternetOnlyTheWireGuardPort</code></p>
+    </li>
+    <li>
+      <div class="rule-main">
+        <span class="rule-no" aria-hidden="true">02</span>
+        <div>
+          <h3>A stolen admin account cannot widen access.</h3>
+          <p>The networks devices may ever reach are fixed by root at install. The web process runs without privileges and cannot change them.</p>
+        </div>
+      </div>
+      <p class="rule-proof"><span class="rule-proof-label">Held by</span>
+      A grant outside what root allowed is refused, and the pages run with no privilege at all. <code>TestEngineRefusesGrantsOutsideTheCeiling</code> <code>TestBortedRunsWithNoPrivilegeInASandbox</code></p>
+    </li>
+    <li>
+      <div class="rule-main">
+        <span class="rule-no" aria-hidden="true">03</span>
+        <div>
+          <h3>Devices&rsquo; private keys are never stored.</h3>
+          <p>A QR code is shown once; a remote device makes its own key and sends only the public half.</p>
+        </div>
+      </div>
+      <p class="rule-proof"><span class="rule-proof-label">Held by</span>
+      A device added in person gets its code once, and nothing keeps its key. <code>TestAnAdminAddsADeviceInPersonAndItsCodeIsShownOnce</code></p>
+    </li>
+    <li>
+      <div class="rule-main">
+        <span class="rule-no" aria-hidden="true">04</span>
+        <div>
+          <h3>Plain words.</h3>
+          <p>Every screen answers one question: who can reach what, from which device, until when.</p>
+        </div>
+      </div>
+      <p class="rule-proof"><span class="rule-proof-label">Held by</span>
+      &ldquo;Who can reach what&rdquo; says what the firewall lets through, and nothing else. <code>TestReachedIsWhatBorteNetdLetsThrough</code></p>
+    </li>
+    <li>
+      <div class="rule-main">
+        <span class="rule-no" aria-hidden="true">05</span>
+        <div>
+          <h3>Nothing reaches us.</h3>
+          <p>No telemetry, accounts or licence checks. The organisation&rsquo;s own logs stay on its own server.</p>
+        </div>
+      </div>
+      <p class="rule-proof"><span class="rule-proof-label">Held in part by</span>
+      The part that asks for a certificate reaches only HTTPS and DNS on the internet, and nothing inside but its resolvers. That a default install opens no outbound connection is promised by the design; its test is still to come. <code>TestKernelLetsBorteCertdReachOnlyHTTPSAndDNSOnTheInternet</code></p>
+    </li>
+  </ol>
+</section>
+
+<section class="band" id="internet">
+  <div class="bt-split">
+    <div class="bt-split-text">
+      <p class="eyebrow">03 / What the internet sees</p>
+      <h2 class="band-title">Almost nothing.</h2>
+      <p class="band-prose">Somebody who scans your server finds one port of Borte&rsquo;s, a UDP one, and it says nothing to a packet without a valid key. There is no login page to guess at.</p>
+      <p class="band-prose">The admin and unlock pages live inside the tunnel, and the admin page is reachable only from admin devices.</p>
+    </div>
+    <figure class="policy bt-scan">
+      <div class="policy-bar" aria-hidden="true"><span class="terminal-dots"></span><span>a scan of a Borte gate</span></div>
+      <ol class="policy-rules" aria-label="What Borte answers on the public side">
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">443</span> <span class="policy-why"><span aria-hidden="true">#</span> no admin page out here</span></li>
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">80</span> <span class="policy-why"><span aria-hidden="true">#</span> no certificate challenge</span></li>
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">any</span> <span class="policy-why"><span aria-hidden="true">#</span> not even a reset</span></li>
+        <li><span class="policy-allow">udp</span> <span class="policy-what">51820</span> <span class="policy-why"><span aria-hidden="true">#</span> silent without a valid key</span></li>
+      </ol>
+      <figcaption>The port is 51820 unless you choose another. How you reach the server&rsquo;s shell is yours to keep narrow.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band-tint" id="devices">
+  <div class="bt-split bt-split-flip">
+    <div class="bt-split-text">
+      <p class="eyebrow">04 / Your devices</p>
+      <h2 class="band-title">No app of ours.</h2>
+      <p class="band-prose">Borte works with the official WireGuard apps for iOS, Android, Windows, macOS and Linux; there is no client of ours to install.</p>
+      <ul class="bt-platforms" aria-label="The WireGuard apps Borte works with">
+        <li>iOS</li><li>Android</li><li>Windows</li><li>macOS</li><li>Linux</li>
+      </ul>
+      <p class="band-prose">A QR code is shown once; a remote device makes its own key and sends only the public half.</p>
+    </div>
+    <figure class="bt-qr">
+      <div class="bt-qr-card">
+        <p class="bt-qr-title">Add a device</p>
+        <svg class="bt-qr-code" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-qr"/></svg>
+        <p class="bt-qr-note">Scan it with the WireGuard app.</p>
+        <p class="bt-qr-stamp" aria-hidden="true">Shown<br><b>once</b></p>
+      </div>
+      <figcaption>The key in the code is made for that device, and is not kept.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="release">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">05 / Release</p>
+      <h2 class="band-title">Not released yet.</h2>
+    </div>
+  </div>
+  <div class="bt-release">
+    <p class="band-prose">When Borte is released, its source, its signed releases and the tests named on this page are published together. Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party. No date is promised.</p>
+    <dl class="bt-facts">
+      <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
+      <div><dt>Faces the internet</dt><dd>One UDP port</dd></div>
+      <div><dt>Client</dt><dd>The official WireGuard apps</dd></div>
+      <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
+      <div><dt>Reports to us</dt><dd>Nothing</dd></div>
+    </dl>
+  </div>
+</section>

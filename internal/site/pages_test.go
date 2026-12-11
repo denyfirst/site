@@ -96,13 +96,19 @@ func TestWhatLLMsTxtStatesIsSo(t *testing.T) {
 	if !ok {
 		t.Fatal("llms.txt does not say what is coming, and that none of it is available")
 	}
+	links := 0
 	for _, p := range promises.Coming {
-		if !strings.Contains(coming, "- "+p.Name+": "+p.What+"\n") {
+		name := p.Name
+		if p.Page != "" {
+			name = "[" + p.Name + "](" + SiteURL + p.Page + ")"
+			links++
+		}
+		if !strings.Contains(coming, "- "+name+": "+p.What+"\n") {
 			t.Errorf("llms.txt does not name %s as coming", p.Name)
 		}
-		if strings.Contains(coming, "](") {
-			t.Error("llms.txt links a product that has no page yet")
-		}
+	}
+	if strings.Count(coming, "](") != links {
+		t.Error("llms.txt links a coming product that has no page yet")
 	}
 
 	// "This site sets no cookie, loads nothing from another server, and
@@ -242,12 +248,22 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	if n := strings.Count(soon, "<li>"); n != len(promises.Coming) {
 		t.Errorf("the front page names %d coming products, and there are %d", n, len(promises.Coming))
 	}
-	if strings.Contains(soon, "<a ") {
-		t.Error("the front page links a product that has no page yet")
+	links := 0
+	for _, p := range promises.Coming {
+		if p.Page != "" {
+			links++
+		}
+	}
+	if strings.Count(soon, "<a ") != links {
+		t.Error("the front page links a coming product that has no page yet")
 	}
 	at := 0
 	for _, p := range promises.Coming {
-		item := `<li><h3>` + p.Name + `</h3><p>` + escape(p.What) + `</p></li>`
+		name := p.Name
+		if p.Page != "" {
+			name = `<a href="` + p.Page + `">` + p.Name + `</a>`
+		}
+		item := `<li><h3>` + name + `</h3><p>` + escape(p.What) + `</p></li>`
 		where := strings.Index(soon, item)
 		if where < at {
 			t.Errorf("the front page does not carry %s, or not in the list's order", item)
@@ -269,10 +285,17 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 			t.Errorf("%s: the products menu has %d entries, and there are %d products", path, n, len(promises.Products)+len(promises.Coming))
 		}
 		for _, p := range promises.Coming {
-			if !strings.Contains(menu, `<li><span class="nav-menu-soon"><span class="nav-menu-name">`+p.Name+`</span><span class="nav-menu-note">Coming soon</span></span></li>`) {
+			entry := `<li><span class="nav-menu-soon"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></span></li>`
+			if p.Page != "" {
+				entry = `<li><a class="nav-menu-soon" href="` + SiteURL + p.Page + `"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></a></li>`
+			}
+			if !strings.Contains(menu, entry) {
 				t.Errorf("%s: the products menu does not name %s as coming soon", path, p.Name)
 			}
-			if strings.Contains(body, p.Name+"</a>") || strings.Contains(strings.ToLower(body), strings.ToLower(p.Name)+".denyfirst.dev") {
+			if strings.Contains(strings.ToLower(body), strings.ToLower(p.Name)+".denyfirst.dev") {
+				t.Errorf("%s links %s at an address of its own, which it does not have", path, p.Name)
+			}
+			if p.Page == "" && strings.Contains(body, p.Name+"</a>") {
 				t.Errorf("%s links %s, which has no page yet", path, p.Name)
 			}
 		}
