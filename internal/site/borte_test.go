@@ -40,6 +40,59 @@ func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
 	}
 }
 
+// The switch in "What it hides" is two radio buttons and the stylesheet. It
+// asks nothing, sends nothing and runs no script; it opens on the view from
+// the internet; and its motion is only for a reader who has not asked for
+// less.
+func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
+	main, ok := between(pageBody(t, "/borte"), "<main>", "</main>")
+	if !ok {
+		t.Fatal("the Borte page has no main")
+	}
+	view, ok := between(main, `<div class="bt-view">`, `<ul class="bt-hidden"`)
+	if !ok {
+		t.Fatal("the Borte page has no switch over what it hides")
+	}
+	if n := strings.Count(main, "<input"); n != 2 || strings.Count(view, `<input type="radio" name="bt-view" value="`) != 2 {
+		t.Errorf("the Borte page carries %d inputs; the switch's two radio buttons are all it may", n)
+	}
+	if !strings.Contains(view, `<input type="radio" name="bt-view" value="internet" checked>`) {
+		t.Error("the switch does not open on the view from the internet")
+	}
+	if !strings.Contains(view, `<legend class="visually-hidden">Look at them from</legend>`) {
+		t.Error("the switch does not say to a screen reader what it chooses")
+	}
+	for _, never := range []string{"<form", "<script", "tabindex", "contenteditable", "action="} {
+		if strings.Contains(main, never) {
+			t.Errorf("the Borte page carries %s, and its switch needs nothing of the kind", never)
+		}
+	}
+	notes, ok := between(main, `<div class="bt-view-notes" aria-live="polite">`, "</div>")
+	if !ok || !strings.Contains(notes, "A packet without a valid key gets no answer at all.") ||
+		!strings.Contains(notes, "People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.") {
+		t.Error("the switch's two views do not each say, in Borte's words, what they show")
+	}
+
+	sheet := stylesheet(t)
+	moving := ""
+	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
+		moving += b[1]
+	}
+	for _, name := range []string{"bt-scan", "bt-ping", "bt-probe", "bt-light"} {
+		all, there := strings.Count(sheet, "animation: "+name+" "), strings.Count(moving, "animation: "+name+" ")
+		if all == 0 || all != there {
+			t.Errorf("%s runs %d times, %d of them for a reader who has not asked for less motion", name, all, there)
+		}
+	}
+	still := ""
+	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
+		still += b[1]
+	}
+	if !strings.Contains(still, ".bt-view-options::before { transition: none; }") || !strings.Contains(still, ".bt-hidden li,") {
+		t.Error("the switch still slides for a reader who asked for less motion")
+	}
+}
+
 // pageText is a page's text as a reader reads it, entities turned into the
 // characters they stand for and curly quotes into the plain ones Borte's
 // files are written with, so a sentence can be looked up there.

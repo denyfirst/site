@@ -2283,33 +2283,155 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .bt-wall { margin: 1rem 0; }
 }
 
-/* What Borte hides: each service where it is, and gone from the internet. */
+/*
+  What Borte hides, from either side of the door. From the internet, the
+  switch's first state, each service is gone: a dashed outline in the faint
+  ink, and a scan that passes over each in reading order and finds nothing.
+  From an enrolled device each one is there, solid and in Borte's blue, lit
+  one after another. Two radio buttons and :has() do the switching; a browser
+  without :has() is shown the first view and no switch.
+*/
+.bt-view {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.bt-view-switch {
+  display: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@supports selector(:has(*)) {
+  .bt-view-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+}
+
+.bt-view-from {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.bt-view-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+/* The pill behind the side chosen, which slides to the other. */
+.bt-view-options::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  background: var(--accent);
+  border-radius: 999px;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bt-view:has(input[value="inside"]:checked) .bt-view-options::before { transform: translateX(100%); }
+
+.bt-view-option {
+  position: relative;
+  padding: 0.45rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 320ms ease;
+}
+
+.bt-view-option:has(input:checked) { color: #ffffff; }
+
+.bt-view-option:has(input:focus-visible) {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* The label is what is drawn; the input stays for the keyboard and for a
+   screen reader. */
+.bt-view-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .bt-hidden {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
   gap: 0.6rem;
-  margin: 0 0 2rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .bt-hidden li {
+  --bt-i: 0;
   position: relative;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   padding: 1.15rem 0.85rem;
+  overflow: hidden;
   font-weight: 600;
   white-space: nowrap;
+  color: var(--ink-faint);
   background: var(--paper-sunk);
   border: 1px dashed var(--rule);
   border-radius: 10px;
+  transition: color 350ms ease, background-color 350ms ease, border-color 350ms ease, box-shadow 350ms ease, transform 350ms ease;
+  transition-delay: calc(var(--bt-i) * 70ms);
 }
+
+/* Each tile's place in the order the scan and the lighting follow. */
+.bt-hidden li:nth-child(2) { --bt-i: 1; }
+.bt-hidden li:nth-child(3) { --bt-i: 2; }
+.bt-hidden li:nth-child(4) { --bt-i: 3; }
+.bt-hidden li:nth-child(5) { --bt-i: 4; }
+.bt-hidden li:nth-child(6) { --bt-i: 5; }
+.bt-hidden li:nth-child(7) { --bt-i: 6; }
 
 .bt-hidden .bt-icon {
   width: 1.35rem;
   height: 1.35rem;
-  color: var(--tool);
+  color: var(--ink-faint);
+  transition: color 350ms ease;
+  transition-delay: inherit;
+}
+
+/* The scan: a band of light that crosses the tile and leaves it as it was. */
+.bt-hidden li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tool) 14%, transparent) 35%, color-mix(in srgb, var(--tool) 42%, transparent) 50%, color-mix(in srgb, var(--tool) 14%, transparent) 65%, transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
 }
 
 .bt-hidden li::after {
@@ -2322,6 +2444,89 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
+}
+
+.bt-view:has(input[value="inside"]:checked) .bt-hidden li {
+  color: var(--ink);
+  background: var(--paper);
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 10px 22px -16px var(--accent);
+  transform: translateY(-2px);
+}
+
+.bt-view:has(input[value="inside"]:checked) .bt-hidden .bt-icon { color: var(--tool); }
+
+.bt-view:has(input[value="inside"]:checked) .bt-hidden li::before { animation: none; }
+
+.bt-view:has(input[value="inside"]:checked) .bt-hidden li::after {
+  content: "reachable";
+  color: var(--link);
+  animation: none;
+}
+
+/* Both notes take the same place, so the page keeps its height whichever is
+   shown; the one not shown is hidden from a screen reader too. */
+.bt-view-notes { display: grid; }
+
+.bt-view-note {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.bt-view-note-inside { visibility: hidden; }
+
+.bt-view:has(input[value="inside"]:checked) .bt-view-note-internet { visibility: hidden; }
+
+.bt-view:has(input[value="inside"]:checked) .bt-view-note-inside { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bt-hidden li {
+    animation: bt-probe 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--bt-i) * 150ms);
+  }
+
+  .bt-hidden li::before {
+    animation: bt-scan 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--bt-i) * 150ms);
+  }
+
+  .bt-hidden li::after {
+    animation: bt-ping 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--bt-i) * 150ms);
+  }
+
+  .bt-view:has(input[value="inside"]:checked) .bt-hidden li {
+    animation: bt-light 700ms ease-out both;
+    animation-delay: calc(var(--bt-i) * 70ms);
+  }
+}
+
+@keyframes bt-scan {
+  0% { transform: translateX(-120%); }
+  32%, 100% { transform: translateX(200%); }
+}
+
+/* The edge the scan touches, which says nothing back. */
+@keyframes bt-probe {
+  0%, 6% { border-color: var(--rule); }
+  15% { border-color: var(--accent); }
+  30%, 100% { border-color: var(--rule); }
+}
+
+/* As the scan crosses, the word that says what it found lights up. */
+@keyframes bt-ping {
+  0%, 8% { color: var(--ink-faint); }
+  16% { color: var(--link); }
+  30%, 100% { color: var(--ink-faint); }
+}
+
+@keyframes bt-light {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+  100% { box-shadow: 0 10px 22px -16px var(--accent); }
 }
 
 .bt-name {
@@ -2490,4 +2695,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 @media (prefers-reduced-motion: reduce) {
   .bt-lines .bt-line-flow { animation: none; }
+
+  .bt-hidden li,
+  .bt-hidden .bt-icon,
+  .bt-view-option,
+  .bt-view-options::before { transition: none; }
 }
