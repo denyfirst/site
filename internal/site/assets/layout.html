@@ -47,7 +47,7 @@
         <li><a href="{{.PorchURL}}/"><span class="nav-menu-name">Porch</span><span class="nav-menu-note">Infrastructure checks</span></a></li>
         {{- range .Coming}}
         {{- if .Page}}
-        <li><a class="nav-menu-soon" href="{{$.SiteURL}}{{.Page}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Coming soon</span></a></li>
+        <li><a href="{{$.SiteURL}}{{.Page}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Not released yet</span></a></li>
         {{- else}}
         <li><span class="nav-menu-soon"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Coming soon</span></span></li>
         {{- end}}

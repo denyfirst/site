@@ -62,13 +62,28 @@
     </ul>
   </a>
 
+  <a class="product-feature product-feature-borte" href="/borte">
+    <div>
+      <span class="badge badge-soon">Not released yet</span>
+      <h3 class="product-feature-name">borte<span class="wordmark-borte-stop">.</span></h3>
+      <p>Hides a small organisation&rsquo;s internal services from the internet,
+      behind one WireGuard port. Runs on your own server; nothing reaches us.</p>
+      <span class="button">How it works</span>
+    </div>
+    <ul class="product-checks" aria-label="What Borte promises">
+      <li>One UDP port faces the internet</li>
+      <li>The official WireGuard apps</li>
+      <li>Each device enrolled, for as long as you allow</li>
+      <li>Private keys never stored</li>
+      <li>No telemetry, accounts or licence checks</li>
+    </ul>
+  </a>
+
   <div class="product-soon">
     <p class="eyebrow">Coming soon</p>
     <ul class="product-soon-list">
       {{range .Coming}}
-      {{- if .Page}}
-      <li><h3><a href="{{.Page}}">{{.Name}}</a></h3><p>{{.What}}</p></li>
-      {{- else}}
+      {{- if not .Page}}
       <li><h3>{{.Name}}</h3><p>{{.What}}</p></li>
       {{- end}}
       {{end}}
