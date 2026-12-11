@@ -2344,11 +2344,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   margin: 0 0 2rem;
 }
 
+/* The switch stands a little apart from the tiles it changes. */
 .bt-view-switch {
   position: relative;
   display: none;
   min-width: 0;
-  margin: 0;
+  margin: 0 0 0.75rem;
   padding: 0;
   border: 0;
 }
@@ -2470,20 +2471,22 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-flip-out { display: block; }
 
-/* The chalk arrow and its words, pointing at the knob until the switch has
-   been thrown. Where the screen is too narrow for it, it is left out. */
+/* The chalk arrow and its words, pointing at the middle of the knob until
+   the switch has been thrown. Its grain is a filter drawn in the page: the
+   line is roughened at its edges and broken where chalk skips, the words
+   with it. Where the screen is too narrow for it, it is left out. */
 .bt-view-hint { display: none; }
 
 @media (min-width: 30rem) {
-  .bt-view-switch { padding-top: 2.6rem; }
+  .bt-view-switch { padding-top: 3.9rem; }
 
   .bt-view-hint {
     position: absolute;
-    bottom: calc(100% + 0.1rem);
-    left: 0.7rem;
+    bottom: calc(100% + 0.05rem);
+    left: 0.3rem;
     display: block;
-    width: 7rem;
-    height: 2.75rem;
+    width: 9.4rem;
+    height: 3.75rem;
     pointer-events: none;
   }
 }
@@ -2494,21 +2497,17 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   overflow: visible;
   fill: none;
   stroke: var(--ink-soft);
-  stroke-width: 2.2;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.bt-chalk-word {
-  position: absolute;
-  top: -0.55rem;
-  left: 100%;
-  font-size: 1rem;
+.bt-chalk text {
+  font-size: 19px;
   font-style: italic;
-  font-weight: 650;
-  white-space: nowrap;
-  color: var(--ink-soft);
-  transform: rotate(-7deg);
+  font-weight: 700;
+  fill: var(--ink-soft);
+  stroke-width: 0.6;
 }
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-hint { visibility: hidden; }
