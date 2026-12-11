@@ -91,38 +91,44 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 		t.Fatalf("only %d text colours were found in the stylesheet, which is too few to be right", len(used))
 	}
 
-	// The organisation's pages override four tokens with the brand's own
-	// (body[data-owner="organisation"]); text is set in those here.
-	overrides := map[string]string{"link": "brand-link", "tool": "brand", "accent": "brand-accent"}
+	// Each owner's pages override four tokens with its own colours
+	// (body[data-owner="organisation"], body[data-owner="borte"]); text is
+	// set in those there, so each owner's are held as well.
+	owners := map[string]map[string]string{
+		"organisation": {"link": "brand-link", "tool": "brand", "accent": "brand-accent"},
+		"borte":        {"link": "borte-link", "tool": "borte-tool", "accent": "borte-accent"},
+	}
 
-	for _, scheme := range []string{"light", "dark"} {
-		tokens := tables[scheme]
-		for token := range used {
-			if over, ok := overrides[token]; ok {
-				token = over
-			}
-			value, ok := tokens[token]
-			if !ok {
-				t.Errorf("%s: text is set in --%s, which is not defined", scheme, token)
-				continue
-			}
-			if token == "paper" {
-				if got := contrast(value, tokens["ink"]); got < readableContrast {
-					t.Errorf("%s: --paper on --ink is %.2f:1", scheme, got)
+	for owner, overrides := range owners {
+		for _, scheme := range []string{"light", "dark"} {
+			tokens := tables[scheme]
+			for token := range used {
+				if over, ok := overrides[token]; ok {
+					token = over
 				}
-				continue
-			}
-			on := []string{"paper", "paper-sunk"}
-			switch {
-			case strings.HasPrefix(token, "term-"):
-				on = []string{"term-bg", "term-bar"}
-			case strings.HasPrefix(token, "slip-"):
-				on = []string{"slip-paper"}
-			}
-			for _, surface := range on {
-				if got := contrast(value, tokens[surface]); got < readableContrast {
-					t.Errorf("%s: --%s (%s) on --%s (%s) is %.2f:1, below %.1f:1",
-						scheme, token, value, surface, tokens[surface], got, readableContrast)
+				value, ok := tokens[token]
+				if !ok {
+					t.Errorf("%s: text is set in --%s, which is not defined", scheme, token)
+					continue
+				}
+				if token == "paper" {
+					if got := contrast(value, tokens["ink"]); got < readableContrast {
+						t.Errorf("%s: --paper on --ink is %.2f:1", scheme, got)
+					}
+					continue
+				}
+				on := []string{"paper", "paper-sunk"}
+				switch {
+				case strings.HasPrefix(token, "term-"):
+					on = []string{"term-bg", "term-bar"}
+				case strings.HasPrefix(token, "slip-"):
+					on = []string{"slip-paper"}
+				}
+				for _, surface := range on {
+					if got := contrast(value, tokens[surface]); got < readableContrast {
+						t.Errorf("%s pages, %s: --%s (%s) on --%s (%s) is %.2f:1, below %.1f:1",
+							owner, scheme, token, value, surface, tokens[surface], got, readableContrast)
+					}
 				}
 			}
 		}
@@ -302,17 +308,36 @@ func TestTheStylesheetDrawsOnlyWhatIsHere(t *testing.T) {
 }
 
 // The organisation's pages keep the brand's red for their links and buttons;
-// Porch's violet is only Porch's card.
+// Porch's violet is only Porch's card, and Borte's blue only Borte's page.
 func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
-	rule := cssRule(t, stylesheet(t), `body[data-owner="organisation"]`)
-	for _, want := range []string{"--tool:         var(--brand);", "--link:         var(--brand-link);", "--accent:       var(--brand-accent);"} {
-		if !strings.Contains(rule, want) {
-			t.Errorf("the organisation's override lacks %s", want)
+	sheet := stylesheet(t)
+	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte-"} {
+		tool := prefix
+		if owner == "borte" {
+			tool = "borte-tool"
+		}
+		link, accent := prefix+"-link", prefix+"-accent"
+		if owner == "borte" {
+			link, accent = "borte-link", "borte-accent"
+		}
+		rule := cssRule(t, sheet, `body[data-owner="`+owner+`"]`)
+		for _, want := range []string{"--tool:         var(--" + tool + ");", "--link:         var(--" + link + ");", "--accent:       var(--" + accent + ");"} {
+			if !strings.Contains(rule, want) {
+				t.Errorf("the %s override lacks %s", owner, want)
+			}
 		}
 	}
 	for path := range pages {
-		if !strings.Contains(pageBody(t, path), `<body data-owner="organisation">`) {
-			t.Errorf("%s is not marked as the organisation's", path)
+		want := "organisation"
+		if path == "/borte" {
+			want = "borte"
 		}
+		if !strings.Contains(pageBody(t, path), `<body data-owner="`+want+`">`) {
+			t.Errorf("%s is not marked as the %s's", path, want)
+		}
+	}
+	// The masthead's mark is the brand's on every page, Borte's included.
+	if !strings.Contains(sheet, ".wordmark-deny, .wordmark-stop { color: var(--brand); }") {
+		t.Error("the masthead's mark no longer takes the brand's red")
 	}
 }

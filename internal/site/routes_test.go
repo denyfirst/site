@@ -16,6 +16,7 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 	want := map[string]string{
 		"/":                     "text/html; charset=utf-8",
 		"/privacy":              "text/html; charset=utf-8",
+		"/borte":                "text/html; charset=utf-8",
 		"/robots.txt":           "text/plain; charset=utf-8",
 		"/sitemap.xml":          "application/xml; charset=utf-8",
 		"/llms.txt":             "text/plain; charset=utf-8",

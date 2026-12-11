@@ -110,6 +110,11 @@ type page struct {
 	// Coming is what the products menu names as coming soon.
 	Coming []promises.Product
 
+	// Owner is whose page this is, and so whose colour its links and buttons
+	// take: "organisation", the brand's red, unless a product's page says
+	// otherwise. The layout puts it on the body.
+	Owner string
+
 	// Body is filled in at startup. It is template.HTML because the fragment
 	// is a file in this repository rather than anything a visitor supplied.
 	Body template.HTML
@@ -133,6 +138,15 @@ var pages = map[string]*page{
 			Organisation: promises.Organisation,
 			Products:     promises.Products,
 		},
+	},
+	// Borte's page, before its release. It says so on its first line, and
+	// what it states about Borte is held to Borte's own source by
+	// TestTheBortePagesFactsAboutBorteHold.
+	"/borte": {
+		Title:       "Borte — one door, nothing else on the internet — denyfirst",
+		Description: "Borte hides the internal services of a small organisation from the internet, behind one WireGuard port. Not released yet.",
+		Fragment:    "assets/borte.html",
+		Owner:       "borte",
 	},
 }
 
@@ -255,6 +269,9 @@ func render(layout *template.Template, path string, p *page) ([]byte, error) {
 	p.Canonical = canonicalURL(path)
 	p.SiteURL, p.PorchURL = SiteURL, PorchURL
 	p.Coming = promises.Coming
+	if p.Owner == "" {
+		p.Owner = "organisation"
+	}
 
 	fragment, err := assets.ReadFile(p.Fragment)
 	if err != nil {

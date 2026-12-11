@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
 </head>
-<body data-owner="organisation">
+<body data-owner="{{.Owner}}">
 
 <header class="masthead">
   <a class="wordmark" href="{{.SiteURL}}/"><span class="wordmark-deny">deny</span>first<span class="wordmark-stop">.</span></a>
@@ -46,7 +46,11 @@
       <ul class="nav-menu-list">
         <li><a href="{{.PorchURL}}/"><span class="nav-menu-name">Porch</span><span class="nav-menu-note">Infrastructure checks</span></a></li>
         {{- range .Coming}}
+        {{- if .Page}}
+        <li><a href="{{$.SiteURL}}{{.Page}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Not released yet</span></a></li>
+        {{- else}}
         <li><span class="nav-menu-soon"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Coming soon</span></span></li>
+        {{- end}}
         {{- end}}
       </ul>
     </div>

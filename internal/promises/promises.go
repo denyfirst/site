@@ -76,6 +76,13 @@ type Product struct {
 	// Promises is the page that says what the product adds to the list
 	// above, at the anchor of that list.
 	Promises string
+
+	// Page is this site's own page about a product that is being built,
+	// where it has one: the address the menu and llms.txt link it by, and
+	// the address of the card the front page gives it beside Porch's, in
+	// place of a line among the others. Empty for a product with no page
+	// yet, which is then named and not linked.
+	Page string
 }
 
 // Products is every product this site links to.
@@ -93,13 +100,23 @@ var Products = []Product{
 }
 
 // Coming is what denyfirst is building and has not released, in the order of
-// their names. Each is named with what it is for and nothing more: no address,
-// because there is no page to send a reader to, and no date, because none is
+// their names. Each is named with what it is for, and no date, because none is
 // promised. The menu, the front page and llms.txt are all drawn from this
 // list, so a product announced in one is announced in all three.
 //
-// A product moves to Products on the day it has a page saying what it adds.
+// A product being built has no address until this site has a page about it,
+// and that page says on its first line that it is not released. Until then a
+// link would send a reader to a promise nobody has made. Borte has its page
+// because its design and its undertakings were settled in its source before
+// its release; the others are named only.
+//
+// A product moves to Products on the day it is released.
 var Coming = []Product{
+	{
+		Name: "Borte",
+		What: "Hides a small organisation's internal services from the internet, behind one WireGuard port.",
+		Page: "/borte",
+	},
 	{
 		Name: "Keybash",
 		What: "A self-hosted workspace for SSH and RDP: your own credentials, and your servers from a browser.",

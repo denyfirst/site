@@ -68,6 +68,13 @@
   --brand-accent:       #b3202e;
   --brand-accent-hover: #8f1a25;
 
+  /* Borte's blue, for Borte's page (body[data-owner="borte"]): the values in
+     Borte's own docs/brand.md, which its tests hold there. */
+  --borte-tool:         #2453c7;
+  --borte-link:         #1f4fb5;
+  --borte-accent:       #2453c7;
+  --borte-accent-hover: #1a3f99;
+
   --term-bg:     #0e1013;
   --term-bar:    #1a1d22;
   --term-rule:   #2b2f36;
@@ -75,6 +82,7 @@
   --term-faint:  #959aa5;
   --term-prompt: #ff7c86;
   --term-str:    #a6dc85;
+  --term-blue:   #8fb0ff;
 
   /* The receipt on the front page is paper in both schemes, as a receipt is,
      so its colours are drawn on it and nowhere else. */
@@ -119,6 +127,10 @@
     --brand-link:         #f28b94;
     --brand-accent:       #c72f3d;
     --brand-accent-hover: #d23443;
+    --borte-tool:         #8fb0ff;
+    --borte-link:         #93b4ff;
+    --borte-accent:       #2f5fd0;
+    --borte-accent-hover: #3563d6;
     color-scheme: dark;
   }
 }
@@ -143,6 +155,10 @@
     --brand-link:         #f28b94;
     --brand-accent:       #c72f3d;
     --brand-accent-hover: #d23443;
+    --borte-tool:         #8fb0ff;
+    --borte-link:         #93b4ff;
+    --borte-accent:       #2f5fd0;
+    --borte-accent-hover: #3563d6;
     color-scheme: dark;
   }
 }
@@ -254,6 +270,15 @@ body[data-owner="organisation"] {
   --link:         var(--brand-link);
   --accent:       var(--brand-accent);
   --accent-hover: var(--brand-accent-hover);
+}
+
+/* Borte's page takes Borte's blue for its links and buttons. The masthead's
+   mark stays the brand's red: the page is Borte's, the site denyfirst's. */
+body[data-owner="borte"] {
+  --tool:         var(--borte-tool);
+  --link:         var(--borte-link);
+  --accent:       var(--borte-accent);
+  --accent-hover: var(--borte-accent-hover);
 }
 
 .masthead-nav {
@@ -515,6 +540,7 @@ h1 {
 .band:has(+ .band-tint) { border-bottom: 0; }
 
 .band-head .eyebrow::before,
+.bt-split-text > .eyebrow::before,
 .team-text > .eyebrow::before,
 .release-text > .eyebrow::before,
 .receipt-text > .eyebrow::before {
@@ -1572,7 +1598,8 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 }
 
 /* The front page's products: Porch, the one available, as a wide card in its
-   own violet; what is coming in a quiet row beneath it. */
+   own violet; Borte, which has its page before its release, as the same card
+   in its own blue; what else is coming in a quiet row beneath them. */
 .product-feature {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -1641,6 +1668,31 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-left: 3px solid var(--porch-accent);
   border-radius: 4px;
 }
+
+.product-feature + .product-feature { margin-top: 1rem; }
+
+/* Borte's card: Porch's, in Borte's blue, its badge saying it is not
+   released rather than available. */
+.product-feature-borte { border-color: var(--borte-accent); }
+
+.product-feature-borte .badge-soon {
+  color: var(--borte-link);
+  border-color: var(--borte-accent);
+}
+
+.product-feature-name .wordmark-borte-stop { color: var(--borte-link); }
+
+.product-feature-borte .button {
+  background: var(--borte-accent);
+  border-color: var(--borte-accent);
+}
+
+.product-feature-borte:hover .button {
+  background: var(--borte-accent-hover);
+  border-color: var(--borte-accent-hover);
+}
+
+.product-feature-borte .product-checks li { border-left-color: var(--borte-accent); }
 
 .product-soon {
   margin-top: 1rem;
@@ -2003,4 +2055,439 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   padding-left: 0.9rem;
   border-left: 2px solid var(--rule);
   color: var(--ink-soft);
+}
+
+/* ── Borte's page ──────────────────────────────────────────────────────── */
+
+/* Borte's own icons, drawn once at the top of the page and used by name. */
+.bt-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bt-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Borte's line is longer than the front page's, so it is set a size down. */
+.bt-hero .hero-main h1 { font-size: clamp(2.4rem, 4.4vw, 3.9rem); }
+
+/* The first thing the page says is that Borte is not released. */
+.bt-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0 0 1.6rem;
+}
+
+.bt-badge {
+  color: var(--link);
+  border-color: var(--accent);
+}
+
+.bt-status-note { font-size: 0.85rem; color: var(--ink-faint); }
+
+/* Borte's wordmark: lower case, the stop in Borte's blue. */
+.bt-mark {
+  margin: 0 0 0.9rem;
+  font-size: 1.9rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bt-stop { color: var(--tool); }
+
+.bt-button {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.bt-button:hover { background: var(--accent-hover); }
+
+/*
+  The door: the devices an organisation enrolled come through one port, a
+  scanner without a key does not, and the services stay inside. It is drawn
+  the way Borte's own "Who can reach what" draws it, on the dark card the
+  front page's policy uses.
+*/
+.bt-door-body { padding: 1.1rem 1.2rem 1.2rem; }
+
+.bt-door-side {
+  margin: 0 0 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--term-faint);
+}
+
+.bt-door-side:last-child { margin: 0.7rem 0 0; text-align: right; }
+
+.bt-devices,
+.bt-places {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bt-devices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.bt-places { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.bt-device {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.65rem 0.3rem;
+  text-align: center;
+  background: var(--term-bar);
+  border: 1px solid var(--term-rule);
+  border-radius: 8px;
+}
+
+.bt-device .bt-icon,
+.bt-places .bt-icon,
+.bt-port .bt-icon { color: var(--term-blue); }
+
+.bt-device-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--term-ink);
+}
+
+.bt-device-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  color: var(--term-faint);
+}
+
+/* Connected now: a filled dot, as Borte's own pages mark it. */
+.bt-on {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--term-str);
+}
+
+.bt-stranger {
+  background: transparent;
+  border-style: dashed;
+}
+
+.bt-device.bt-stranger .bt-icon { color: var(--term-prompt); }
+
+.bt-lines {
+  display: block;
+  width: 100%;
+  height: 2.8rem;
+  overflow: visible;
+}
+
+.bt-lines path {
+  fill: none;
+  stroke: var(--term-rule);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bt-lines .bt-line-flow {
+  stroke: var(--term-blue);
+  stroke-dasharray: 3 15;
+  animation: bt-flow 1.4s linear infinite;
+}
+
+.bt-lines .bt-line-refused {
+  stroke: var(--term-prompt);
+  stroke-dasharray: 3 5;
+}
+
+@keyframes bt-flow {
+  to { stroke-dashoffset: -18; }
+}
+
+/* The edge of the internet, and the one door in it. */
+.bt-wall {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.bt-wall::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--term-rule) 0 10px, transparent 10px 15px);
+}
+
+.bt-port {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.78rem;
+  color: var(--term-faint);
+  background: var(--term-bg);
+  border: 1px solid var(--term-blue);
+  border-radius: 999px;
+  box-shadow: 0 0 0 5px rgb(143 176 255 / 0.12);
+}
+
+.bt-port strong {
+  margin-right: 0.35rem;
+  font-family: var(--mono);
+  color: var(--term-ink);
+}
+
+.bt-places li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--term-ink);
+  background: var(--term-bar);
+  border: 1px solid var(--term-rule);
+  border-radius: 8px;
+}
+
+.bt-places .bt-icon { width: 1.1rem; height: 1.1rem; }
+
+@media (max-width: 30rem) {
+  .bt-devices,
+  .bt-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .bt-lines { display: none; }
+
+  .bt-wall { margin: 1rem 0; }
+}
+
+/* What Borte hides: each service where it is, and gone from the internet. */
+.bt-hidden {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bt-hidden li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.15rem 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--paper-sunk);
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+}
+
+.bt-hidden .bt-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--tool);
+}
+
+.bt-hidden li::after {
+  content: "gone";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.bt-name {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  background: var(--paper-sunk);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.bt-name strong { color: var(--ink); }
+
+/* Each promise names the test that holds it, which can be long. */
+.bt-promises code {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--paper-sunk);
+  border-radius: 3px;
+}
+
+/* Text beside a picture, the picture on either side. */
+.bt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+  align-items: center;
+}
+
+.bt-split-flip .bt-split-text { order: 2; }
+
+.bt-split-text .band-title { margin-bottom: 1.2rem; }
+
+.bt-scan { margin: 0; }
+
+.bt-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bt-platforms li {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+/* A device's code, and the stamp that says it is shown once. */
+.bt-qr {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.bt-qr-card {
+  position: relative;
+  width: min(100%, 17rem);
+  padding: 1.4rem 1.4rem 1.2rem;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.45);
+}
+
+.bt-qr-title { margin: 0 0 1rem; font-weight: 650; }
+
+.bt-qr-code {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bt-qr-note { margin: 1rem 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
+.bt-qr-stamp {
+  position: absolute;
+  top: -1.2rem;
+  right: -1.4rem;
+  display: grid;
+  place-content: center;
+  width: 5.4rem;
+  height: 5.4rem;
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--link);
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+
+.bt-qr-stamp b { font-size: 1.05rem; letter-spacing: 0.04em; }
+
+.bt-qr figcaption {
+  max-width: 18rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+/* The release, and the facts that will hold on its day. */
+.bt-release {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem 3.5rem;
+  align-items: start;
+}
+
+.bt-facts {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.bt-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bt-facts dt {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.bt-facts dd { margin: 0; font-weight: 600; text-align: right; }
+
+@media (max-width: 52rem) {
+  .bt-split,
+  .bt-release { grid-template-columns: minmax(0, 1fr); }
+
+  .bt-split-flip .bt-split-text { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-lines .bt-line-flow { animation: none; }
 }
