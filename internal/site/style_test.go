@@ -123,6 +123,8 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 					on = []string{"term-bg", "term-bar"}
 				case strings.HasPrefix(token, "slip-"):
 					on = []string{"slip-paper"}
+				case strings.HasPrefix(token, "qr-"):
+					on = []string{"qr-paper"}
 				}
 				for _, surface := range on {
 					if got := contrast(value, tokens[surface]); got < readableContrast {
