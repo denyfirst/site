@@ -218,8 +218,9 @@ func TestTheFrontPagesIndexHolds(t *testing.T) {
 }
 
 // The catalogue on the front page and the menu in the header name the same
-// products, and say the same about each: Porch, available and linked, and
-// each product still being built, named as coming soon and linked nowhere.
+// products, and say the same about each: Porch, available and linked; a
+// product still being built that has a page here, with a card that says it is
+// not released; and each other one, named as coming soon and linked nowhere.
 func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	front := pageBody(t, "/")
 	if !strings.Contains(front, `<h3 class="product-feature-name">porch<span class="wordmark-porch-stop">.</span></h3>`) {
@@ -245,25 +246,46 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		!strings.Contains(soon, `<p class="product-soon-note">None of these is available yet, and no date is promised.</p>`) {
 		t.Error("the front page does not say its coming products are not available, and that no date is promised")
 	}
-	if n := strings.Count(soon, "<li>"); n != len(promises.Coming) {
-		t.Errorf("the front page names %d coming products, and there are %d", n, len(promises.Coming))
-	}
-	links := 0
+	// A coming product with a page has a card of its own beside Porch's,
+	// which leads to that page and says the product is not released; the
+	// others are a line each in the list, and none of them is a link.
+	named := 0
 	for _, p := range promises.Coming {
-		if p.Page != "" {
-			links++
+		if p.Page == "" {
+			named++
+			continue
+		}
+		mark := strings.ToLower(p.Name)
+		card, ok := between(front, `<a class="product-feature product-feature-`+mark+`" href="`+p.Page+`">`, "</a>")
+		if !ok {
+			t.Errorf("the front page has no card leading to %s's page", p.Name)
+			continue
+		}
+		if !strings.Contains(card, `<span class="badge badge-soon">Not released yet</span>`) {
+			t.Errorf("the front page's card for %s does not say it is not released", p.Name)
+		}
+		if !strings.Contains(card, `<h3 class="product-feature-name">`+mark+`<span class="wordmark-`+mark+`-stop">.</span></h3>`) {
+			t.Errorf("the front page's card does not name %s by its mark", p.Name)
+		}
+		if !strings.Contains(pageText(card), p.What) {
+			t.Errorf("the front page's card for %s does not say what the catalogue says it is for", p.Name)
+		}
+		if strings.Contains(soon, ">"+p.Name+"<") {
+			t.Errorf("the front page names %s both in a card and among what is coming", p.Name)
 		}
 	}
-	if strings.Count(soon, "<a ") != links {
+	if n := strings.Count(soon, "<li>"); n != named {
+		t.Errorf("the front page names %d coming products, and %d have no page of their own", n, named)
+	}
+	if strings.Contains(soon, "<a ") {
 		t.Error("the front page links a coming product that has no page yet")
 	}
 	at := 0
 	for _, p := range promises.Coming {
-		name := p.Name
 		if p.Page != "" {
-			name = `<a href="` + p.Page + `">` + p.Name + `</a>`
+			continue
 		}
-		item := `<li><h3>` + name + `</h3><p>` + escape(p.What) + `</p></li>`
+		item := `<li><h3>` + p.Name + `</h3><p>` + escape(p.What) + `</p></li>`
 		where := strings.Index(soon, item)
 		if where < at {
 			t.Errorf("the front page does not carry %s, or not in the list's order", item)
@@ -287,10 +309,12 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		for _, p := range promises.Coming {
 			entry := `<li><span class="nav-menu-soon"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></span></li>`
 			if p.Page != "" {
-				entry = `<li><a class="nav-menu-soon" href="` + SiteURL + p.Page + `"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></a></li>`
+				// A product with a page here is drawn as Porch is, and
+				// leads to that page, which says it is not released.
+				entry = `<li><a href="` + SiteURL + p.Page + `"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Not released yet</span></a></li>`
 			}
 			if !strings.Contains(menu, entry) {
-				t.Errorf("%s: the products menu does not name %s as coming soon", path, p.Name)
+				t.Errorf("%s: the products menu does not name %s as the catalogue does", path, p.Name)
 			}
 			if strings.Contains(strings.ToLower(body), strings.ToLower(p.Name)+".denyfirst.dev") {
 				t.Errorf("%s links %s at an address of its own, which it does not have", path, p.Name)

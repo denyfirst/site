@@ -214,6 +214,38 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		t.Error("the Borte page does not say what Borte runs on")
 	}
 
+	// The front page's card says the same in fewer words, each where Borte
+	// says it.
+	card, ok := between(pageBody(t, "/"), `<a class="product-feature product-feature-borte" href="/borte">`, "</a>")
+	if !ok {
+		t.Fatal("the front page has no card for Borte")
+	}
+	said := pageText(card)
+	for _, c := range []struct{ card, borte, file, where string }{
+		{"<li>One UDP port faces the internet</li>", "**Only one UDP port faces the internet.**", readme, "README.md"},
+		{"<li>The official WireGuard apps</li>", "Borte works with the official WireGuard apps", readme, "README.md"},
+		{"<li>Each device enrolled, for as long as you allow</li>", "from the devices the organisation enrolled, for as long as it allows", readme, "README.md"},
+		{"<li>Private keys never stored</li>", "**Devices' private keys are never stored.**", readme, "README.md"},
+		{"<li>No telemetry, accounts or licence checks</li>", "No telemetry, accounts or licence checks.", readme, "README.md"},
+		{"Runs on your own server; nothing reaches us.", "**Nothing reaches us.**", readme, "README.md"},
+		{"Runs on your own server;", "A Linux server with systemd", install, "docs/INSTALL.md"},
+		{"behind one WireGuard port.", "People reach them through one WireGuard port", readme, "README.md"},
+	} {
+		in := said
+		if strings.HasPrefix(c.card, "<li>") {
+			in = card
+		}
+		if !strings.Contains(in, c.card) {
+			t.Errorf("the front page's card for Borte no longer says %q; hold what replaced it", c.card)
+		}
+		if !strings.Contains(c.file, c.borte) {
+			t.Errorf("Borte's %s no longer says %q, which the front page's card rests on", c.where, c.borte)
+		}
+	}
+	if items := strings.Count(card, "<li>"); items != 5 {
+		t.Errorf("the front page's card for Borte lists %d things, and this test holds five", items)
+	}
+
 	// The licence.
 	if licence := read("LICENSE"); !strings.Contains(licence, "GNU AFFERO GENERAL PUBLIC LICENSE") || !strings.Contains(licence, "Version 3") {
 		t.Error("Borte's licence is not the AGPL-3.0 the page names")

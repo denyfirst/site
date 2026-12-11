@@ -1598,7 +1598,8 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 }
 
 /* The front page's products: Porch, the one available, as a wide card in its
-   own violet; what is coming in a quiet row beneath it. */
+   own violet; Borte, which has its page before its release, as the same card
+   in its own blue; what else is coming in a quiet row beneath them. */
 .product-feature {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -1667,6 +1668,31 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-left: 3px solid var(--porch-accent);
   border-radius: 4px;
 }
+
+.product-feature + .product-feature { margin-top: 1rem; }
+
+/* Borte's card: Porch's, in Borte's blue, its badge saying it is not
+   released rather than available. */
+.product-feature-borte { border-color: var(--borte-accent); }
+
+.product-feature-borte .badge-soon {
+  color: var(--borte-link);
+  border-color: var(--borte-accent);
+}
+
+.product-feature-name .wordmark-borte-stop { color: var(--borte-link); }
+
+.product-feature-borte .button {
+  background: var(--borte-accent);
+  border-color: var(--borte-accent);
+}
+
+.product-feature-borte:hover .button {
+  background: var(--borte-accent-hover);
+  border-color: var(--borte-accent-hover);
+}
+
+.product-feature-borte .product-checks li { border-left-color: var(--borte-accent); }
 
 .product-soon {
   margin-top: 1rem;

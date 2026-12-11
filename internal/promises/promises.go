@@ -78,9 +78,10 @@ type Product struct {
 	Promises string
 
 	// Page is this site's own page about a product that is being built,
-	// where it has one: the address the menu, the front page and llms.txt
-	// link it by. Empty for a product with no page yet, which is then named
-	// and not linked.
+	// where it has one: the address the menu and llms.txt link it by, and
+	// the address of the card the front page gives it beside Porch's, in
+	// place of a line among the others. Empty for a product with no page
+	// yet, which is then named and not linked.
 	Page string
 }
 
@@ -113,7 +114,7 @@ var Products = []Product{
 var Coming = []Product{
 	{
 		Name: "Borte",
-		What: "Hides an organisation's internal services from the internet, behind one WireGuard port.",
+		What: "Hides a small organisation's internal services from the internet, behind one WireGuard port.",
 		Page: "/borte",
 	},
 	{
