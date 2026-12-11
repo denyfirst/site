@@ -114,7 +114,7 @@ var Products = []Product{
 var Coming = []Product{
 	{
 		Name: "Borte",
-		What: "Hides a small organisation's internal services from the internet, behind one WireGuard port.",
+		What: "Hides an organisation's internal services from the internet, behind one WireGuard port.",
 		Page: "/borte",
 	},
 	{
