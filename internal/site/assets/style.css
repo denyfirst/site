@@ -74,6 +74,9 @@
   --borte-link:         #1f4fb5;
   --borte-accent:       #2453c7;
   --borte-accent-hover: #1a3f99;
+  /* The bar Borte's page strikes a name out with: the page's ink by day, a
+     blue-grey at night, where the ink would glare. */
+  --borte-redact:       #16171b;
 
   --term-bg:     #0e1013;
   --term-bar:    #1a1d22;
@@ -131,6 +134,7 @@
     --borte-link:         #93b4ff;
     --borte-accent:       #2f5fd0;
     --borte-accent-hover: #3563d6;
+    --borte-redact:       #3a4257;
     color-scheme: dark;
   }
 }
@@ -159,6 +163,7 @@
     --borte-link:         #93b4ff;
     --borte-accent:       #2f5fd0;
     --borte-accent-hover: #3563d6;
+    --borte-redact:       #3a4257;
     color-scheme: dark;
   }
 }
@@ -845,9 +850,15 @@ h1 {
 }
 
 @media (max-width: 52rem) {
-  .receipt { grid-template-columns: 1fr; grid-template-areas: "text" "slip"; }
+  .receipt { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "slip"; }
 
   .slip { transform: none; }
+}
+
+/* On the narrowest phones the slip's longest line, its leader and its
+   answer, still fit inside its own margins. */
+@media (max-width: 24rem) {
+  .slip { padding-inline: 1rem; font-size: 0.74rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1300,10 +1311,14 @@ h1 {
   .release { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "record"; }
 
   .record { transform: none; }
+
+  /* The record is as wide as the column here, so the seal sits on its
+     corner rather than past it, where it would push the page sideways. */
+  .record-seal { right: 0.9rem; }
 }
 
 @media (max-width: 40rem) {
-  .record-seal { top: -1.4rem; right: 0.3rem; width: 4.8rem; height: 4.8rem; font-size: 0.5rem; letter-spacing: 0.1em; }
+  .record-seal { top: -1.4rem; width: 4.8rem; height: 4.8rem; font-size: 0.5rem; letter-spacing: 0.1em; }
 
   .record-seal b { font-size: 0.68rem; letter-spacing: 0.02em; }
 }
@@ -2285,11 +2300,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 /*
   What Borte hides, from either side of the door. From the internet, the
-  switch's first state, each service is gone: a dashed outline in the faint
-  ink, and a scan that passes over each in reading order and finds nothing.
-  From an enrolled device each one is there, solid and in Borte's blue, lit
-  one after another. Two radio buttons and :has() do the switching; a browser
-  without :has() is shown the first view and no switch.
+  switch's first state, each service is gone: a dashed outline, and its name
+  struck out with a censor's bar. From an enrolled device the bars wipe away
+  one after another and each service is there, solid and in Borte's blue.
+  Two radio buttons and :has() do the switching; a browser without :has() is
+  shown the first view and no switch. A tile leans a little under the
+  pointer, as the cards on the front page do.
 */
 .bt-view {
   display: grid;
@@ -2347,12 +2363,19 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-options::before { transform: translateX(100%); }
 
+/* Each side's words sit in the middle of the pill, however many lines a
+   narrow phone breaks them into. */
 .bt-view-option {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.45rem 1rem;
   font-size: 0.86rem;
   font-weight: 600;
+  line-height: 1.25;
   text-align: center;
+  text-wrap: balance;
   color: var(--ink-soft);
   cursor: pointer;
   border-radius: 999px;
@@ -2360,6 +2383,10 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 }
 
 .bt-view-option:has(input:checked) { color: #ffffff; }
+
+@media (max-width: 24rem) {
+  .bt-view-option { padding: 0.45rem 0.6rem; font-size: 0.82rem; }
+}
 
 .bt-view-option:has(input:focus-visible) {
   outline: 2px solid var(--link);
@@ -2387,25 +2414,31 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   list-style: none;
 }
 
+/* Each tile's colours follow the switch in its turn; leaning under the
+   pointer waits for nobody. */
 .bt-hidden li {
   --bt-i: 0;
+  --bt-turn: calc(var(--bt-i) * 70ms);
   position: relative;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 1.15rem 0.85rem;
-  overflow: hidden;
+  padding: 1.5rem 0.85rem 1.1rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--ink-faint);
   background: var(--paper-sunk);
   border: 1px dashed var(--rule);
   border-radius: 10px;
-  transition: color 350ms ease, background-color 350ms ease, border-color 350ms ease, box-shadow 350ms ease, transform 350ms ease;
-  transition-delay: calc(var(--bt-i) * 70ms);
+  transition:
+    color 350ms ease var(--bt-turn),
+    background-color 350ms ease var(--bt-turn),
+    border-color 350ms ease var(--bt-turn),
+    box-shadow 350ms ease var(--bt-turn),
+    transform 220ms ease-out;
 }
 
-/* Each tile's place in the order the scan and the lighting follow. */
+/* Each tile's place in the order the bars follow. */
 .bt-hidden li:nth-child(2) { --bt-i: 1; }
 .bt-hidden li:nth-child(3) { --bt-i: 2; }
 .bt-hidden li:nth-child(4) { --bt-i: 3; }
@@ -2417,21 +2450,25 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   width: 1.35rem;
   height: 1.35rem;
   color: var(--ink-faint);
-  transition: color 350ms ease;
-  transition-delay: inherit;
+  transition: color 350ms ease var(--bt-turn);
 }
 
-/* The scan: a band of light that crosses the tile and leaves it as it was. */
-.bt-hidden li::before {
+/* The name, and the bar over it. The bar is drawn, not written: a screen
+   reader reads the name, and the label says it is gone. */
+.bt-hidden li > span { position: relative; }
+
+.bt-hidden li > span::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 55%;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tool) 14%, transparent) 35%, color-mix(in srgb, var(--tool) 42%, transparent) 50%, color-mix(in srgb, var(--tool) 14%, transparent) 65%, transparent);
-  transform: translateX(-120%);
-  pointer-events: none;
+  top: 50%;
+  left: -0.25em;
+  right: -0.3em;
+  height: 1.3em;
+  background: var(--borte-redact);
+  border-radius: 2px;
+  transform: translateY(-50%) rotate(-1.2deg) scaleX(1);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1) var(--bt-turn);
 }
 
 .bt-hidden li::after {
@@ -2452,17 +2489,26 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-style: solid;
   border-color: var(--accent);
   box-shadow: 0 10px 22px -16px var(--accent);
-  transform: translateY(-2px);
 }
 
 .bt-view:has(input[value="inside"]:checked) .bt-hidden .bt-icon { color: var(--tool); }
 
-.bt-view:has(input[value="inside"]:checked) .bt-hidden li::before { animation: none; }
+/* From an enrolled device the bar draws back to the right, so the name is
+   read from its first letter; going back, it is struck out from the left. */
+.bt-view:has(input[value="inside"]:checked) .bt-hidden li > span::after {
+  transform: translateY(-50%) rotate(-1.2deg) scaleX(0);
+  transform-origin: right center;
+}
 
 .bt-view:has(input[value="inside"]:checked) .bt-hidden li::after {
   content: "reachable";
   color: var(--link);
-  animation: none;
+}
+
+@media (hover: hover) {
+  .bt-hidden li:hover { transform: translateY(-3px) rotate(-1.4deg); }
+
+  .bt-hidden li:nth-child(even):hover { transform: translateY(-3px) rotate(1.4deg); }
 }
 
 /* Both notes take the same place, so the page keeps its height whichever is
@@ -2483,44 +2529,10 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .bt-view:has(input[value="inside"]:checked) .bt-view-note-inside { visibility: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bt-hidden li {
-    animation: bt-probe 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--bt-i) * 150ms);
-  }
-
-  .bt-hidden li::before {
-    animation: bt-scan 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--bt-i) * 150ms);
-  }
-
-  .bt-hidden li::after {
-    animation: bt-ping 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--bt-i) * 150ms);
-  }
-
   .bt-view:has(input[value="inside"]:checked) .bt-hidden li {
     animation: bt-light 700ms ease-out both;
-    animation-delay: calc(var(--bt-i) * 70ms);
+    animation-delay: calc(var(--bt-i) * 70ms + 200ms);
   }
-}
-
-@keyframes bt-scan {
-  0% { transform: translateX(-120%); }
-  32%, 100% { transform: translateX(200%); }
-}
-
-/* The edge the scan touches, which says nothing back. */
-@keyframes bt-probe {
-  0%, 6% { border-color: var(--rule); }
-  15% { border-color: var(--accent); }
-  30%, 100% { border-color: var(--rule); }
-}
-
-/* As the scan crosses, the word that says what it found lights up. */
-@keyframes bt-ping {
-  0%, 8% { color: var(--ink-faint); }
-  16% { color: var(--link); }
-  30%, 100% { color: var(--ink-faint); }
 }
 
 @keyframes bt-light {
@@ -2648,6 +2660,14 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .bt-qr-stamp b { font-size: 1.05rem; letter-spacing: 0.04em; }
 
+/* Where the card is as wide as the screen, the stamp sits on its corner,
+   a size down, and keeps clear of the edge and of the card's title. */
+@media (max-width: 26rem) {
+  .bt-qr-stamp { top: -1.8rem; right: 0.2rem; width: 4.6rem; height: 4.6rem; font-size: 0.55rem; }
+
+  .bt-qr-stamp b { font-size: 0.9rem; }
+}
+
 .bt-qr figcaption {
   max-width: 18rem;
   font-size: 0.85rem;
@@ -2698,6 +2718,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .bt-hidden li,
   .bt-hidden .bt-icon,
+  .bt-hidden li > span::after,
   .bt-view-option,
   .bt-view-options::before { transition: none; }
+
+  .bt-hidden li:hover { transform: none; }
 }

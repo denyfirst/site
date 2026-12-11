@@ -78,18 +78,36 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		moving += b[1]
 	}
-	for _, name := range []string{"bt-scan", "bt-ping", "bt-probe", "bt-light"} {
-		all, there := strings.Count(sheet, "animation: "+name+" "), strings.Count(moving, "animation: "+name+" ")
-		if all == 0 || all != there {
-			t.Errorf("%s runs %d times, %d of them for a reader who has not asked for less motion", name, all, there)
-		}
+	if n := strings.Count(sheet, "animation: bt-light "); n == 0 || n != strings.Count(moving, "animation: bt-light ") {
+		t.Errorf("the tiles light up %d times in the stylesheet, and not only for a reader who has not asked for less motion", n)
 	}
 	still := ""
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		still += b[1]
 	}
-	if !strings.Contains(still, ".bt-view-options::before { transition: none; }") || !strings.Contains(still, ".bt-hidden li,") {
-		t.Error("the switch still slides for a reader who asked for less motion")
+	for _, want := range []string{
+		".bt-hidden li,",
+		".bt-hidden li > span::after,",
+		".bt-view-options::before { transition: none; }",
+		".bt-hidden li:hover { transform: none; }",
+	} {
+		if !strings.Contains(still, want) {
+			t.Errorf("the reduced-motion rules do not include %q: the switch still moves for a reader who asked for less", want)
+		}
+	}
+
+	// From the internet each name is struck out by a drawn bar, which a
+	// screen reader passes over: the names stay in the page's text.
+	bar := cssRule(t, sheet, ".bt-hidden li > span::after")
+	if !strings.Contains(bar, `content: "";`) || !strings.Contains(bar, "background: var(--borte-redact);") {
+		t.Error("the bar over each name is not a drawn bar in the page's ink")
+	}
+	if !strings.Contains(cssRule(t, sheet, `.bt-view:has(input[value="inside"]:checked) .bt-hidden li > span::after`), "scaleX(0)") {
+		t.Error("from an enrolled device the bars do not draw back")
+	}
+	// A tile leans under a pointer that can hover, as the front page's cards do.
+	if !strings.Contains(sheet, "@media (hover: hover) {\n  .bt-hidden li:hover { transform: translateY(-3px) rotate(-1.4deg); }") {
+		t.Error("a tile does not lean under the pointer, or leans for a finger too")
 	}
 }
 
