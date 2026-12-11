@@ -78,8 +78,10 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		moving += b[1]
 	}
-	if n := strings.Count(sheet, "animation: bt-light "); n == 0 || n != strings.Count(moving, "animation: bt-light ") {
-		t.Errorf("the tiles light up %d times in the stylesheet, and not only for a reader who has not asked for less motion", n)
+	for _, light := range []string{"bt-light", "bt-deny"} {
+		if n := strings.Count(sheet, "animation: "+light+" "); n == 0 || n != strings.Count(moving, "animation: "+light+" ") {
+			t.Errorf("%s runs %d times in the stylesheet, and not only for a reader who has not asked for less motion", light, n)
+		}
 	}
 	still := ""
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {

@@ -1449,6 +1449,7 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
 }
 
 .sign-up-address {
+  position: relative;
   flex: 1;
   min-width: 0;
   font-family: var(--mono);
@@ -1467,8 +1468,10 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
 }
 
 /* The stamp, the same kind the release record carries, saying the other
-   thing. It lands as the card comes into view, where the browser can tie
-   that to scrolling and the reader did not ask for less motion. */
+   thing. It is set on the address field it refuses, so it lands there
+   however the lines above it wrap. It lands as the card comes into view,
+   where the browser can tie that to scrolling and the reader did not ask
+   for less motion. */
 .sign-up .sign-up-stamp {
   position: absolute;
   top: 50%;
@@ -1479,6 +1482,8 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--link);
+  white-space: nowrap;
+  text-decoration: none;
   background: color-mix(in srgb, var(--paper) 70%, transparent);
   border: 3px solid currentColor;
   border-radius: 8px;
@@ -1511,6 +1516,14 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
 
 @media (max-width: 40rem) {
   .sign-up .sign-up-stamp { font-size: 1.35rem; }
+}
+
+/* On the narrowest phones the address takes the card's width, the button
+   goes under it, and the stamp still fits on the address. */
+@media (max-width: 26rem) {
+  .sign-up-field { flex-direction: column; }
+
+  .sign-up .sign-up-stamp { font-size: 1.2rem; }
 }
 
 @media (max-width: 22rem) {
@@ -2446,8 +2459,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   white-space: nowrap;
   color: var(--ink-faint);
   background: var(--paper-sunk);
-  border: 1px dashed var(--rule);
+  border: 1px dashed color-mix(in srgb, var(--brand-accent) 60%, var(--rule));
   border-radius: 10px;
+  box-shadow: 0 10px 22px -18px var(--brand-accent);
   transition:
     color 350ms ease var(--bt-turn),
     background-color 350ms ease var(--bt-turn),
@@ -2498,7 +2512,8 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--brand-link);
+  transition: color 350ms ease var(--bt-turn);
 }
 
 .bt-view:has(input[value="inside"]:checked) .bt-hidden li {
@@ -2547,10 +2562,22 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .bt-view:has(input[value="inside"]:checked) .bt-view-note-inside { visibility: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bt-hidden li {
+    animation: bt-deny 700ms ease-out both;
+    animation-delay: calc(var(--bt-i) * 70ms + 200ms);
+  }
+
   .bt-view:has(input[value="inside"]:checked) .bt-hidden li {
     animation: bt-light 700ms ease-out both;
     animation-delay: calc(var(--bt-i) * 70ms + 200ms);
   }
+}
+
+/* The red one: what the internet is told, tile by tile. */
+@keyframes bt-deny {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 0%, transparent); }
+  40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 30%, transparent); }
+  100% { box-shadow: 0 10px 22px -18px var(--brand-accent); }
 }
 
 @keyframes bt-light {
@@ -2694,36 +2721,14 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   color: var(--ink-faint);
 }
 
-/* The release, and the facts that will hold on its day. */
+/* The release, and the facts that will hold on its day, on the card the
+   front page gives the team; on this page its blue is Borte's. */
 .bt-release {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 2rem 3.5rem;
-  align-items: start;
+  align-items: center;
 }
-
-.bt-facts {
-  margin: 0;
-  border-top: 1px solid var(--rule);
-}
-
-.bt-facts > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.bt-facts dt {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.bt-facts dd { margin: 0; font-weight: 600; text-align: right; }
 
 @media (max-width: 52rem) {
   .bt-split,
