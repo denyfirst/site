@@ -84,3 +84,13 @@ its release steps — and one test reads them there:
 git clone --depth 1 https://github.com/denyfirst/porch ../porch
 PORCH_CHECKOUT=../porch go test -run FactsAboutPorch -v ./internal/site/
 ```
+
+Borte's page quotes Borte's own files — its promises, the tests that hold
+them, its port and its licence — and one test reads them there. Borte's
+repository opens on the day Borte is released; until then a change to that
+page is checked against a maintainer's checkout of it, and on that day CI
+clones it as it clones Porch:
+
+```sh
+BORTE_CHECKOUT=../borte go test -run BortePagesFacts -v ./internal/site/
+```

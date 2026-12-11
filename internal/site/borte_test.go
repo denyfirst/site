@@ -1,0 +1,230 @@
+package site
+
+import (
+	"html"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"testing"
+)
+
+// The first thing Borte's page says is that Borte is not released, and it
+// promises no date and offers nothing to download. On the day Borte is
+// released this test changes with the page, in the same change.
+func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
+	body := pageBody(t, "/borte")
+	main, ok := between(body, "<main>", "</main>")
+	if !ok {
+		t.Fatal("the Borte page has no main")
+	}
+	status := `<p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>`
+	at := strings.Index(main, status)
+	if at < 0 {
+		t.Fatal("the Borte page does not say that Borte is not released, and that no date is promised")
+	}
+	if h1 := strings.Index(main, "<h1>"); h1 < at {
+		t.Error("the Borte page says something before it says that Borte is not released")
+	}
+	if !strings.Contains(main, `<h2 class="band-title">Not released yet.</h2>`) {
+		t.Error("the Borte page's release section does not say Borte is not released")
+	}
+	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(html.UnescapeString(main)) {
+		t.Error("the Borte page names a year, and no date is promised")
+	}
+	for _, offer := range []string{"github.com/denyfirst/borte", "/releases", ".deb", "download", "Download"} {
+		if strings.Contains(main, offer) {
+			t.Errorf("the Borte page offers %q before there is a release", offer)
+		}
+	}
+}
+
+// pageText is a page's text as a reader reads it, entities turned into the
+// characters they stand for and curly quotes into the plain ones Borte's
+// files are written with, so a sentence can be looked up there.
+func pageText(s string) string {
+	s = regexp.MustCompile(`<[^>]+>`).ReplaceAllString(s, "")
+	s = html.UnescapeString(s)
+	return flat(strings.NewReplacer("’", "'", "‘", "'", "“", `"`, "”", `"`).Replace(s))
+}
+
+// flat is text with every run of white space made one space, so a sentence
+// wrapped in one file and not in the other is still the same sentence.
+func flat(s string) string { return strings.Join(strings.Fields(s), " ") }
+
+// What Borte's page says about Borte is said in Borte's own files first: each
+// promise and its explanation in its README, each test a promise is held by in
+// its source, the port and the licence where Borte states them. The page quotes
+// and does not reword. Run against a checkout of Borte, which is not public
+// until its release; on that day CI clones it, as it clones Porch.
+func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
+	root := os.Getenv("BORTE_CHECKOUT")
+	if root == "" {
+		t.Skip("BORTE_CHECKOUT names no checkout of denyfirst/borte")
+	}
+	read := func(name string) string {
+		t.Helper()
+		body, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(name)))
+		if err != nil {
+			t.Fatalf("the Borte page relies on %s in Borte's repository: %v", name, err)
+		}
+		return flat(string(body))
+	}
+	readme := read("README.md")
+	brand := read("docs/brand.md")
+	install := read("docs/INSTALL.md")
+	threats := read("docs/THREAT-MODEL.md")
+	held, promised, ok := strings.Cut(read("docs/SECURITY-INVARIANTS.md"), "## Promised by the design")
+	if !ok {
+		t.Fatal("Borte's SECURITY-INVARIANTS.md no longer parts what its code holds from what its design promises")
+	}
+	main, ok := between(pageBody(t, "/borte"), "<main>", "</main>")
+	if !ok {
+		t.Fatal("the Borte page has no main")
+	}
+
+	// Each promise, its heading and its explanation, as the README makes it.
+	promisesList, ok := between(main, `<ol class="rules bt-promises">`, "</ol>")
+	if !ok {
+		t.Fatal("the Borte page has no list of promises")
+	}
+	items := regexp.MustCompile(`(?s)<h3>(.*?)</h3>\s*<p>(.*?)</p>`).FindAllStringSubmatch(promisesList, -1)
+	if len(items) != 5 {
+		t.Fatalf("the Borte page makes %d promises, and its heading says five", len(items))
+	}
+	for _, m := range items {
+		heading, says := pageText(m[1]), pageText(m[2])
+		if !strings.Contains(readme, "**"+heading+"** "+says) {
+			t.Errorf("Borte's README does not make the promise %q: %q", heading, says)
+		}
+	}
+
+	// Each test a promise is held by is in Borte's source, and among what
+	// Borte's invariants say its code holds rather than what its design
+	// promises.
+	var source strings.Builder
+	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() && d.Name() == ".git" {
+			return filepath.SkipDir
+		}
+		if !d.IsDir() && strings.HasSuffix(path, "_test.go") {
+			body, err := os.ReadFile(path)
+			if err != nil {
+				return err
+			}
+			source.Write(body)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	named := regexp.MustCompile(`<code>(Test[A-Za-z0-9_]+)</code>`).FindAllStringSubmatch(promisesList, -1)
+	if len(named) < len(items) {
+		t.Errorf("the Borte page names %d tests for %d promises", len(named), len(items))
+	}
+	for _, m := range named {
+		if !regexp.MustCompile(`func ` + m[1] + `\(t \*testing\.T\)`).MatchString(source.String()) {
+			t.Errorf("the Borte page says %s holds a promise, and Borte's source has no such test", m[1])
+		}
+		if !strings.Contains(held, "`"+m[1]+"`") {
+			t.Errorf("the Borte page says %s holds a promise, and Borte's invariants do not list it among what its code holds", m[1])
+		}
+	}
+
+	// The fifth promise is held only in part: Borte's design promises that a
+	// default install opens no outbound connection, and its test is still to
+	// come. The day Borte's code holds it, the page names that test instead.
+	const outbound = "| A default install opens no outbound connection |"
+	if strings.Contains(held, outbound) || !strings.Contains(promised, outbound) {
+		t.Error("Borte's invariants no longer list \"A default install opens no outbound connection\" as promised by the design; if its code holds it now, name the test on the page")
+	}
+	if !strings.Contains(pageText(promisesList), "That a default install opens no outbound connection is promised by the design; its test is still to come.") ||
+		strings.Count(promisesList, `<span class="rule-proof-label">Held in part by</span>`) != 1 {
+		t.Error("the Borte page no longer says that one promise is held only in part, and which")
+	}
+
+	// The rest of what the page says, each where Borte says it. The first
+	// sentence leaves out the README's list of services, which the page shows
+	// as tiles and checks below.
+	const services = " (web apps, the wiki, Git, file servers, databases, SSH, RDP)"
+	text := pageText(main)
+	// Where a sentence begins in the middle of Borte's, quote says how Borte
+	// writes it.
+	for _, c := range []struct{ page, quote, file, where string }{
+		{"Borte hides a small organisation's internal services from the internet.", "", strings.Replace(readme, services, "", 1), "README.md"},
+		{"They stay where they are; Borte becomes the only way in.", "", readme, "README.md"},
+		{"People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.", "", readme, "README.md"},
+		{"Borte works with the official WireGuard apps for iOS, Android, Windows, macOS and Linux; there is no client of ours to install.", "", readme, "README.md"},
+		{"A QR code is shown once; a remote device makes its own key and sends only the public half.", "", readme, "README.md"},
+		{"A scan of every TCP and UDP port of the gate's public address and of the tunnel's addresses gets no answer from Borte, not even a reset.",
+			"a scan of every TCP and UDP port of the gate's public address and of the tunnel's addresses gets no answer from Borte, not even a reset", held, "docs/SECURITY-INVARIANTS.md"},
+		{"The admin and unlock pages live inside the tunnel", "the admin and unlock pages live inside the tunnel", readme, "README.md"},
+		{"the admin page is reachable only from admin devices.", "The admin page is reachable only from admin devices", held, "docs/SECURITY-INVARIANTS.md"},
+		{"How you reach the server's shell is yours to keep narrow.", "How you reach the server's shell is yours to keep narrow", install, "docs/INSTALL.md"},
+		{"Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party.",
+			"builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party", threats, "docs/THREAT-MODEL.md"},
+		{`In Norwegian borte means "gone": what Borte does to an organisation's services, as far as the internet can tell.`, "", brand, "docs/brand.md"},
+		{`Börte Chino, the "blue-grey wolf", is the ancestor in the Mongol origin story. A wolf at the door suits a door.`, "", brand, "docs/brand.md"},
+	} {
+		if !strings.Contains(text, c.page) {
+			t.Errorf("the Borte page no longer says %q; hold what replaced it", c.page)
+		}
+		quote := c.quote
+		if quote == "" {
+			quote = c.page
+		}
+		if !strings.Contains(strings.NewReplacer("*", "", "_", "").Replace(c.file), quote) {
+			t.Errorf("Borte's %s does not say %q", c.where, quote)
+		}
+	}
+
+	// The services the page shows are the README's list.
+	if !strings.Contains(readme, "internal services"+services+" from the internet") {
+		t.Error("Borte's README no longer lists the services it hides as the page shows them")
+	}
+	tiles, ok := between(main, `<ul class="bt-hidden"`, "</ul>")
+	if !ok {
+		t.Fatal("the Borte page does not show what Borte hides")
+	}
+	tiles = strings.ToLower(pageText(tiles))
+	for _, service := range []string{"web apps", "the wiki", "git", "file servers", "databases", "ssh", "rdp"} {
+		if !strings.Contains(tiles, service) {
+			t.Errorf("the Borte page does not show %s", service)
+		}
+	}
+
+	// The port, and that it is the default rather than the only choice.
+	if !strings.Contains(install, "51820 unless you choose another") {
+		t.Error("Borte's INSTALL.md no longer makes 51820 the port unless another is chosen")
+	}
+	if !strings.Contains(text, "The port is 51820 unless you choose another.") {
+		t.Error("the Borte page does not say 51820 is the port unless another is chosen")
+	}
+
+	// What it runs on.
+	if !strings.Contains(install, "A Linux server with systemd") {
+		t.Error("Borte's INSTALL.md no longer asks for a Linux server")
+	}
+	if !strings.Contains(main, "<dt>Runs on</dt><dd>Your own Linux server</dd>") {
+		t.Error("the Borte page does not say what Borte runs on")
+	}
+
+	// The licence.
+	if licence := read("LICENSE"); !strings.Contains(licence, "GNU AFFERO GENERAL PUBLIC LICENSE") || !strings.Contains(licence, "Version 3") {
+		t.Error("Borte's licence is not the AGPL-3.0 the page names")
+	}
+	if !strings.Contains(main, "<dt>Licence</dt><dd>AGPL-3.0</dd>") {
+		t.Error("the Borte page does not name Borte's licence")
+	}
+
+	// Not released, on both sides: the day Borte's README stops saying so,
+	// this page must change with it.
+	if !strings.Contains(readme, "Not released yet.") {
+		t.Error("Borte's README no longer says it is not released, and this page still does")
+	}
+}
