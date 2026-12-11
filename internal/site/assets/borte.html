@@ -93,15 +93,35 @@
     </div>
     <p class="band-note">Nothing moves to anybody&rsquo;s cloud. Borte becomes the only way in.</p>
   </div>
-  <ul class="bt-hidden" aria-label="What Borte hides from the internet">
-    <li><svg class="bt-icon"><use href="#i-globe"/></svg><span>Web apps</span></li>
-    <li><svg class="bt-icon"><use href="#i-book"/></svg><span>The wiki</span></li>
-    <li><svg class="bt-icon"><use href="#i-git"/></svg><span>Git</span></li>
-    <li><svg class="bt-icon"><use href="#i-folder"/></svg><span>File servers</span></li>
-    <li><svg class="bt-icon"><use href="#i-database"/></svg><span>Databases</span></li>
-    <li><svg class="bt-icon"><use href="#i-terminal"/></svg><span>SSH</span></li>
-    <li><svg class="bt-icon"><use href="#i-monitor"/></svg><span>RDP</span></li>
-  </ul>
+  <!--
+    Two ways of looking at the same services, switched by two radio buttons
+    and the stylesheet alone: nothing is scripted, sent or kept. From the
+    internet each one is gone, and a scan passes over it for nothing; from an
+    enrolled device each one is there.
+  -->
+  <div class="bt-view">
+    <fieldset class="bt-view-switch">
+      <legend class="visually-hidden">Look at them from</legend>
+      <span class="bt-view-from" aria-hidden="true">Look from</span>
+      <span class="bt-view-options">
+        <label class="bt-view-option"><input type="radio" name="bt-view" value="internet" checked><span>The internet</span></label>
+        <label class="bt-view-option"><input type="radio" name="bt-view" value="inside"><span>An enrolled device</span></label>
+      </span>
+    </fieldset>
+    <ul class="bt-hidden" aria-label="What Borte hides from the internet">
+      <li><svg class="bt-icon"><use href="#i-globe"/></svg><span>Web apps</span></li>
+      <li><svg class="bt-icon"><use href="#i-book"/></svg><span>The wiki</span></li>
+      <li><svg class="bt-icon"><use href="#i-git"/></svg><span>Git</span></li>
+      <li><svg class="bt-icon"><use href="#i-folder"/></svg><span>File servers</span></li>
+      <li><svg class="bt-icon"><use href="#i-database"/></svg><span>Databases</span></li>
+      <li><svg class="bt-icon"><use href="#i-terminal"/></svg><span>SSH</span></li>
+      <li><svg class="bt-icon"><use href="#i-monitor"/></svg><span>RDP</span></li>
+    </ul>
+    <div class="bt-view-notes" aria-live="polite">
+      <p class="bt-view-note bt-view-note-internet">A packet without a valid key gets no answer at all.</p>
+      <p class="bt-view-note bt-view-note-inside">People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</p>
+    </div>
+  </div>
   <p class="bt-name"><strong>Why &ldquo;Borte&rdquo;.</strong> In Norwegian <em>borte</em> means &ldquo;gone&rdquo;: what Borte does to an organisation&rsquo;s services, as far as the internet can tell. <em>B&ouml;rte</em> is Mongolian for &ldquo;blue-grey&rdquo;; <em>B&ouml;rte Chino</em>, the &ldquo;blue-grey wolf&rdquo;, is the ancestor in the Mongol origin story. A wolf at the door suits a door.</p>
 </section>
 
