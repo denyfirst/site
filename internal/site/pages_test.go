@@ -505,8 +505,8 @@ func TestTheFrontPageAsksForNothing(t *testing.T) {
 	if !strings.Contains(text, `<a class="farewell-field" href="mailto:hello@denyfirst.dev">`) {
 		t.Error("the text beside the drawing does not give our address")
 	}
-	if !strings.Contains(drawing, `<p class="sign-up-stamp">Denied</p>`) {
-		t.Error("the drawn sign-up is not stamped")
+	if !strings.Contains(drawing, `<span class="sign-up-address">you@example.com<span class="sign-up-stamp">Denied</span></span>`) {
+		t.Error("the drawn sign-up's address is not stamped")
 	}
 	for _, control := range []string{"<form", "<input", "<textarea", "<select", "contenteditable", "tabindex"} {
 		if strings.Contains(body, control) {

@@ -245,12 +245,20 @@
   </div>
   <div class="bt-release">
     <p class="band-prose">When Borte is released, its source, its signed releases and the tests named on this page are published together. Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party. No date is promised.</p>
-    <dl class="bt-facts">
-      <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
-      <div><dt>Faces the internet</dt><dd>One UDP port</dd></div>
-      <div><dt>Client</dt><dd>The official WireGuard apps</dd></div>
-      <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
-      <div><dt>Reports to us</dt><dd>Nothing</dd></div>
-    </dl>
+    <!-- The card the front page gives the team, given here to Borte's facts:
+         it leans, and straightens under the pointer. -->
+    <article class="team-card" aria-labelledby="bt-card-name">
+      <div class="team-card-top">
+        <p class="team-card-mark" id="bt-card-name">borte<span class="bt-stop">.</span></p>
+        <span class="team-card-tag">Not released yet</span>
+      </div>
+      <dl class="team-card-rows">
+        <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
+        <div><dt>Faces the internet</dt><dd>One UDP port</dd></div>
+        <div><dt>Client</dt><dd>The official WireGuard apps</dd></div>
+        <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
+        <div><dt>Reports to us</dt><dd>Nothing</dd></div>
+      </dl>
+    </article>
   </div>
 </section>
