@@ -2502,12 +2502,15 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   stroke-linejoin: round;
 }
 
+/* The words are chalk too, with a lighter hand than the arrow, so they
+   stay legible on an ordinary screen. */
 .bt-chalk text {
-  font-size: 19px;
+  font-size: 21px;
   font-style: italic;
-  font-weight: 700;
-  fill: var(--ink-soft);
-  stroke-width: 0.6;
+  font-weight: 750;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.4;
 }
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-hint { visibility: hidden; }
