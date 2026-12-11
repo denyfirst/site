@@ -2472,7 +2472,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .bt-view:has(input[value="inside"]:checked) .bt-view-flip-out { display: block; }
 
 /* The chalk arrow, pointing at the middle of the knob until the switch has
-   been thrown; its tail curls as a hand finishes one. Its grain is a filter
+   been thrown; its tail is fletched as an arrow's is. Its grain is a filter
    drawn in the page: the line is roughened at its edges and broken where
    chalk skips. Where the screen is too narrow for it, it is left out. */
 .bt-view-hint { display: none; }
@@ -2483,7 +2483,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .bt-view-hint {
     position: absolute;
     bottom: calc(100% + 0.05rem);
-    left: 0;
+    left: 0.4rem;
     display: block;
     width: 7rem;
     height: 3.75rem;
