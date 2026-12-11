@@ -27,7 +27,7 @@
       <p class="bt-mark">borte<span class="bt-stop">.</span></p>
       <h1>One door.<br><span class="hero-soft">Nothing else on the internet.</span></h1>
       <div class="hero-bottom">
-        <p>Borte hides a small organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
+        <p>Borte hides an organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
         <a class="button bt-button" href="#promises">What it promises</a>
       </div>
     </div>
@@ -72,7 +72,6 @@
         </ul>
         <p class="bt-door-side">Inside, where they are</p>
       </div>
-      <figcaption>People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</figcaption>
     </figure>
   </div>
   <nav class="hero-index" aria-label="On this page">
@@ -97,16 +96,24 @@
     Two ways of looking at the same services, switched by two radio buttons
     and the stylesheet alone: nothing is scripted, sent or kept. From the
     internet each name is struck out, as a censor would; from an enrolled
-    device each one is there.
+    device each one is there. The two buttons are drawn as one switch: a
+    click anywhere on it flips it, and a chalk arrow points at it until it
+    has been flipped.
   -->
   <div class="bt-view">
     <fieldset class="bt-view-switch">
       <legend class="visually-hidden">Look at them from</legend>
+      <input class="bt-view-input" type="radio" name="bt-view" id="bt-view-internet" value="internet" checked>
+      <input class="bt-view-input" type="radio" name="bt-view" id="bt-view-inside" value="inside">
       <span class="bt-view-from" aria-hidden="true">Look from</span>
-      <span class="bt-view-options">
-        <label class="bt-view-option"><input type="radio" name="bt-view" value="internet" checked><span>The internet</span></label>
-        <label class="bt-view-option"><input type="radio" name="bt-view" value="inside"><span>An enrolled device</span></label>
+      <label class="bt-view-option bt-view-option-internet" for="bt-view-internet">The internet</label>
+      <span class="bt-view-track" aria-hidden="true">
+        <span class="bt-view-knob"><svg class="bt-icon bt-knob-shut"><use href="#i-ban"/></svg><svg class="bt-icon bt-knob-open"><use href="#i-keyhole"/></svg></span>
+        <label class="bt-view-flip bt-view-flip-in" for="bt-view-inside"></label>
+        <label class="bt-view-flip bt-view-flip-out" for="bt-view-internet"></label>
+        <span class="bt-view-hint"><svg class="bt-chalk" viewBox="0 0 112 60"><defs><filter id="bt-chalk-grain" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.1 1.72" result="grain"/><feComposite in="rough" in2="grain" operator="in"/></filter></defs><g filter="url(#bt-chalk-grain)"><path d="M99.7 15.8L94 14c-16-5-36-3-52 7-14 9-22 19-27 31"/><path d="M15 52l-1.1-10.9M15 52l8.9-6.4"/><path d="M95.9 14.6l6.5 10.1M95.9 14.6l11.1-4.6M89.2 12.5l6.5 10.1M89.2 12.5l11.1-4.6"/></g></svg></span>
       </span>
+      <label class="bt-view-option bt-view-option-inside" for="bt-view-inside">An enrolled device</label>
     </fieldset>
     <ul class="bt-hidden" aria-label="What Borte hides from the internet">
       <li><svg class="bt-icon"><use href="#i-globe"/></svg><span>Web apps</span></li>
@@ -118,8 +125,8 @@
       <li><svg class="bt-icon"><use href="#i-monitor"/></svg><span>RDP</span></li>
     </ul>
     <div class="bt-view-notes" aria-live="polite">
-      <p class="bt-view-note bt-view-note-internet">A packet without a valid key gets no answer at all.</p>
-      <p class="bt-view-note bt-view-note-inside">People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</p>
+      <p class="bt-view-note bt-view-note-internet"><svg class="bt-icon" aria-hidden="true"><use href="#i-ban"/></svg><span>A packet without a valid key gets no answer at all.</span></p>
+      <p class="bt-view-note bt-view-note-inside"><svg class="bt-icon" aria-hidden="true"><use href="#i-keyhole"/></svg><span>People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</span></p>
     </div>
   </div>
   <p class="bt-name"><strong>Why &ldquo;Borte&rdquo;.</strong> In Norwegian <em>borte</em> means &ldquo;gone&rdquo;: what Borte does to an organisation&rsquo;s services, as far as the internet can tell. <em>B&ouml;rte</em> is Mongolian for &ldquo;blue-grey&rdquo;; <em>B&ouml;rte Chino</em>, the &ldquo;blue-grey wolf&rdquo;, is the ancestor in the Mongol origin story. A wolf at the door suits a door.</p>

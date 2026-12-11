@@ -144,7 +144,7 @@ var pages = map[string]*page{
 	// TestTheBortePagesFactsAboutBorteHold.
 	"/borte": {
 		Title:       "Borte — one door, nothing else on the internet — denyfirst",
-		Description: "Borte hides the internal services of a small organisation from the internet, behind one WireGuard port. Not released yet.",
+		Description: "Borte hides the internal services of an organisation from the internet, behind one WireGuard port. Not released yet.",
 		Fragment:    "assets/borte.html",
 		Owner:       "borte",
 	},

@@ -53,10 +53,10 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	if !ok {
 		t.Fatal("the Borte page has no switch over what it hides")
 	}
-	if n := strings.Count(main, "<input"); n != 2 || strings.Count(view, `<input type="radio" name="bt-view" value="`) != 2 {
+	if n := strings.Count(main, "<input"); n != 2 || strings.Count(view, `<input class="bt-view-input" type="radio" name="bt-view" id="bt-view-`) != 2 {
 		t.Errorf("the Borte page carries %d inputs; the switch's two radio buttons are all it may", n)
 	}
-	if !strings.Contains(view, `<input type="radio" name="bt-view" value="internet" checked>`) {
+	if !strings.Contains(view, `<input class="bt-view-input" type="radio" name="bt-view" id="bt-view-internet" value="internet" checked>`) {
 		t.Error("the switch does not open on the view from the internet")
 	}
 	if !strings.Contains(view, `<legend class="visually-hidden">Look at them from</legend>`) {
@@ -90,7 +90,7 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	for _, want := range []string{
 		".bt-hidden li,",
 		".bt-hidden li > span::after,",
-		".bt-view-options::before { transition: none; }",
+		".bt-view-knob { transition: none; }",
 		".bt-hidden li:hover { transform: none; }",
 	} {
 		if !strings.Contains(still, want) {
@@ -229,7 +229,9 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 	// Where a sentence begins in the middle of Borte's, quote says how Borte
 	// writes it.
 	for _, c := range []struct{ page, quote, file, where string }{
-		{"Borte hides a small organisation's internal services from the internet.", "", strings.Replace(readme, services, "", 1), "README.md"},
+		// The README says "a small organisation's"; the page leaves the size
+		// out, which says less rather than more.
+		{"Borte hides an organisation's internal services from the internet.", "Borte hides a small organisation's internal services from the internet.", strings.Replace(readme, services, "", 1), "README.md"},
 		{"They stay where they are; Borte becomes the only way in.", "", readme, "README.md"},
 		{"People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.", "", readme, "README.md"},
 		{"Borte works with the official WireGuard apps for iOS, Android, Windows, macOS and Linux; there is no client of ours to install.", "", readme, "README.md"},
