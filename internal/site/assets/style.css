@@ -2471,10 +2471,10 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-flip-out { display: block; }
 
-/* The chalk arrow and its words, pointing at the middle of the knob until
-   the switch has been thrown. Its grain is a filter drawn in the page: the
-   line is roughened at its edges and broken where chalk skips, the words
-   with it. Where the screen is too narrow for it, it is left out. */
+/* The chalk arrow, pointing at the middle of the knob until the switch has
+   been thrown; its tail curls as a hand finishes one. Its grain is a filter
+   drawn in the page: the line is roughened at its edges and broken where
+   chalk skips. Where the screen is too narrow for it, it is left out. */
 .bt-view-hint { display: none; }
 
 @media (min-width: 30rem) {
@@ -2483,9 +2483,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .bt-view-hint {
     position: absolute;
     bottom: calc(100% + 0.05rem);
-    left: 0.3rem;
+    left: 0;
     display: block;
-    width: 9.4rem;
+    width: 7rem;
     height: 3.75rem;
     pointer-events: none;
   }
@@ -2502,30 +2502,20 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   stroke-linejoin: round;
 }
 
-/* The words are chalk too, with a lighter hand than the arrow, so they
-   stay legible on an ordinary screen. */
-.bt-chalk text {
-  font-size: 21px;
-  font-style: italic;
-  font-weight: 750;
-  fill: var(--ink);
-  stroke: var(--ink);
-  stroke-width: 0.4;
-}
 
 .bt-view:has(input[value="inside"]:checked) .bt-view-hint { visibility: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .bt-chalk path {
-      stroke-dasharray: 140;
+      stroke-dasharray: 170;
       animation: bt-chalk linear both;
       animation-timeline: view();
       animation-range: entry 60% cover 45%;
     }
 
     @keyframes bt-chalk {
-      from { stroke-dashoffset: 140; }
+      from { stroke-dashoffset: 170; }
       to { stroke-dashoffset: 0; }
     }
   }
