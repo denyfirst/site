@@ -157,9 +157,10 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 
 // Where the door is narrower than four cards fit, on a phone or beside the
 // heading, its cards stand two by two, the lines drawn for four columns are
-// put away, and the cards draw their own: a branch from each and a trunk down
-// the gap to the port. They move as the wide ones do, and only for a reader
-// who has not asked for less motion.
+// put away, and each list draws one trunk down the gap to the port, with a
+// still branch from each card. The rows are one height, so a trunk meets its
+// first and last branch. Only the trunks move, as the wide lines do, and only
+// for a reader who has not asked for less motion.
 func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
 	sheet := stylesheet(t)
 	if !strings.Contains(cssRule(t, sheet, ".bt-door"), "container: bt-door / inline-size;") {
@@ -171,9 +172,9 @@ func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
 	}
 	for _, want := range []string{
 		".bt-lines { display: none; }",
+		"grid-auto-rows: 1fr;",
 		".bt-device:not(.bt-stranger)::before,",
-		".bt-devices > :nth-child(odd)::after,",
-		".bt-places > :nth-child(odd)::after {",
+		".bt-devices::after,\n  .bt-places::after {",
 		".bt-stranger::before {",
 	} {
 		if !strings.Contains(phone, want) {
@@ -184,10 +185,14 @@ func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
 	if !ok {
 		t.Fatal("a narrow door's lines do not move")
 	}
-	for _, flow := range []string{"bt-flow-right", "bt-flow-left", "bt-flow-down"} {
-		if n := strings.Count(sheet, "animation: "+flow+" "); n == 0 || n != strings.Count(moving, "animation: "+flow+" ") {
-			t.Errorf("%s runs %d times in the stylesheet, and not only in a narrow door for a reader who has not asked for less motion", flow, n)
-		}
+	if !strings.Contains(moving, ".bt-devices::after,\n    .bt-places::after { animation: bt-flow-down 1.4s linear infinite; }") {
+		t.Error("a narrow door's trunks do not move at the wide lines' pace")
+	}
+	if strings.Contains(moving, "::before") {
+		t.Error("a narrow door moves its branches too, and a dozen flows on a small screen read as noise")
+	}
+	if n := strings.Count(sheet, "animation: bt-flow-down "); n != strings.Count(moving, "animation: bt-flow-down ") {
+		t.Errorf("bt-flow-down runs %d times in the stylesheet, and not only in a narrow door for a reader who has not asked for less motion", n)
 	}
 }
 
