@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+	"net/http"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -92,17 +94,37 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 }
 
 // The picture a link preview shows is the size the pages say it is.
+// Each page names its own, the organisation's unless a product's page has one;
+// each is served from here, and says in words what it shows.
 func TestTheSocialCardIsTheSizeThePagesState(t *testing.T) {
-	w, h, _ := pngShape(t, "og-denyfirst.png", []byte(asset(t, "assets/og-denyfirst.png")))
-	if w != 1200 || h != 630 {
-		t.Errorf("og-denyfirst.png is %dx%d, and the pages say 1200x630", w, h)
-	}
+	cards := map[string]bool{}
 	for path := range pages {
 		body := pageBody(t, path)
 		for _, want := range []string{`<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`, `<meta property="og:image:type" content="image/png">`} {
 			if !strings.Contains(body, want) {
 				t.Errorf("%s does not say %s", path, want)
 			}
+		}
+		m := regexp.MustCompile(`<meta property="og:image" content="` + regexp.QuoteMeta(SiteURL) + `(/og-[a-z]+\.png)">\n<meta property="og:image:alt" content="([^"]+)">`).FindStringSubmatch(body)
+		if m == nil {
+			t.Errorf("%s names no card of this site's, or does not say what it shows", path)
+			continue
+		}
+		cards[m[1]] = true
+	}
+	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png"} {
+		if !cards[want] {
+			t.Errorf("no page shows %s", want)
+		}
+	}
+	for card := range cards {
+		res := get(t, card)
+		if res.Code != http.StatusOK || res.Header().Get("Content-Type") != "image/png" {
+			t.Errorf("%s answers %d %s", card, res.Code, res.Header().Get("Content-Type"))
+			continue
+		}
+		if w, h, _ := pngShape(t, card, res.Body.Bytes()); w != 1200 || h != 630 {
+			t.Errorf("%s is %dx%d, and the pages say 1200x630", card, w, h)
 		}
 	}
 }

@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/denyfirst/site/internal/promises"
 )
 
 // The first thing Borte's page says is that Borte is not released, and it
@@ -36,6 +38,46 @@ func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
 	for _, offer := range []string{"github.com/denyfirst/borte", "/releases", ".deb", "download", "Download"} {
 		if strings.Contains(main, offer) {
 			t.Errorf("the Borte page offers %q before there is a release", offer)
+		}
+	}
+}
+
+// The Borte page tells a search engine what Borte is with what the page shows
+// a reader: its name, its address, the sentence under its heading, that it
+// runs on Linux as the release card says, and who makes it. Until there is a
+// release it names no version, price or download, as the page offers none.
+func TestTheBortePageSaysWhatItIsAndNoMore(t *testing.T) {
+	body := pageBody(t, "/borte")
+	if n := strings.Count(body, `itemtype="https://schema.org/SoftwareApplication"`); n != 1 {
+		t.Fatalf("the Borte page says %d times that it describes a program, not once", n)
+	}
+	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<figure class="policy bt-door">`)
+	if !ok {
+		t.Fatal("the Borte page's description of Borte is not where the page introduces it")
+	}
+	for _, want := range []string{
+		`<meta itemprop="name" content="Borte">`,
+		`<link itemprop="url" href="` + SiteURL + `/borte">`,
+		`<meta itemprop="applicationCategory" content="SecurityApplication">`,
+		`<meta itemprop="operatingSystem" content="Linux">`,
+		`<div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="` + SiteURL + `/"></div>`,
+		`<p itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet.`,
+	} {
+		if !strings.Contains(app, want) {
+			t.Errorf("the Borte page does not tell a search engine %s", want)
+		}
+	}
+	if !strings.Contains(body, "<div><dt>Runs on</dt><dd>Your own Linux server</dd></div>") {
+		t.Error("the release card no longer says Borte runs on Linux, which the page tells a search engine")
+	}
+	for _, p := range promises.Coming {
+		if p.Name != "Borte" {
+			continue
+		}
+		for _, never := range []string{"softwareVersion", "offers", "price", "downloadUrl", "installUrl", "license"} {
+			if strings.Contains(body, `itemprop="`+never+`"`) {
+				t.Errorf("the Borte page names a %s, and Borte is not released", never)
+			}
 		}
 	}
 }
