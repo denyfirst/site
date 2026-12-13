@@ -2326,11 +2326,13 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 /*
   Narrower than four cards fit, on a phone or beside the heading, the cards
   stand two by two, and the lines drawn for four columns would cross them.
-  So the cards draw their own: a branch from each into the gap between the
-  columns, and down that gap a trunk to the port, and on from it to what
-  stays inside. Each card draws its stretch of trunk as far as the next row,
-  so the trunk meets every branch wherever the rows end up. The scanner's
-  line stops short of the port, as on a wider card.
+  So each list draws one trunk down the gap between its columns, to the port
+  and on from it to what stays inside, and each card a still branch into it.
+  A trunk is one line, so its dashes keep step from end to end, and it is the
+  only thing that moves: on a small screen one flow reads, a dozen do not.
+  The rows are one height, so a trunk's ends meet the first and the last
+  branch wherever the cards' text wraps. The scanner's line stops short of
+  the port, as on a wider card.
 */
 @container bt-door (width < 32rem) {
   .bt-door-body {
@@ -2342,7 +2344,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .bt-devices,
   .bt-places {
+    position: relative;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     column-gap: var(--bt-col);
   }
 
@@ -2359,21 +2363,15 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .bt-device,
   .bt-places li { position: relative; }
 
-  .bt-device:not(.bt-stranger)::before,
-  .bt-places li::before,
-  .bt-devices > :nth-child(odd)::after,
-  .bt-places > :nth-child(odd)::after {
-    content: "";
-    position: absolute;
-  }
-
   /* Branches, along the middle of each card; the 1px is the card's border. */
   .bt-device:not(.bt-stranger)::before,
   .bt-places li::before {
+    content: "";
+    position: absolute;
     top: calc(50% - 1px);
     width: calc(var(--bt-col) / 2 + 1px);
     height: 2px;
-    background: repeating-linear-gradient(to right, var(--term-blue) 0 3px, transparent 3px 18px) var(--term-rule);
+    background: var(--term-rule);
   }
 
   .bt-devices > :nth-child(odd)::before,
@@ -2382,37 +2380,28 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .bt-device:nth-child(even):not(.bt-stranger)::before,
   .bt-places > :nth-child(even)::before { right: 100%; }
 
-  /* The trunk, a stretch per row, drawn by the card on its left. */
-  .bt-devices > :nth-child(odd)::after,
-  .bt-places > :nth-child(odd)::after {
-    left: calc(100% + var(--bt-col) / 2);
+  /*
+    The trunks. A row is (100% less the gaps) shared equally, so the first
+    row's middle is a quarter of the devices' height less a gap, and the last
+    row's a sixth of the services' less two.
+  */
+  .bt-devices::after,
+  .bt-places::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1px);
     width: 2px;
     background: repeating-linear-gradient(to bottom, var(--term-blue) 0 3px, transparent 3px 18px) var(--term-rule);
   }
 
-  .bt-devices > :nth-child(1)::after {
-    top: calc(50% - 1px);
-    height: calc(50% + 2px + var(--bt-row));
+  .bt-devices::after {
+    top: calc((100% - var(--bt-row)) / 4 - 1px);
+    bottom: calc(0px - var(--bt-wall));
   }
 
-  .bt-devices > :nth-child(3)::after {
-    top: -1px;
-    height: calc(100% + 2px + var(--bt-wall));
-  }
-
-  .bt-places > :nth-child(1)::after {
-    top: calc(-1px - var(--bt-wall));
-    height: calc(100% + 2px + var(--bt-wall) + var(--bt-row));
-  }
-
-  .bt-places > :nth-child(3)::after {
-    top: -1px;
-    height: calc(100% + 2px + var(--bt-row));
-  }
-
-  .bt-places > :nth-child(5)::after {
-    top: -1px;
-    height: calc(50% + 2px);
+  .bt-places::after {
+    top: calc(0px - var(--bt-wall));
+    bottom: calc((100% - 2 * var(--bt-row)) / 6 - 1px);
   }
 
   .bt-stranger::before {
@@ -2429,23 +2418,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 /* The same pace as the lines on a wider card: 18px every 1.4s. */
 @media (prefers-reduced-motion: no-preference) {
   @container bt-door (width < 32rem) {
-    .bt-devices > :nth-child(odd)::before,
-    .bt-places > :nth-child(even)::before { animation: bt-flow-right 1.4s linear infinite; }
-
-    .bt-device:nth-child(even):not(.bt-stranger)::before,
-    .bt-places > :nth-child(odd)::before { animation: bt-flow-left 1.4s linear infinite; }
-
-    .bt-devices > :nth-child(odd)::after,
-    .bt-places > :nth-child(odd)::after { animation: bt-flow-down 1.4s linear infinite; }
+    .bt-devices::after,
+    .bt-places::after { animation: bt-flow-down 1.4s linear infinite; }
   }
-}
-
-@keyframes bt-flow-right {
-  to { background-position: 18px 0; }
-}
-
-@keyframes bt-flow-left {
-  to { background-position: -18px 0; }
 }
 
 @keyframes bt-flow-down {
