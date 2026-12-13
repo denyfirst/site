@@ -113,6 +113,42 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	}
 }
 
+// Where the door is narrower than four cards fit, on a phone or beside the
+// heading, its cards stand two by two, the lines drawn for four columns are
+// put away, and the cards draw their own: a branch from each and a trunk down
+// the gap to the port. They move as the wide ones do, and only for a reader
+// who has not asked for less motion.
+func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
+	sheet := stylesheet(t)
+	if !strings.Contains(cssRule(t, sheet, ".bt-door"), "container: bt-door / inline-size;") {
+		t.Fatal("the door is not laid out by its own width")
+	}
+	phone, ok := between(sheet, "@container bt-door (width < 32rem) {\n  .bt-door-body {", "\n}")
+	if !ok {
+		t.Fatal("the door has no layout of its own for when it is narrow")
+	}
+	for _, want := range []string{
+		".bt-lines { display: none; }",
+		".bt-device:not(.bt-stranger)::before,",
+		".bt-devices > :nth-child(odd)::after,",
+		".bt-places > :nth-child(odd)::after {",
+		".bt-stranger::before {",
+	} {
+		if !strings.Contains(phone, want) {
+			t.Errorf("a narrow door does not draw %q", want)
+		}
+	}
+	moving, ok := between(sheet, "@media (prefers-reduced-motion: no-preference) {\n  @container bt-door (width < 32rem) {", "\n}")
+	if !ok {
+		t.Fatal("a narrow door's lines do not move")
+	}
+	for _, flow := range []string{"bt-flow-right", "bt-flow-left", "bt-flow-down"} {
+		if n := strings.Count(sheet, "animation: "+flow+" "); n == 0 || n != strings.Count(moving, "animation: "+flow+" ") {
+			t.Errorf("%s runs %d times in the stylesheet, and not only in a narrow door for a reader who has not asked for less motion", flow, n)
+		}
+	}
+}
+
 // pageText is a page's text as a reader reads it, entities turned into the
 // characters they stand for and curly quotes into the plain ones Borte's
 // files are written with, so a sentence can be looked up there.
