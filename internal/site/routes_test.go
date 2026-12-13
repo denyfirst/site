@@ -31,6 +31,7 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 		"/apple-touch-icon.png": "image/png",
 		"/denyfirst-touch.png":  "image/png",
 		"/og-denyfirst.png":     "image/png",
+		"/og-borte.png":         "image/png",
 		FontPath:                "font/woff2",
 		SecurityTxtPath:         "text/plain; charset=utf-8",
 		PGPKeyPath:              "text/plain; charset=utf-8",
@@ -403,7 +404,7 @@ func TestEveryLinkHereAnswers(t *testing.T) {
 
 // The links that leave this site go to its two names, GitHub, or mail.
 func TestEveryLinkElsewhereIsOneWeExpect(t *testing.T) {
-	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/Organization$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
+	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/(Organization|SoftwareApplication)$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
 	var seen []string
 	for path := range pages {
 		for _, m := range regexp.MustCompile(`(?:href|src|itemtype)="((?:https?:|mailto:)[^"]*)"`).FindAllStringSubmatch(pageBody(t, path), -1) {

@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/denyfirst/site/internal/promises"
 )
 
 // The first thing Borte's page says is that Borte is not released, and it
@@ -36,6 +38,46 @@ func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
 	for _, offer := range []string{"github.com/denyfirst/borte", "/releases", ".deb", "download", "Download"} {
 		if strings.Contains(main, offer) {
 			t.Errorf("the Borte page offers %q before there is a release", offer)
+		}
+	}
+}
+
+// The Borte page tells a search engine what Borte is with what the page shows
+// a reader: its name, its address, the sentence under its heading, that it
+// runs on Linux as the release card says, and who makes it. Until there is a
+// release it names no version, price or download, as the page offers none.
+func TestTheBortePageSaysWhatItIsAndNoMore(t *testing.T) {
+	body := pageBody(t, "/borte")
+	if n := strings.Count(body, `itemtype="https://schema.org/SoftwareApplication"`); n != 1 {
+		t.Fatalf("the Borte page says %d times that it describes a program, not once", n)
+	}
+	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<figure class="policy bt-door">`)
+	if !ok {
+		t.Fatal("the Borte page's description of Borte is not where the page introduces it")
+	}
+	for _, want := range []string{
+		`<meta itemprop="name" content="Borte">`,
+		`<link itemprop="url" href="` + SiteURL + `/borte">`,
+		`<meta itemprop="applicationCategory" content="SecurityApplication">`,
+		`<meta itemprop="operatingSystem" content="Linux">`,
+		`<div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="` + SiteURL + `/"></div>`,
+		`<p itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet.`,
+	} {
+		if !strings.Contains(app, want) {
+			t.Errorf("the Borte page does not tell a search engine %s", want)
+		}
+	}
+	if !strings.Contains(body, "<div><dt>Runs on</dt><dd>Your own Linux server</dd></div>") {
+		t.Error("the release card no longer says Borte runs on Linux, which the page tells a search engine")
+	}
+	for _, p := range promises.Coming {
+		if p.Name != "Borte" {
+			continue
+		}
+		for _, never := range []string{"softwareVersion", "offers", "price", "downloadUrl", "installUrl", "license"} {
+			if strings.Contains(body, `itemprop="`+never+`"`) {
+				t.Errorf("the Borte page names a %s, and Borte is not released", never)
+			}
 		}
 	}
 }
@@ -110,6 +152,42 @@ func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
 	// A tile leans under a pointer that can hover, as the front page's cards do.
 	if !strings.Contains(sheet, "@media (hover: hover) {\n  .bt-hidden li:hover { transform: translateY(-3px) rotate(-1.4deg); }") {
 		t.Error("a tile does not lean under the pointer, or leans for a finger too")
+	}
+}
+
+// Where the door is narrower than four cards fit, on a phone or beside the
+// heading, its cards stand two by two, the lines drawn for four columns are
+// put away, and the cards draw their own: a branch from each and a trunk down
+// the gap to the port. They move as the wide ones do, and only for a reader
+// who has not asked for less motion.
+func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
+	sheet := stylesheet(t)
+	if !strings.Contains(cssRule(t, sheet, ".bt-door"), "container: bt-door / inline-size;") {
+		t.Fatal("the door is not laid out by its own width")
+	}
+	phone, ok := between(sheet, "@container bt-door (width < 32rem) {\n  .bt-door-body {", "\n}")
+	if !ok {
+		t.Fatal("the door has no layout of its own for when it is narrow")
+	}
+	for _, want := range []string{
+		".bt-lines { display: none; }",
+		".bt-device:not(.bt-stranger)::before,",
+		".bt-devices > :nth-child(odd)::after,",
+		".bt-places > :nth-child(odd)::after {",
+		".bt-stranger::before {",
+	} {
+		if !strings.Contains(phone, want) {
+			t.Errorf("a narrow door does not draw %q", want)
+		}
+	}
+	moving, ok := between(sheet, "@media (prefers-reduced-motion: no-preference) {\n  @container bt-door (width < 32rem) {", "\n}")
+	if !ok {
+		t.Fatal("a narrow door's lines do not move")
+	}
+	for _, flow := range []string{"bt-flow-right", "bt-flow-left", "bt-flow-down"} {
+		if n := strings.Count(sheet, "animation: "+flow+" "); n == 0 || n != strings.Count(moving, "animation: "+flow+" ") {
+			t.Errorf("%s runs %d times in the stylesheet, and not only in a narrow door for a reader who has not asked for less motion", flow, n)
+		}
 	}
 }
 

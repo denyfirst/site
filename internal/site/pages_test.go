@@ -26,7 +26,8 @@ func TestEveryPageSaysWhichAddressItIs(t *testing.T) {
 			`<meta property="og:title" content="` + p.Title + `">`,
 			`<meta property="og:description" content="` + p.Description + `">`,
 			`<meta property="og:site_name" content="denyfirst">`,
-			`<meta property="og:image" content="` + SiteURL + `/og-denyfirst.png">`,
+			`<meta property="og:image" content="` + SiteURL + p.Card + `">`,
+			`<meta property="og:image:alt" content="` + p.CardAlt + `">`,
 			`<meta name="description" content="` + p.Description + `">`,
 		} {
 			if !strings.Contains(body, want) {

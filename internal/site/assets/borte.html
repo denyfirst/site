@@ -22,14 +22,25 @@
 
 <section class="hero bt-hero">
   <div class="hero-main">
-    <div>
+    <!--
+      What Borte is, said to a search engine with what the page already shows
+      and the release card states. No version and no price, and nothing to
+      fetch, until there is a release to have;
+      TestTheBortePageSaysWhatItIsAndNoMore holds that.
+    -->
+    <div itemscope itemtype="https://schema.org/SoftwareApplication">
       <p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>
       <p class="bt-mark">borte<span class="bt-stop">.</span></p>
       <h1>One door.<br><span class="hero-soft">Nothing else on the internet.</span></h1>
       <div class="hero-bottom">
-        <p>Borte hides an organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
+        <p itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
         <a class="button bt-button" href="#promises">What it promises</a>
       </div>
+      <meta itemprop="name" content="Borte">
+      <link itemprop="url" href="https://denyfirst.dev/borte">
+      <meta itemprop="applicationCategory" content="SecurityApplication">
+      <meta itemprop="operatingSystem" content="Linux">
+      <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
     </div>
 
     <figure class="policy bt-door">
