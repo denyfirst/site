@@ -115,6 +115,11 @@ type page struct {
 	// otherwise. The layout puts it on the body.
 	Owner string
 
+	// Card is the picture a link preview shows, an address in files, and
+	// CardAlt what it says: the organisation's, unless a product's page has
+	// its own.
+	Card, CardAlt string
+
 	// Body is filled in at startup. It is template.HTML because the fragment
 	// is a file in this repository rather than anything a visitor supplied.
 	Body template.HTML
@@ -147,6 +152,8 @@ var pages = map[string]*page{
 		Description: "Borte hides the internal services of an organisation from the internet, behind one WireGuard port. Not released yet.",
 		Fragment:    "assets/borte.html",
 		Owner:       "borte",
+		Card:        "/og-borte.png",
+		CardAlt:     "borte. One door. Nothing else on the internet.",
 	},
 }
 
@@ -195,9 +202,11 @@ var files = map[string]servedFile{
 	// Font License 1.1 (schibsted-grotesk-OFL.txt beside it).
 	FontPath: {"assets/schibsted-grotesk.woff2", "font/woff2"},
 
-	// The picture a link preview shows, at the 1200 by 630 the layout states.
-	// It carries no metadata, which a test checks.
+	// The pictures a link preview shows, the organisation's and Borte's, at
+	// the 1200 by 630 the layout states. They carry no metadata, which a test
+	// checks.
 	"/og-denyfirst.png": {"assets/og-denyfirst.png", "image/png"},
+	"/og-borte.png":     {"assets/og-borte.png", "image/png"},
 
 	// Where to report a security problem, and the key to encrypt it to.
 	SecurityTxtPath: {"assets/security.txt", "text/plain; charset=utf-8"},
@@ -271,6 +280,9 @@ func render(layout *template.Template, path string, p *page) ([]byte, error) {
 	p.Coming = promises.Coming
 	if p.Owner == "" {
 		p.Owner = "organisation"
+	}
+	if p.Card == "" {
+		p.Card, p.CardAlt = "/og-denyfirst.png", "denyfirst. Security. On your terms."
 	}
 
 	fragment, err := assets.ReadFile(p.Fragment)
