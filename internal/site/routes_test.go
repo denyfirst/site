@@ -32,6 +32,8 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 		"/denyfirst-touch.png":  "image/png",
 		"/og-denyfirst.png":     "image/png",
 		"/og-borte.png":         "image/png",
+		"/icon-borte.svg":       "image/svg+xml",
+		"/borte-touch.png":      "image/png",
 		FontPath:                "font/woff2",
 		SecurityTxtPath:         "text/plain; charset=utf-8",
 		PGPKeyPath:              "text/plain; charset=utf-8",
