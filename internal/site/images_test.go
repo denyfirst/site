@@ -35,25 +35,40 @@ func pngShape(t *testing.T, name string, raw []byte) (width, height, colour int)
 	return width, height, colour
 }
 
-// The tab icon is the mark and only shapes: nothing in it can run, load or
-// link anything.
+// The tab icons are marks and only shapes: nothing in them can run, load or
+// link anything. The organisation's pages show its mark, and Borte's page
+// Borte's, each once.
 func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
-	svg := strings.ToLower(asset(t, "assets/denyfirst.svg"))
-	for _, banned := range []string{"<script", "href", "<image", "<use", "<foreignobject", "<style", "url(", "javascript:", " on"} {
-		if strings.Contains(svg, banned) {
-			t.Errorf("the icon contains %q", banned)
+	marks := map[string]struct{ file, label, stop string }{
+		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552"},
+		"/icon-borte.svg":     {"assets/borte-icon.svg", "borte", "#8fb0ff"},
+	}
+	for address, m := range marks {
+		svg := strings.ToLower(asset(t, m.file))
+		for _, banned := range []string{"<script", "href", "<image", "<use", "<foreignobject", "<style", "url(", "javascript:", " on"} {
+			if strings.Contains(svg, banned) {
+				t.Errorf("%s contains %q", m.file, banned)
+			}
+		}
+		if !strings.Contains(svg, `aria-label="`+m.label+`"`) || !strings.Contains(svg, `fill="`+m.stop+`"`) {
+			t.Errorf("%s is not %s's mark with its stop", m.file, m.label)
+		}
+		if n := strings.Count(svg, "<path"); n != 2 {
+			t.Errorf("%s draws %d paths, not a letter and a stop", m.file, n)
+		}
+		if res := get(t, address); res.Body.String() != asset(t, m.file) || res.Header().Get("Content-Type") != "image/svg+xml" {
+			t.Errorf("%s does not serve %s", address, m.file)
 		}
 	}
-	if !strings.Contains(svg, `aria-label="denyfirst"`) || !strings.Contains(svg, `fill="#ed4552"`) {
-		t.Error("the icon is not denyfirst's mark with its red stop")
-	}
-	if n := strings.Count(svg, "<path"); n != 2 {
-		t.Errorf("the icon draws %d paths, not a letter and a stop", n)
-	}
+	want := map[string]string{"/borte": "/icon-borte.svg"}
 	for path := range pages {
+		icon := want[path]
+		if icon == "" {
+			icon = "/icon-denyfirst.svg"
+		}
 		body := pageBody(t, path)
-		if n := strings.Count(body, `rel="icon"`); n != 1 || !strings.Contains(body, `<link rel="icon" href="/icon-denyfirst.svg" type="image/svg+xml">`) {
-			t.Errorf("%s links %d icons, not the mark once", path, n)
+		if n := strings.Count(body, `rel="icon"`); n != 1 || !strings.Contains(body, `<link rel="icon" href="`+icon+`" type="image/svg+xml">`) {
+			t.Errorf("%s links %d icons, not %s once", path, n, icon)
 		}
 	}
 }
@@ -82,8 +97,24 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 	if fmt.Sprint(sizes) != "[16 32 48]" {
 		t.Errorf("denyfirst.ico holds %v, want 16, 32 and 48", sizes)
 	}
-	if w, h, c := pngShape(t, "denyfirst-touch.png", []byte(asset(t, "assets/denyfirst-touch.png"))); w != 180 || h != 180 || c != 2 {
-		t.Errorf("denyfirst-touch.png is %dx%d with colour type %d, want an opaque 180x180", w, h, c)
+	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png"} {
+		if w, h, c := pngShape(t, name, []byte(asset(t, "assets/"+name))); w != 180 || h != 180 || c != 2 {
+			t.Errorf("%s is %dx%d with colour type %d, want an opaque 180x180", name, w, h, c)
+		}
+	}
+	// Each page offers a phone the square of its own mark.
+	for path := range pages {
+		touch := "/denyfirst-touch.png"
+		if path == "/borte" {
+			touch = "/borte-touch.png"
+		}
+		body := pageBody(t, path)
+		if strings.Count(body, `rel="apple-touch-icon"`) != 1 || !strings.Contains(body, `<link rel="apple-touch-icon" href="`+touch+`">`) {
+			t.Errorf("%s does not offer %s once for a home screen", path, touch)
+		}
+		if res := get(t, touch); res.Code != 200 || res.Header().Get("Content-Type") != "image/png" {
+			t.Errorf("%s answers %d %s", touch, res.Code, res.Header().Get("Content-Type"))
+		}
 	}
 	// The addresses a browser asks for unprompted answer with the same mark.
 	for alias, file := range map[string]string{"/favicon.ico": "assets/denyfirst.ico", "/apple-touch-icon.png": "assets/denyfirst-touch.png", "/favicon.svg": "assets/denyfirst.svg"} {
