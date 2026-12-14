@@ -120,6 +120,11 @@ type page struct {
 	// its own.
 	Card, CardAlt string
 
+	// Icon is the tab's icon and TouchIcon the square a phone puts on its
+	// home screen, addresses in files: the organisation's mark, unless a
+	// product's page has its own.
+	Icon, TouchIcon string
+
 	// Body is filled in at startup. It is template.HTML because the fragment
 	// is a file in this repository rather than anything a visitor supplied.
 	Body template.HTML
@@ -154,6 +159,8 @@ var pages = map[string]*page{
 		Owner:       "borte",
 		Card:        "/og-borte.png",
 		CardAlt:     "borte. One door. Nothing else on the internet.",
+		Icon:        "/icon-borte.svg",
+		TouchIcon:   "/borte-touch.png",
 	},
 }
 
@@ -207,6 +214,13 @@ var files = map[string]servedFile{
 	// checks.
 	"/og-denyfirst.png": {"assets/og-denyfirst.png", "image/png"},
 	"/og-borte.png":     {"assets/og-borte.png", "image/png"},
+
+	// Borte's own tab icon, byte for byte the one in Borte's repository
+	// (web/borte-icon.svg, held there by TestIconIsTheSquareTheLetterAndTheStop
+	// and here by TestTheBortePagesFactsAboutBorteHold), and the opaque square
+	// of it a phone puts on its home screen. Only Borte's page links them.
+	"/icon-borte.svg":  {"assets/borte-icon.svg", "image/svg+xml"},
+	"/borte-touch.png": {"assets/borte-touch.png", "image/png"},
 
 	// Where to report a security problem, and the key to encrypt it to.
 	SecurityTxtPath: {"assets/security.txt", "text/plain; charset=utf-8"},
@@ -283,6 +297,9 @@ func render(layout *template.Template, path string, p *page) ([]byte, error) {
 	}
 	if p.Card == "" {
 		p.Card, p.CardAlt = "/og-denyfirst.png", "denyfirst. Security. On your terms."
+	}
+	if p.Icon == "" {
+		p.Icon, p.TouchIcon = "/icon-denyfirst.svg", "/denyfirst-touch.png"
 	}
 
 	fragment, err := assets.ReadFile(p.Fragment)

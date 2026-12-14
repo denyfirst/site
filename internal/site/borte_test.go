@@ -240,6 +240,14 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		t.Fatal("the Borte page has no main")
 	}
 
+	// The tab icon is Borte's own, byte for byte, which brand.md describes
+	// and Borte's TestIconIsTheSquareTheLetterAndTheStop holds.
+	if icon, err := os.ReadFile(filepath.Join(root, "web", "borte-icon.svg")); err != nil {
+		t.Fatalf("the Borte page's tab icon is Borte's web/borte-icon.svg: %v", err)
+	} else if string(icon) != asset(t, "assets/borte-icon.svg") {
+		t.Error("the Borte page's tab icon is not Borte's own web/borte-icon.svg")
+	}
+
 	// Each promise, its heading and its explanation, as the README makes it.
 	promisesList, ok := between(main, `<ol class="rules bt-promises">`, "</ol>")
 	if !ok {
