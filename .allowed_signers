@@ -1,9 +1,14 @@
 # Keys trusted to sign denyfirst releases: the same key signs every
 # product's, and this site's.
 #
+# Each product signs in a namespace of its own, and this site's is
+# site-release@denyfirst.dev, so a list another product signed, which the
+# same key signs, does not verify as this site's. Releases up to v0.2.8 were
+# signed in the namespace "file", shared by every product (docs/verify.md).
+#
 # Used with:
 #   ssh-keygen -Y verify -f .allowed_signers -I releases@denyfirst.dev \
-#              -n file -s SHA256SUMS.sig < SHA256SUMS
+#              -n site-release@denyfirst.dev -s SHA256SUMS.sig < SHA256SUMS
 #
 # This key is not the one used to push to GitHub, and GitHub does not hold a
 # copy. A key stored in this repository's secrets would let anyone who took
@@ -11,4 +16,4 @@
 # they had access. Signing happens on the maintainer's machine; if that ever
 # changes, this file changes with it, and its history is the record of when.
 
-releases@denyfirst.dev ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDD7Ie9zRf76RynH052/Abkv5k2nzosQd2DihyQMixVR denyfirst releases
+releases@denyfirst.dev namespaces="site-release@denyfirst.dev" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDD7Ie9zRf76RynH052/Abkv5k2nzosQd2DihyQMixVR denyfirst releases

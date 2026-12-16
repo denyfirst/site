@@ -185,6 +185,27 @@ jobs:
           }
           Write-Host 'scripts/release.ps1 parses.'
 
+  verify-lines:
+    name: The verify lines stop what they should
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the commit under test
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      # docs/verify.md's lines, as a reader pastes them, against releases
+      # made on the runner and signed with a throwaway key: a good one
+      # verifies, and another product's list, another namespace, another key,
+      # another release, a changed binary and a list that names the binary
+      # only inside a longer name each stop.
+      - name: Run them
+        run: sh scripts/verify-lines-test.sh
+
   vulncheck:
     name: Known vulnerabilities
     runs-on: ubuntu-latest
