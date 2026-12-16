@@ -44,7 +44,8 @@ Each release is built from a signed tag by a public workflow that cannot sign,
 rebuilt on the maintainer's machine and signed only if the bytes match, and
 rebuilt again by a second workflow after it is published. The key that signs
 it is in [`.allowed_signers`](.allowed_signers), the same key as every
-denyfirst release.
+denyfirst release, and it signs this site's lists in a namespace of their own,
+`site-release@denyfirst.dev`, from v0.2.9 on.
 
 - Checking one: [docs/verify.md](docs/verify.md)
 - Cutting one: [docs/releasing.md](docs/releasing.md)

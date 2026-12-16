@@ -91,6 +91,14 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+# The namespace the list is signed in: this site's own. The same key signs
+# every denyfirst product's list, so a signature in a namespace they all share
+# would say only that denyfirst signed some list, and another product's list
+# would verify as this site's. Fixed here rather than a parameter, so that no
+# run signs in another; .allowed_signers, docs/verify.md and reproduce.yml
+# name the same, which TestEveryReleaseCheckNamesTheSitesNamespace holds.
+$Namespace = 'site-release@denyfirst.dev'
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 
@@ -423,7 +431,7 @@ the thing this check exists to avoid. Nothing was signed.
     # every artifact, and the list itself is the record of what was released.
 
     Write-Host "`nSigning SHA256SUMS" -ForegroundColor Cyan
-    ssh-keygen -Y sign -f $SigningKey -n file $checksums
+    ssh-keygen -Y sign -f $SigningKey -n $Namespace $checksums
     if ($LASTEXITCODE -ne 0) {
         Remove-Item -Force "$checksums.sig" -ErrorAction SilentlyContinue
         throw 'Signing failed.'
@@ -444,7 +452,7 @@ the thing this check exists to avoid. Nothing was signed.
         # commands. It is an operator-supplied parameter rather than anything
         # a stranger sends, which makes this cheap rather than urgent — and
         # cheap is not a reason to leave it.
-        cmd /c "ssh-keygen -Y verify -f `"$allowed`" -I `"$Identity`" -n file -s `"$checksums.sig`" < `"$checksums`""
+        cmd /c "ssh-keygen -Y verify -f `"$allowed`" -I `"$Identity`" -n `"$Namespace`" -s `"$checksums.sig`" < `"$checksums`""
         if ($LASTEXITCODE -ne 0) {
             # Removed, so that a signature nobody could verify is not there
             # for the upload to find.

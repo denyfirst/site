@@ -78,14 +78,22 @@ jobs:
           ssh-keygen -Y verify \
             -f .allowed_signers \
             -I releases@denyfirst.dev \
-            -n file \
+            -n site-release@denyfirst.dev \
             -s published/SHA256SUMS.sig \
             < published/SHA256SUMS
+          # The list is this release's: it names this tag's binary and BUILD
+          # each exactly once, as whole lines. sha256sum --ignore-missing
+          # passes over whatever a list does not name, so it cannot say this.
+          for f in "denyfirstd_${TAG}_linux_amd64" BUILD; do
+            awk -v f="${f}" 'NF == 2 && $2 == f && length($1) == 64 && $1 !~ /[^0-9a-f]/ { n++ } END { exit n != 1 }' published/SHA256SUMS ||
+              { echo "::error::SHA256SUMS does not name ${f} exactly once." >&2; exit 1; }
+          done
           (cd published && sha256sum -c --ignore-missing SHA256SUMS)
 
-      # A reader following docs/verify.md fetches the default branch's copy of
-      # the keys, so the tag has to trust the same ones or the signature that
-      # verified above is not the one they check.
+      # docs/verify.md writes the key out, and the default branch's
+      # .allowed_signers is the record of it, so the tag has to trust the same
+      # key in the same namespace, or the signature that verified above is not
+      # the one a reader checks.
       - name: Check that the tag trusts the same keys as the default branch
         run: |
           set -euo pipefail
