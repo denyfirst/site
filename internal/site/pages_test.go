@@ -592,8 +592,10 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	if !strings.Contains(body, "<dt>Investors</dt><dd>None</dd>") {
 		t.Error("the team's card does not say it has no investors")
 	}
+	// Porch's releases are signed in Porch's own namespace from v0.46.0, and
+	// its guide checks in it.
 	verify := read("docs/verify.md")
-	if !strings.Contains(verify, "Good \"file\" signature for releases@denyfirst.dev with ED25519 key "+key) {
+	if !strings.Contains(verify, "Good \"porch-release@denyfirst.dev\" signature for releases@denyfirst.dev with ED25519 key "+key) {
 		t.Error("the key on the team's card is not the one Porch's verification guide expects")
 	}
 	if !strings.Contains(verify, "Builds are reproducible.") {
