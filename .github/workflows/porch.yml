@@ -5,10 +5,12 @@ name: Porch
 # A run that fails is the alert.
 #
 # The one action in this repository, and it is first party: denyfirst's own
-# porch-action, pinned by its full commit. Before it runs anything it checks
-# the Porch release's signed checksums against the release key it carries,
-# the same key as .allowed_signers here. It sends nothing to denyfirst and
-# needs no token.
+# porch-action, pinned by its full commit, running the Porch release named
+# below rather than the action's default. Before it runs anything it checks
+# that release's signed checksums against the release key it carries, the
+# same key as .allowed_signers here, in the namespace the release is signed
+# in: porch-release@denyfirst.dev from Porch v0.46.0. It sends nothing to
+# denyfirst and needs no token.
 #
 # This repository is public, so its logs are: the job prints a verdict per
 # check and never Porch's reports (details stays false).
@@ -42,8 +44,9 @@ jobs:
           - domain: mta-sts.denyfirst.dev
             checks: tls,web
     steps:
-      - uses: denyfirst/porch-action@a8e2ea792b37f9dc9e617d9a5a82ef643720a7fd
+      - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
         with:
+          porch-version: v0.46.0
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
           checks: ${{ matrix.checks }}
