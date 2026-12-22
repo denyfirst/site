@@ -719,6 +719,9 @@ func TestTheColourSwitchIsAMarkAndKeepsItsName(t *testing.T) {
 		`half.setAttribute("d", toLight ? TO_LIGHT : TO_DARK);`,
 		"\n    button.setAttribute(\"aria-label\",\n",
 		`window.localStorage.setItem(KEY, next);`,
+		// The page follows the system until the switch is used, and the
+		// switch has to say so when the system changes under it.
+		`if (system && system.addEventListener) system.addEventListener("change", () => label(button));`,
 	} {
 		if !strings.Contains(src, want) {
 			t.Errorf("theme.js no longer carries %s", want)
