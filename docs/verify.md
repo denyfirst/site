@@ -98,11 +98,3 @@ The hash should be the one `SHA256SUMS` lists.
 ```
 
 It prints the tag it was built from.
-
-## What this does not cover
-
-Verification says the binary is the maintainer's and what its source builds. It
-does not say the source is right, and it cannot say the maintainer's own
-machine was theirs that day: whoever controls it while the release key is used
-can sign what they like. The source would still be public, so reading it is
-what is left.

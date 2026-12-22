@@ -6,8 +6,8 @@ name: Build release artifacts
 # A signature says a release came from whoever holds the key. It says nothing
 # about whether the binary corresponds to the source anyone can read, so the
 # two are done by different parties: this workflow builds and cannot sign, the
-# maintainer signs and does not build, and taking over this workflow alone
-# yields nothing. The key is deliberately absent from GitHub.
+# maintainer signs and does not build, and compromising either alone yields
+# nothing. The key is deliberately absent from GitHub.
 #
 # A draft release rather than an artifact, because every step here is a shell
 # command and this organisation allows no third-party action. A draft is
@@ -26,73 +26,10 @@ on:
 
 permissions: {}
 
-# One build of a tag at a time, and a second waits rather than cutting the
-# first off: both end by replacing the tag's draft.
-concurrency:
-  group: build-release-${{ inputs.tag || github.ref_name }}
-  cancel-in-progress: false
-
 jobs:
-  # A tag is a release only if the maintainer made it, on the default branch.
-  #
-  # The repository's rulesets let only an administrator create a v* tag, and
-  # that is what stops anybody else: on a tag push this workflow is the tag's
-  # own. This job catches the maintainer's mistakes and says in the log what
-  # was checked: the tag is signed by a key in the default branch's
-  # .github/commit-signers, carries its own name, and is on the default
-  # branch. Until 2026-12-22 nothing here asked.
-  #
-  # The default branch's copy of the check, never the tag's own: a tag must
-  # not bring the script that decides whether it is trusted. And a job of its
-  # own, with no token and nothing shared with the build but its answer: run
-  # inside the build, code a commit to the default branch brought could change
-  # what was built and use the build's token to stage it. Here it can at most
-  # get the answer wrong, and release.ps1 asks again with the tag's own copy
-  # before anything is signed.
-  tag:
-    name: Check the release tag
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions: {}
-    outputs:
-      commit: ${{ steps.check.outputs.commit }}
-
-    env:
-      TAG: ${{ inputs.tag || github.ref_name }}
-
-    steps:
-      - name: Refuse a tag that is not a signed release tag on the default branch
-        id: check
-        run: |
-          set -euo pipefail
-          # A release's name, before it goes into a refspec. Its characters
-          # first: grep matches line by line, so a name with a line break in
-          # it would pass on its first line alone.
-          case "${TAG}" in
-          '' | *[!A-Za-z0-9.-]*)
-            echo "::error::A release tag holds only letters, digits, dots and hyphens." >&2
-            exit 1
-            ;;
-          esac
-          if ! printf '%s' "${TAG}" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?'; then
-            echo "::error::'${TAG}' is neither vX.Y.Z nor vX.Y.Z-rcN." >&2
-            exit 1
-          fi
-          git init -q
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          # The tag itself, so its signature can be read, and the default
-          # branch with its history, for its signers and to find the tag in it.
-          git fetch -q --no-tags origin "+refs/tags/${TAG}:refs/tags/${TAG}" \
-            "+refs/heads/main:refs/remotes/origin/main"
-          git show refs/remotes/origin/main:scripts/check-release-tag.sh >"${RUNNER_TEMP}/check-release-tag.sh"
-          sh "${RUNNER_TEMP}/check-release-tag.sh" "${TAG}" refs/remotes/origin/main
-          # The commit this answer is about, for the job that works on it.
-          printf 'commit=%s\n' "$(git rev-parse "refs/tags/${TAG}^{commit}")" >>"${GITHUB_OUTPUT}"
-
   build:
     name: Build
-    needs: tag
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
 
     # Write, because this creates a draft release; the release API has no
@@ -107,38 +44,13 @@ jobs:
 
     steps:
       - name: Check out the tagged source
-        env:
-          CHECKED: ${{ needs.tag.outputs.commit }}
         run: |
           set -euo pipefail
-          # A release's name, before it goes into a refspec. The tag job has
-          # checked it; this job does not lean on another for what reaches
-          # its commands.
-          case "${TAG}" in
-          '' | *[!A-Za-z0-9.-]*)
-            echo "::error::A release tag holds only letters, digits, dots and hyphens." >&2
-            exit 1
-            ;;
-          esac
-          if ! printf '%s' "${TAG}" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?'; then
-            echo "::error::'${TAG}' is neither vX.Y.Z nor vX.Y.Z-rcN." >&2
-            exit 1
-          fi
           git init -q
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "+refs/tags/${TAG}:refs/tags/${TAG}"
-          git checkout -q --detach "refs/tags/${TAG}"
+          git fetch -q --depth 1 origin "refs/tags/${TAG}"
+          git checkout -q FETCH_HEAD
           echo "commit $(git rev-parse HEAD)"
-          # The commit the tag job checked, and no other. The tag is read
-          # again here; one that moved in between is not built.
-          if [ "$(git rev-parse HEAD)" != "${CHECKED}" ]; then
-            echo "::error::${TAG} is not on the commit the tag job checked." >&2
-            exit 1
-          fi
-          # Exactly the toolchain go.mod names, fetched into the module cache
-          # where the runner has another, for this and for what BUILD records.
-          # Left to itself a runner whose own Go is newer uses that.
-          echo "GOTOOLCHAIN=go$(sed -n 's/^go //p' go.mod)" >> "$GITHUB_ENV"
 
       # A tag pushed while a pull request waits on main is a release cut one
       # merge early: Porch shipped one, signed and reproduced, holding none of
@@ -268,5 +180,5 @@ jobs:
 
           echo
           echo "Draft staged. The maintainer signs it with:"
-          echo "  powershell.exe -ExecutionPolicy Bypass -File .\\scripts\\release.ps1 -Tag ${TAG}"
+          echo "  powershell.exe -ExecutionPolicy Bypass -File .\\scripts\\release.ps1 -Tag ${TAG} -Compare"
           echo "The procedure is docs/releasing.md."

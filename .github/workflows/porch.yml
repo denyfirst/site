@@ -33,9 +33,8 @@ concurrency:
 jobs:
   porch:
     name: Porch (${{ matrix.domain }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions: {}
     strategy:
       fail-fast: false
       matrix:

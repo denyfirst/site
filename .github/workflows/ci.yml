@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     name: Build and test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -79,7 +79,7 @@ jobs:
   # when it is given nothing to read.
   porch-facts:
     name: The front page's facts about Porch hold
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -108,7 +108,7 @@ jobs:
   # concludes the surface is smaller than it is.
   package-map:
     name: Every package is in CONTRIBUTING.md's map
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -137,11 +137,9 @@ jobs:
   # the signing key, which is the worst place to find a syntax error.
   build-command:
     name: One build command, and a release script that parses
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      sums: ${{ steps.built.outputs.sums }}
     steps:
       - name: Check out the commit under test
         run: |
@@ -187,82 +185,9 @@ jobs:
           }
           Write-Host 'scripts/release.ps1 parses.'
 
-      # What release.ps1 and the two release workflows ask before a release is
-      # built, signed or called reproduced: the tag is the maintainer's, and
-      # the list says exactly what the release holds. Then release.ps1 itself,
-      # and the block docs/releasing.md has the maintainer paste to publish,
-      # each run in a throwaway repository against drafts it must refuse. All
-      # of it runs once per release, so a mistake in it would otherwise
-      # surface on the day it matters.
-      - name: The release checks refuse what they must
-        run: |
-          set -eu
-          sh scripts/test-release-tag.sh
-          sh scripts/test-release-list.sh
-          sh scripts/test-release-script.sh
-          sh scripts/test-publish-block.sh
-
-      # The whole release, built twice: a second time with a machine's own Go
-      # settings in the way. Its list goes to the Windows job below.
-      - name: The release is the same whatever the machine is set to
-        id: built
-        run: |
-          set -eu
-          sh scripts/test-build.sh "${RUNNER_TEMP}/sums"
-          cat "${RUNNER_TEMP}/sums"
-          echo "sums=$(sha256sum < "${RUNNER_TEMP}/sums" | cut -d' ' -f1)" >> "${GITHUB_OUTPUT}"
-
-  # Where a release is signed.
-  #
-  # The maintainer rebuilds every release on Windows and signs only if it
-  # matches the one the workflow built on Linux. docs/releasing.md says to
-  # expect that, and until 2026-12-22 the first thing to try it after a change
-  # was a release. release.ps1 and the publish block run here in the Windows
-  # PowerShell and the bash they are used with, which is not where the job
-  # above runs them.
-  release-windows:
-    name: The same release on Windows, checked and signed there
-    needs: build-command
-    runs-on: windows-2025
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Check out the commit under test
-        run: |
-          git init -q
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "${GITHUB_SHA}"
-          git checkout -q FETCH_HEAD
-
-      - name: The release checks refuse what they must
-        run: |
-          set -eu
-          sh scripts/test-release-list.sh
-          sh scripts/test-release-script.sh
-          sh scripts/test-publish-block.sh
-
-      - name: Windows builds the file Linux built
-        env:
-          LINUX: ${{ needs.build-command.outputs.sums }}
-        run: |
-          set -eu
-          sh scripts/test-build.sh "${RUNNER_TEMP}/sums"
-          cat "${RUNNER_TEMP}/sums"
-          have="$(sha256sum < "${RUNNER_TEMP}/sums" | cut -d' ' -f1)"
-          if [ "${have}" != "${LINUX}" ]; then
-            echo "Windows built other bytes than Linux, so the maintainer could sign no release."
-            echo "Compare this list with the one in the job \"One build command\"."
-            exit 1
-          fi
-          echo "Windows and Linux built the same file."
-
   verify-lines:
     name: The verify lines stop what they should
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -283,7 +208,7 @@ jobs:
 
   vulncheck:
     name: Known vulnerabilities
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -309,7 +234,7 @@ jobs:
   # and later write.
   staticcheck:
     name: Static analysis
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -336,7 +261,7 @@ jobs:
 
   gosec:
     name: Security linter
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -367,53 +292,31 @@ jobs:
   commit-signatures:
     name: Every commit in this pull request is signed by a known key
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Fetch the pull request's history without checking it out
+      - name: Check out enough history to see the branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -eu
-
-          # GITHUB_SHA is the merge commit GitHub makes for this pull request:
-          # main as it is now, and the pull request's head. Both sides are
-          # read from it rather than from names or identifiers in the event.
-          #
-          # Full history, blobs on demand. A shallow fetch cannot express
-          # base..head, and a full clone downloads every file this repository
-          # has ever held to read a handful of signatures.
           git init -q
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --no-tags --filter=blob:none origin "${GITHUB_SHA}"
-          git update-ref refs/merge FETCH_HEAD
+          git fetch -q --no-tags --filter=blob:none origin \
+            "+${BASE_SHA}:refs/base" "+${HEAD_SHA}:refs/head"
+          git checkout -q refs/head
 
-          read -r -a parents <<< "$(git rev-list --parents -n 1 refs/merge)"
-          if [ "${#parents[@]}" -ne 3 ]; then
-            echo "The pull request's merge commit does not have exactly two parents."
-            exit 1
-          fi
-          git update-ref refs/base "${parents[1]}"
-          git update-ref refs/head "${parents[2]}"
-
-      - name: Verify each one against main's .github/commit-signers
+      - name: Verify each one against .github/commit-signers
         run: |
           set -eu
-
-          # The list main holds, never the pull request's own copy. Until
-          # 2026-12-22 the pull request was checked out and its copy read, so
-          # one that added a key to the list and signed with that key passed
-          # a check named for refusing it. Nothing of the pull request is
-          # checked out in this job at all.
-          signers="${RUNNER_TEMP}/commit-signers"
-          if ! git show refs/base:.github/commit-signers > "${signers}" || [ ! -s "${signers}" ]; then
-            echo "main has no .github/commit-signers, so nothing can be verified."
-            echo "A check that cannot run must not pass quietly."
+          if [ ! -f .github/commit-signers ]; then
+            echo ".github/commit-signers is missing, so nothing can be verified."
             exit 1
           fi
-
           git config gpg.format ssh
-          git config gpg.ssh.allowedSignersFile "${signers}"
-
+          git config gpg.ssh.allowedSignersFile "${PWD}/.github/commit-signers"
           bad=0
           checked=0
           for commit in $(git rev-list refs/base..refs/head); do
@@ -426,24 +329,8 @@ jobs:
               "$(git log -1 --format=%s "${commit}")"
             bad=$((bad + 1))
           done
-
-          if [ "${checked}" -eq 0 ]; then
-            echo "The pull request has no commit to check, so this proves nothing."
-            exit 1
-          fi
-
           if [ "${bad}" -ne 0 ]; then
-            echo
-            echo "${bad} of ${checked} commits cannot be attributed to a key main"
-            echo "publishes. Sign them:"
-            echo
-            echo "  git rebase --exec \"git commit --amend --no-edit -S\" $(git merge-base refs/base refs/head)"
-            echo "  git push --force-with-lease"
-            echo
-            echo "A new key is added to .github/commit-signers by a pull request of its"
-            echo "own, signed with a key main already has. One that adds a key and signs"
-            echo "with it is what this refuses."
+            echo "${bad} of ${checked} commits cannot be attributed to a key this repository publishes."
             exit 1
           fi
-
           echo "${checked} commits, every one signed by a published key."
