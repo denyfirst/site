@@ -343,3 +343,160 @@ func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 		t.Error("the masthead's mark no longer takes the brand's red")
 	}
 }
+
+// comments are the stylesheet's, taken out before its rules are read.
+var comments = regexp.MustCompile(`(?s)/\*.*?\*/`)
+
+// The stamp on the sign-up lands as the reader reaches it. The card is the
+// last thing on the front page, so an animation that ends partway up the
+// window never ends there: the page runs out first, and the stamp stood
+// large and faint on every screen. It ends a fixed way after the stamp has
+// come in, which is less than the page keeps beneath it at any width.
+func TestTheLastStampLandsBeforeThePageEnds(t *testing.T) {
+	home := pageBody(t, "/")
+	if strings.LastIndex(home, "<section ") != strings.Index(home, `<section class="band band-tint" id="no-sign-up">`) {
+		t.Fatal("the sign-up is no longer the last section, so measure again where its stamp may land")
+	}
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	moving, ok := between(sheet, "    .sign-up .sign-up-stamp {\n      animation: sign-up-stamped linear both;", "}")
+	if !ok {
+		t.Fatal("the stamp does not land as the card comes into view")
+	}
+	m := regexp.MustCompile(`animation-range: entry 0% entry calc\(100% \+ (\d+)rem\);`).FindStringSubmatch(moving)
+	if m == nil {
+		t.Fatalf("the stamp's landing is not measured from its coming in, and may never end:%s", moving)
+	}
+	// 204 pixels is the least there is beneath the stamp, at 820 wide.
+	if rem, err := strconv.Atoi(m[1]); err != nil || rem*16 > 180 {
+		t.Errorf("the stamp lands %s rem after it has come in, and the page may end before that", m[1])
+	}
+}
+
+// What takes another colour under the pointer takes it over a moment: every
+// rule for a hovered thing that changes its ground, its border or its text
+// has a transition for that on the thing itself. And a reader who asked for
+// less motion is given the change at once.
+func TestWhatChangesColourUnderThePointerFades(t *testing.T) {
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	rule := regexp.MustCompile(`([^{};]+)\{([^{}]*)\}`)
+	transition := regexp.MustCompile(`(?s)\btransition:([^;]*);`)
+	colour := regexp.MustCompile(`(?:^|[;\s])(color|background|background-color|border-color|border-bottom-color):`)
+
+	// Something hovered that is the same element as another selector's.
+	same := map[string]string{".bt-button": ".button", ".nav-menu-list a": ".masthead-nav a"}
+
+	fades := map[string]string{}
+	for _, m := range rule.FindAllStringSubmatch(sheet, -1) {
+		if v := transition.FindStringSubmatch(m[2]); v != nil && strings.TrimSpace(v[1]) != "none" {
+			for _, s := range strings.Split(m[1], ",") {
+				fades[strings.TrimSpace(s)] = v[1]
+			}
+		}
+	}
+	seen := 0
+	for _, m := range rule.FindAllStringSubmatch(sheet, -1) {
+		for _, s := range strings.Split(m[1], ",") {
+			s = strings.TrimSpace(s)
+			if !strings.Contains(s, ":hover") {
+				continue
+			}
+			thing := strings.Replace(s, ":hover", "", 1)
+			words := strings.Fields(thing)
+			if last := words[len(words)-1]; !strings.HasSuffix(s, ":hover") && strings.HasPrefix(last, ".") {
+				thing = last
+			}
+			if other, ok := same[thing]; ok {
+				thing = other
+			}
+			for _, c := range colour.FindAllStringSubmatch(m[2], -1) {
+				seen++
+				property := strings.Replace(c[1], "border-bottom-color", "border-color", 1)
+				if property == "background" {
+					property = "background-color"
+				}
+				if !regexp.MustCompile(`(?:^|[,\s])` + property + ` \d+ms`).MatchString(fades[thing]) {
+					t.Errorf("%s changes its %s at once: %s has no transition for it", s, property, thing)
+				}
+			}
+		}
+	}
+	if seen < 12 {
+		t.Errorf("found %d colours that change under the pointer, and there are more: the check reads too little", seen)
+	}
+
+	still := ""
+	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
+		still += b[1]
+	}
+	if !strings.Contains(still, "  .button,\n  .farewell-go,\n  .farewell-address,\n  .masthead-nav a,\n  .colophon-links a,\n  .theme-toggle { transition: none; }") {
+		t.Error("the buttons and the bars' links still fade for a reader who asked for less motion")
+	}
+}
+
+// A policy's lines are laid out by the card's own width: beside the opening
+// on a middling screen the card is as narrow as on a phone, and its comments
+// were cut short there.
+func TestThePolicysCommentsAreNotCutShort(t *testing.T) {
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	if !strings.Contains(cssRule(t, sheet, ".policy"), "container: policy / inline-size;") {
+		t.Fatal("the policy is not laid out by its own width")
+	}
+	narrow, ok := between(sheet, "@container policy (width < 31rem) {", "\n}")
+	if !ok {
+		t.Fatal("the policy has no layout for a card narrower than its longest line, 30rem")
+	}
+	for _, want := range []string{"white-space: normal;", ".policy-why { grid-column: 3; padding-left: 0; }"} {
+		if !strings.Contains(narrow, want) {
+			t.Errorf("a narrow policy does not put its comments under its rules: no %q", want)
+		}
+	}
+}
+
+// The links in the bars and the switch's two names are at least the 24
+// pixels high WCAG 2.2 asks of a target (2.5.8).
+func TestTheBarsLinksAreTallEnoughToPress(t *testing.T) {
+	sheet := stylesheet(t)
+	for _, selector := range []string{".masthead-nav a", ".colophon-links a", ".bt-view-option"} {
+		if !strings.Contains(cssRule(t, sheet, selector), "padding-block: 0.3rem;") {
+			t.Errorf("%s has no room above and below its words to press", selector)
+		}
+	}
+}
+
+// The seal's word is wider than its ring, and crosses it as far on one side
+// as on the other.
+func TestTheSealsWordIsInTheMiddle(t *testing.T) {
+	sheet := stylesheet(t)
+	if !strings.Contains(cssRule(t, sheet, ".record-seal"), "place-content: center;") {
+		t.Error("the seal's word starts at its ring's edge and runs out past the other")
+	}
+	if !strings.Contains(cssRule(t, sheet, ".record-seal b"), "background: var(--paper);") {
+		t.Error("the seal's ring runs through its word")
+	}
+}
+
+// A sheet of paper has no window to scroll and is given no grounds. What
+// lands with scrolling is simply there, what only a screen can draw is left
+// out, and white words are not printed on white.
+func TestThePagesPrint(t *testing.T) {
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	const scrolls = "@supports (animation-timeline: view()) {"
+	if all, screen := strings.Count(sheet, scrolls), strings.Count(sheet, "@media screen and (prefers-reduced-motion: no-preference) {\n  "+scrolls); all == 0 || all != screen {
+		t.Errorf("%d of the %d animations tied to scrolling are kept off paper, where they never land", screen, all)
+	}
+	paper := ""
+	for _, b := range regexp.MustCompile(`(?s)@media print \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
+		paper += b[1]
+	}
+	for _, want := range []string{
+		"  .hero-lens,\n  .arrow-ne::after { display: none; }",
+		".band-tint { background: none; box-shadow: none; clip-path: none; }",
+		"  .button,\n  .product-feature .button,\n  .farewell-go { color: #16181d; }",
+		".record-tick { color: #16181d; background: none; }",
+		".slip-shade { filter: none; }",
+	} {
+		if !strings.Contains(paper, want) {
+			t.Errorf("the rules for paper do not include %q", want)
+		}
+	}
+}
