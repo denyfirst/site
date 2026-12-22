@@ -36,20 +36,27 @@ procedure on a tag that is not one.
 ```powershell
 git switch main
 git pull
-git tag -s v0.1.0-rc1 -m "Dry run of the release procedure. Not a release."
+if ((git remote get-url origin) -match 'denyfirst/site(\.git)?$') {
+  git tag -s v0.1.0-rc1 -m "Dry run of the release procedure. Not a release."
+} else {
+  Write-Host 'STOP: not the site repository, nothing tagged' -ForegroundColor Red
+}
 git push origin v0.1.0-rc1
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0-rc1 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
-git checkout v0.1.0-rc1
+git worktree add --detach ..\site-release v0.1.0-rc1
+Set-Location ..\site-release
 powershell.exe -ExecutionPolicy Bypass -File .\scripts\release.ps1 -Tag v0.1.0-rc1
-git switch main
 ```
 
 Stop there: do not upload or publish. Delete the draft, without
-`--cleanup-tag`. The tag stays for ever, which is the rule working:
+`--cleanup-tag`, and the folder. The tag stays for ever, which is the rule
+working:
 
 ```powershell
+Set-Location ..\site
 gh release delete v0.1.0-rc1 --yes
+git worktree remove ..\site-release
 ```
 
 ---
@@ -66,7 +73,11 @@ gh pr list --state open
 
 git log --oneline -1              # the commit this will release
 
-git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
+if ((git remote get-url origin) -match 'denyfirst/site(\.git)?$') {
+  git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
+} else {
+  Write-Host 'STOP: not the site repository, nothing tagged' -ForegroundColor Red
+}
 
 # The tag is new, and on the commit just read. Quoted, or PowerShell eats it.
 git rev-parse "v0.1.0^{commit}"
@@ -76,6 +87,9 @@ git push origin v0.1.0
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
 ```
+
+The tag is made only where `origin` is this repository: one pushed from
+another product's folder is that product's, and its rules keep it for ever.
 
 A run that lists its job and no steps is waiting in GitHub's queue, sometimes
 for minutes. Leave it: a tag pushed again changes nothing.
@@ -88,17 +102,21 @@ nobody else can see.
 
 ### Sign
 
+In a folder of its own, beside the one you work in:
+
 ```powershell
-git checkout v0.1.0
+git worktree add --detach ..\site-release v0.1.0
+Set-Location ..\site-release
 powershell.exe -ExecutionPolicy Bypass -File .\scripts\release.ps1 -Tag v0.1.0
-git switch main
 ```
 
 It needs the tag checked out with nothing changed and nothing added, and it
-looks for the files `.gitignore` hides too, because the build reads them. Move
-aside any file it names; `!!` marks a hidden one. What the release itself
-leaves there it allows, and two editors' folders: `dist`, `dist-local`,
-`NOTES.md`, `.vscode` and `.idea`. Then, every time and in this order:
+looks for the files `.gitignore` hides too, because the build reads them. A
+folder somebody works in gathers such files; the new one holds the tag and
+nothing else, so there is nothing to move aside. What the release itself
+leaves there is allowed, and two editors' folders: `dist`, `dist-local`,
+`NOTES.md`, `.vscode` and `.idea`. `!!` in what it prints marks a hidden file.
+Then, every time and in this order:
 
 1. it checks the tag, with the tag's own copy of
    `scripts/check-release-tag.sh`. `main`'s signers and history are read as
@@ -114,8 +132,8 @@ changes nothing.
 
 ### Publish
 
-Write the notes to `NOTES.md` outside the commit first, or the draft's "no
-signature yet" text goes public. Then, as one block:
+Still in `..\site-release`, write the notes to `NOTES.md` first, or the
+draft's "no signature yet" text goes public. Then, as one block:
 
 ```powershell
 $dir = 'dist\v0.1.0'; $sig = 'dist\v0.1.0\SHA256SUMS.sig'; $got = Join-Path $env:TEMP ('release-' + [guid]::NewGuid())
@@ -154,7 +172,13 @@ gh run watch $id
 
 Then check the release from outside: download every published file into an
 empty folder, follow [verify.md](verify.md), read the notes on the page, and
-delete the folder. Nothing is deployed that was not reproduced.
+delete the folder. Nothing is deployed that was not reproduced. The folder the
+release was signed in goes too:
+
+```powershell
+Set-Location ..\site
+git worktree remove ..\site-release
+```
 
 ---
 

@@ -432,3 +432,36 @@ func TestThePublishBlockIsOneStatement(t *testing.T) {
 		}
 	}
 }
+
+// A tag is made only in this repository, and signed for only in a folder that
+// holds it and nothing else.
+//
+// On 2026-12-22 the first candidate cut by Porch's page was pushed to another
+// product, whose window it was pasted in, and the second was refused for the
+// old builds the maintainer's own folder had gathered.
+func TestAReleaseIsTaggedHereAndSignedInAFolderOfItsOwn(t *testing.T) {
+	page := strings.Join(releaseFile(t, "docs/releasing.md"), "\n")
+	tagged, signed := 0, 0
+	for _, block := range regexp.MustCompile("(?s)```powershell\n(.*?)```").FindAllStringSubmatch(page, -1) {
+		for _, m := range regexp.MustCompile(`(?m)^\s*git tag -s (\S+)`).FindAllStringSubmatchIndex(block[1], -1) {
+			tagged++
+			if !strings.HasSuffix(block[1][:m[0]], "if ((git remote get-url origin) -match 'denyfirst/site(\\.git)?$') {\n") {
+				t.Errorf("docs/releasing.md makes %s wherever the window is", block[1][m[2]:m[3]])
+			}
+		}
+		for _, m := range regexp.MustCompile(`(?m)^powershell\.exe .*release\.ps1 -Tag (\S+)$`).FindAllStringSubmatchIndex(block[1], -1) {
+			signed++
+			tag := block[1][m[2]:m[3]]
+			own := "git worktree add --detach ..\\site-release " + tag + "\nSet-Location ..\\site-release\n"
+			if !strings.HasSuffix(block[1][:m[0]], own) {
+				t.Errorf("docs/releasing.md signs %s outside a folder of its own", tag)
+			}
+		}
+	}
+	if tagged != 2 || signed != 2 {
+		t.Errorf("docs/releasing.md makes %d tags and signs %d times, for the dry run and for the release", tagged, signed)
+	}
+	if n := strings.Count(page, "git worktree remove ..\\site-release"); n != 2 {
+		t.Errorf("docs/releasing.md removes the folder it signs in %d times, once for each it makes", n)
+	}
+}
