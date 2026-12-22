@@ -447,9 +447,10 @@ func TestAReleaseIsPushedHereAndSignedInAFolderOfItsOwn(t *testing.T) {
 		for _, m := range regexp.MustCompile(`(?m)^\s*git tag -s (\S+)`).FindAllStringSubmatchIndex(block[1], -1) {
 			tagged++
 			tag := block[1][m[2]:m[3]]
-			if !strings.Contains(block[1][m[1]:], "\nif (\"$(git remote get-url --push origin)\" -notmatch '^\\S*[:/]denyfirst/site(\\.git)?$') {\n") ||
+			if !strings.Contains(block[1][m[1]:], "\nif (\"$(git remote get-url --push --all origin)\" -notmatch '^(https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)denyfirst/site(\\.git)?$') {\n") ||
+				!strings.Contains(block[1][m[1]:], "\n} elseif (\"$(git ls-remote origin refs/heads/main)\" -cne \"$(git rev-parse '"+tag+"^{commit}')`trefs/heads/main\") {\n") ||
 				!strings.Contains(block[1][m[1]:], "\n} else { git push origin "+tag+" }\n") {
-				t.Errorf("docs/releasing.md pushes %s wherever the window is", tag)
+				t.Errorf("docs/releasing.md pushes %s without asking where to, or what GitHub's main is on", tag)
 			}
 		}
 		for _, m := range regexp.MustCompile(`(?m)^powershell\.exe .*release\.ps1 -Tag (\S+)$`).FindAllStringSubmatchIndex(block[1], -1) {
@@ -469,5 +470,55 @@ func TestAReleaseIsPushedHereAndSignedInAFolderOfItsOwn(t *testing.T) {
 	}
 	if n := strings.Count(page, "git worktree remove ..\\site-release"); n != 2 {
 		t.Errorf("docs/releasing.md removes the folder it signs in %d times, once for each it makes", n)
+	}
+}
+
+// The site is looked at for known vulnerabilities every night, and its
+// toolchain every week, by the same govulncheck a change and a release are. CI
+// asks only when something changes, and a report about code nobody touched
+// found nobody until 2026-12-22. Each job names the schedule it does not run
+// on, by the same text the schedule is written in: a time changed in one place
+// alone would leave a job that runs on both, or on neither.
+func TestTheWatchLooksEveryNight(t *testing.T) {
+	watch := strings.Join(releaseFile(t, ".github/workflows/security-watch.yml"), "\n")
+	times := regexp.MustCompile(`(?m)^    - cron: "(\d+ \d+) \* \* (\*|\d)"$`).FindAllStringSubmatch(watch, -1)
+	if len(times) != 2 || times[0][2] != "*" || times[1][2] == "*" {
+		t.Fatalf("security-watch.yml runs on %v, and not every night and once a week", times)
+	}
+	night, week := times[0][1]+" * * *", times[1][1]+" * * "+times[1][2]
+	for job, not := range map[string]string{"vulnerabilities:\n    name: Known vulnerabilities": week, "toolchain:\n    name: The toolchain is current": night} {
+		if !strings.Contains(watch, "\n  "+job+"\n    if: github.event.schedule != '"+not+"'\n") {
+			t.Errorf("the job %q does not say it leaves %q to the other", strings.Fields(job)[0], not)
+		}
+	}
+	for _, want := range []string{
+		`govulncheck" ./... || status=$?`,
+		`if [ "${status}" -eq 3 ]; then`,
+		`exit "${status}"`,
+		"https://proxy.golang.org/golang.org/toolchain/@v/list",
+		"is no longer supported",
+		"is out.",
+	} {
+		if !strings.Contains(watch, want) {
+			t.Errorf("security-watch.yml no longer has %q", want)
+		}
+	}
+	if strings.Contains(watch, "continue-on-error") {
+		t.Error("the watch is allowed to fail without anybody seeing it")
+	}
+
+	pin := regexp.MustCompile(`golang\.org/x/vuln/cmd/govulncheck@(v[0-9.]+)`)
+	pins := map[string]bool{}
+	for _, path := range []string{".github/workflows/ci.yml", ".github/workflows/build-release.yml", ".github/workflows/security-watch.yml"} {
+		found := pin.FindAllStringSubmatch(strings.Join(releaseFile(t, path), "\n"), -1)
+		if len(found) == 0 {
+			t.Errorf("%s runs no pinned govulncheck", path)
+		}
+		for _, m := range found {
+			pins[m[1]] = true
+		}
+	}
+	if len(pins) != 1 {
+		t.Errorf("the workflows pin different govulncheck versions: %v", pins)
 	}
 }
