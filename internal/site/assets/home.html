@@ -142,16 +142,17 @@
   <div class="release">
     <div class="release-text">
       <p class="eyebrow">03 / Releases</p>
-      <h2 class="band-title">No one of us can ship alone.</h2>
-      <p class="band-prose">Two parties make every release, and neither can do it without the
-      other. Then a third checks both. The last line is yours.</p>
+      <h2 class="band-title">Every release is built three times.</h2>
+      <p class="band-prose">A workflow builds it in public and cannot sign. The maintainer builds
+      it again and signs only if every byte matches. Another workflow builds it once more. The
+      last line is yours.</p>
     </div>
     <article class="record" aria-labelledby="record-title">
       <p class="record-title" id="record-title">Every release</p>
       <ol class="record-rows">
         <li><span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><strong><span class="visually-hidden">Done: </span>Tag signed</strong><span class="record-proof"><span class="record-who">Maintainer</span> <code>git tag -s</code></span></li>
         <li><span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><strong><span class="visually-hidden">Done: </span>Built in public</strong><span class="record-proof"><span class="record-who">A workflow</span> <code>build-release.yml</code>, which cannot sign</span></li>
-        <li><span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><strong><span class="visually-hidden">Done: </span>Rebuilt, every byte matched, signed</strong><span class="record-proof"><span class="record-who">Maintainer</span> <code>release.ps1 -Compare</code>, <code>SHA256SUMS.sig</code></span></li>
+        <li><span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><strong><span class="visually-hidden">Done: </span>Rebuilt, every byte matched, signed</strong><span class="record-proof"><span class="record-who">Maintainer</span> <code>release.ps1</code>, <code>SHA256SUMS.sig</code></span></li>
         <li><span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><strong><span class="visually-hidden">Done: </span>Rebuilt again, after publishing</strong><span class="record-proof"><span class="record-who">Another workflow</span> <code>reproduce.yml</code></span></li>
         <li class="record-you"><span class="record-tick" aria-hidden="true"></span><strong><span class="visually-hidden">Yours to do: </span>Checked by you</strong><span class="record-proof"><span class="record-who">You</span> <a href="https://github.com/denyfirst/porch/blob/main/docs/verify.md">Your turn: verify a release</a></span></li>
       </ol>

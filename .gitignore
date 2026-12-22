@@ -1,6 +1,9 @@
-# Build output, and the rebuild release.ps1 -Compare makes
+# Build output, and what cutting a release leaves in the checkout.
+# release.ps1 signs only a checkout with nothing added to it, and these are
+# its own and the maintainer's (docs/releasing.md); the build reads none.
 /dist/
 /dist-local/
+/NOTES.md
 *.test
 *.out
 coverage.out
