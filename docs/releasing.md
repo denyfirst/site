@@ -36,12 +36,12 @@ procedure on a tag that is not one.
 ```powershell
 git switch main
 git pull
-if ((git remote get-url origin) -match 'denyfirst/site(\.git)?$') {
-  git tag -s v0.1.0-rc1 -m "Dry run of the release procedure. Not a release."
-} else {
-  Write-Host 'STOP: not the site repository, nothing tagged' -ForegroundColor Red
-}
-git push origin v0.1.0-rc1
+git tag -s v0.1.0-rc1 -m "Dry run of the release procedure. Not a release."
+if ("$(git remote get-url --push origin)" -notmatch '^\S*[:/]denyfirst/site(\.git)?$') {
+Write-Host "STOP: this is not site's repository; nothing was pushed. Take the tag away here: git tag -d v0.1.0-rc1"
+} elseif ("$(git rev-parse 'v0.1.0-rc1^{commit}')" -cne "$(git rev-parse main)") {
+Write-Host 'STOP: v0.1.0-rc1 is not on the commit main is on; nothing was pushed'
+} else { git push origin v0.1.0-rc1 }
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0-rc1 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
 git worktree add --detach ..\site-release v0.1.0-rc1
@@ -73,23 +73,25 @@ gh pr list --state open
 
 git log --oneline -1              # the commit this will release
 
-if ((git remote get-url origin) -match 'denyfirst/site(\.git)?$') {
-  git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
-} else {
-  Write-Host 'STOP: not the site repository, nothing tagged' -ForegroundColor Red
-}
+git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
 
-# The tag is new, and on the commit just read. Quoted, or PowerShell eats it.
-git rev-parse "v0.1.0^{commit}"
-git rev-parse main
-
-git push origin v0.1.0
+# Pushed only from this repository, and only on the commit just read. A tag
+# that was there already is a stop: cut the next number.
+if ("$(git remote get-url --push origin)" -notmatch '^\S*[:/]denyfirst/site(\.git)?$') {
+Write-Host "STOP: this is not site's repository; nothing was pushed. Take the tag away here: git tag -d v0.1.0"
+} elseif ("$(git rev-parse 'v0.1.0^{commit}')" -cne "$(git rev-parse main)") {
+Write-Host 'STOP: v0.1.0 is not on the commit main is on; nothing was pushed'
+} else { git push origin v0.1.0 }
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
 ```
 
-The tag is made only where `origin` is this repository: one pushed from
+The push looks at the repository and the commit itself: a tag pushed from
 another product's folder is that product's, and its rules keep it for ever.
+After a `STOP`, end the wait for a build with Ctrl+C. The quotes around
+`"$(...)"` stay: without them a folder with no address gives PowerShell nothing
+to compare, and the push goes on. CI runs both statements
+(`scripts/test-tag-push.sh`).
 
 A run that lists its job and no steps is waiting in GitHub's queue, sometimes
 for minutes. Leave it: a tag pushed again changes nothing.
