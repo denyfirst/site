@@ -287,7 +287,9 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	named := regexp.MustCompile(`<code>(Test[A-Za-z0-9_]+)</code>`).FindAllStringSubmatch(promisesList, -1)
+	// A long name says where it may break, between its words, and is still
+	// the one name.
+	named := regexp.MustCompile(`<code>(Test[A-Za-z0-9_]+)</code>`).FindAllStringSubmatch(strings.ReplaceAll(promisesList, "<wbr>", ""), -1)
 	if len(named) < len(items) {
 		t.Errorf("the Borte page names %d tests for %d promises", len(named), len(items))
 	}
