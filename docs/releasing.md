@@ -37,10 +37,10 @@ procedure on a tag that is not one.
 git switch main
 git pull
 git tag -s v0.1.0-rc1 -m "Dry run of the release procedure. Not a release."
-if ("$(git remote get-url --push origin)" -notmatch '^\S*[:/]denyfirst/site(\.git)?$') {
+if ("$(git remote get-url --push --all origin)" -notmatch '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)denyfirst/site(\.git)?$') {
 Write-Host "STOP: this is not site's repository; nothing was pushed. Take the tag away here: git tag -d v0.1.0-rc1"
-} elseif ("$(git rev-parse 'v0.1.0-rc1^{commit}')" -cne "$(git rev-parse main)") {
-Write-Host 'STOP: v0.1.0-rc1 is not on the commit main is on; nothing was pushed'
+} elseif ("$(git ls-remote origin refs/heads/main)" -cne "$(git rev-parse 'v0.1.0-rc1^{commit}')`trefs/heads/main") {
+Write-Host "STOP: v0.1.0-rc1 is not on the commit GitHub's main is on; nothing was pushed. Take the tag away here: git tag -d v0.1.0-rc1"
 } else { git push origin v0.1.0-rc1 }
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0-rc1 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
@@ -75,22 +75,26 @@ git log --oneline -1              # the commit this will release
 
 git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
 
-# Pushed only from this repository, and only on the commit just read. A tag
-# that was there already is a stop: cut the next number.
-if ("$(git remote get-url --push origin)" -notmatch '^\S*[:/]denyfirst/site(\.git)?$') {
+# Pushed only to this repository, and only on the commit GitHub's main is on
+# at that moment. A tag that was there already is a stop: cut the next number.
+if ("$(git remote get-url --push --all origin)" -notmatch '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)denyfirst/site(\.git)?$') {
 Write-Host "STOP: this is not site's repository; nothing was pushed. Take the tag away here: git tag -d v0.1.0"
-} elseif ("$(git rev-parse 'v0.1.0^{commit}')" -cne "$(git rev-parse main)") {
-Write-Host 'STOP: v0.1.0 is not on the commit main is on; nothing was pushed'
+} elseif ("$(git ls-remote origin refs/heads/main)" -cne "$(git rev-parse 'v0.1.0^{commit}')`trefs/heads/main") {
+Write-Host "STOP: v0.1.0 is not on the commit GitHub's main is on; nothing was pushed. Take the tag away here: git tag -d v0.1.0"
 } else { git push origin v0.1.0 }
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
 ```
 
 The push looks at the repository and the commit itself: a tag pushed from
-another product's folder is that product's, and its rules keep it for ever.
-After a `STOP`, end the wait for a build with Ctrl+C. The quotes around
-`"$(...)"` stay: without them a folder with no address gives PowerShell nothing
-to compare, and the push goes on. CI runs both statements
+another product's folder is that product's, and its rules keep it for ever. It
+names GitHub, and reads every address the remote has, because a push goes to
+each. It asks GitHub for `main` and not this folder: a
+commit made on the `main` here by mistake is on no branch of GitHub, and `git
+pull` does not say so. After a `STOP`, end the wait for a build with Ctrl+C.
+The quotes around `"$(...)"` stay: without them a folder with no address gives
+PowerShell nothing to compare, and the push goes on. The `` `t `` is the tab
+`git ls-remote` prints between a commit and its name. CI runs both statements
 (`scripts/test-tag-push.sh`).
 
 A run that lists its job and no steps is waiting in GitHub's queue, sometimes
