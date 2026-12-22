@@ -628,8 +628,8 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	for _, step := range []struct{ title, who, proof, file, guide string }{
 		{"Tag signed", "Maintainer", "<code>git tag -s</code>", "", "| Signed tag | Which commit is being released, and by whom |"},
 		{"Built in public", "A workflow", "<code>build-release.yml</code>, which cannot sign", ".github/workflows/build-release.yml", "in a public log, and cannot sign"},
-		{"Rebuilt, every byte matched, signed", "Maintainer", "<code>release.ps1 -Compare</code>, <code>SHA256SUMS.sig</code>", "scripts/release.ps1", "Any difference refuses the signature"},
-		{"Rebuilt again, after publishing", "Another workflow", "<code>reproduce.yml</code>", ".github/workflows/reproduce.yml", "Someone other than the maintainer can rebuild the same bytes"},
+		{"Rebuilt, every byte matched, signed", "Maintainer", "<code>release.ps1</code>, <code>SHA256SUMS.sig</code>", "scripts/release.ps1", "Any difference refuses the signature"},
+		{"Rebuilt again, after publishing", "Another workflow", "<code>reproduce.yml</code>", ".github/workflows/reproduce.yml", "A machine that is not the maintainer's rebuilds the same bytes"},
 	} {
 		row := "<li>" + tick + `<strong><span class="visually-hidden">Done: </span>` + step.title + `</strong><span class="record-proof"><span class="record-who">` +
 			step.who + "</span> " + step.proof + "</span></li>"
@@ -650,8 +650,23 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	if strings.Count(record, "<li") != 5 {
 		t.Error("the release record does not have the five lines it draws")
 	}
-	if !strings.Contains(guide, "Two parties make a release and neither can do it alone") {
-		t.Error("Porch's docs/releasing.md no longer says two parties make a release, which the band repeats")
+	// What the band says in a sentence. It said that no one of us can ship
+	// alone until 2026-12-22, and Porch's guide says what is true instead:
+	// whoever controls the maintainer's machine can.
+	for _, line := range []struct{ page, guide string }{
+		{"A workflow builds it in public and cannot sign.", "a workflow builds from the tagged source on a machine the maintainer does not control, in a public log, and cannot sign"},
+		{"The maintainer builds it again and signs only if every byte matches.", "it rebuilds every artifact from the tag and compares"},
+		{"Another workflow builds it once more.", "rebuilds on a runner and compares"},
+	} {
+		if !strings.Contains(strings.Join(strings.Fields(body), " "), line.page) {
+			t.Errorf("the front page does not say %q", line.page)
+		}
+		if !strings.Contains(guide, line.guide) {
+			t.Errorf("Porch's docs/releasing.md no longer says %q, which %q stands on", line.guide, line.page)
+		}
+	}
+	if strings.Contains(body, "ship alone") {
+		t.Error("the front page promises that no one can make a release alone, which nothing enforces")
 	}
 	read("docs/checks.md")
 }
