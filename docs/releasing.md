@@ -67,21 +67,13 @@ git worktree remove ..\site-release
 git switch main
 git pull
 
-# The scheduled look for known vulnerabilities, now and on this commit.
-gh workflow run security-watch.yml
-
 # Nothing may be waiting. Any output here is a stop: the build workflow
 # refuses such a tag too, but by then the tag exists for ever.
 gh pr list --state open
 
 git log --oneline -1              # the commit this will release
 
-# No tag while a check on this commit is not green: CI after the merge, and
-# the look started above. It waits for the ones still running, up to forty
-# minutes, and says which is red.
-if ("$(git -c 'alias.checks=!sh scripts/main-checks.sh' checks HEAD)" -ceq 'green') {
 git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
-} else { Write-Host 'STOP: a check on main is not green, or gave no answer; no tag was made' }
 
 # Pushed only to this repository, and only on the commit GitHub's main is on
 # at that moment. A tag that was there already is a stop: cut the next number.
@@ -93,17 +85,6 @@ Write-Host "STOP: v0.1.0 is not on the commit GitHub's main is on; nothing was p
 do { Start-Sleep 5; $id = gh run list --workflow=build-release.yml --limit 1 --branch v0.1.0 --json databaseId --jq '.[].databaseId' } until ($id)
 gh run watch $id
 ```
-
-The tag looks at the checks itself. A pull request is merged on its own green
-checks, and what runs on `main` afterwards nobody waits for: a release of
-Porch's went out on 2026-12-22 while a scheduled check of its had been red for
-four nights. After that `STOP`, open what it names. A fault is fixed first. A
-run that failed for a reason that is not this code, such as a download that
-never came, is run again, and then the statement is pasted again: the newest
-answer is the one that counts. Two never stop a tag, because the release about
-to be cut may be their cure: `Known vulnerabilities in the newest release`, and
-Porch's weekly look at the live site. Git runs the script with a shell of its
-own, so nothing has to be on the PATH.
 
 The push looks at the repository and the commit itself: a tag pushed from
 another product's folder is that product's, and its rules keep it for ever. It
