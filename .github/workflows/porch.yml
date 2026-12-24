@@ -32,20 +32,23 @@ concurrency:
 
 jobs:
   porch:
-    name: DNS as ${{ matrix.version }} reads it
+    name: Porch (${{ matrix.domain }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: {}
     strategy:
       fail-fast: false
       matrix:
-        version: [v0.46.0, v0.50.0]
+        include:
+          - domain: denyfirst.dev
+            checks: tls,web,dns
+          - domain: mta-sts.denyfirst.dev
+            checks: tls,web
     steps:
       - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
         with:
-          porch-version: ${{ matrix.version }}
-          domain: denyfirst.dev
+          porch-version: v0.46.0
+          domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
-          checks: dns
+          checks: ${{ matrix.checks }}
           fail-on: weak
-          details: true
