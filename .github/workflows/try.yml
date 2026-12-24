@@ -1,0 +1,58 @@
+name: Try
+on:
+  push:
+    branches: [work]
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+jobs:
+  read:
+    name: Read main as the watch will
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+    steps:
+      - name: Check out
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_CHECKS_TRIES: "3"
+        run: |
+          sh scripts/main-checks.sh > "${RUNNER_TEMP}/report"
+          cat "${RUNNER_TEMP}/report"
+          gh api "repos/${GITHUB_REPOSITORY}/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '[.[] | select(.title == "The carried root stores are out of date")][0].number // empty'
+      - name: The issue script finds none open when green
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo green > "${RUNNER_TEMP}/green"
+          sh scripts/main-checks-issue.sh "${RUNNER_TEMP}/green"
+  windows:
+    name: The tests on Windows
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Test
+        run: |
+          set -eu
+          date; sh scripts/test-main-checks.sh; date
