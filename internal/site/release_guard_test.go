@@ -335,8 +335,8 @@ func TestTheReleaseChecksAreRunByCI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(found) < 6 {
-		t.Fatalf("%d scripts test the release; there are six", len(found))
+	if len(found) < 7 {
+		t.Fatalf("%d scripts test the release; there are seven", len(found))
 	}
 	code := ciJob(t, "build-command").code()
 	for _, path := range found {
@@ -373,7 +373,7 @@ func TestAReleaseIsTriedWhereItIsSigned(t *testing.T) {
 	if !regexp.MustCompile(`(?m)^ {4}runs-on: windows-\d+$`).MatchString(code) {
 		t.Error("the job that tries a release on Windows does not run there")
 	}
-	for _, script := range []string{"test-release-list.sh", "test-release-script.sh", "test-publish-block.sh", "test-tag-push.sh", "test-build.sh"} {
+	for _, script := range []string{"test-release-list.sh", "test-release-script.sh", "test-publish-block.sh", "test-tag-push.sh", "test-main-checks.sh", "test-build.sh"} {
 		if !runsScript(code, script) {
 			t.Errorf("%s is not run on Windows", script)
 		}
@@ -447,6 +447,10 @@ func TestAReleaseIsPushedHereAndSignedInAFolderOfItsOwn(t *testing.T) {
 		for _, m := range regexp.MustCompile(`(?m)^\s*git tag -s (\S+)`).FindAllStringSubmatchIndex(block[1], -1) {
 			tagged++
 			tag := block[1][m[2]:m[3]]
+			looks := "\nif (\"$(git -c 'alias.checks=!sh scripts/main-checks.sh' checks HEAD)\" -ceq 'green') {\n"
+			if !strings.HasSuffix(tag, "-rc1") && !strings.HasSuffix(block[1][:m[0]], looks) {
+				t.Errorf("docs/releasing.md makes %s without asking how the checks on that commit ended", tag)
+			}
 			if !strings.Contains(block[1][m[1]:], "\nif (\"$(git remote get-url --push --all origin)\" -notmatch '^(https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)denyfirst/site(\\.git)?$') {\n") ||
 				!strings.Contains(block[1][m[1]:], "\n} elseif (\"$(git ls-remote origin refs/heads/main)\" -cne \"$(git rev-parse '"+tag+"^{commit}')`trefs/heads/main\") {\n") ||
 				!strings.Contains(block[1][m[1]:], "\n} else { git push origin "+tag+" }\n") {
