@@ -32,23 +32,33 @@ concurrency:
 
 jobs:
   porch:
-    name: Porch (${{ matrix.domain }})
+    name: The DNS check as Porch's work branch reads it
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: {}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - domain: denyfirst.dev
-            checks: tls,web,dns
-          - domain: mta-sts.denyfirst.dev
-            checks: tls,web
     steps:
-      - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
-        with:
-          porch-version: v0.46.0
-          domain: ${{ matrix.domain }}
-          secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
-          checks: ${{ matrix.checks }}
-          fail-on: weak
+      - name: Build Porch from its work branch
+        run: |
+          git init -q porch && cd porch
+          git remote add origin https://github.com/denyfirst/porch.git
+          git fetch -q --depth 1 origin work
+          git checkout -q FETCH_HEAD
+          git rev-parse HEAD
+          CGO_ENABLED=0 go build -trimpath -o ../porch-scan ./cmd/porch-scan
+      - name: See whether the resolver passes signatures on
+        run: |
+          for type in DNSKEY SOA; do
+            echo "${type} through the stub: $(dig +dnssec +noall +answer "${type}" denyfirst.dev | grep -c RRSIG) signatures"
+            echo "${type} from the zone's server: $(dig +tcp +dnssec +noall +answer "${type}" denyfirst.dev @ns1.desec.io | grep -c RRSIG) signatures"
+          done
+          upstream="$(resolvectl dns 2>/dev/null | grep -oE '([0-9]+[.]){3}[0-9]+' | head -n 1)"
+          if [ -n "${upstream}" ]; then
+            echo "DNSKEY from the resolver behind the stub: $(dig +dnssec +noall +answer DNSKEY denyfirst.dev "@${upstream}" | grep -c RRSIG) signatures"
+          fi
+      - name: Check
+        env:
+          PORCH_SECRET: ${{ secrets.PORCH_VERIFICATION_SECRET }}
+        run: |
+          umask 077
+          printf '%s\n' "${PORCH_SECRET}" > "${RUNNER_TEMP}/secret"
+          ./porch-scan -check dns -verification-secret-file "${RUNNER_TEMP}/secret" denyfirst.dev
