@@ -1,7 +1,10 @@
 package site
 
 import (
+	"crypto/sha256"
+	"encoding/base64"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -15,7 +18,9 @@ const siteNamespace = "site-release@denyfirst.dev"
 // namespace, and none the namespace "file" that every product shared until
 // v0.2.8: the release script that signs, the key file that trusts, the
 // workflow that rebuilds, and the lines docs/verify.md gives a reader, which
-// also write out the same key.
+// also write out the same key. Wherever else that page writes a key or its
+// fingerprint, it is that one: a reader compares by eye, so the wrong one is
+// worse than none.
 func TestEveryReleaseCheckNamesTheSitesNamespace(t *testing.T) {
 	read := func(name string) string {
 		t.Helper()
@@ -68,6 +73,30 @@ func TestEveryReleaseCheckNamesTheSitesNamespace(t *testing.T) {
 	} {
 		if !strings.Contains(lines, want) {
 			t.Errorf("docs/verify.md's lines lack %s", want)
+		}
+	}
+
+	blob, err := base64.StdEncoding.DecodeString(fields[3])
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(blob)
+	fingerprint := "SHA256:" + base64.RawStdEncoding.EncodeToString(sum[:])
+	page := read("docs/verify.md")
+	for _, want := range []struct {
+		what, is string
+		found    []string
+	}{
+		{"key", fields[3], regexp.MustCompile(`AAAAC3NzaC1lZDI1NTE5[A-Za-z0-9+/=]+`).FindAllString(page, -1)},
+		{"fingerprint", fingerprint, regexp.MustCompile(`SHA256:[A-Za-z0-9+/]{43}`).FindAllString(page, -1)},
+	} {
+		if len(want.found) == 0 {
+			t.Errorf("docs/verify.md writes no %s", want.what)
+		}
+		for _, got := range want.found {
+			if got != want.is {
+				t.Errorf("docs/verify.md writes the %s %s, and the release key's is %s", want.what, got, want.is)
+			}
 		}
 	}
 

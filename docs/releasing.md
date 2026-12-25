@@ -77,9 +77,9 @@ gh pr list --state open
 
 git log --oneline -1              # the commit this will release
 
-# No tag while a check on this commit is not green: CI after the merge, and
-# the look started above. It waits for the ones still running, up to forty
-# minutes, and says which is red.
+# No tag while a check on this commit is not green: CI and CodeQL after the
+# merge, and the look started above. It waits for the ones still running, up to
+# forty minutes, and says which is red.
 if ("$(git -c 'alias.checks=!sh scripts/main-checks.sh' checks HEAD)" -ceq 'green') {
 git tag -s v0.1.0 -m "denyfirst.dev v0.1.0"
 } else { Write-Host 'STOP: a check on main is not green, or gave no answer; no tag was made' }
