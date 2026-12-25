@@ -31,7 +31,8 @@ loaded there.
 
 After any change to `release.ps1`, `build.sh`, the `check-release-*.sh`
 scripts or the two release workflows, before the next release: the whole
-procedure on a tag that is not one.
+procedure on a tag that is not one. The step that runs `govulncheck` is no
+such change: CI runs the same line on every pull request, and a test holds it.
 
 ```powershell
 git switch main
@@ -102,8 +103,9 @@ run that failed for a reason that is not this code, such as a download that
 never came, is run again, and then the statement is pasted again: the newest
 answer is the one that counts. Two never stop a tag, because the release about
 to be cut may be their cure: `Known vulnerabilities in the newest release`, and
-Porch's weekly look at the live site. Git runs the script with a shell of its
-own, so `bash` need not be on the PATH.
+Porch's weekly look at the live site. `Pinned versions` does not either: it says
+that a tool CI runs is behind. Git runs the script with a shell of its own, so
+`bash` need not be on the PATH.
 
 The push looks at the repository and the commit itself: a tag pushed from
 another product's folder is that product's, and its rules keep it for ever. It

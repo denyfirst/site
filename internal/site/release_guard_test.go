@@ -521,6 +521,11 @@ func TestTheWatchLooksEveryNight(t *testing.T) {
 		for _, m := range found {
 			pins[m[1]] = true
 		}
+		// And runs it one way, with go.mod's own go first on the PATH: what
+		// builds a release is not the first to try a new version of it.
+		if n := strings.Count(strings.Join(releaseFile(t, path), "\n"), "\n          PATH=\"$(go env GOROOT)/bin:${PATH}\" \"$(go env GOPATH)/bin/govulncheck\" ./..."); n != len(found) {
+			t.Errorf("%s installs govulncheck %d times and runs it as the others do %d times", path, len(found), n)
+		}
 	}
 	if len(pins) != 1 {
 		t.Errorf("the workflows pin different govulncheck versions: %v", pins)

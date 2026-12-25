@@ -90,6 +90,25 @@ func TestWhatAReleaseCuresIsNamedAsItIs(t *testing.T) {
 	}
 }
 
+// A tool that is behind is red once a week and holds nothing up, and the
+// comparison is the whole step, so its answer is the job's.
+func TestAToolThatIsBehindIsSaid(t *testing.T) {
+	const path = ".github/workflows/pinned-versions.yml"
+	if !slices.Contains(releaseFile(t, path), "        run: sh scripts/pins.sh") {
+		t.Errorf("%s has no step that is the comparison and nothing else", path)
+	}
+	jobs := workflowJobs(t, path)
+	if len(jobs) != 1 {
+		t.Fatalf("%s has %d jobs", path, len(jobs))
+	}
+	if code := jobs[0].code(); strings.Contains(code, "continue-on-error") || strings.Contains(code, " if:") || strings.Contains(code, "write") {
+		t.Errorf("%s can be green without its comparison, or holds a token that writes", path)
+	}
+	if !strings.Contains(strings.Join(releaseFile(t, "scripts/main-checks.sh"), "\n"), "\noutside='pinned-versions.yml ") {
+		t.Error("a tool that is behind holds up a release")
+	}
+}
+
 // Each merge keeps its own run of CI. Until 2026-12-24 a second merge ended the
 // first one's, so what that one would have said was never read.
 func TestEachMergeKeepsItsOwnRun(t *testing.T) {
