@@ -31,8 +31,8 @@ loaded there.
 
 After any change to `release.ps1`, `build.sh`, the `check-release-*.sh`
 scripts or the two release workflows, before the next release: the whole
-procedure on a tag that is not one. Another version of `govulncheck` alone is
-not such a change: CI runs it the same way on every pull request.
+procedure on a tag that is not one. The step that runs `govulncheck` is no
+such change: CI runs the same line on every pull request, and a test holds it.
 
 ```powershell
 git switch main
