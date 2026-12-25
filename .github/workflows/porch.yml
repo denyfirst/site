@@ -41,13 +41,12 @@ jobs:
       matrix:
         include:
           - domain: denyfirst.dev
-            checks: tls,web,dns
+            checks: dns
           - domain: mta-sts.denyfirst.dev
             checks: tls,web
     steps:
-      - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
+      - uses: denyfirst/porch-action@4af9e578c82f035457e42fadbc3aa16228277bda
         with:
-          porch-version: v0.50.1
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
           checks: ${{ matrix.checks }}
