@@ -196,8 +196,9 @@ jobs:
       # statement that pushes a tag, each run in a throwaway repository against
       # drafts it must refuse and addresses it must not push to. Then what
       # says that a check on main is red, and the statement that makes no tag
-      # while one is. All of it runs once per release or when something is
-      # wrong, so a mistake in it would otherwise surface on the day it matters.
+      # while one is, and what says that a tool these workflows pin is behind.
+      # All of it runs once per release or when something is wrong, so a mistake
+      # in it would otherwise surface on the day it matters.
       - name: The release checks refuse what they must
         run: |
           set -eu
@@ -207,6 +208,7 @@ jobs:
           sh scripts/test-publish-block.sh
           sh scripts/test-tag-push.sh
           sh scripts/test-main-checks.sh
+          sh scripts/test-pins.sh
 
       # The whole release, built twice: a second time with a machine's own Go
       # settings in the way. Its list goes to the Windows job below.
@@ -309,12 +311,9 @@ jobs:
       - name: Run govulncheck
         run: |
           toolchain="$(go env GOVERSION)"
-          GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}" go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+          GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}" go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           "$(go env GOPATH)/bin/govulncheck" ./...
 
-  # Built against golang.org/x/tools v0.51.0, for the reason Porch's CI
-  # gives: the x/tools these tools name cannot read the export data Go 1.27.2
-  # and later write.
   staticcheck:
     name: Static analysis
     runs-on: ubuntu-24.04
@@ -331,16 +330,8 @@ jobs:
       - name: Run staticcheck
         run: |
           toolchain="$(go env GOVERSION)"
-          export GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}"
-          bin="$(go env GOPATH)/bin"
-          tools="$(mktemp -d)"
-          (
-            cd "${tools}"
-            go mod init staticcheck-build >/dev/null 2>&1
-            go get honnef.co/go/tools/cmd/staticcheck@v0.8.1 golang.org/x/tools@v0.51.0
-            go build -o "${bin}/staticcheck" honnef.co/go/tools/cmd/staticcheck
-          )
-          "${bin}/staticcheck" ./...
+          GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}" go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
+          "$(go env GOPATH)/bin/staticcheck" ./...
 
   gosec:
     name: Security linter
@@ -358,16 +349,8 @@ jobs:
       - name: Run gosec
         run: |
           toolchain="$(go env GOVERSION)"
-          export GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}"
-          bin="$(go env GOPATH)/bin"
-          tools="$(mktemp -d)"
-          (
-            cd "${tools}"
-            go mod init gosec-build >/dev/null 2>&1
-            go get github.com/securego/gosec/v2/cmd/gosec@v2.28.0 golang.org/x/tools@v0.51.0
-            go build -o "${bin}/gosec" github.com/securego/gosec/v2/cmd/gosec
-          )
-          "${bin}/gosec" -severity medium -confidence medium ./...
+          GOTOOLCHAIN="${toolchain:?the toolchain go.mod names could not be fetched}" go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
+          "$(go env GOPATH)/bin/gosec" -severity medium -confidence medium ./...
 
   # A commit that reaches main unsigned is a commit nobody can attribute. This
   # checks the commits of a pull request; what a merge does afterwards is
