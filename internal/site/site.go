@@ -162,6 +162,19 @@ var pages = map[string]*page{
 		Icon:        "/icon-borte.svg",
 		TouchIcon:   "/borte-touch.png",
 	},
+	// Rootwell's page, before its release, as Borte's: it says so on its first
+	// line, and what it states about Rootwell is held to Rootwell's source by
+	// TestTheRootwellPagesFactsAboutRootwellHold.
+	"/rootwell": {
+		Title:       "Rootwell — your certificates and their keys, on your own server — denyfirst",
+		Description: "Rootwell keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves. Not released yet.",
+		Fragment:    "assets/rootwell.html",
+		Owner:       "rootwell",
+		Card:        "/og-rootwell.png",
+		CardAlt:     "rootwell. Keys go down the well. None comes up unlocked.",
+		Icon:        "/icon-rootwell.svg",
+		TouchIcon:   "/rootwell-touch.png",
+	},
 }
 
 // homePage is what assets/home.html reads.
@@ -221,6 +234,12 @@ var files = map[string]servedFile{
 	// of it a phone puts on its home screen. Only Borte's page links them.
 	"/icon-borte.svg":  {"assets/borte-icon.svg", "image/svg+xml"},
 	"/borte-touch.png": {"assets/borte-touch.png", "image/png"},
+
+	// Rootwell's, in the same way: the tab icon is the one in Rootwell's
+	// repository (web/workbench/favicon.svg), byte for byte.
+	"/og-rootwell.png":    {"assets/og-rootwell.png", "image/png"},
+	"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "image/svg+xml"},
+	"/rootwell-touch.png": {"assets/rootwell-touch.png", "image/png"},
 
 	// Where to report a security problem, and the key to encrypt it to.
 	SecurityTxtPath: {"assets/security.txt", "text/plain; charset=utf-8"},

@@ -106,9 +106,9 @@ var Products = []Product{
 //
 // A product being built has no address until this site has a page about it,
 // and that page says on its first line that it is not released. Until then a
-// link would send a reader to a promise nobody has made. Borte has its page
-// because its design and its undertakings were settled in its source before
-// its release; the others are named only.
+// link would send a reader to a promise nobody has made. Borte and Rootwell
+// have theirs because their design and their undertakings were settled in their
+// source before their release; the others are named only.
 //
 // A product moves to Products on the day it is released.
 var Coming = []Product{
@@ -127,6 +127,7 @@ var Coming = []Product{
 	},
 	{
 		Name: "Rootwell",
-		What: "A self-hosted workspace for certificates and keys.",
+		What: "Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
+		Page: "/rootwell",
 	},
 }

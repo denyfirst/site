@@ -275,6 +275,10 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 			t.Errorf("the front page names %s both in a card and among what is coming", p.Name)
 		}
 	}
+	// And no card for one the catalogue gives no page: it would be named twice.
+	if n := strings.Count(front, `<a class="product-feature product-feature-`); n != len(promises.Coming)-named {
+		t.Errorf("the front page has %d cards for coming products, and %d have a page", n, len(promises.Coming)-named)
+	}
 	if n := strings.Count(soon, "<li>"); n != named {
 		t.Errorf("the front page names %d coming products, and %d have no page of their own", n, named)
 	}

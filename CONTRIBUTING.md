@@ -85,6 +85,13 @@ git clone --depth 1 https://github.com/denyfirst/porch ../porch
 PORCH_CHECKOUT=../porch go test -run FactsAboutPorch -v ./internal/site/
 ```
 
+Rootwell's page is held to Rootwell's public repository in the same way:
+
+```sh
+git clone --depth 1 https://github.com/denyfirst/rootwell ../rootwell
+ROOTWELL_CHECKOUT=../rootwell go test -run FactsAboutRootwell -v ./internal/site/
+```
+
 Borte's page quotes Borte's own files — its promises, the tests that hold
 them, its port and its licence — and one test reads them there. Borte's
 repository opens on the day Borte is released; until then a change to that
