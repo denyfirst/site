@@ -126,6 +126,70 @@ func TestRootwellsWellAndChainAreTheStylesheetAlone(t *testing.T) {
 	}
 }
 
+// The scenes are drawn and not told: each drawing is passed over by a screen
+// reader, by itself or with the scene it stands in, and what a scene says is
+// said in words beside it. A letter's stamp has the day its letter names, and
+// there is a letter for each day Rootwell writes on. On the last day nothing
+// swims, and the machine makes as many files as it is given.
+func TestRootwellsScenesAreDrawnAndNotTold(t *testing.T) {
+	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
+	if !ok {
+		t.Fatal("the Rootwell page has no main")
+	}
+	// Leave out what is hidden with its scene, then look at what is left.
+	open := main
+	for _, scene := range []struct{ from, to string }{
+		{`<span class="rw-scene" aria-hidden="true">`, `<span class="rw-marks">`},
+		{`<div class="rw-hang" aria-hidden="true">`, `<div class="rw-findings"`},
+		{`<div class="rw-haul" aria-hidden="true">`, "</figure>"},
+		{`<span class="rw-mill" aria-hidden="true">`, `<div class="rw-cut">`},
+	} {
+		inside, ok := between(open, scene.from, scene.to)
+		if !ok {
+			t.Fatalf("the page has no scene that begins %s", scene.from)
+		}
+		open = strings.Replace(open, scene.from+inside, "", 1)
+	}
+	drawings := regexp.MustCompile(`<svg[^>]*>`).FindAllString(open, -1)
+	if len(drawings) < 20 {
+		t.Fatalf("found %d drawings outside the scenes, and there are more: the check reads too little", len(drawings))
+	}
+	for _, svg := range drawings {
+		if !strings.Contains(svg, `aria-hidden="true"`) {
+			t.Errorf("a screen reader is given a drawing: %s", svg)
+		}
+	}
+
+	for name, day := range map[string]string{"thirty": "30", "fourteen": "14", "seven": "7", "none": "0"} {
+		letter, ok := between(main, `<article class="rw-letter rw-letter-`+name+`">`, "</article>")
+		if !ok {
+			t.Errorf("there is no letter for %s days", day)
+			continue
+		}
+		if !strings.Contains(letter, `<span class="rw-stamp" aria-hidden="true">`+day+`<small>days</small></span>`) {
+			t.Errorf("the letter for %s days does not have that day on its stamp", day)
+		}
+		if says := "ends in " + day + " days</h3>"; day != "0" && !strings.Contains(letter, says) {
+			t.Errorf("the letter stamped %s does not say %q", day, says)
+		}
+	}
+	if full, _ := between(main, `<article class="rw-letter rw-letter-full">`, "</article>"); strings.Contains(full, "rw-stamp") || strings.Contains(full, "rw-pigeon") {
+		t.Error("a letter is delivered while there is nothing to say")
+	}
+
+	sheet := stylesheet(t)
+	for _, gone := range []string{".rw-fish", ".rw-bubble", ".rw-glints"} {
+		if !strings.Contains(sheet, `  .rw-gauge:has(input[value="0"]:checked) `+gone+",\n") {
+			t.Errorf("%s is still in the well when it is dry", gone)
+		}
+	}
+	in, _ := between(main, `<ul class="rw-lane rw-lane-in" aria-label="What goes in">`, "</ul>")
+	out, _ := between(main, `<ul class="rw-lane rw-lane-out" aria-label="What comes out">`, "</ul>")
+	if a, b := strings.Count(in, "<li>"), strings.Count(out, "<li>"); a != 4 || b != 4 {
+		t.Errorf("%d files go into the machine and %d come out, and its belt is timed for four", a, b)
+	}
+}
+
 // Everything that moves on the page moves only for a reader who has not asked
 // for less motion, and never on paper; what glides when a mark is pressed goes
 // there at once for one who has.
@@ -152,7 +216,7 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		still += b[1]
 	}
-	if !strings.Contains(still, "  .rw-level,\n  .rw-below,\n  .rw-plate,\n  .rw-mark-row label,\n  .rw-faults input + label { transition: none; }") {
+	if !strings.Contains(still, "  .rw-level,\n  .rw-plate,\n  .rw-visitors,\n  .rw-mark-row label,\n  .rw-faults input + label { transition: none; }") {
 		t.Error("the water, the chain or their marks still glide for a reader who asked for less motion")
 	}
 	// The key the bucket takes down and the lock it comes up with are one

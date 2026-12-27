@@ -94,6 +94,17 @@
   --rootwell-steel:        #7a828e;
   --rootwell-amber:        #d9a23c;
 
+  /* What its scenes are drawn with: grass, wood, soil, clear water, and a sky
+     that is day in one scheme and night in the other. */
+  --rootwell-grass:        #5c8f63;
+  --rootwell-wood:         #8a6748;
+  --rootwell-soil:         #15171b;
+  --rootwell-pool:         #3f9f92;
+  --rootwell-sun:          #e9b949;
+  --rootwell-bite:         transparent;
+  --rootwell-cloud:        #dfe2e8;
+  --rootwell-star:         transparent;
+
   --term-bg:     #0e1013;
   --term-bar:    #1a1d22;
   --term-rule:   #2b2f36;
@@ -168,7 +179,15 @@
     --rootwell-ended:        #ff7c86;
     --rootwell-stone:        #3b404a;
     --rootwell-steel:        #7a828e;
-  --rootwell-amber:        #d9a23c;
+    --rootwell-amber:        #d9a23c;
+    --rootwell-grass:        #47785a;
+    --rootwell-wood:         #7c5c40;
+    --rootwell-soil:         #262a31;
+    --rootwell-pool:         #3f9f92;
+    --rootwell-sun:          #d5d9df;
+    --rootwell-bite:         #0d0e12;
+    --rootwell-cloud:        #1b1e25;
+    --rootwell-star:         #a4abb6;
     --qr-paper:           #d4d7de;
     --qr-faint:           #4a4d57;
     color-scheme: dark;
@@ -209,7 +228,15 @@
     --rootwell-ended:        #ff7c86;
     --rootwell-stone:        #3b404a;
     --rootwell-steel:        #7a828e;
-  --rootwell-amber:        #d9a23c;
+    --rootwell-amber:        #d9a23c;
+    --rootwell-grass:        #47785a;
+    --rootwell-wood:         #7c5c40;
+    --rootwell-soil:         #262a31;
+    --rootwell-pool:         #3f9f92;
+    --rootwell-sun:          #d5d9df;
+    --rootwell-bite:         #0d0e12;
+    --rootwell-cloud:        #1b1e25;
+    --rootwell-star:         #a4abb6;
     --qr-paper:           #d4d7de;
     --qr-faint:           #4a4d57;
     color-scheme: dark;
@@ -3101,6 +3128,33 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   stroke-linejoin: round;
 }
 
+/* What every scene on the page is built of: stone laid in courses, turf along
+   the ground, pebbles in it. Drawn once at the top of the page, as patterns. */
+.rw-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.rw-mortar { fill: #14161a; }
+
+.rw-stone-a { fill: #444a54; }
+
+.rw-stone-b { fill: #383d46; }
+
+.rw-stone-c { fill: #515863; }
+
+.rw-stone-light { fill: none; stroke: #7a828e; stroke-width: 1.5; stroke-linecap: round; }
+
+#r-pebbles path { fill: #15171b; stroke: #20242a; }
+
+#r-turf path { fill: var(--rootwell-grass); }
+
+.rw-turf {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 16px;
+}
+
+.rw-wall { position: absolute; top: 0; height: 100%; }
+
 .rw-hero .hero-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); }
 
 .rw-hero .hero-main h1 { font-size: clamp(2.4rem, 4.5vw, 4rem); text-wrap: balance; }
@@ -3223,22 +3277,58 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
 }
 
-/* The two walls of the shaft, laid in stone. */
-.rw-ground::before,
-.rw-ground::after {
-  content: "";
+/* The sky over the well: a sun and two clouds by day, a moon and stars at
+   night, which are the same drawing in the two schemes' colours. */
+.rw-weather {
   position: absolute;
-  top: 0;
-  width: 0.7rem;
-  height: calc(3 * var(--layer) + var(--vault) - 0.9rem);
-  background:
-    repeating-linear-gradient(to bottom, var(--term-bg) 0 2px, transparent 2px 1.05rem),
-    var(--term-rule);
+  top: -1.6rem;
+  right: 0;
+  width: 17rem;
+  height: 6.4rem;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.rw-ground::before { left: calc(var(--shaft) / 2 - 3.6rem); }
+.rw-sun { fill: var(--rootwell-sun); }
 
-.rw-ground::after { left: calc(var(--shaft) / 2 + 2.9rem); }
+.rw-moon-bite { fill: var(--rootwell-bite); }
+
+.rw-cloud { fill: var(--rootwell-cloud); }
+
+.rw-stars { fill: none; stroke: var(--rootwell-star); stroke-width: 3; stroke-linecap: round; }
+
+.rw-ground .rw-turf { top: 0; }
+
+.rw-well > .rw-turf { top: calc(var(--sky) - 13px); }
+
+.rw-shaft-left { left: calc(var(--shaft) / 2 - 3.9rem); width: 1rem; height: calc(3 * var(--layer) + var(--vault) - 0.9rem); }
+
+.rw-shaft-right { left: calc(var(--shaft) / 2 + 2.9rem); width: 1rem; height: calc(3 * var(--layer) + var(--vault) - 0.9rem); }
+
+/* What is buried under the well, and that nobody misses: the light of the
+   bucket finds it as it goes by. */
+.rw-fossils {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 9rem;
+  height: 22rem;
+  fill: none;
+  stroke: #2e333b;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rw-fossils text {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #343a43;
+  stroke: none;
+}
+
+/* No pebbles in the shaft itself. */
+.rw-ground > .rw-fill { left: var(--shaft); width: calc(100% - var(--shaft)); }
 
 /* Roots, thin and at the far side, where no words are. */
 .rw-roots {
@@ -3435,6 +3525,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .rw-ripple { animation: rw-ripple var(--trip) ease-out infinite; }
 
+  .rw-cloud { animation: rw-drift 26s ease-in-out infinite alternate; }
+
+  .rw-cloud + .rw-cloud { animation-duration: 34s; animation-direction: alternate-reverse; }
+
+  .rw-stars path:nth-child(2) { animation: rw-twinkle 4s ease-in-out infinite alternate; }
+
   .rw-wave { animation: rw-wave 3.6s linear infinite; }
 
   .rw-water .rw-wave { animation-name: rw-wave-small; }
@@ -3498,79 +3594,216 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   to { transform: translateX(1.5rem); }
 }
 
+@keyframes rw-drift {
+  from { transform: translateX(-1.2rem); }
+  to { transform: translateX(1.6rem); }
+}
+
+@keyframes rw-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
 @keyframes rw-grow {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 
 /*
-  A certificate as a well and its days as the water. The five marks are radio
-  buttons on the wall, set at the height of their day; --level is how far the
-  water stands, and its colour is the verdict Rootwell's own list gives that
-  many days.
+  A certificate as a well and its days as the water. The well is stone, sunk in
+  the same dark ground as the one the page opens with; the five marks are radio
+  buttons on its wall, set at the height of their day. --rw-deep is how deep the
+  water stands: clear while there is time, muddy as it goes, and on the last
+  day a cracked bed. Its colour is the verdict Rootwell's own list gives that
+  many days. A fish lives in it, as long as there is something to live in.
 */
 .rw-days {
   display: grid;
-  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
-  gap: 2.5rem 4rem;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
   align-items: center;
 }
 
 .rw-gauge {
+  --rw-ground-at: 6.4rem;
+  --rw-deep: 20.4rem;
+  --rw-swim: 2.6rem;
   position: relative;
-  height: 25rem;
+  height: 32rem;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
+.rw-scene { position: absolute; inset: 0; }
+
+.rw-earth {
+  position: absolute;
+  inset: var(--rw-ground-at) 0 0;
+  overflow: hidden;
+  background: var(--term-bg);
+  border: 1px solid var(--term-rule);
+  border-radius: 4px 4px 14px 14px;
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.55);
+}
+
+.rw-gauge .rw-turf { top: calc(var(--rw-ground-at) - 13px); }
+
+/* Two posts and a log over the well, and the rope wound on it. */
+.rw-frame {
+  position: absolute;
+  top: 0;
+  left: 1.15rem;
+  width: 14.75rem;
+  height: 4.875rem;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rw-timber { stroke: var(--rootwell-wood); stroke-width: 9; }
+
+.rw-timber-log { stroke-width: 14; }
+
+.rw-grain { stroke: rgb(0 0 0 / 0.28); stroke-width: 1.5; }
+
+.rw-coil { stroke: #c9ced6; stroke-width: 3; }
+
+.rw-line { stroke: #a4abb6; stroke-width: 2; }
+
 .rw-tank {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 12rem;
-  overflow: hidden;
-  background:
-    linear-gradient(to right, transparent 1.1rem, var(--paper) 0 calc(100% - 1.1rem), transparent 0),
-    repeating-linear-gradient(to bottom, var(--paper) 0 2px, transparent 2px 1.55rem),
-    var(--rootwell-stone);
-  border-bottom: 1.1rem solid var(--rootwell-stone);
-  border-radius: 3px;
+  top: 4.8rem;
+  bottom: 1.6rem;
+  left: 1.8rem;
+  width: 13.4rem;
 }
 
-/* What is in the well is between its walls, and in their shade. */
+.rw-wall-left { left: 0; width: 1.9rem; }
+
+.rw-wall-right { right: 0; width: 1.9rem; }
+
+/* The stones the well is finished with, a hand above the grass. */
+.rw-rim {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.7rem;
+  left: -0.7rem;
+  height: 1.15rem;
+  background:
+    linear-gradient(to right, transparent 24%, rgb(0 0 0 / 0.45) 0 calc(24% + 2px), transparent 0 53%, rgb(0 0 0 / 0.45) 0 calc(53% + 2px), transparent 0 79%, rgb(0 0 0 / 0.45) 0 calc(79% + 2px), transparent 0),
+    linear-gradient(#8b939f, #5b626d);
+  border-radius: 6px;
+}
+
+.rw-moss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--rootwell-grass);
+}
+
 .rw-tank-inside {
   position: absolute;
-  inset: 0 1.1rem;
+  inset: 0 1.9rem;
   overflow: hidden;
+  background: #0b0c0f;
 }
 
-.rw-tank-inside::after {
-  content: "";
+/* The far wall, in the well's own dark. On the drawing and not on what is in
+   it, which not every browser filters. */
+.rw-back { filter: brightness(0.5); }
+
+/* Daylight, as far as it reaches. */
+.rw-beam-of-day {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgb(0 0 0 / 0.22), transparent 22% 78%, rgb(0 0 0 / 0.22));
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.1) 42%, transparent 56%),
+    linear-gradient(rgb(255 255 255 / 0.12), transparent 45%);
 }
+
+.rw-bed {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rw-mud { fill: #3a332b; }
+
+.rw-crack { stroke: #15120e; stroke-width: 2; }
+
+.rw-bones { display: none; stroke: #d5d9df; stroke-width: 2; }
 
 .rw-level {
-  --rw-water: var(--rootwell-good);
+  --rw-water: var(--rootwell-pool);
   position: absolute;
   inset: 0;
-  background: linear-gradient(color-mix(in srgb, var(--rw-water) 62%, transparent), color-mix(in srgb, var(--rw-water) 30%, transparent));
-  transform: translateY(12%);
-  transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), --rw-water 500ms ease-out;
+  background: linear-gradient(color-mix(in srgb, var(--rw-water) 72%, transparent), color-mix(in srgb, var(--rw-water) 46%, rgb(6 10 14 / 0.5)) 24rem);
+  transform: translateY(calc(100% - var(--rw-deep)));
+  transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1), --rw-water 700ms ease-out;
 }
 
 /* The water's colour is one a browser can fade from one verdict to the next. */
 @property --rw-water {
   syntax: "<color>";
   inherits: true;
-  initial-value: #1f6a44;
+  initial-value: #3f9f92;
 }
 
-.rw-level .rw-wave { bottom: 100%; fill: color-mix(in srgb, var(--rw-water) 62%, transparent); }
+.rw-level .rw-wave { bottom: 100%; fill: color-mix(in srgb, var(--rw-water) 72%, transparent); }
 
-.rw-level .rw-wave-back { left: -4.4rem; height: 0.95rem; fill: color-mix(in srgb, var(--rw-water) 45%, transparent); }
+.rw-level .rw-wave-back { left: -4.4rem; height: 0.95rem; fill: color-mix(in srgb, var(--rw-water) 50%, transparent); }
+
+.rw-glints {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 100%;
+  height: 3.75rem;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.32);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rw-bubble {
+  position: absolute;
+  top: 0;
+  left: 28%;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  transform: translateY(calc(var(--rw-deep) * 0.62));
+}
+
+.rw-bubble:nth-of-type(2) { left: 62%; width: 0.3rem; height: 0.3rem; transform: translateY(calc(var(--rw-deep) * 0.38)); }
+
+.rw-bubble:nth-of-type(3) { left: 74%; width: 0.5rem; height: 0.5rem; transform: translateY(calc(var(--rw-deep) * 0.8)); }
+
+.rw-fish {
+  position: absolute;
+  top: calc(var(--rw-deep) * 0.5);
+  left: calc(50% - 1.2rem);
+  width: 2.9rem;
+  height: 1.55rem;
+  stroke-linecap: round;
+}
+
+.rw-fish-body { fill: #f0894f; }
+
+.rw-fish-tail,
+.rw-fish-fin { fill: #d96a38; }
+
+.rw-fish-eye { fill: none; stroke: #16181d; stroke-width: 3.5; }
 
 /* The bucket floats, and its rope is let out as the water goes. */
 .rw-float {
@@ -3579,62 +3812,72 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   left: calc(50% - 1.5rem);
   width: 3rem;
   height: 3.25rem;
-  transform: rotate(-4deg);
 }
+
+.rw-float .rw-pail { transform: rotate(-4deg); transform-origin: 50% 20%; }
 
 .rw-float::before {
   content: "";
   position: absolute;
-  bottom: calc(100% - 0.55rem);
+  bottom: calc(100% - 0.6rem);
   left: calc(50% - 1px);
   width: 2px;
   height: 30rem;
-  background: repeating-linear-gradient(-35deg, var(--rootwell-steel) 0 3px, var(--rootwell-stone) 3px 6px);
+  background: repeating-linear-gradient(-35deg, #c9ced6 0 3px, #7a828e 3px 6px);
+}
+
+/* The marks stand where the water does: the same box as the well's inside. */
+.rw-marks {
+  position: absolute;
+  top: 4.8rem;
+  bottom: 1.6rem;
+  left: 14.5rem;
 }
 
 .rw-mark-row {
   position: absolute;
-  left: 11.3rem;
+  left: 0;
   display: flex;
   align-items: center;
   min-height: 2rem;
+  white-space: nowrap;
   transform: translateY(50%);
 }
 
-.rw-at-full { bottom: 88%; }
+.rw-at-full { bottom: 20.4rem; }
 
-.rw-at-thirty { bottom: 45%; }
+.rw-at-thirty { bottom: 11.6rem; }
 
-.rw-at-fourteen { bottom: 26%; }
+.rw-at-fourteen { bottom: 7rem; }
 
-.rw-at-seven { bottom: 14%; }
+.rw-at-seven { bottom: 3.9rem; }
 
-.rw-at-none { bottom: 3%; }
+.rw-at-none { bottom: 0.9rem; }
 
 .rw-mark-row input {
   flex: none;
   appearance: none;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.45rem;
+  height: 1.45rem;
   margin: 0;
-  background: var(--paper);
-  border: 3px solid var(--rootwell-stone);
+  background: radial-gradient(circle at 35% 30%, #a4abb6, #5b626d 70%);
+  border: 2px solid #14161a;
   border-radius: 50%;
   cursor: pointer;
 }
 
-.rw-mark-row input:checked { background: var(--ink); box-shadow: inset 0 0 0 3px var(--paper); border-color: var(--ink); }
+.rw-mark-row input:checked { background: radial-gradient(circle, #ffffff 0 32%, #14161a 36%); border-color: #ffffff; }
 
 .rw-mark-row label {
   padding: 0.3rem 0.8rem 0.3rem 0.7rem;
   font-size: 0.95rem;
-  color: var(--ink-soft);
+  color: var(--term-faint);
   cursor: pointer;
   transition: color 150ms ease-out;
 }
 
 .rw-mark-row label:hover,
-.rw-mark-row input:checked + label { color: var(--ink); }
+.rw-mark-row input:checked + label { color: var(--term-ink); }
 
 .rw-mark-row input:checked + label { font-weight: 700; }
 
@@ -3642,9 +3885,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-whole { white-space: nowrap; }
 
+/* What Rootwell sends that day, as a letter with the day on its stamp, and the
+   pigeon that brought it. While there is nothing to say she waits on the log. */
 .rw-letter {
+  position: relative;
   max-width: 34rem;
-  padding: 1.3rem 1.5rem 1.4rem;
+  padding: 1.5rem 7.6rem 1.6rem 1.6rem;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-left: 4px solid var(--rootwell-soon);
@@ -3652,11 +3898,50 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   box-shadow: 0 22px 44px -30px rgb(0 0 0 / 0.6);
 }
 
-.rw-letter + .rw-letter { margin-top: 0.8rem; }
+.rw-letter + .rw-letter { margin-top: 3rem; }
 
-.rw-letter-full { border-left-color: var(--rootwell-good); }
+.rw-letter-full { padding-right: 1.6rem; border-left-color: var(--rootwell-good); }
 
 .rw-letter-none { border-left-color: var(--rootwell-ended); }
+
+.rw-stamp {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  display: grid;
+  place-content: center;
+  width: 4.2rem;
+  height: 4.8rem;
+  font-size: 1.7rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--rootwell-soon);
+  background: var(--paper-sunk);
+  outline: 3px dotted var(--paper);
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 0.35rem var(--paper-sunk), inset 0 0 0 calc(0.35rem + 1.5px) currentColor;
+  transform: rotate(3deg);
+}
+
+.rw-stamp small { display: block; margin-top: 0.25rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0; }
+
+.rw-letter-none .rw-stamp { color: var(--rootwell-ended); }
+
+/* The postmark over it. */
+.rw-stamp::after {
+  content: "";
+  position: absolute;
+  top: 2.2rem;
+  left: -1.9rem;
+  width: 3.6rem;
+  height: 1.7rem;
+  background: repeating-linear-gradient(to bottom, var(--ink-faint) 0 1.5px, transparent 1.5px 0.42rem);
+  -webkit-mask: linear-gradient(to right, transparent, #000 30% 70%, transparent);
+  mask: linear-gradient(to right, transparent, #000 30% 70%, transparent);
+  transform: rotate(-9deg);
+}
 
 .rw-letter-from {
   display: flex;
@@ -3673,10 +3958,28 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: -0.015em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.rw-letter p:last-child { margin: 0; color: var(--ink-soft); }
+.rw-letter p:last-of-type { margin: 0; color: var(--ink-soft); }
+
+.rw-pigeon {
+  position: absolute;
+  width: 3.5rem;
+  height: 2.75rem;
+  overflow: visible;
+}
+
+.rw-bird { fill: #aeb5c0; }
+
+.rw-bird-wing { fill: #7d8592; }
+
+.rw-bird-line { fill: none; stroke: #d06a4a; stroke-width: 2.5; stroke-linecap: round; }
+
+.rw-pigeon-waits { top: -1.95rem; left: 10.6rem; }
+
+.rw-pigeon-lands { top: -2.65rem; left: 1.4rem; }
 
 .rw-letters-note,
 .rw-findings-note {
@@ -3687,14 +3990,16 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 }
 
 /*
-  The chain hangs from its root, and sways as a thing that hangs does. A link
-  that is missing lets go of what hung from it.
+  The chain hangs from its root, and here the root is one: it holds its plate
+  as a tree's holds a stone. From it hang the intermediate and the website, a
+  small shop on a chain. Wind comes through now and then, and what hangs
+  swings and comes to rest; a link that is missing lets go of what hung on it.
 */
 .rw-chain {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
   grid-template-rows: auto 1fr;
-  gap: 1.8rem 3.5rem;
+  gap: 1.8rem 3rem;
   align-items: start;
 }
 
@@ -3750,49 +4055,44 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   grid-column: 1;
   grid-row: 1 / span 2;
   position: relative;
-  display: grid;
-  justify-items: center;
-  height: 27.5rem;
+  height: 37rem;
+  overflow: hidden;
 }
 
-.rw-beam {
-  width: min(100%, 20rem);
-  height: 0.9rem;
-  background: var(--rootwell-stone);
-  border-radius: 3px;
-}
-
-.rw-floor {
+.rw-soil {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--rootwell-stone) 15% 85%, transparent);
+  inset: 1rem 0 auto;
+  height: 2.8rem;
+  overflow: hidden;
+  background: var(--rootwell-soil);
+  border-radius: 4px 4px 50% 50% / 4px 4px 1.6rem 1.6rem;
 }
 
-.rw-swing {
+.rw-hang .rw-turf { top: 1px; }
+
+.rw-hang .rw-turf-floor { top: auto; bottom: 0; }
+
+.rw-grip {
   position: absolute;
-  top: 0.8rem;
-  width: 15rem;
-  transform-origin: 50% 0;
+  top: 2.2rem;
+  left: calc(50% - 10rem);
+  width: 20rem;
+  height: 10.6rem;
+  fill: none;
+  stroke: var(--rootwell-wood);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Three links of chain, the middle one seen from its side. */
-.rw-links {
-  display: block;
-  width: 1.1rem;
-  height: 3.3rem;
-  margin: 0 auto;
-  background:
-    linear-gradient(var(--rootwell-steel), var(--rootwell-steel)) 50% 50% / 3px 1.35rem no-repeat,
-    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 0 / 0.95rem 1.35rem no-repeat,
-    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 100% / 0.95rem 1.35rem no-repeat;
-}
+.rw-grip-thick { stroke-width: 13; }
+
+.rw-grip-thin { stroke-width: 4; }
 
 .rw-plate {
   position: relative;
-  margin: 0;
+  width: 13rem;
+  margin: 0 auto;
   padding: 0.8rem 1rem 0.9rem;
   font-weight: 650;
   text-align: center;
@@ -3811,15 +4111,167 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   color: var(--ink-faint);
 }
 
-.rw-plate-root { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.rw-plate-root {
+  position: absolute;
+  top: 7rem;
+  left: calc(50% - 6.5rem);
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
 
 .rw-plate-root small { color: var(--paper); }
 
-.rw-below { transform-origin: 50% 0; transition: transform 700ms cubic-bezier(0.55, 0, 0.75, 0.4); }
+/* Rivets, as on a plate somebody means to stay. */
+.rw-plate-mid {
+  background:
+    radial-gradient(circle at 0.55rem 0.55rem, var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
+    radial-gradient(circle at calc(100% - 0.55rem) 0.55rem, var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
+    radial-gradient(circle at 0.55rem calc(100% - 0.55rem), var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
+    radial-gradient(circle at calc(100% - 0.55rem) calc(100% - 0.55rem), var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
+    var(--paper);
+}
 
-.rw-below-leaf .rw-plate { border-color: var(--rootwell-good); }
+/* What hangs, hangs from the middle of its first link; the shop is hooked to
+   the intermediate, so it swings on a swing. */
+.rw-hook { transform-origin: 50% 0; }
 
-.rw-leaf-other { display: none; }
+.rw-hook-mid {
+  position: absolute;
+  top: 11.2rem;
+  left: 0;
+  width: 100%;
+}
+
+/* Three links of chain, the middle one seen from its side. */
+.rw-links {
+  display: block;
+  width: 1.1rem;
+  height: 3rem;
+  margin: 0 auto;
+  background:
+    linear-gradient(var(--rootwell-steel), var(--rootwell-steel)) 50% 50% / 3px 1.3rem no-repeat,
+    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 0 / 0.95rem 1.3rem no-repeat,
+    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 100% / 0.95rem 1.3rem no-repeat;
+}
+
+.rw-shop {
+  --rw-state: var(--rootwell-good);
+  display: block;
+  width: 15.5rem;
+  height: 11.1rem;
+  margin: -0.35rem auto 0;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rw-sling { stroke: var(--rootwell-steel); stroke-width: 3; }
+
+.rw-shop-body { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+
+.rw-shop-window { fill: #f6d98c; stroke: var(--ink); stroke-width: 2.5; }
+
+.rw-shop-door { fill: var(--rw-state); stroke: var(--ink); stroke-width: 2.5; }
+
+.rw-shop-line { stroke: rgb(0 0 0 / 0.35); stroke-width: 2; }
+
+.rw-shop-base { fill: var(--ink); }
+
+.rw-awning-cloth { fill: #f4f5f7; stroke: var(--ink); stroke-width: 2; }
+
+.rw-awning-stripe { fill: var(--rw-state); }
+
+.rw-board rect { fill: var(--paper); stroke: var(--rw-state); stroke-width: 3; }
+
+.rw-board text,
+.rw-sign { font-family: var(--sans); font-weight: 700; text-anchor: middle; }
+
+.rw-board text { font-size: 18px; fill: var(--ink); }
+
+.rw-board { transform-origin: 32px 32px; }
+
+.rw-sign { font-size: 13px; letter-spacing: 0.06em; fill: #16181d; }
+
+.rw-leaf-other,
+.rw-sign-shut,
+.rw-web { display: none; }
+
+.rw-web { stroke: var(--ink-faint); stroke-width: 1.2; }
+
+.rw-hook-leaf { position: relative; }
+
+/* Visitors, as the web has them. */
+.rw-visitors {
+  position: absolute;
+  bottom: 0.9rem;
+  left: calc(50% + 4.4rem);
+  display: flex;
+  gap: 0.35rem;
+  transition: transform 900ms ease-in-out;
+}
+
+.rw-visitors svg {
+  width: 1.15rem;
+  height: 1.5rem;
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.rw-visitors svg:nth-child(2) { width: 0.95rem; height: 1.25rem; margin-top: 0.3rem; }
+
+.rw-visitors svg:nth-child(3) { width: 1.05rem; height: 1.4rem; margin-top: 0.1rem; }
+
+/* Seen only while it blows. */
+.rw-wind {
+  position: absolute;
+  display: none;
+  top: 9rem;
+  left: 0;
+  width: 100%;
+  height: 18rem;
+  fill: none;
+  stroke: var(--rootwell-stone);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.rw-leaf-blown {
+  position: absolute;
+  top: 13rem;
+  left: -2rem;
+  width: 1.3rem;
+  height: 0.9rem;
+  fill: var(--rootwell-grass);
+}
+
+.rw-leaf-blown + .rw-leaf-blown { top: 24rem; }
+
+.rw-dust {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 50%;
+}
+
+.rw-dust i {
+  position: absolute;
+  bottom: 0;
+  left: -7.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--rootwell-stone);
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+.rw-dust i:nth-child(2) { left: -4rem; width: 1.6rem; height: 1.6rem; }
+
+.rw-dust i:nth-child(3) { left: 3.4rem; width: 1.8rem; height: 1.8rem; }
+
+.rw-dust i:nth-child(4) { left: 6.6rem; width: 2.4rem; height: 2.4rem; }
 
 .rw-findings { grid-column: 2; min-width: 0; }
 
@@ -3877,46 +4329,132 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .rw-chain:not(:has(input[value="ended"]:checked)) .rw-finding-ended,
   .rw-chain:not(:has(input[value="name"]:checked)) .rw-finding-name { display: none; }
 
-  .rw-gauge:has(input[value="30"]:checked) .rw-level { --rw-water: var(--rootwell-amber); transform: translateY(55%); }
+  .rw-gauge:has(input[value="30"]:checked) { --rw-deep: 11.6rem; }
 
-  .rw-gauge:has(input[value="14"]:checked) .rw-level { --rw-water: var(--rootwell-amber); transform: translateY(74%); }
+  .rw-gauge:has(input[value="14"]:checked) { --rw-deep: 7rem; }
 
-  .rw-gauge:has(input[value="7"]:checked) .rw-level { --rw-water: var(--rootwell-amber); transform: translateY(86%); }
+  .rw-gauge:has(input[value="7"]:checked) { --rw-deep: 3.9rem; }
 
-  .rw-gauge:has(input[value="0"]:checked) .rw-level { --rw-water: var(--rootwell-ended); transform: translateY(97%); }
+  .rw-gauge:has(input[value="0"]:checked) { --rw-deep: 0rem; }
+
+  .rw-gauge:has(input[value="30"]:checked) .rw-level { --rw-water: #c9aa55; }
+
+  .rw-gauge:has(input[value="14"]:checked) .rw-level { --rw-water: #c39a45; }
+
+  .rw-gauge:has(input[value="7"]:checked) .rw-level { --rw-water: #b87a38; }
+
+  .rw-gauge:has(input[value="0"]:checked) .rw-level { --rw-water: #8f4a35; }
+
+  /* Nothing left to swim in. */
+  .rw-gauge:has(input[value="0"]:checked) .rw-fish,
+  .rw-gauge:has(input[value="0"]:checked) .rw-bubble,
+  .rw-gauge:has(input[value="0"]:checked) .rw-glints,
+  .rw-gauge:not(:has(input[value="64"]:checked)) .rw-pigeon-waits { display: none; }
+
+  .rw-gauge:has(input[value="0"]:checked) .rw-bones { display: inline; }
+
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-shop { --rw-state: var(--rootwell-ended); }
+
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-shop-window { fill: #5c626d; }
+
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign { fill: #ffffff; }
+
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign-open { display: none; }
+
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign-shut { display: inline; }
+
+  /* Nobody waits at a door the browser will not open. */
+  .rw-chain:not(:has(input[value="none"]:checked)) .rw-visitors { transform: translateX(6.5rem) scaleX(-1); }
 
   .rw-chain:has(input[value="missing"]:checked) .rw-plate-mid { color: transparent; background: transparent; border-style: dashed; box-shadow: none; }
 
   .rw-chain:has(input[value="missing"]:checked) .rw-plate-mid small { color: transparent; }
 
-  .rw-chain:has(input[value="missing"]:checked) .rw-below-mid > .rw-links { visibility: hidden; }
+  .rw-chain:has(input[value="missing"]:checked) .rw-hook-mid > .rw-links { visibility: hidden; }
 
-  .rw-chain:has(input[value="missing"]:checked) .rw-below-leaf { transform: translate(1.2rem, 1.75rem) rotate(6deg); }
+  .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf { transform: translateY(4.4rem) rotate(6deg); }
 
-  .rw-chain:has(input[value="missing"]:checked) .rw-below-leaf .rw-plate,
-  .rw-chain:has(input[value="ended"]:checked) .rw-below-leaf .rw-plate,
-  .rw-chain:has(input[value="name"]:checked) .rw-below-leaf .rw-plate { border-color: var(--rootwell-ended); }
+  .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf > .rw-links { transform: translate(1.4rem, 1.1rem) rotate(74deg); }
 
-  .rw-chain:has(input[value="ended"]:checked) .rw-below-leaf { transform: rotate(-7deg); }
+  .rw-chain:has(input[value="ended"]:checked) .rw-web { display: inline; }
 
-  .rw-chain:has(input[value="ended"]:checked) .rw-leaf-name { text-decoration: line-through 2px var(--rootwell-ended); }
+  .rw-chain:has(input[value="ended"]:checked) .rw-awning { transform: translate(0, 2px) rotate(3deg); }
 
   .rw-chain:has(input[value="name"]:checked) .rw-leaf-name { display: none; }
 
   .rw-chain:has(input[value="name"]:checked) .rw-leaf-other { display: inline; }
+
+  .rw-chain:has(input[value="name"]:checked) .rw-board { transform: rotate(5deg); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .rw-level .rw-wave-back { animation: rw-wave 5.5s linear infinite reverse; }
 
-  .rw-float { animation: rw-bob 3.4s ease-in-out infinite alternate; }
+  .rw-float .rw-pail { animation: rw-bob 3.4s ease-in-out infinite alternate; }
 
-  .rw-swing { animation: rw-sway 6s ease-in-out infinite alternate; }
+  .rw-glints { animation: rw-glint 5s ease-in-out infinite alternate; }
 
-  .rw-below { animation: rw-sway 4.4s ease-in-out infinite alternate-reverse; animation-composition: add; }
+  .rw-bubble { animation: rw-bubble 5s ease-in infinite; }
+
+  .rw-bubble:nth-of-type(2) { animation-duration: 6.5s; animation-delay: -2.6s; }
+
+  .rw-bubble:nth-of-type(3) { animation-duration: 7.4s; animation-delay: -5s; }
+
+  .rw-fish { animation: rw-swim 11s ease-in-out infinite; }
+
+  .rw-fish-tail { transform-origin: 38px 14px; animation: rw-tail 420ms ease-in-out infinite alternate; }
+
+  .rw-pigeon-waits { animation: rw-peck 5s ease-in-out infinite; }
+
+  .rw-pigeon-lands { animation: rw-land 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+  .rw-stamp { animation: rw-stamped 380ms cubic-bezier(0.3, 1.4, 0.5, 1) 420ms both; }
+
+  /* One gust: the wind is seen, then felt by the intermediate, then by the
+     shop under it, and each swing is smaller than the one before. */
+  .rw-wind { display: block; }
+
+  .rw-wind path { stroke-dasharray: 0.16 2; animation: rw-gust 10s linear infinite; }
+
+  .rw-wind path:nth-child(2) { animation-delay: 0.35s; }
+
+  .rw-wind path:nth-child(3) { animation-delay: 0.6s; }
+
+  .rw-leaf-blown { animation: rw-blown 10s cubic-bezier(0.3, 0.2, 0.6, 0.9) infinite; }
+
+  .rw-leaf-blown + .rw-leaf-blown { animation-delay: 0.7s; }
+
+  .rw-hook-mid { animation: rw-swing 10s ease-in-out 0.5s infinite; }
+
+  .rw-hook-leaf { animation: rw-swing-on 10s ease-in-out 0.75s infinite; }
+
+  .rw-visitors svg { animation: rw-hover 2.4s ease-in-out infinite alternate; }
+
+  .rw-visitors svg:nth-child(2) { animation-delay: -0.9s; }
+
+  .rw-visitors svg:nth-child(3) { animation-delay: -1.7s; }
 
   .rw-letter,
   .rw-finding { animation: rw-arrive 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(:has(*)) {
+    /* The gap the intermediate left does not swing, and the shop falls once. */
+    .rw-chain:has(input[value="missing"]:checked) .rw-hook-mid { animation: none; }
+
+    .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf { animation: rw-drop 950ms both; }
+
+    .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf > .rw-links { animation: rw-slack 950ms both; }
+
+    .rw-chain:has(input[value="missing"]:checked) .rw-dust i { animation: rw-dust 1s ease-out 400ms both; }
+
+    .rw-chain:has(input[value="missing"]:checked) .rw-plate-root { animation: rw-recoil 700ms ease-out both; }
+
+    .rw-chain:has(input[value="ended"]:checked) .rw-shop-window { animation: rw-flicker 4s step-end infinite; }
+
+    .rw-chain:has(input[value="name"]:checked) .rw-board { animation: rw-board 700ms ease-out both; }
+  }
 }
 
 @keyframes rw-bob {
@@ -3924,15 +4462,174 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   to { transform: translateY(3px) rotate(4deg); }
 }
 
-@keyframes rw-sway {
-  from { transform: rotate(-1.5deg); }
-  to { transform: rotate(1.5deg); }
+@keyframes rw-glint {
+  from { transform: translateX(-0.5rem); }
+  to { transform: translateX(0.6rem) scaleX(1.06); }
+}
+
+@keyframes rw-bubble {
+  0% { transform: translateY(calc(var(--rw-deep) - 1.2rem)); opacity: 0; }
+  12% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(0.4rem, 0.2rem); opacity: 0; }
+}
+
+/* There and back, turning at each wall. The fish is drawn facing left. */
+@keyframes rw-swim {
+  0% { transform: translate(var(--rw-swim), 0); }
+  44% { transform: translate(calc(-1.2 * var(--rw-swim)), -0.5rem); }
+  50% { transform: translate(calc(-1.2 * var(--rw-swim)), -0.4rem) scaleX(-1); }
+  94% { transform: translate(var(--rw-swim), 0.4rem) scaleX(-1); }
+  100% { transform: translate(var(--rw-swim), 0); }
+}
+
+@keyframes rw-tail {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.6); }
+}
+
+@keyframes rw-peck {
+  0%, 62%, 74%, 100% { transform: none; }
+  66%, 70% { transform: rotate(-9deg) translateY(1px); }
+}
+
+@keyframes rw-land {
+  0% { transform: translate(-13rem, -7rem) rotate(-14deg); opacity: 0; }
+  15% { opacity: 1; }
+  80% { transform: translate(0, -0.5rem) rotate(6deg); }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes rw-stamped {
+  from { transform: rotate(-8deg) scale(1.9); opacity: 0; }
+  to { transform: rotate(3deg); opacity: 1; }
+}
+
+@keyframes rw-gust {
+  0% { stroke-dashoffset: 0.16; }
+  14%, 100% { stroke-dashoffset: -1.1; }
+}
+
+@keyframes rw-blown {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  9% { transform: translate(16rem, -2rem) rotate(260deg); }
+  20%, 100% { transform: translate(46rem, 3rem) rotate(700deg); }
+}
+
+@keyframes rw-swing {
+  0%, 82%, 100% { transform: none; }
+  8% { transform: rotate(-4.6deg); }
+  20% { transform: rotate(3.4deg); }
+  32% { transform: rotate(-2.4deg); }
+  44% { transform: rotate(1.6deg); }
+  56% { transform: rotate(-0.9deg); }
+  69% { transform: rotate(0.4deg); }
+}
+
+@keyframes rw-swing-on {
+  0%, 86%, 100% { transform: none; }
+  7% { transform: rotate(-6.5deg); }
+  17% { transform: rotate(5.4deg); }
+  28% { transform: rotate(-4.2deg); }
+  39% { transform: rotate(3deg); }
+  50% { transform: rotate(-2deg); }
+  62% { transform: rotate(1.1deg); }
+  74% { transform: rotate(-0.5deg); }
+}
+
+@keyframes rw-drop {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  42% { transform: translateY(4.4rem) rotate(9deg); animation-timing-function: ease-out; }
+  58% { transform: translateY(3.3rem) rotate(3deg); animation-timing-function: ease-in; }
+  74% { transform: translateY(4.4rem) rotate(7deg); animation-timing-function: ease-out; }
+  84% { transform: translateY(4.1rem) rotate(5deg); animation-timing-function: ease-in; }
+  100% { transform: translateY(4.4rem) rotate(6deg); }
+}
+
+@keyframes rw-slack {
+  0%, 40% { transform: none; }
+  100% { transform: translate(1.4rem, 1.1rem) rotate(74deg); }
+}
+
+@keyframes rw-dust {
+  0% { transform: scale(0); opacity: 0.8; }
+  100% { transform: translateY(-1.6rem) scale(1.5); opacity: 0; }
+}
+
+@keyframes rw-recoil {
+  30% { transform: translateY(-0.45rem) rotate(-1.5deg); }
+  60% { transform: translateY(0.2rem) rotate(0.8deg); }
+}
+
+@keyframes rw-flicker {
+  0%, 58%, 66%, 100% { fill: #5c626d; }
+  55%, 63% { fill: #b9a673; }
+}
+
+@keyframes rw-board {
+  0% { transform: none; }
+  45% { transform: rotate(12deg); }
+  70% { transform: rotate(2deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes rw-hover {
+  from { transform: translate(-0.35rem, 0.15rem); }
+  to { transform: translate(0.1rem, -0.55rem) rotate(-6deg); }
 }
 
 @keyframes rw-arrive {
   from { transform: translateY(0.9rem); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* Each promise has a small thing that keeps it, where the front page's rules
+   have a number; the number is beside it. As the page is read the lock shuts,
+   the dial turns, the key stays out of the crate, the page is shredded and the
+   cookie is bitten, once each, and where a stylesheet cannot follow the page
+   they have done so already. */
+.rw-no {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+}
+
+.rw-no span {
+  position: absolute;
+  top: -0.3rem;
+  left: -0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.rw-vig {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: hidden;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rw-vig-fill { fill: var(--ink); }
+
+.rw-vig-cut { stroke: var(--paper); }
+
+.rw-vig-hole { fill: var(--paper); }
+
+.rw-vig-chips { stroke: var(--paper); stroke-width: 6; }
+
+.rw-crumbs { stroke-width: 5; }
+
+.rw-dial { transform-origin: 36px 35px; }
+
+.rw-page-in { transform: translateY(1.05rem); }
+
+.rw-vig-shred .rw-vig-fill { stroke: var(--paper); }
 
 /* Each promise names the test that holds it, which can be long. */
 .rw-promises code {
@@ -3947,11 +4644,107 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-radius: 3px;
 }
 
-/* Text beside the press the files go through. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rw-vig-move {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 42%;
+    }
+
+    .rw-shackle { animation-name: rw-shut; }
+
+    .rw-dial { animation-name: rw-dial; }
+
+    .rw-key-out { animation-name: rw-key-out; }
+
+    .rw-page-in { animation-name: rw-page-in; }
+
+    .rw-strips { animation-name: rw-strips; }
+
+    .rw-crumbs { animation-name: rw-crumbs; }
+  }
+}
+
+@keyframes rw-shut {
+  0%, 30% { transform: translateY(-0.5rem); }
+  80%, 100% { transform: none; }
+}
+
+@keyframes rw-dial {
+  from { transform: rotate(-270deg); }
+  to { transform: none; }
+}
+
+@keyframes rw-key-out {
+  from { transform: translateY(1.6rem); }
+  to { transform: none; }
+}
+
+@keyframes rw-page-in {
+  from { transform: none; }
+  to { transform: translateY(1.05rem); }
+}
+
+@keyframes rw-strips {
+  from { transform: translateY(-1.6rem); }
+  to { transform: none; }
+}
+
+@keyframes rw-crumbs {
+  from { transform: translate(-0.9rem, 0.7rem); }
+  to { transform: none; }
+}
+
+/* A seedling beside "Not released yet": a seed, then a root, then two leaves. */
+.rw-sprout {
+  width: 12rem;
+  height: 9.6rem;
+  margin: -1rem 0 -1.4rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rw-sprout-ground { stroke: var(--rootwell-steel); stroke-width: 2.5; }
+
+.rw-sprout-seed { fill: var(--rootwell-wood); }
+
+.rw-sprout-root { stroke: var(--rootwell-wood); stroke-width: 3; stroke-dasharray: 1; }
+
+.rw-sprout-stem { stroke: var(--rootwell-grass); stroke-width: 5; stroke-dasharray: 1; }
+
+.rw-sprout-leaf { fill: var(--rootwell-grass); }
+
+.rw-sprout-left { transform-origin: 76px 40px; }
+
+.rw-sprout-right { transform-origin: 75px 30px; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rw-sprout path {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry calc(100% + 16rem);
+    }
+
+    .rw-sprout .rw-sprout-root,
+    .rw-sprout .rw-sprout-stem { animation-name: rw-grow; }
+
+    .rw-sprout .rw-sprout-leaf { animation-name: rw-unfold; }
+  }
+}
+
+@keyframes rw-unfold {
+  0%, 45% { transform: scale(0); }
+  100% { transform: none; }
+}
+
+/* Text beside the machine the files go through. */
 .rw-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 2.5rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2.5rem 3rem;
   align-items: center;
 }
 
@@ -3977,9 +4770,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 }
 
 /*
-  A browser window with Rootwell's mark in it: files fall in at one side and
-  come out at the other in the shape a server needs, and the wire to the
-  internet under it is cut.
+  A machine in a browser window. Files ride a belt into it and out of it again
+  in the shape a server needs, one after another; its gears turn, its lamp is
+  lit, and the plug of the window lies beside the internet's socket.
 */
 .rw-press {
   container: rw-press / inline-size;
@@ -4003,130 +4796,266 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .rw-press-top .terminal-dots { margin-right: 2.8rem; }
 
 .rw-press-body {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1.25fr);
-  align-items: center;
-  gap: 1.4rem;
-  height: 18.5rem;
-  padding: 0 1.2rem;
+  grid-template-columns: minmax(0, 1fr) 12.5rem minmax(0, 1fr);
+  height: 19.5rem;
   overflow: hidden;
-  background: var(--term-bg);
+  background:
+    radial-gradient(18rem 13rem at 50% 45%, #1e2127, transparent),
+    var(--term-bg);
   border: 1px solid var(--term-rule);
   border-radius: 0 0 12px 12px;
 }
 
+/* The belt, on its rollers. */
+.rw-belt {
+  position: absolute;
+  right: 0;
+  bottom: 2.6rem;
+  left: 0;
+  height: 0.65rem;
+  background: repeating-linear-gradient(to right, #3d434d 0 1.1rem, #2b2f36 1.1rem 1.25rem);
+  border-block: 2px solid #596170;
+}
+
+.rw-belt::after {
+  content: "";
+  position: absolute;
+  inset: 0.8rem 0 auto;
+  height: 1.1rem;
+  background: radial-gradient(circle, #15171b 0 0.16rem, #596170 0.2rem 0.46rem, transparent 0.5rem) 0.6rem 0 / 2.2rem 1.1rem repeat-x;
+}
+
 .rw-lane {
   display: grid;
-  gap: 0.7rem;
+  grid-template-columns: repeat(2, max-content);
+  gap: 0.5rem;
+  align-content: end;
+  justify-content: center;
+  grid-row: 1;
   margin: 0;
-  padding: 0;
+  padding: 0 0 3.3rem;
   list-style: none;
 }
 
+.rw-lane-in { grid-column: 1; }
+
+.rw-lane-out { grid-column: 3; grid-template-columns: max-content; }
+
+/* A file, its corner folded. */
 .rw-lane li {
-  justify-self: end;
-  padding: 0.5rem 0.85rem;
+  display: grid;
+  place-items: end center;
+  min-width: 3.9rem;
+  height: 4.7rem;
+  padding: 0 0.5rem 0.55rem;
   font-family: var(--mono);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--term-ink);
-  background: var(--term-bar);
-  border: 1px solid var(--term-rule);
-  border-radius: 6px;
+  background:
+    linear-gradient(225deg, transparent 0.72rem, #596170 0 1.05rem, transparent 0) 100% 0 / 1.6rem 1.6rem no-repeat,
+    linear-gradient(#596170, #596170) 0.6rem 1.35rem / 1.5rem 2px no-repeat,
+    linear-gradient(#596170, #596170) 0.6rem 1.8rem / 2.3rem 2px no-repeat,
+    linear-gradient(225deg, transparent 0.78rem, #2b2f36 0);
+  border-radius: 5px 0 5px 5px;
 }
 
-.rw-lane-out li { justify-self: start; border-color: var(--term-str); }
-
-/* The outer files stand further off, so the two lanes lean to the middle. */
-.rw-lane-in li:nth-child(3n + 1) { margin-right: 2.2rem; }
-
-.rw-lane-out li:nth-child(3n + 1) { margin-left: 2.2rem; }
+.rw-lane-out li {
+  height: 2.3rem;
+  padding: 0 0.8rem 0.5rem;
+  background: linear-gradient(225deg, transparent 0.6rem, #26361f 0);
+  box-shadow: inset 0 -3px 0 var(--term-str);
+}
 
 .rw-mill {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 6.5rem;
-  height: 6.5rem;
-  background: var(--term-bar);
-  border: 1px solid var(--term-rule);
-  border-radius: 1.3rem;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  width: 12.5rem;
+  height: 13.4rem;
+  margin-bottom: 2.1rem;
 }
 
-.rw-mill svg {
-  width: 5.6rem;
-  height: 5.6rem;
+.rw-mill-drawn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   fill: none;
-  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.rw-mill-cap { stroke: #ed4552; }
+.rw-iron { fill: #353b45; stroke: #7a828e; stroke-width: 2.5; }
 
-.rw-mill-slot { stroke: #f0f0f2; stroke-width: 4; stroke-linecap: round; }
+.rw-iron-dark { fill: #14161a; stroke: #7a828e; stroke-width: 2.5; }
 
-.rw-cut {
-  display: grid;
-  justify-items: center;
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
+.rw-glass { fill: #101216; stroke: #a4abb6; stroke-width: 4; }
+
+.rw-rivets { stroke: #a4abb6; stroke-width: 6; }
+
+.rw-maker { fill: #e4e6ea; }
+
+.rw-maker-name {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  fill: #16181d;
 }
+
+.rw-gear { position: absolute; fill: #aeb5c0; }
+
+.rw-gear-big { top: 3.75rem; left: 4.15rem; width: 3.3rem; height: 3.3rem; }
+
+.rw-gear-small { top: 5.75rem; left: 6.55rem; width: 2.15rem; height: 2.15rem; fill: #d5a24a; }
+
+.rw-lamp {
+  position: absolute;
+  top: 2.75rem;
+  right: 1.75rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--term-str);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #14161a, 0 0 0.9rem 0.15rem rgb(166 220 133 / 0.55);
+}
+
+.rw-steam {
+  position: absolute;
+  top: -0.6rem;
+  right: 3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: #4a515d;
+  border-radius: 50%;
+  filter: blur(2px);
+  transform: translate(0.4rem, -0.7rem);
+}
+
+.rw-steam:nth-of-type(3) { width: 0.8rem; height: 0.8rem; transform: translate(-0.2rem, -1.5rem); }
+
+.rw-steam:nth-of-type(4) { width: 0.5rem; height: 0.5rem; transform: translate(0.9rem, -2.2rem); }
+
+.rw-cut { text-align: center; }
+
+.rw-cut p { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
 .rw-cut strong { color: var(--ink); }
 
-.rw-wire {
-  width: 2px;
-  height: 4.2rem;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(var(--rootwell-steel) 0 36%, transparent 0 64%, var(--rootwell-steel) 0);
-  position: relative;
+.rw-plug {
+  display: block;
+  width: 18.75rem;
+  max-width: 100%;
+  height: 5.75rem;
+  margin: 0 auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.rw-wire::before,
-.rw-wire::after {
-  content: "";
-  position: absolute;
-  left: -0.55rem;
-  width: 1.2rem;
-  height: 2px;
-  background: var(--rootwell-ended);
-  transform: rotate(-18deg);
-}
+.rw-cord { stroke: var(--rootwell-steel); stroke-width: 4; }
 
-.rw-wire::before { top: 36%; }
+.rw-plug-body { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
 
-.rw-wire::after { top: 64%; }
+.rw-plug-pins { stroke: var(--ink); stroke-width: 4; }
+
+.rw-socket { fill: var(--paper); stroke: var(--rootwell-steel); stroke-width: 3; }
+
+.rw-spark { stroke: var(--rootwell-amber); stroke-width: 3; }
+
+.rw-plug-swing { transform-origin: 110px 0; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .rw-lane-in li { animation: rw-feed 6s cubic-bezier(0.6, 0, 0.8, 0.5) infinite; }
+  /* On the belt there is one place, and four files take it in turn. */
+  .rw-lane { display: block; }
 
-  .rw-lane-out li { animation: rw-make 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .rw-lane li { position: absolute; bottom: 3.25rem; }
 
-  .rw-lane li:nth-child(2) { animation-delay: 1.5s; }
+  .rw-lane-in li { left: 0; animation: rw-feed 12s linear infinite; }
 
-  .rw-lane li:nth-child(3) { animation-delay: 3s; }
+  .rw-lane-out li { right: 0; animation: rw-make 12s linear infinite; }
 
-  .rw-lane li:nth-child(4) { animation-delay: 4.5s; }
+  .rw-lane li:nth-child(2) { animation-delay: -9s; }
 
-  .rw-mill-slot { animation: rw-slot 1.5s ease-in-out infinite; }
+  .rw-lane li:nth-child(3) { animation-delay: -6s; }
+
+  .rw-lane li:nth-child(4) { animation-delay: -3s; }
+
+  .rw-belt { animation: rw-belt 0.32s linear infinite; }
+
+  .rw-gear-big { animation: rw-turn 5s linear infinite; }
+
+  .rw-gear-small { animation: rw-turn 3.2s linear infinite reverse; }
+
+  .rw-lamp { animation: rw-lamp 3s step-end infinite; }
+
+  .rw-steam { animation: rw-steam 3s ease-out infinite; }
+
+  .rw-steam:nth-of-type(3) { animation-delay: 0.3s; }
+
+  .rw-steam:nth-of-type(4) { animation-delay: 0.6s; }
+
+  .rw-mill { animation: rw-shake 3s linear infinite; }
+
+  .rw-plug-swing { animation: rw-dangle 5s ease-in-out infinite; }
+
+  .rw-spark { animation: rw-spark 5s step-end infinite; }
 }
 
+/* The files keep the belt's pace: in from the window's edge, under the
+   machine, and out from under it to the other edge. */
 @keyframes rw-feed {
-  0%, 62% { transform: none; opacity: 1; }
-  74% { transform: translateX(6rem) scale(0.5); opacity: 0; }
-  75% { transform: translateX(-3rem); opacity: 0; }
-  90%, 100% { transform: none; opacity: 1; }
+  0% { transform: translateX(-5rem); }
+  50%, 100% { transform: translateX(calc(50cqw - 2.2rem)); }
 }
 
 @keyframes rw-make {
-  0%, 66% { transform: none; opacity: 1; }
-  74% { transform: translateX(3rem); opacity: 0; }
-  75% { transform: translateX(-6rem) scale(0.5); opacity: 0; }
-  92%, 100% { transform: none; opacity: 1; }
+  0%, 50% { transform: translateX(calc(-50cqw + 4rem)); }
+  100% { transform: translateX(8.5rem); }
 }
 
-@keyframes rw-slot {
-  50% { transform: translateY(5px); }
+@keyframes rw-belt {
+  to { background-position-x: 1.25rem; }
+}
+
+@keyframes rw-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rw-lamp {
+  0% { background-color: #d5a24a; }
+  22% { background-color: #a6dc85; }
+}
+
+@keyframes rw-steam {
+  0%, 18% { transform: translate(0, 0.8rem) scale(0.4); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(2.2rem, -3.6rem) scale(2.4); opacity: 0; }
+}
+
+@keyframes rw-shake {
+  0%, 12%, 30%, 100% { transform: none; }
+  15%, 21%, 27% { transform: translate(1px, -1px); }
+  18%, 24% { transform: translate(-1px, 0); }
+}
+
+@keyframes rw-dangle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes rw-spark {
+  0% { visibility: hidden; }
+  48% { visibility: visible; }
+  51% { visibility: hidden; }
+  53% { visibility: visible; }
+  56% { visibility: hidden; }
 }
 
 .rw-release {
@@ -4216,6 +5145,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .rw-chain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
 
+  .rw-hang { width: 100%; max-width: 36rem; margin-inline: auto; }
+
+  .rw-no { width: 3.2rem; }
+
+  .rw-vig { width: 3.4rem; height: 3.4rem; }
+
   .rw-faults,
   .rw-hang,
   .rw-findings { grid-column: 1; grid-row: auto; }
@@ -4232,29 +5167,61 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .rw-trips { padding-left: 0.6rem; font-size: 0.8rem; }
 
   /* The words take the whole width there, and roots behind them are noise. */
-  .rw-roots { display: none; }
+  .rw-roots,
+  .rw-fossils { display: none; }
+
+  .rw-weather { width: 12rem; height: 4.5rem; }
+
+  .rw-gauge { --rw-swim: 1.7rem; }
+
+  .rw-frame { left: 0.55rem; width: 12.1rem; }
+
+  .rw-tank { left: 1.1rem; width: 11rem; }
+
+  .rw-wall-left,
+  .rw-wall-right { width: 1.5rem; }
+
+  .rw-tank-inside { inset: 0 1.5rem; }
+
+  .rw-pigeon-waits { left: 8.6rem; }
+
+  .rw-marks { left: 11.4rem; }
+
+  .rw-letter { padding: 1.3rem 6.4rem 1.4rem 1.2rem; }
+
+  .rw-letter-full { padding-right: 1.2rem; }
+
+  .rw-stamp { right: 0.9rem; width: 3.7rem; height: 4.3rem; font-size: 1.5rem; }
 }
 
-@container rw-press (width < 27rem) {
-  .rw-press-body { grid-template-columns: minmax(0, 0.8fr) 4.6rem minmax(0, 1.5fr); gap: 0.5rem; padding: 0 0.6rem; }
+@container rw-press (width < 30rem) {
+  .rw-press-body { grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); height: 19rem; }
 
-  .rw-lane-in li:nth-child(3n + 1) { margin-right: 0.8rem; }
+  .rw-mill { margin-left: -1.75rem; transform-origin: 50% 100%; scale: 0.7; }
 
-  .rw-lane-out li:nth-child(3n + 1) { margin-left: 0.8rem; }
+  .rw-lane li { min-width: 3.3rem; padding-inline: 0.45rem; font-size: 0.7rem; }
+}
 
-  .rw-mill { width: 4.6rem; height: 4.6rem; border-radius: 1rem; }
+/* The narrowest phones: a narrower well, so that its marks keep their words. */
+@media (max-width: 23rem) {
+  .rw-frame { left: 0.25rem; width: 9.4rem; }
 
-  .rw-mill svg { width: 4rem; height: 4rem; }
+  .rw-tank { left: 0.8rem; width: 8.3rem; }
 
-  .rw-lane li { padding: 0.35rem 0.5rem; font-size: 0.7rem; }
+  .rw-pigeon-waits { left: 6.2rem; }
+
+  .rw-marks { left: 8.4rem; }
+
+  .rw-mark-row label { font-size: 0.88rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rw-level,
-  .rw-below,
   .rw-plate,
+  .rw-visitors,
   .rw-mark-row label,
   .rw-faults input + label { transition: none; }
+}
 }
 
 /*
@@ -4285,6 +5252,10 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   /* The well and the press are drawn in pale on dark, so their ground is
      printed with them; what is pressed keeps its outline. */
   .rw-ground,
+  .rw-earth,
+  .rw-soil,
+  .rw-rim,
+  .rw-tank-inside,
   .rw-press-top,
   .rw-press-body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
