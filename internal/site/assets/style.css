@@ -5025,6 +5025,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
       top: 0;
       bottom: 0;
       left: calc((100vw - var(--page)) / 4 - 0.7rem);
+      z-index: 1; /* over the tinted bands, which would hide it */
       display: block;
       width: 1.4rem;
       pointer-events: none;

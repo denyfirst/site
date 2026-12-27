@@ -224,6 +224,12 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	if !strings.Contains(cssRule(t, sheet, ".rw-load-shut"), "display: none;") {
 		t.Error("without motion the bucket holds an open key and a lock at once")
 	}
+	// The bucket down the side hangs over the page's tinted bands: each of
+	// them is painted as wide as the window, and hid it.
+	side, ok := between(sheet, "    .rw-depth {\n", "    }")
+	if !ok || !strings.Contains(side, "position: fixed;") || !strings.Contains(side, "z-index: 1;") {
+		t.Error("the bucket down the side of the page is hidden behind the tinted bands")
+	}
 }
 
 // What the page says about Rootwell is what Rootwell's own files say. Its
