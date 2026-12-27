@@ -4583,54 +4583,6 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   to { transform: none; opacity: 1; }
 }
 
-/* Each promise has a small thing that keeps it, where the front page's rules
-   have a number; the number is beside it. As the page is read the lock shuts,
-   the dial turns, the key stays out of the crate, the page is shredded and the
-   cookie is bitten, once each, and where a stylesheet cannot follow the page
-   they have done so already. */
-.rw-no {
-  position: relative;
-  display: block;
-  width: 4.5rem;
-}
-
-.rw-no span {
-  position: absolute;
-  top: -0.3rem;
-  left: -0.5rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--ink-faint);
-}
-
-.rw-vig {
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  overflow: hidden;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-vig-fill { fill: var(--ink); }
-
-.rw-vig-cut { stroke: var(--paper); }
-
-.rw-vig-hole { fill: var(--paper); }
-
-.rw-vig-chips { stroke: var(--paper); stroke-width: 6; }
-
-.rw-crumbs { stroke-width: 5; }
-
-.rw-dial { transform-origin: 36px 35px; }
-
-.rw-page-in { transform: translateY(1.05rem); }
-
-.rw-vig-shred .rw-vig-fill { stroke: var(--paper); }
-
 /* Each promise names the test that holds it, which can be long. */
 .rw-promises code {
   display: inline-block;
@@ -4644,100 +4596,77 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-radius: 3px;
 }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .rw-vig-move {
-      animation: linear both;
-      animation-timeline: view();
-      animation-range: entry 100% cover 42%;
-    }
-
-    .rw-shackle { animation-name: rw-shut; }
-
-    .rw-dial { animation-name: rw-dial; }
-
-    .rw-key-out { animation-name: rw-key-out; }
-
-    .rw-page-in { animation-name: rw-page-in; }
-
-    .rw-strips { animation-name: rw-strips; }
-
-    .rw-crumbs { animation-name: rw-crumbs; }
-  }
-}
-
-@keyframes rw-shut {
-  0%, 30% { transform: translateY(-0.5rem); }
-  80%, 100% { transform: none; }
-}
-
-@keyframes rw-dial {
-  from { transform: rotate(-270deg); }
-  to { transform: none; }
-}
-
-@keyframes rw-key-out {
-  from { transform: translateY(1.6rem); }
-  to { transform: none; }
-}
-
-@keyframes rw-page-in {
-  from { transform: none; }
-  to { transform: translateY(1.05rem); }
-}
-
-@keyframes rw-strips {
-  from { transform: translateY(-1.6rem); }
-  to { transform: none; }
-}
-
-@keyframes rw-crumbs {
-  from { transform: translate(-0.9rem, 0.7rem); }
-  to { transform: none; }
-}
-
-/* A seedling beside "Not released yet": a seed, then a root, then two leaves. */
-.rw-sprout {
-  width: 12rem;
-  height: 9.6rem;
-  margin: -1rem 0 -1.4rem;
+/*
+  Beside "Not released yet", a well with one stone to go. The crane lowers it
+  to its gap, holds it there and takes it up again, by one loop of --laying for
+  the stone, the rope, the winch and the pigeon that has to make room. It runs
+  by the clock and not by the scroll, so there is nothing to wait for.
+*/
+.rw-yard {
+  --laying: 9s;
+  flex: none;
+  width: 23.75rem;
+  max-width: 100%;
+  margin: -2.6rem 0 -0.4rem;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.rw-sprout-ground { stroke: var(--rootwell-steel); stroke-width: 2.5; }
+.rw-timber { stroke: var(--rootwell-wood); stroke-width: 7; }
 
-.rw-sprout-seed { fill: var(--rootwell-wood); }
+.rw-tackle { stroke: var(--rootwell-steel); stroke-width: 2; }
 
-.rw-sprout-root { stroke: var(--rootwell-wood); stroke-width: 3; stroke-dasharray: 1; }
+.rw-winch { stroke: var(--ink); stroke-width: 3; transform-origin: 262px 142px; }
 
-.rw-sprout-stem { stroke: var(--rootwell-grass); stroke-width: 5; stroke-dasharray: 1; }
+.rw-winch circle,
+.rw-pulley { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
 
-.rw-sprout-leaf { fill: var(--rootwell-grass); }
+.rw-lawn { stroke: var(--rootwell-grass); stroke-width: 3; }
 
-.rw-sprout-left { transform-origin: 76px 40px; }
+.rw-gap { stroke: var(--rootwell-steel); stroke-width: 1.5; stroke-dasharray: 4 5; }
 
-.rw-sprout-right { transform-origin: 75px 30px; }
+.rw-sway,
+.rw-line { transform-origin: 127px 24px; }
+
+.rw-spare { stroke: var(--rootwell-steel); stroke-width: 3; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .rw-sprout path {
-      animation: linear both;
-      animation-timeline: view();
-      animation-range: entry 20% entry calc(100% + 16rem);
-    }
+  .rw-sway { animation: rw-sway 2.6s ease-in-out infinite alternate; }
 
-    .rw-sprout .rw-sprout-root,
-    .rw-sprout .rw-sprout-stem { animation-name: rw-grow; }
+  .rw-last { animation: rw-last var(--laying) ease-in-out infinite; }
 
-    .rw-sprout .rw-sprout-leaf { animation-name: rw-unfold; }
-  }
+  .rw-line { animation: rw-line var(--laying) ease-in-out infinite; }
+
+  .rw-winch { animation: rw-winch var(--laying) ease-in-out infinite; }
+
+  .rw-wary { animation: rw-wary var(--laying) ease-in-out infinite; }
 }
 
-@keyframes rw-unfold {
-  0%, 45% { transform: scale(0); }
-  100% { transform: none; }
+@keyframes rw-sway {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
+/* The rope is as long as the stone is low, so the two keep the same steps. */
+@keyframes rw-last {
+  0%, 60%, 100% { transform: none; }
+  24%, 34% { transform: translateY(-30px); }
+}
+
+@keyframes rw-line {
+  0%, 60%, 100% { transform: none; }
+  24%, 34% { transform: scaleY(0.3182); }
+}
+
+@keyframes rw-winch {
+  0%, 60%, 100% { transform: none; }
+  24%, 34% { transform: rotate(-260deg); }
+}
+
+@keyframes rw-wary {
+  0%, 60%, 100% { transform: none; }
+  20%, 44% { transform: translateX(-7px); }
 }
 
 /* Text beside the machine the files go through. */
@@ -5147,9 +5076,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .rw-hang { width: 100%; max-width: 36rem; margin-inline: auto; }
 
-  .rw-no { width: 3.2rem; }
-
-  .rw-vig { width: 3.4rem; height: 3.4rem; }
+  .rw-yard { margin-top: 0; }
 
   .rw-faults,
   .rw-hang,

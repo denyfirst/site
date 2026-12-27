@@ -266,7 +266,7 @@
   <ol class="rules rw-promises">
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-lock" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-move rw-shackle" d="M24 34V24a12 12 0 0 1 24 0v10"/><rect class="rw-vig-fill" x="16" y="33" width="40" height="29" rx="6"/><path class="rw-vig-cut" d="M36 44v8"/></svg><span aria-hidden="true">01</span></div>
+        <span class="rule-no" aria-hidden="true">01</span>
         <div>
           <h3>A key never leaves unlocked.</h3>
           <p>A download is always locked with a password, and asks for a code from your phone, or a passkey, in the last ten minutes.</p>
@@ -277,7 +277,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-safe" viewBox="0 0 72 72" aria-hidden="true"><rect class="rw-vig-fill" x="10" y="12" width="52" height="46" rx="6"/><path d="M18 58v6M54 58v6"/><g class="rw-vig-move rw-dial"><circle class="rw-vig-hole" cx="36" cy="35" r="12"/><path class="rw-vig-cut" d="M36 23v24M24 35h24"/></g></svg><span aria-hidden="true">02</span></div>
+        <span class="rule-no" aria-hidden="true">02</span>
         <div>
           <h3>A stolen vault file opens nothing.</h3>
           <p>The key that opens it is a file of its own, kept outside the data. The file does not even list your domain names.</p>
@@ -288,7 +288,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-crate" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-fill" d="M10 28h52v34H10z"/><path class="rw-vig-cut" d="M10 40h52M28 28v34M44 28v34"/><g class="rw-vig-move rw-key-out"><circle cx="28" cy="13" r="6"/><path d="M34 13h16M45 13v5"/></g></svg><span aria-hidden="true">03</span></div>
+        <span class="rule-no" aria-hidden="true">03</span>
         <div>
           <h3>A backup never carries the key.</h3>
           <p>It is a whole copy of the vault, all sealed, and opens only with the key the vault had when it was made.</p>
@@ -299,7 +299,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-shred" viewBox="0 0 72 72" aria-hidden="true"><g class="rw-vig-move rw-page-in"><path class="rw-vig-hole" d="M20 2h32v34H20z"/><path d="M27 12h18M27 19h18M27 26h10"/></g><rect class="rw-vig-fill" x="8" y="32" width="56" height="13" rx="4"/><path class="rw-vig-move rw-strips" d="M20 48v16M27 48v20M34 48v14M41 48v19M48 48v15M53 48v18"/></svg><span aria-hidden="true">04</span></div>
+        <span class="rule-no" aria-hidden="true">04</span>
         <div>
           <h3>What you delete is gone.</h3>
           <p>When the page says it is done, the vault has already rewritten its file without it. Backups made before keep what they held.</p>
@@ -310,7 +310,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-cookie" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-fill" d="M40 10a27 27 0 1 0 23 30 9 9 0 0 1-12-9 9 9 0 0 1-11-10 8 8 0 0 1 0-11z"/><path class="rw-vig-chips" d="M26 28v.1M22 42v.1M36 40v.1M34 54v.1M48 50v.1"/><path class="rw-vig-move rw-crumbs" d="M52 14v.1M60 20v.1M57 28v.1"/></svg><span aria-hidden="true">05</span></div>
+        <span class="rule-no" aria-hidden="true">05</span>
         <div>
           <h3>A stolen cookie signs nobody in.</h3>
           <p>A session needs a second secret, which the browser keeps for Rootwell&rsquo;s own address, and ends after fifteen minutes without use.</p>
@@ -382,15 +382,34 @@
       <p class="eyebrow">05 / Release</p>
       <h2 class="band-title">Not released yet.</h2>
     </div>
-    <!-- Not a tree yet. It comes up as the page is read, and where the
-         stylesheet cannot follow that it has come up already. -->
-    <svg class="rw-sprout" viewBox="0 0 150 120" aria-hidden="true">
-      <path class="rw-sprout-root" pathLength="1" d="M75 74c-2 12 6 18 2 34M75 86c-10 4-12 12-22 14M77 92c8 2 12 10 22 10"/>
-      <path class="rw-sprout-seed" d="M66 74q9-9 18 0-9 9-18 0z"/>
-      <path class="rw-sprout-stem" pathLength="1" d="M75 72C72 54 80 44 75 28"/>
-      <path class="rw-sprout-leaf rw-sprout-left" d="M76 40C62 42 52 34 50 20c14 0 24 6 26 20z"/>
-      <path class="rw-sprout-leaf rw-sprout-right" d="M75 30c2-14 12-20 26-20-2 14-12 22-26 20z"/>
-      <path class="rw-sprout-ground" d="M2 70q18-4 36 0t37 0 37 0 36 0"/>
+    <!-- The last stone is not laid. A crane brings it down to its gap and takes
+         it up to be measured again; the roof and the pail wait on the grass. -->
+    <svg class="rw-yard" viewBox="0 0 380 204" aria-hidden="true">
+      <path class="rw-timber" d="M262 188V18M276 188l-14-40-14 40M106 18h170M262 62 218 18"/>
+      <path class="rw-tackle" d="M127 24h135v118"/>
+      <g class="rw-winch"><circle cx="262" cy="142" r="12"/><path d="M262 130v24M250 142h24"/></g>
+      <g transform="translate(0 176)"><rect width="380" height="16" fill="url(#r-turf)"/></g>
+      <path class="rw-lawn" d="M0 191h380"/>
+      <rect class="rw-mortar" x="54" y="140" width="162" height="50" rx="4"/>
+      <path class="rw-mortar" d="M54 142v-20a4 4 0 0 1 4-4h44v24zM152 142v-24h58a4 4 0 0 1 4 4v20z"/>
+      <rect class="rw-stone-a" x="56" y="165" width="38" height="21" rx="7"/><rect class="rw-stone-b" x="96" y="165" width="46" height="21" rx="7"/><rect class="rw-stone-c" x="144" y="165" width="31" height="21" rx="7"/><rect class="rw-stone-a" x="177" y="165" width="37" height="21" rx="7"/>
+      <rect class="rw-stone-c" x="56" y="142" width="26" height="21" rx="7"/><rect class="rw-stone-a" x="84" y="142" width="40" height="21" rx="7"/><rect class="rw-stone-b" x="126" y="142" width="44" height="21" rx="7"/><rect class="rw-stone-c" x="172" y="142" width="42" height="21" rx="7"/>
+      <rect class="rw-stone-b" x="56" y="119" width="46" height="21" rx="7"/><rect class="rw-stone-a" x="152" y="119" width="30" height="21" rx="7"/><rect class="rw-stone-c" x="184" y="119" width="30" height="21" rx="7"/>
+      <path class="rw-stone-light" d="M62 123h30M158 123h16M190 123h14M90 146h26M132 146h28M178 146h22M62 169h20M102 169h30M182 169h20"/>
+      <path class="rw-gap" d="M105 120v19h44v-19"/>
+      <g class="rw-sway">
+        <path class="rw-tackle rw-line" d="M127 24v44"/>
+        <g class="rw-last">
+          <path class="rw-tackle" d="M107 88 127 68l20 20"/>
+          <rect class="rw-stone-c" x="105" y="88" width="44" height="21" rx="7"/>
+          <path class="rw-stone-light" d="M112 92h26"/>
+          <path class="rw-tackle" d="M115 88v21M139 88v21"/>
+        </g>
+      </g>
+      <circle class="rw-pulley" cx="127" cy="22" r="6"/>
+      <svg class="rw-wary" x="172" y="88" width="40" height="31" viewBox="0 0 56 44" aria-hidden="true"><use href="#r-pigeon"/></svg>
+      <path class="rw-roof" d="M294 188l36-32 36 32"/>
+      <svg class="rw-spare" x="319" y="166" width="22" height="24" viewBox="0 0 48 52" aria-hidden="true"><use href="#r-pail"/></svg>
     </svg>
   </div>
   <div class="rw-release">

@@ -151,7 +151,7 @@ func TestRootwellsScenesAreDrawnAndNotTold(t *testing.T) {
 		open = strings.Replace(open, scene.from+inside, "", 1)
 	}
 	drawings := regexp.MustCompile(`<svg[^>]*>`).FindAllString(open, -1)
-	if len(drawings) < 20 {
+	if len(drawings) < 15 {
 		t.Fatalf("found %d drawings outside the scenes, and there are more: the check reads too little", len(drawings))
 	}
 	for _, svg := range drawings {
