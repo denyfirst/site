@@ -27,7 +27,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: porch
+  group: porch-trial
   cancel-in-progress: false
 
 jobs:
@@ -41,14 +41,25 @@ jobs:
       matrix:
         include:
           - domain: denyfirst.dev
-            checks: tls,web,dns
+            checks: tls,web,mail
           - domain: mta-sts.denyfirst.dev
-            checks: tls,web
+            checks: tls
     steps:
-      - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
+      - id: porch
+        uses: denyfirst/porch-action@2839b431c5c292fbbd1e201874e16fdd19ec31e3
         with:
-          porch-version: v0.51.0
+          sarif: true
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
           checks: ${{ matrix.checks }}
           fail-on: weak
+      - name: What a failed step leaves
+        if: always() && steps.porch.outputs.sarif != ''
+        env:
+          FOUND: ${{ steps.porch.outputs.sarif }}
+          VERDICT: ${{ steps.porch.outputs.verdict }}
+          OUTCOME: ${{ steps.porch.outcome }}
+        run: |
+          echo "outcome ${OUTCOME}, verdict ${VERDICT}"
+          ls -l "${FOUND}"
+          for f in "${FOUND}"/*.sarif; do jq -r '[.version, .runs[0].tool.driver.name, .runs[0].automationDetails.id, (.runs[0].results | length)] | map(tostring) | join(" ")' "${f}"; done
