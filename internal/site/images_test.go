@@ -36,8 +36,8 @@ func pngShape(t *testing.T, name string, raw []byte) (width, height, colour int)
 }
 
 // The tab icons are marks and only shapes: nothing in them can run, load or
-// link anything. The organisation's pages show its mark, and Borte's page
-// Borte's, each once.
+// link anything. The organisation's pages show its mark, and a product's page
+// that product's, each once.
 func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 	marks := map[string]struct{ file, label, stop string }{
 		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552"},
@@ -60,7 +60,21 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 			t.Errorf("%s does not serve %s", address, m.file)
 		}
 	}
-	want := map[string]string{"/borte": "/icon-borte.svg"}
+	// Rootwell's is not a letter and a stop: the head of a well, a slot in it,
+	// on its own ground, and nothing in it can run either.
+	well := strings.ToLower(asset(t, "assets/rootwell-icon.svg"))
+	for _, banned := range []string{"<script", "href", "<image", "<use", "<foreignobject", "<style", "url(", "javascript:", " on"} {
+		if strings.Contains(well, banned) {
+			t.Errorf("assets/rootwell-icon.svg contains %q", banned)
+		}
+	}
+	if n := strings.Count(well, "<path"); n != 2 || !strings.Contains(well, `stroke="#ed4552"`) {
+		t.Errorf("assets/rootwell-icon.svg draws %d paths, not the head of a well in the brand's red and its slot", n)
+	}
+	if res := get(t, "/icon-rootwell.svg"); res.Body.String() != asset(t, "assets/rootwell-icon.svg") || res.Header().Get("Content-Type") != "image/svg+xml" {
+		t.Error("/icon-rootwell.svg does not serve assets/rootwell-icon.svg")
+	}
+	want := map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg"}
 	for path := range pages {
 		icon := want[path]
 		if icon == "" {
@@ -97,7 +111,7 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 	if fmt.Sprint(sizes) != "[16 32 48]" {
 		t.Errorf("denyfirst.ico holds %v, want 16, 32 and 48", sizes)
 	}
-	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png"} {
+	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png"} {
 		if w, h, c := pngShape(t, name, []byte(asset(t, "assets/"+name))); w != 180 || h != 180 || c != 2 {
 			t.Errorf("%s is %dx%d with colour type %d, want an opaque 180x180", name, w, h, c)
 		}
@@ -105,8 +119,8 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 	// Each page offers a phone the square of its own mark.
 	for path := range pages {
 		touch := "/denyfirst-touch.png"
-		if path == "/borte" {
-			touch = "/borte-touch.png"
+		if path == "/borte" || path == "/rootwell" {
+			touch = path + "-touch.png"
 		}
 		body := pageBody(t, path)
 		if strings.Count(body, `rel="apple-touch-icon"`) != 1 || !strings.Contains(body, `<link rel="apple-touch-icon" href="`+touch+`">`) {
@@ -143,7 +157,7 @@ func TestTheSocialCardIsTheSizeThePagesState(t *testing.T) {
 		}
 		cards[m[1]] = true
 	}
-	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png"} {
+	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png", "/og-rootwell.png"} {
 		if !cards[want] {
 			t.Errorf("no page shows %s", want)
 		}

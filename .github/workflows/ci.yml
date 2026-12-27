@@ -105,6 +105,34 @@ jobs:
             | tee "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestTheFrontPagesFactsAboutPorchHold' "${RUNNER_TEMP}/facts.log"
 
+  # Rootwell's page says what Rootwell's own files say, sentence by sentence,
+  # and its repository is public, so it is read as Porch's is above.
+  rootwell-facts:
+    name: The Rootwell page's facts about Rootwell hold
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the commit under test
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Check out Rootwell's main branch beside it
+        run: |
+          git init -q "${RUNNER_TEMP}/rootwell"
+          git -C "${RUNNER_TEMP}/rootwell" remote add origin https://github.com/denyfirst/rootwell.git
+          git -C "${RUNNER_TEMP}/rootwell" fetch -q --depth 1 origin main
+          git -C "${RUNNER_TEMP}/rootwell" checkout -q FETCH_HEAD
+
+      - name: Hold Rootwell's page to them
+        run: |
+          ROOTWELL_CHECKOUT="${RUNNER_TEMP}/rootwell" go test -run FactsAboutRootwell -v ./internal/site/ \
+            | tee "${RUNNER_TEMP}/facts.log"
+          grep -q -- '--- PASS: TestTheRootwellPagesFactsAboutRootwellHold' "${RUNNER_TEMP}/facts.log"
+
   # The map in CONTRIBUTING.md names every package, and no package it does
   # not have. A map with a hole is worse than no map: a reader who trusts it
   # concludes the surface is smaller than it is.

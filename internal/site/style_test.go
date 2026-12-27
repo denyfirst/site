@@ -92,11 +92,13 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 	}
 
 	// Each owner's pages override four tokens with its own colours
-	// (body[data-owner="organisation"], body[data-owner="borte"]); text is
-	// set in those there, so each owner's are held as well.
+	// (body[data-owner="organisation"], body[data-owner="borte"],
+	// body[data-owner="rootwell"]); text is set in those there, so each
+	// owner's are held as well.
 	owners := map[string]map[string]string{
 		"organisation": {"link": "brand-link", "tool": "brand", "accent": "brand-accent"},
 		"borte":        {"link": "borte-link", "tool": "borte-tool", "accent": "borte-accent"},
+		"rootwell":     {"link": "rootwell-link", "tool": "rootwell-tool", "accent": "rootwell-accent"},
 	}
 
 	for owner, overrides := range owners {
@@ -310,18 +312,16 @@ func TestTheStylesheetDrawsOnlyWhatIsHere(t *testing.T) {
 }
 
 // The organisation's pages keep the brand's red for their links and buttons;
-// Porch's violet is only Porch's card, and Borte's blue only Borte's page.
+// Porch's violet is only Porch's card, and Borte's blue and Rootwell's graphite
+// only their own pages and cards.
 func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	sheet := stylesheet(t)
-	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte-"} {
-		tool := prefix
-		if owner == "borte" {
-			tool = "borte-tool"
+	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte", "rootwell": "rootwell"} {
+		tool := prefix + "-tool"
+		if owner == "organisation" {
+			tool = prefix
 		}
 		link, accent := prefix+"-link", prefix+"-accent"
-		if owner == "borte" {
-			link, accent = "borte-link", "borte-accent"
-		}
 		rule := cssRule(t, sheet, `body[data-owner="`+owner+`"]`)
 		for _, want := range []string{"--tool:         var(--" + tool + ");", "--link:         var(--" + link + ");", "--accent:       var(--" + accent + ");"} {
 			if !strings.Contains(rule, want) {
@@ -331,8 +331,8 @@ func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	}
 	for path := range pages {
 		want := "organisation"
-		if path == "/borte" {
-			want = "borte"
+		if path == "/borte" || path == "/rootwell" {
+			want = path[1:]
 		}
 		if !strings.Contains(pageBody(t, path), `<body data-owner="`+want+`">`) {
 			t.Errorf("%s is not marked as the %s's", path, want)
@@ -383,7 +383,7 @@ func TestWhatChangesColourUnderThePointerFades(t *testing.T) {
 	colour := regexp.MustCompile(`(?:^|[;\s])(color|background|background-color|border-color|border-bottom-color):`)
 
 	// Something hovered that is the same element as another selector's.
-	same := map[string]string{".bt-button": ".button", ".nav-menu-list a": ".masthead-nav a"}
+	same := map[string]string{".bt-button": ".button", ".rw-button": ".button", ".nav-menu-list a": ".masthead-nav a"}
 
 	fades := map[string]string{}
 	for _, m := range rule.FindAllStringSubmatch(sheet, -1) {
