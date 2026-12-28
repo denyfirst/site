@@ -90,20 +90,7 @@
   --rootwell-good:         #1f6a44;
   --rootwell-soon:         #845900;
   --rootwell-ended:        #b3202e;
-  --rootwell-stone:        #b9bec7;
-  --rootwell-steel:        #7a828e;
-  --rootwell-amber:        #d9a23c;
-
-  /* What its scenes are drawn with: grass, wood, soil, clear water, and a sky
-     that is day in one scheme and night in the other. */
-  --rootwell-grass:        #5c8f63;
-  --rootwell-wood:         #8a6748;
-  --rootwell-soil:         #15171b;
-  --rootwell-pool:         #3f9f92;
-  --rootwell-sun:          #e9b949;
-  --rootwell-bite:         transparent;
-  --rootwell-cloud:        #dfe2e8;
-  --rootwell-star:         transparent;
+  --rootwell-card:         #ffffff;
 
   --term-bg:     #0e1013;
   --term-bar:    #1a1d22;
@@ -177,17 +164,7 @@
     --rootwell-good:         #6fbf92;
     --rootwell-soon:         #d9a23c;
     --rootwell-ended:        #ff7c86;
-    --rootwell-stone:        #3b404a;
-    --rootwell-steel:        #7a828e;
-    --rootwell-amber:        #d9a23c;
-    --rootwell-grass:        #47785a;
-    --rootwell-wood:         #7c5c40;
-    --rootwell-soil:         #262a31;
-    --rootwell-pool:         #3f9f92;
-    --rootwell-sun:          #d5d9df;
-    --rootwell-bite:         #0d0e12;
-    --rootwell-cloud:        #1b1e25;
-    --rootwell-star:         #a4abb6;
+    --rootwell-card:         #17191d;
     --qr-paper:           #d4d7de;
     --qr-faint:           #4a4d57;
     color-scheme: dark;
@@ -226,17 +203,7 @@
     --rootwell-good:         #6fbf92;
     --rootwell-soon:         #d9a23c;
     --rootwell-ended:        #ff7c86;
-    --rootwell-stone:        #3b404a;
-    --rootwell-steel:        #7a828e;
-    --rootwell-amber:        #d9a23c;
-    --rootwell-grass:        #47785a;
-    --rootwell-wood:         #7c5c40;
-    --rootwell-soil:         #262a31;
-    --rootwell-pool:         #3f9f92;
-    --rootwell-sun:          #d5d9df;
-    --rootwell-bite:         #0d0e12;
-    --rootwell-cloud:        #1b1e25;
-    --rootwell-star:         #a4abb6;
+    --rootwell-card:         #17191d;
     --qr-paper:           #d4d7de;
     --qr-faint:           #4a4d57;
     color-scheme: dark;
@@ -3105,1483 +3072,707 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 /* ── Rootwell's page ───────────────────────────────────────────────────── */
 
 /*
-  Rootwell is graphite, as its own pages are: the page stays neutral, so the
-  only colours on it are the verdicts, green, amber and red. What it draws is
-  its name: a well, with the keys at the bottom of it. The ground is dark in
-  both schemes, as ground is, on the colours the front page's policy uses.
+  Rootwell itself in a browser window, and under it certificates, a phone and
+  files. The only colours are the ones that say how a
+  certificate stands: green, amber and red.
 */
-.rw-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
+.rw-sprite { position: absolute; width: 0; height: 0; }
 
-.rw-icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.rw-i { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* What every scene on the page is built of: stone laid in courses, turf along
-   the ground, pebbles in it. Drawn once at the top of the page, as patterns. */
-.rw-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rw-f { fill: color-mix(in srgb, currentColor 14%, transparent); }
 
-.rw-mortar { fill: #14161a; }
+.rw-hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); gap: 0 var(--rw-gap); align-items: end; margin-bottom: 2.4rem; }
 
-.rw-stone-a { fill: #444a54; }
-
-.rw-stone-b { fill: #383d46; }
-
-.rw-stone-c { fill: #515863; }
-
-.rw-stone-light { fill: none; stroke: #7a828e; stroke-width: 1.5; stroke-linecap: round; }
-
-#r-pebbles path { fill: #15171b; stroke: #20242a; }
-
-#r-turf path { fill: var(--rootwell-grass); }
-
-.rw-turf {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 16px;
-}
-
-.rw-wall { position: absolute; top: 0; height: 100%; }
-
-.rw-hero .hero-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); }
-
-.rw-hero .hero-main h1 { font-size: clamp(2.4rem, 4.5vw, 4rem); text-wrap: balance; }
-
-.rw-hero .hero-bottom p { text-wrap: pretty; }
-
-/* The first thing the page says is that Rootwell is not released. */
-.rw-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.8rem;
-  margin: 0 0 1.6rem;
-}
+.rw-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 1.4rem; }
 
 .rw-badge { color: var(--link); border-color: var(--accent); }
 
 .rw-status-note { font-size: 0.85rem; color: var(--ink-faint); }
 
-.rw-mark {
-  margin: 0 0 0.9rem;
-  font-size: 1.9rem;
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
+.rw-name { grid-column: 1; margin: 0 0 0.7rem; font-size: 1.7rem; font-weight: 750; line-height: 1; letter-spacing: -0.04em; }
 
 .rw-stop { color: var(--ink-faint); }
 
-/* The button's face is dark by day and pale at night, so its label is the
-   page's own ground and not white. */
-.rw-button { color: var(--paper); background: var(--accent); }
+.rw-hero h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.2rem); text-wrap: balance; }
 
-.rw-button:hover { background: var(--accent-hover); }
+.rw-hero .rw-what { grid-column: 2; grid-row: 2 / 4; margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.6; text-wrap: pretty; color: var(--ink-soft); }
 
-/*
-  The well, cut down the middle. Above the ground a windlass; under it the
-  layers a request goes through before it reaches a key, and the vault at the
-  bottom. A bucket takes an open key down and brings it up locked, which is
-  the whole of what Rootwell promises about one. One loop of --trip moves the
-  bucket, the drum, the light it carries and the two lines beside the
-  windlass, so they cannot drift apart.
-*/
-.rw-well {
-  --trip: 15s;
-  --shaft: 9.5rem;
-  --sky: 8.5rem;
-  --layer: 4.9rem;
-  --vault: 7.4rem;
-  --fall: calc(var(--sky) + 3 * var(--layer) + var(--vault) - 9.9rem);
-  position: relative;
-  min-width: 0;
-  margin: 0;
-}
-
-.rw-sky {
-  display: grid;
-  grid-template-columns: var(--shaft) minmax(0, 1fr);
-  align-items: center;
-  height: var(--sky);
-}
-
-.rw-windlass {
-  align-self: end;
-  width: var(--shaft);
-  height: var(--sky);
-  overflow: visible;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-roof { stroke: var(--brand); stroke-width: 5; }
-
-.rw-drum circle { fill: var(--paper); }
-
-.rw-drum { transform-origin: 76px 58px; }
-
-.rw-curb { fill: var(--paper-sunk); stroke-width: 2; }
-
-.rw-trips {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0 0 0 1rem;
-  list-style: none;
-  font-size: 0.86rem;
-  line-height: 1.35;
-}
-
-.rw-trip {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--ink-soft);
-}
-
-.rw-trip strong { color: var(--ink); }
-
-.rw-trip .rw-icon {
-  box-sizing: content-box;
-  padding: 0.3rem;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-}
-
-.rw-ground {
-  position: relative;
-  overflow: hidden;
-  color: var(--term-ink);
-  background:
-    linear-gradient(to right, transparent calc(var(--shaft) / 2 - 2.9rem), #050607 0 calc(var(--shaft) / 2 + 2.9rem), transparent 0)
-      0 0 / 100% calc(3 * var(--layer) + var(--vault) - 0.9rem) no-repeat,
-    var(--term-bg);
-  border: 1px solid var(--term-rule);
-  border-top: 3px solid var(--ink-faint);
-  border-radius: 4px 4px 14px 14px;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
-}
-
-/* The sky over the well: a sun and two clouds by day, a moon and stars at
-   night, which are the same drawing in the two schemes' colours. */
-.rw-weather {
-  position: absolute;
-  top: -1.6rem;
-  right: 0;
-  width: 17rem;
-  height: 6.4rem;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.rw-sun { fill: var(--rootwell-sun); }
-
-.rw-moon-bite { fill: var(--rootwell-bite); }
-
-.rw-cloud { fill: var(--rootwell-cloud); }
-
-.rw-stars { fill: none; stroke: var(--rootwell-star); stroke-width: 3; stroke-linecap: round; }
-
-.rw-ground .rw-turf { top: 0; }
-
-.rw-well > .rw-turf { top: calc(var(--sky) - 13px); }
-
-.rw-shaft-left { left: calc(var(--shaft) / 2 - 3.9rem); width: 1rem; height: calc(3 * var(--layer) + var(--vault) - 0.9rem); }
-
-.rw-shaft-right { left: calc(var(--shaft) / 2 + 2.9rem); width: 1rem; height: calc(3 * var(--layer) + var(--vault) - 0.9rem); }
-
-/* What is buried under the well, and that nobody misses: the light of the
-   bucket finds it as it goes by. */
-.rw-fossils {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 9rem;
-  height: 22rem;
-  fill: none;
-  stroke: #2e333b;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.rw-fossils text {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  fill: #343a43;
-  stroke: none;
-}
-
-/* No pebbles in the shaft itself. */
-.rw-ground > .rw-fill { left: var(--shaft); width: calc(100% - var(--shaft)); }
-
-/* Roots, thin and at the far side, where no words are. */
-.rw-roots {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 14rem;
-  height: 26.7rem;
-  fill: none;
-  stroke: var(--term-rule);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.rw-roots path { stroke-dasharray: 1; }
-
-.rw-roots path:not(:first-child) { stroke-width: 1.5; }
-
-.rw-strata {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rw-strata li {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  height: var(--layer);
-  padding: 0 1rem 0 calc(var(--shaft) + 0.6rem);
-  font-size: 0.84rem;
-  line-height: 1.4;
-  color: var(--term-faint);
-  background: linear-gradient(var(--term-rule), var(--term-rule)) calc(var(--shaft) - 0.7rem) 100% / 100% 1px no-repeat;
-}
-
-.rw-strata strong,
-.rw-pocket strong {
-  display: block;
-  font-size: 0.95rem;
-  color: var(--term-ink);
-}
-
-.rw-strata .rw-icon { color: var(--term-faint); }
-
-.rw-strata .rw-vault { height: var(--vault); background: none; }
-
-/* Sealed records: they say how many there are and nothing else. */
-.rw-records {
-  display: flex;
-  gap: 0.35rem;
-  margin-top: 0.55rem;
-}
-
-.rw-records i {
-  flex: 1;
-  max-width: 3.2rem;
-  height: 0.7rem;
-  background:
-    radial-gradient(circle at 0.35rem 50%, var(--term-faint) 0 2px, transparent 2.5px) 0 0 / 0.55rem 100%,
-    var(--term-bar);
-  border: 1px solid var(--term-rule);
-  border-radius: 3px;
-}
-
-/* The instance key is under the well and not in it: rock between the two. */
-.rw-pocket {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin: 0 0.9rem 0.9rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.84rem;
-  line-height: 1.4;
-  color: var(--term-faint);
-  background: var(--term-bg);
-  border: 1.5px dashed var(--term-faint);
-  border-radius: 10px;
-}
-
-/* The light the bucket carries, over the layer it is passing. */
-.rw-glow {
-  position: absolute;
-  top: calc(-1 * var(--sky) + 2.4rem);
-  left: calc(var(--shaft) / 2 - 21rem);
-  width: 46rem;
-  height: 11.6rem;
-  background: radial-gradient(closest-side, rgb(213 217 223 / 0.2), rgb(213 217 223 / 0.07) 55%, transparent);
-}
-
-/* What moves in the shaft, clipped to it. */
-.rw-haul {
-  position: absolute;
-  top: 4.4rem;
-  left: calc(var(--shaft) / 2 - 2.9rem);
-  width: 5.8rem;
-  height: calc(var(--sky) + 3 * var(--layer) + var(--vault) - 5.3rem);
-  overflow: hidden;
-}
-
-.rw-bucket {
-  position: absolute;
-  top: 1.6rem;
-  left: calc(50% - 1.5rem);
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3.25rem;
-  transform: translateY(calc(var(--fall) * 0.42));
-}
-
-.rw-bucket::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% - 0.55rem);
-  left: calc(50% - 1px);
-  width: 2px;
-  height: 46rem;
-  background: repeating-linear-gradient(-35deg, #c9ced6 0 3px, #7a828e 3px 6px);
-}
-
-.rw-pail {
-  grid-area: 1 / 1;
-  width: 3rem;
-  height: 3.25rem;
-  fill: none;
-  stroke: #aeb4bd;
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
-.rw-tub { fill: #d5d9df; }
-
-.rw-hoop { stroke-width: 1.5; stroke: #8f96a1; }
-
-.rw-load {
-  grid-area: 1 / 1;
-  margin-top: 1.1rem;
-  color: #16181d;
-  stroke-width: 2.2;
-}
-
-.rw-load-shut { display: none; }
-
-.rw-water {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1.9rem;
-  color: #56606e;
-  background: linear-gradient(currentColor, #2a3038);
-}
-
-/* The water's surface, one wave drawn along it and moved by its own length. */
-.rw-wave {
-  position: absolute;
-  bottom: calc(100% - 1px);
-  left: -3rem;
-  width: 18rem;
-  height: 0.6rem;
-  fill: currentColor;
-}
-
-.rw-water .rw-wave { left: -1.5rem; width: 9rem; height: 0.4rem; }
-
-.rw-ripple {
-  position: absolute;
-  bottom: 1.55rem;
-  left: calc(50% - 2.4rem);
-  width: 4.8rem;
-  height: 1rem;
-  border: 1.5px solid #aeb8c6;
-  border-radius: 50%;
-  transform: scale(0);
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .rw-bucket { animation: rw-haul var(--trip) ease-in-out infinite; }
-
-  .rw-glow { animation: rw-haul var(--trip) ease-in-out infinite; }
-
-  .rw-drum { animation: rw-wind var(--trip) ease-in-out infinite; }
-
-  .rw-load-shut { display: block; animation: rw-load-shut var(--trip) step-end infinite; }
-
-  .rw-load-open { animation: rw-load-open var(--trip) step-end infinite; }
-
-  .rw-trip-down { animation: rw-say-down var(--trip) linear infinite; }
-
-  .rw-trip-up { animation: rw-say-up var(--trip) linear infinite; }
-
-  .rw-ripple { animation: rw-ripple var(--trip) ease-out infinite; }
-
-  .rw-cloud { animation: rw-drift 26s ease-in-out infinite alternate; }
-
-  .rw-cloud + .rw-cloud { animation-duration: 34s; animation-direction: alternate-reverse; }
-
-  .rw-stars path:nth-child(2) { animation: rw-twinkle 4s ease-in-out infinite alternate; }
-
-  .rw-wave { animation: rw-wave 3.6s linear infinite; }
-
-  .rw-water .rw-wave { animation-name: rw-wave-small; }
-
-  .rw-roots path { animation: rw-grow 3.4s ease-out both; }
-
-  .rw-roots path:nth-child(2) { animation-delay: 0.9s; }
-
-  .rw-roots path:nth-child(3) { animation-delay: 1.6s; }
-
-  .rw-roots path:nth-child(4) { animation-delay: 2s; }
-
-  .rw-roots path:nth-child(5) { animation-delay: 0.4s; }
-}
-
-@keyframes rw-haul {
-  0%, 5% { transform: translateY(0); }
-  42%, 52% { transform: translateY(var(--fall)); }
-  46%, 49% { transform: translateY(calc(var(--fall) + 0.7rem)); }
-  92%, 100% { transform: translateY(0); }
-}
-
-@keyframes rw-wind {
-  0%, 5% { transform: rotate(0deg); }
-  42%, 52% { transform: rotate(1080deg); }
-  92%, 100% { transform: rotate(0deg); }
-}
-
-@keyframes rw-load-open {
-  0% { visibility: visible; }
-  47%, 97% { visibility: hidden; }
-  98% { visibility: visible; }
-}
-
-@keyframes rw-load-shut {
-  0% { visibility: hidden; }
-  47% { visibility: visible; }
-  98%, 100% { visibility: hidden; }
-}
-
-@keyframes rw-say-down {
-  0%, 3%, 45%, 100% { transform: none; }
-  7%, 40% { transform: translateX(0.5rem); }
-}
-
-@keyframes rw-say-up {
-  0%, 50%, 95%, 100% { transform: none; }
-  55%, 90% { transform: translateX(0.5rem); }
-}
-
-@keyframes rw-ripple {
-  0%, 43% { transform: scale(0); opacity: 1; }
-  52%, 100% { transform: scale(1.25); opacity: 0; }
-}
-
-@keyframes rw-wave {
-  to { transform: translateX(3rem); }
-}
-
-@keyframes rw-wave-small {
-  to { transform: translateX(1.5rem); }
-}
-
-@keyframes rw-drift {
-  from { transform: translateX(-1.2rem); }
-  to { transform: translateX(1.6rem); }
-}
-
-@keyframes rw-twinkle {
-  from { opacity: 1; }
-  to { opacity: 0.2; }
-}
-
-@keyframes rw-grow {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
-/*
-  A certificate as a well and its days as the water. The well is stone, sunk in
-  the same dark ground as the one the page opens with; the five marks are radio
-  buttons on its wall, set at the height of their day. --rw-deep is how deep the
-  water stands: clear while there is time, muddy as it goes, and on the last
-  day a cracked bed. Its colour is the verdict Rootwell's own list gives that
-  many days. A fish lives in it, as long as there is something to live in.
-*/
-.rw-days {
-  display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-  gap: 2.5rem 3.5rem;
-  align-items: center;
-}
-
-.rw-gauge {
-  --rw-ground-at: 6.4rem;
-  --rw-deep: 20.4rem;
-  --rw-swim: 2.6rem;
-  position: relative;
-  height: 32rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.rw-scene { position: absolute; inset: 0; }
-
-.rw-earth {
-  position: absolute;
-  inset: var(--rw-ground-at) 0 0;
-  overflow: hidden;
-  background: var(--term-bg);
-  border: 1px solid var(--term-rule);
-  border-radius: 4px 4px 14px 14px;
-  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.55);
-}
-
-.rw-gauge .rw-turf { top: calc(var(--rw-ground-at) - 13px); }
-
-/* Two posts and a log over the well, and the rope wound on it. */
-.rw-frame {
-  position: absolute;
-  top: 0;
-  left: 1.15rem;
-  width: 14.75rem;
-  height: 4.875rem;
-  fill: none;
-  stroke-linecap: round;
-}
-
-.rw-timber { stroke: var(--rootwell-wood); stroke-width: 9; }
-
-.rw-timber-log { stroke-width: 14; }
-
-.rw-grain { stroke: rgb(0 0 0 / 0.28); stroke-width: 1.5; }
-
-.rw-coil { stroke: #c9ced6; stroke-width: 3; }
-
-.rw-line { stroke: #a4abb6; stroke-width: 2; }
-
-.rw-tank {
-  position: absolute;
-  top: 4.8rem;
-  bottom: 1.6rem;
-  left: 1.8rem;
-  width: 13.4rem;
-}
-
-.rw-wall-left { left: 0; width: 1.9rem; }
-
-.rw-wall-right { right: 0; width: 1.9rem; }
-
-/* The stones the well is finished with, a hand above the grass. */
-.rw-rim {
-  position: absolute;
-  top: -0.5rem;
-  right: -0.7rem;
-  left: -0.7rem;
-  height: 1.15rem;
-  background:
-    linear-gradient(to right, transparent 24%, rgb(0 0 0 / 0.45) 0 calc(24% + 2px), transparent 0 53%, rgb(0 0 0 / 0.45) 0 calc(53% + 2px), transparent 0 79%, rgb(0 0 0 / 0.45) 0 calc(79% + 2px), transparent 0),
-    linear-gradient(#8b939f, #5b626d);
-  border-radius: 6px;
-}
-
-.rw-moss {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--rootwell-grass);
-}
-
-.rw-tank-inside {
-  position: absolute;
-  inset: 0 1.9rem;
-  overflow: hidden;
-  background: #0b0c0f;
-}
-
-/* The far wall, in the well's own dark. On the drawing and not on what is in
-   it, which not every browser filters. */
-.rw-back { filter: brightness(0.5); }
-
-/* Daylight, as far as it reaches. */
-.rw-beam-of-day {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.1) 42%, transparent 56%),
-    linear-gradient(rgb(255 255 255 / 0.12), transparent 45%);
-}
-
-.rw-bed {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2.5rem;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-mud { fill: #3a332b; }
-
-.rw-crack { stroke: #15120e; stroke-width: 2; }
-
-.rw-bones { display: none; stroke: #d5d9df; stroke-width: 2; }
-
-.rw-level {
-  --rw-water: var(--rootwell-pool);
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(color-mix(in srgb, var(--rw-water) 72%, transparent), color-mix(in srgb, var(--rw-water) 46%, rgb(6 10 14 / 0.5)) 24rem);
-  transform: translateY(calc(100% - var(--rw-deep)));
-  transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1), --rw-water 700ms ease-out;
-}
-
-/* The water's colour is one a browser can fade from one verdict to the next. */
-@property --rw-water {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #3f9f92;
-}
-
-.rw-level .rw-wave { bottom: 100%; fill: color-mix(in srgb, var(--rw-water) 72%, transparent); }
-
-.rw-level .rw-wave-back { left: -4.4rem; height: 0.95rem; fill: color-mix(in srgb, var(--rw-water) 50%, transparent); }
-
-.rw-glints {
-  position: absolute;
-  top: 0.5rem;
-  left: 0;
-  width: 100%;
-  height: 3.75rem;
-  fill: none;
-  stroke: rgb(255 255 255 / 0.32);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.rw-bubble {
-  position: absolute;
-  top: 0;
-  left: 28%;
-  width: 0.4rem;
-  height: 0.4rem;
-  border: 1.5px solid rgb(255 255 255 / 0.5);
-  border-radius: 50%;
-  transform: translateY(calc(var(--rw-deep) * 0.62));
-}
-
-.rw-bubble:nth-of-type(2) { left: 62%; width: 0.3rem; height: 0.3rem; transform: translateY(calc(var(--rw-deep) * 0.38)); }
-
-.rw-bubble:nth-of-type(3) { left: 74%; width: 0.5rem; height: 0.5rem; transform: translateY(calc(var(--rw-deep) * 0.8)); }
-
-.rw-fish {
-  position: absolute;
-  top: calc(var(--rw-deep) * 0.5);
-  left: calc(50% - 1.2rem);
-  width: 2.9rem;
-  height: 1.55rem;
-  stroke-linecap: round;
-}
-
-.rw-fish-body { fill: #f0894f; }
-
-.rw-fish-tail,
-.rw-fish-fin { fill: #d96a38; }
-
-.rw-fish-eye { fill: none; stroke: #16181d; stroke-width: 3.5; }
-
-/* The bucket floats, and its rope is let out as the water goes. */
-.rw-float {
-  position: absolute;
-  bottom: calc(100% - 1.7rem);
-  left: calc(50% - 1.5rem);
-  width: 3rem;
-  height: 3.25rem;
-}
-
-.rw-float .rw-pail { transform: rotate(-4deg); transform-origin: 50% 20%; }
-
-.rw-float::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% - 0.6rem);
-  left: calc(50% - 1px);
-  width: 2px;
-  height: 30rem;
-  background: repeating-linear-gradient(-35deg, #c9ced6 0 3px, #7a828e 3px 6px);
-}
-
-/* The marks stand where the water does: the same box as the well's inside. */
-.rw-marks {
-  position: absolute;
-  top: 4.8rem;
-  bottom: 1.6rem;
-  left: 14.5rem;
-}
-
-.rw-mark-row {
-  position: absolute;
-  left: 0;
-  display: flex;
-  align-items: center;
-  min-height: 2rem;
-  white-space: nowrap;
-  transform: translateY(50%);
-}
-
-.rw-at-full { bottom: 20.4rem; }
-
-.rw-at-thirty { bottom: 11.6rem; }
-
-.rw-at-fourteen { bottom: 7rem; }
-
-.rw-at-seven { bottom: 3.9rem; }
-
-.rw-at-none { bottom: 0.9rem; }
-
-.rw-mark-row input {
+.rw-btn {
+  display: inline-flex;
   flex: none;
-  appearance: none;
-  width: 1.45rem;
-  height: 1.45rem;
-  margin: 0;
-  background: radial-gradient(circle at 35% 30%, #a4abb6, #5b626d 70%);
-  border: 2px solid #14161a;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.rw-mark-row input:checked { background: radial-gradient(circle, #ffffff 0 32%, #14161a 36%); border-color: #ffffff; }
-
-.rw-mark-row label {
-  padding: 0.3rem 0.8rem 0.3rem 0.7rem;
-  font-size: 0.95rem;
-  color: var(--term-faint);
-  cursor: pointer;
-  transition: color 150ms ease-out;
-}
-
-.rw-mark-row label:hover,
-.rw-mark-row input:checked + label { color: var(--term-ink); }
-
-.rw-mark-row input:checked + label { font-weight: 700; }
-
-.rw-letters { min-width: 0; }
-
-.rw-whole { white-space: nowrap; }
-
-/* What Rootwell sends that day, as a letter with the day on its stamp, and the
-   pigeon that brought it. While there is nothing to say she waits on the log. */
-.rw-letter {
-  position: relative;
-  max-width: 34rem;
-  padding: 1.5rem 7.6rem 1.6rem 1.6rem;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--rootwell-soon);
-  border-radius: 10px;
-  box-shadow: 0 22px 44px -30px rgb(0 0 0 / 0.6);
-}
-
-.rw-letter + .rw-letter { margin-top: 3rem; }
-
-.rw-letter-full { padding-right: 1.6rem; border-left-color: var(--rootwell-good); }
-
-.rw-letter-none { border-left-color: var(--rootwell-ended); }
-
-.rw-stamp {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.2rem;
-  display: grid;
-  place-content: center;
-  width: 4.2rem;
-  height: 4.8rem;
-  font-size: 1.7rem;
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-align: center;
-  color: var(--rootwell-soon);
-  background: var(--paper-sunk);
-  outline: 3px dotted var(--paper);
-  outline-offset: -1px;
-  box-shadow: inset 0 0 0 0.35rem var(--paper-sunk), inset 0 0 0 calc(0.35rem + 1.5px) currentColor;
-  transform: rotate(3deg);
-}
-
-.rw-stamp small { display: block; margin-top: 0.25rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0; }
-
-.rw-letter-none .rw-stamp { color: var(--rootwell-ended); }
-
-/* The postmark over it. */
-.rw-stamp::after {
-  content: "";
-  position: absolute;
-  top: 2.2rem;
-  left: -1.9rem;
-  width: 3.6rem;
-  height: 1.7rem;
-  background: repeating-linear-gradient(to bottom, var(--ink-faint) 0 1.5px, transparent 1.5px 0.42rem);
-  -webkit-mask: linear-gradient(to right, transparent, #000 30% 70%, transparent);
-  mask: linear-gradient(to right, transparent, #000 30% 70%, transparent);
-  transform: rotate(-9deg);
-}
-
-.rw-letter-from {
-  display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.7rem;
-  font-size: 0.78rem;
-  color: var(--ink-faint);
-}
-
-.rw-letter h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.2rem;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.rw-letter p:last-of-type { margin: 0; color: var(--ink-soft); }
-
-.rw-pigeon {
-  position: absolute;
-  width: 3.5rem;
-  height: 2.75rem;
-  overflow: visible;
-}
-
-.rw-bird { fill: #aeb5c0; }
-
-.rw-bird-wing { fill: #7d8592; }
-
-.rw-bird-line { fill: none; stroke: #d06a4a; stroke-width: 2.5; stroke-linecap: round; }
-
-.rw-pigeon-waits { top: -1.95rem; left: 10.6rem; }
-
-.rw-pigeon-lands { top: -2.65rem; left: 1.4rem; }
-
-.rw-letters-note,
-.rw-findings-note {
-  max-width: 34rem;
-  margin: 1.4rem 0 0;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-/*
-  The chain hangs from its root, and here the root is one: it holds its plate
-  as a tree's holds a stone. From it hang the intermediate and the website, a
-  small shop on a chain. Wind comes through now and then, and what hangs
-  swings and comes to rest; a link that is missing lets go of what hung on it.
-*/
-.rw-chain {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
-  grid-template-rows: auto 1fr;
-  gap: 1.8rem 3rem;
-  align-items: start;
-}
-
-.rw-faults {
-  grid-column: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.rw-faults legend {
-  margin-bottom: 0.7rem;
-  padding: 0;
-  font-size: 0.85rem;
-  color: var(--ink-faint);
-}
-
-.rw-faults span { position: relative; display: inline-flex; }
-
-.rw-faults input {
-  position: absolute;
-  inset: 0;
-  appearance: none;
-  margin: 0;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.rw-faults input + label {
-  min-height: 2.5rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.92rem;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  line-height: 1.5rem;
-  color: var(--ink-soft);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
-}
-
-.rw-faults input:hover + label { color: var(--ink); border-color: var(--ink-faint); }
-
-.rw-faults input:checked + label { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-
-.rw-faults input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 3px; }
-
-.rw-hang {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  position: relative;
-  height: 37rem;
-  overflow: hidden;
-}
-
-.rw-soil {
-  position: absolute;
-  inset: 1rem 0 auto;
-  height: 2.8rem;
-  overflow: hidden;
-  background: var(--rootwell-soil);
-  border-radius: 4px 4px 50% 50% / 4px 4px 1.6rem 1.6rem;
-}
-
-.rw-hang .rw-turf { top: 1px; }
-
-.rw-hang .rw-turf-floor { top: auto; bottom: 0; }
-
-.rw-grip {
-  position: absolute;
-  top: 2.2rem;
-  left: calc(50% - 10rem);
-  width: 20rem;
-  height: 10.6rem;
-  fill: none;
-  stroke: var(--rootwell-wood);
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-grip-thick { stroke-width: 13; }
-
-.rw-grip-thin { stroke-width: 4; }
-
-.rw-plate {
-  position: relative;
-  width: 13rem;
-  margin: 0 auto;
-  padding: 0.8rem 1rem 0.9rem;
-  font-weight: 650;
-  text-align: center;
-  background: var(--paper);
-  border: 2px solid var(--rootwell-steel);
-  border-radius: 10px;
-  box-shadow: 0 16px 30px -22px rgb(0 0 0 / 0.7);
-  transition: border-color 300ms ease-out;
-}
-
-.rw-plate small {
-  display: block;
-  margin-bottom: 0.1rem;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--ink-faint);
-}
-
-.rw-plate-root {
-  position: absolute;
-  top: 7rem;
-  left: calc(50% - 6.5rem);
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.rw-plate-root small { color: var(--paper); }
-
-/* Rivets, as on a plate somebody means to stay. */
-.rw-plate-mid {
-  background:
-    radial-gradient(circle at 0.55rem 0.55rem, var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
-    radial-gradient(circle at calc(100% - 0.55rem) 0.55rem, var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
-    radial-gradient(circle at 0.55rem calc(100% - 0.55rem), var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
-    radial-gradient(circle at calc(100% - 0.55rem) calc(100% - 0.55rem), var(--rootwell-steel) 0 0.15rem, transparent 0.18rem),
-    var(--paper);
-}
-
-/* What hangs, hangs from the middle of its first link; the shop is hooked to
-   the intermediate, so it swings on a swing. */
-.rw-hook { transform-origin: 50% 0; }
-
-.rw-hook-mid {
-  position: absolute;
-  top: 11.2rem;
-  left: 0;
-  width: 100%;
-}
-
-/* Three links of chain, the middle one seen from its side. */
-.rw-links {
-  display: block;
-  width: 1.1rem;
-  height: 3rem;
-  margin: 0 auto;
-  background:
-    linear-gradient(var(--rootwell-steel), var(--rootwell-steel)) 50% 50% / 3px 1.3rem no-repeat,
-    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 0 / 0.95rem 1.3rem no-repeat,
-    radial-gradient(closest-side, transparent 62%, var(--rootwell-steel) 66% 96%, transparent) 50% 100% / 0.95rem 1.3rem no-repeat;
-}
-
-.rw-shop {
-  --rw-state: var(--rootwell-good);
-  display: block;
-  width: 15.5rem;
-  height: 11.1rem;
-  margin: -0.35rem auto 0;
-  overflow: visible;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-sling { stroke: var(--rootwell-steel); stroke-width: 3; }
-
-.rw-shop-body { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
-
-.rw-shop-window { fill: #f6d98c; stroke: var(--ink); stroke-width: 2.5; }
-
-.rw-shop-door { fill: var(--rw-state); stroke: var(--ink); stroke-width: 2.5; }
-
-.rw-shop-line { stroke: rgb(0 0 0 / 0.35); stroke-width: 2; }
-
-.rw-shop-base { fill: var(--ink); }
-
-.rw-awning-cloth { fill: #f4f5f7; stroke: var(--ink); stroke-width: 2; }
-
-.rw-awning-stripe { fill: var(--rw-state); }
-
-.rw-board rect { fill: var(--paper); stroke: var(--rw-state); stroke-width: 3; }
-
-.rw-board text,
-.rw-sign { font-family: var(--sans); font-weight: 700; text-anchor: middle; }
-
-.rw-board text { font-size: 18px; fill: var(--ink); }
-
-.rw-board { transform-origin: 32px 32px; }
-
-.rw-sign { font-size: 13px; letter-spacing: 0.06em; fill: #16181d; }
-
-.rw-leaf-other,
-.rw-sign-shut,
-.rw-web { display: none; }
-
-.rw-web { stroke: var(--ink-faint); stroke-width: 1.2; }
-
-.rw-hook-leaf { position: relative; }
-
-/* Visitors, as the web has them. */
-.rw-visitors {
-  position: absolute;
-  bottom: 0.9rem;
-  left: calc(50% + 4.4rem);
-  display: flex;
-  gap: 0.35rem;
-  transition: transform 900ms ease-in-out;
-}
-
-.rw-visitors svg {
-  width: 1.15rem;
-  height: 1.5rem;
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-}
-
-.rw-visitors svg:nth-child(2) { width: 0.95rem; height: 1.25rem; margin-top: 0.3rem; }
-
-.rw-visitors svg:nth-child(3) { width: 1.05rem; height: 1.4rem; margin-top: 0.1rem; }
-
-/* Seen only while it blows. */
-.rw-wind {
-  position: absolute;
-  display: none;
-  top: 9rem;
-  left: 0;
-  width: 100%;
-  height: 18rem;
-  fill: none;
-  stroke: var(--rootwell-stone);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.rw-leaf-blown {
-  position: absolute;
-  top: 13rem;
-  left: -2rem;
-  width: 1.3rem;
-  height: 0.9rem;
-  fill: var(--rootwell-grass);
-}
-
-.rw-leaf-blown + .rw-leaf-blown { top: 24rem; }
-
-.rw-dust {
-  position: absolute;
-  bottom: 0.7rem;
-  left: 50%;
-}
-
-.rw-dust i {
-  position: absolute;
-  bottom: 0;
-  left: -7.5rem;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: var(--rootwell-stone);
-  border-radius: 50%;
-  transform: scale(0);
-}
-
-.rw-dust i:nth-child(2) { left: -4rem; width: 1.6rem; height: 1.6rem; }
-
-.rw-dust i:nth-child(3) { left: 3.4rem; width: 1.8rem; height: 1.8rem; }
-
-.rw-dust i:nth-child(4) { left: 6.6rem; width: 2.4rem; height: 2.4rem; }
-
-.rw-findings { grid-column: 2; min-width: 0; }
-
-.rw-finding {
-  max-width: 34rem;
-  padding: 1.3rem 1.5rem 1.4rem;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-}
-
-.rw-finding + .rw-finding { margin-top: 0.8rem; }
-
-.rw-finding h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.2rem;
-  font-weight: 650;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 180ms ease;
 }
 
-.rw-finding p { margin: 0; color: var(--ink-soft); }
+.rw-btn:hover { background: var(--accent-hover); }
 
-.rw-finding .rw-verdict {
-  display: inline-block;
-  margin-bottom: 0.7rem;
-  padding: 0.1rem 0.65rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
+/* Three columns with one gap between them, everywhere on the page: what is
+   written at the right stands over the third. */
+.rw-hero,
+.rw-band { --rw-gap: clamp(2.6rem, 6vw, 4.5rem); --rw-third: calc((100% - 2 * var(--rw-gap)) / 3); }
+
+.rw-band .band-head { gap: 1rem var(--rw-gap); }
+
+.rw-band .band-head > div { flex: 1; }
+
+.rw-band .band-note { flex: none; width: var(--rw-third); max-width: none; }
+
+/* The window: Rootwell in a browser. Its pages, sizes and colours are the ones
+   in its own source; only what does not fit is left out. */
+.rw-win { position: relative; min-width: 0; overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.55); }
+
+.rw-tabs { display: flex; align-items: end; height: 2.8rem; padding: 0 1rem; background: color-mix(in srgb, var(--ink) 9%, var(--paper-sunk)); }
+
+.rw-dots { align-self: center; width: 0.65rem; height: 0.65rem; margin-right: 3.1rem; color: color-mix(in srgb, var(--ink) 26%, var(--paper-sunk)); background: currentColor; border-radius: 50%; box-shadow: 1rem 0 0, 2rem 0 0; }
+
+.rw-tab { display: flex; align-items: center; gap: 0.6rem; height: 2.2rem; padding: 0 3.5rem 0 0.9rem; font-size: 0.88rem; font-weight: 550; background: var(--rootwell-card); border-radius: 9px 9px 0 0; }
+
+.rw-tab i { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; font-size: 0.72rem; font-style: normal; font-weight: 750; color: var(--paper); background: var(--accent); border-radius: 4px; }
+
+.rw-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 2.3rem; margin: 0.5rem 0.8rem; padding: 0 0.9rem; font-size: 0.92rem; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 999px; }
+
+.rw-bar .rw-i { width: 1rem; height: 1rem; }
+
+.rw-how { margin: 1.1rem 0 1.4rem; font-size: 0.92rem; text-align: center; color: var(--ink-faint); }
+
+/* Rootwell: its menu, and the page that is open. */
+.rw-app { position: relative; display: grid; grid-template-columns: 13.6rem minmax(0, 1fr); height: 43.5rem; overflow: hidden; font-size: 0.92rem; line-height: 1.5; background: var(--paper); border-top: 1px solid var(--rule); }
+
+.rw-app :is(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+
+.rw-app h2 { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+
+.rw-app h3 { font-size: 0.95rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+
+.rw-app strong { font-weight: 600; }
+
+.rw-app small { font-size: 0.82rem; color: var(--ink-faint); }
+
+.rw-app .rw-i { width: 1.15rem; height: 1.15rem; stroke-width: 1.75; }
+
+.rw-rail { display: flex; flex-direction: column; min-width: 0; padding: 1.4rem 0.8rem 1.1rem; background: var(--paper-sunk); border-right: 1px solid var(--rule); }
+
+.rw-app .rw-word-mark { margin: 0 0.5rem 1.4rem; font-size: 1.55rem; font-weight: 750; line-height: 1; letter-spacing: -0.04em; }
+
+.rw-menu { display: grid; gap: 2px; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.rw-menu legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.rw-item { position: relative; display: block; }
+
+.rw-item:nth-of-type(7) { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+.rw-item input,
+.rw-key input,
+.rw-app input { position: absolute; z-index: 1; inset: 0; appearance: none; width: 100%; height: 100%; margin: 0; border-radius: 9px; cursor: pointer; }
+
+.rw-item:nth-of-type(7) input { top: 1rem; height: 2.5rem; }
+
+.rw-item label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.5rem; padding: 0 0.75rem; font-size: 0.95rem; font-weight: 500; white-space: nowrap; color: var(--ink-soft); border-radius: 9px; transition: color 150ms ease, background-color 150ms ease; }
+
+.rw-item:hover label { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+.rw-item input:checked + label { color: var(--ink); background: var(--rootwell-card); box-shadow: 0 0 0 1px var(--rule), 0 4px 14px rgb(0 0 0 / 0.06); }
+
+.rw-app .rw-by { margin: auto 0.75rem 0; font-size: 0.78rem; color: var(--ink-faint); }
+
+.rw-by b { font-size: 0.88rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+
+.rw-by b span { color: var(--brand); }
+
+.rw-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.05rem; align-content: start; padding: 1.7rem 2rem; }
+
+.rw-top { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 0.35rem; }
+
+.rw-top p { margin-top: 0.35rem; color: var(--ink-soft); }
+
+.rw-press-in { position: relative; display: grid; flex: none; }
+
+/* A button of Rootwell's: some lead to the part of this page that tells more. */
+.rw-b { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.45rem; padding: 0 1.15rem; font-size: 0.92rem; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--paper); background: var(--accent); border: 1px solid var(--accent); border-radius: 9px; transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+
+a.rw-b,
+a.rw-b-two { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+
+a.rw-b:hover,
+input:hover ~ .rw-b { color: var(--paper); background: var(--accent-hover); }
+
+.rw-b-two,
+a.rw-b-two:hover { color: var(--ink); background: var(--rootwell-card); border-color: color-mix(in srgb, var(--ink) 18%, var(--rootwell-card)); }
+
+a.rw-b-two:hover { border-color: var(--ink-faint); }
+
+.rw-b-no { color: var(--ink-soft); background: none; border-color: transparent; }
+
+.rw-b-off { background: var(--ink-faint); border-color: var(--ink-faint); }
+
+.rw-b-s { min-height: 2.05rem; padding: 0 0.85rem; font-size: 0.86rem; }
+
+/* The square beside a name says how the thing stands. */
+.rw-mark { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--ink-soft); background: color-mix(in srgb, var(--ink) 6%, var(--rootwell-card)); border-radius: 9px; }
+
+.rw-mark-good { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
+
+.rw-mark-soon { color: var(--rootwell-soon); background: color-mix(in srgb, var(--rootwell-soon) 12%, var(--rootwell-card)); }
+
+.rw-mark-bad { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
+
+.rw-app .rw-pill { padding: 0.2rem 0.7rem; font-size: 0.82rem; }
+
+.rw-card { container: rw-card / inline-size; min-width: 0; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04); }
+
+.rw-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 2.9rem; padding: 0.4rem 1.2rem; border-bottom: 1px solid var(--rule); }
+
+.rw-card-top .rw-pill-plain::before { content: none; }
+
+.rw-app .rw-card-body { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.8rem; padding: 1.1rem 1.2rem 1.2rem; }
+
+.rw-card-body > :not(.rw-b) { width: 100%; }
+
+.rw-app .rw-make { width: auto; }
+
+.rw-card-body p { color: var(--ink-soft); }
+
+.rw-app .rw-meta { font-size: 0.86rem; color: var(--ink-faint); }
+
+.rw-app .rw-label { font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
+
+.rw-page > .rw-label { margin-bottom: -0.5rem; }
+
+.rw-app .rw-mono { font-family: var(--mono); font-size: 0.84rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+.rw-lines li,
+.rw-boxes-app li,
+.rw-file-in,
+.rw-makes li { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+
+.rw-lines li { padding: 0.6rem 1.2rem; }
+
+.rw-lines li + li { border-top: 1px solid var(--rule); }
+
+.rw-lines div,
+.rw-boxes-app div,
+.rw-file-in div,
+.rw-makes div { display: grid; flex: 1; min-width: 0; line-height: 1.4; }
+
+/* How many there are: a press shows only those. */
+.rw-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+
+.rw-tile { position: relative; display: grid; }
+
+.rw-tile > span { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; font-size: 0.86rem; line-height: 1.3; color: var(--ink-soft); background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; transition: border-color 150ms ease, box-shadow 150ms ease; }
+
+.rw-tile strong { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
+
+.rw-tile:hover > span { border-color: var(--ink-faint); }
+
+.rw-tile input { border-radius: 14px; }
+
+.rw-tile input:checked + span,
+.rw-kind input:checked + .rw-choice,
+.rw-chosen { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.rw-row { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 2.2fr) minmax(0, 1.1fr) 9.5rem 5.4rem 1.2rem; align-items: center; gap: 0.9rem; min-height: 3.35rem; padding: 0 1.2rem; font-size: 0.86rem; line-height: 1.4; color: var(--ink-soft); }
+
+.rw-rows .rw-row { border-top: 1px solid var(--rule); transition: background-color 150ms ease; }
+
+.rw-rows .rw-row:last-child { border-radius: 0 0 14px 14px; }
+
+.rw-rows .rw-row:hover { background: color-mix(in srgb, var(--ink) 4%, var(--rootwell-card)); }
+
+.rw-row div { display: grid; min-width: 0; }
+
+.rw-row strong { font-size: 0.95rem; color: var(--ink); }
+
+.rw-app .rw-row-top { min-height: 2.35rem; padding: 0 1.2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+
+.rw-row-top span:first-child { grid-column: 1 / 3; }
+
+.rw-saved { display: flex; align-items: center; gap: 0.35rem; }
+
+.rw-saved .rw-i { color: var(--rootwell-good); }
+
+/* One certificate, opened over the page from the right. The press that closes
+   it lies over everything beside it, and over the cross. */
+.rw-app > input { z-index: 4; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 3.6rem, calc(100% - 4rem) 3.6rem, calc(100% - 4rem) 0, calc(100% - 31rem) 0, calc(100% - 31rem) 100%, 0 100%); }
+
+.rw-sheets { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+
+.rw-sheet-app { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; width: 31rem; background: var(--rootwell-card); border-left: 1px solid var(--rule); pointer-events: auto; }
+
+.rw-sheet-top { display: flex; align-items: center; justify-content: space-between; min-height: 3.6rem; padding: 0 1.4rem; border-bottom: 1px solid var(--rule); }
+
+.rw-sheet-body { container: rw-sheet / inline-size; display: grid; flex: 1; align-content: space-between; gap: 0.7rem; padding: 1.2rem 1.4rem; }
+
+.rw-sheet-body .rw-label { margin-top: 0.4rem; }
+
+.rw-sheet-foot { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.9rem 1.4rem; border-top: 1px solid var(--rule); }
+
+.rw-who-for { display: flex; align-items: flex-start; gap: 0.9rem; }
+
+.rw-who-for > div { flex: 1; min-width: 0; }
+
+.rw-who-for h3 { font-size: 1.3rem; overflow-wrap: anywhere; }
+
+.rw-who-for p { color: var(--ink-soft); }
+
+.rw-span { position: relative; display: flex; justify-content: space-between; padding-top: 1rem; }
+
+.rw-span::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 0.55rem; background: color-mix(in srgb, var(--ink) 16%, var(--rootwell-card)); border-radius: 999px; }
+
+.rw-span i { position: absolute; top: 0; left: 0; height: 0.55rem; background: var(--rootwell-good); border-radius: 999px; }
+
+.rw-span-soon i { background: var(--rootwell-soon); }
+
+.rw-span-bad i { background: var(--rootwell-ended); }
+
+.rw-span i::after { content: ""; position: absolute; top: -0.25rem; right: -1px; width: 3px; height: 1.05rem; background: var(--ink); border-radius: 2px; }
+
+.rw-gone-vpn { width: 100%; }
+
+.rw-gone-shop { width: 87%; }
+
+.rw-gone-mail { width: 29%; }
+
+.rw-gone-wiki { width: 10%; }
+
+.rw-names { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.rw-names span,
+.rw-word { padding: 0.1rem 0.5rem; font-size: 0.84rem; font-style: normal; background: var(--paper-sunk); border-radius: 6px; }
+
+.rw-app dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.7rem 1.4rem; }
+
+.rw-card dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+
+.rw-app dt { font-size: 0.82rem; color: var(--ink-faint); }
+
+.rw-app dd { font-weight: 600; overflow-wrap: anywhere; }
+
+/* Who vouches for whom, from the top down. */
+.rw-card > .rw-links { padding: 0.55rem 1.2rem; }
+
+.rw-links li { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; padding: 0.5rem 0; line-height: 1.4; }
+
+.rw-links li + li::before { content: ""; position: absolute; top: -0.5rem; left: calc(1.125rem - 1px); width: 2px; height: 1rem; background: var(--rule); }
+
+.rw-links li > span:first-child { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); border-radius: 50%; }
+
+.rw-links div { display: grid; min-width: 0; }
+
+.rw-links strong { overflow-wrap: anywhere; }
+
+.rw-links .rw-l-bad > span:first-child { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
+
+.rw-links .rw-l-gone > span:first-child { color: var(--rootwell-ended); background: none; border: 2px dashed; }
+
+.rw-links .rw-l-bad + li::before,
+.rw-links .rw-l-gone::before,
+.rw-links .rw-l-gone + li::before { background: var(--rootwell-ended); }
+
+/* In a narrow card what is left stands under the name, and not beside it. */
+@container rw-card (max-width: 23.5rem) {
+  .rw-links li { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: 0.4rem; }
+
+  .rw-links .rw-pill { grid-column: 2; justify-self: start; }
 }
 
-.rw-finding .rw-verdict-good { color: var(--rootwell-good); }
+@container rw-sheet (max-width: 18.5rem) {
+  .rw-links li { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: 0.4rem; }
 
-.rw-finding .rw-verdict-bad { color: var(--rootwell-ended); }
-
-.rw-finding .rw-mend { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--rule); }
-
-.rw-mend strong { display: block; color: var(--ink); }
-
-/* Where the stylesheet can read which mark is pressed, one letter and one
-   finding show at a time. Elsewhere they are all there, one under another. */
-@supports selector(:has(*)) {
-  .rw-letter + .rw-letter,
-  .rw-finding + .rw-finding { margin-top: 0; }
-
-  .rw-days:not(:has(input[value="64"]:checked)) .rw-letter-full,
-  .rw-days:not(:has(input[value="30"]:checked)) .rw-letter-thirty,
-  .rw-days:not(:has(input[value="14"]:checked)) .rw-letter-fourteen,
-  .rw-days:not(:has(input[value="7"]:checked)) .rw-letter-seven,
-  .rw-days:not(:has(input[value="0"]:checked)) .rw-letter-none,
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-finding-none,
-  .rw-chain:not(:has(input[value="missing"]:checked)) .rw-finding-missing,
-  .rw-chain:not(:has(input[value="ended"]:checked)) .rw-finding-ended,
-  .rw-chain:not(:has(input[value="name"]:checked)) .rw-finding-name { display: none; }
-
-  .rw-gauge:has(input[value="30"]:checked) { --rw-deep: 11.6rem; }
-
-  .rw-gauge:has(input[value="14"]:checked) { --rw-deep: 7rem; }
-
-  .rw-gauge:has(input[value="7"]:checked) { --rw-deep: 3.9rem; }
-
-  .rw-gauge:has(input[value="0"]:checked) { --rw-deep: 0rem; }
-
-  .rw-gauge:has(input[value="30"]:checked) .rw-level { --rw-water: #c9aa55; }
-
-  .rw-gauge:has(input[value="14"]:checked) .rw-level { --rw-water: #c39a45; }
-
-  .rw-gauge:has(input[value="7"]:checked) .rw-level { --rw-water: #b87a38; }
-
-  .rw-gauge:has(input[value="0"]:checked) .rw-level { --rw-water: #8f4a35; }
-
-  /* Nothing left to swim in. */
-  .rw-gauge:has(input[value="0"]:checked) .rw-fish,
-  .rw-gauge:has(input[value="0"]:checked) .rw-bubble,
-  .rw-gauge:has(input[value="0"]:checked) .rw-glints,
-  .rw-gauge:not(:has(input[value="64"]:checked)) .rw-pigeon-waits { display: none; }
-
-  .rw-gauge:has(input[value="0"]:checked) .rw-bones { display: inline; }
-
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-shop { --rw-state: var(--rootwell-ended); }
-
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-shop-window { fill: #5c626d; }
-
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign { fill: #ffffff; }
-
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign-open { display: none; }
-
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-sign-shut { display: inline; }
-
-  /* Nobody waits at a door the browser will not open. */
-  .rw-chain:not(:has(input[value="none"]:checked)) .rw-visitors { transform: translateX(6.5rem) scaleX(-1); }
-
-  .rw-chain:has(input[value="missing"]:checked) .rw-plate-mid { color: transparent; background: transparent; border-style: dashed; box-shadow: none; }
-
-  .rw-chain:has(input[value="missing"]:checked) .rw-plate-mid small { color: transparent; }
-
-  .rw-chain:has(input[value="missing"]:checked) .rw-hook-mid > .rw-links { visibility: hidden; }
-
-  .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf { transform: translateY(4.4rem) rotate(6deg); }
-
-  .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf > .rw-links { transform: translate(1.4rem, 1.1rem) rotate(74deg); }
-
-  .rw-chain:has(input[value="ended"]:checked) .rw-web { display: inline; }
-
-  .rw-chain:has(input[value="ended"]:checked) .rw-awning { transform: translate(0, 2px) rotate(3deg); }
-
-  .rw-chain:has(input[value="name"]:checked) .rw-leaf-name { display: none; }
-
-  .rw-chain:has(input[value="name"]:checked) .rw-leaf-other { display: inline; }
-
-  .rw-chain:has(input[value="name"]:checked) .rw-board { transform: rotate(5deg); }
+  .rw-links .rw-pill { grid-column: 2; justify-self: start; }
 }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  .rw-level .rw-wave-back { animation: rw-wave 5.5s linear infinite reverse; }
+/* What is typed, what is chosen. */
+.rw-in-box { display: flex; align-items: center; flex: 1; white-space: nowrap; gap: 0.5rem; min-width: 0; min-height: 2.5rem; padding: 0 0.9rem; font-weight: 400; background: var(--rootwell-card); border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--rootwell-card)); border-radius: 9px; }
 
-  .rw-float .rw-pail { animation: rw-bob 3.4s ease-in-out infinite alternate; }
+.rw-empty-box { color: var(--ink-faint); }
 
-  .rw-glints { animation: rw-glint 5s ease-in-out infinite alternate; }
+.rw-ask { display: flex; gap: 0.7rem; }
 
-  .rw-bubble { animation: rw-bubble 5s ease-in infinite; }
+.rw-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-  .rw-bubble:nth-of-type(2) { animation-duration: 6.5s; animation-delay: -2.6s; }
+.rw-chip { position: relative; }
 
-  .rw-bubble:nth-of-type(3) { animation-duration: 7.4s; animation-delay: -5s; }
+.rw-chip > span { display: flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem; font-size: 0.86rem; background: var(--rootwell-card); border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--rootwell-card)); border-radius: 9px; transition: border-color 150ms ease, background-color 150ms ease; }
 
-  .rw-fish { animation: rw-swim 11s ease-in-out infinite; }
+.rw-chip:hover > span { border-color: var(--ink-faint); }
 
-  .rw-fish-tail { transform-origin: 38px 14px; animation: rw-tail 420ms ease-in-out infinite alternate; }
+.rw-chip input:checked + span { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
-  .rw-pigeon-waits { animation: rw-peck 5s ease-in-out infinite; }
+.rw-found { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
 
-  .rw-pigeon-lands { animation: rw-land 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.rw-say { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 1.2rem; border-radius: 14px; }
 
-  .rw-stamp { animation: rw-stamped 380ms cubic-bezier(0.3, 1.4, 0.5, 1) 420ms both; }
+.rw-app .rw-say .rw-i { width: 2.2rem; height: 2.2rem; stroke-width: 1.5; }
 
-  /* One gust: the wind is seen, then felt by the intermediate, then by the
-     shop under it, and each swing is smaller than the one before. */
-  .rw-wind { display: block; }
+.rw-say div { min-width: 0; overflow-wrap: anywhere; }
 
-  .rw-wind path { stroke-dasharray: 0.16 2; animation: rw-gust 10s linear infinite; }
+.rw-say strong { font-size: 1.3rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.015em; color: var(--ink); }
 
-  .rw-wind path:nth-child(2) { animation-delay: 0.35s; }
+.rw-say p { color: var(--ink-soft); }
 
-  .rw-wind path:nth-child(3) { animation-delay: 0.6s; }
+.rw-say-good { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
 
-  .rw-leaf-blown { animation: rw-blown 10s cubic-bezier(0.3, 0.2, 0.6, 0.9) infinite; }
+.rw-say-bad { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
 
-  .rw-leaf-blown + .rw-leaf-blown { animation-delay: 0.7s; }
+.rw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; align-items: start; }
 
-  .rw-hook-mid { animation: rw-swing 10s ease-in-out 0.5s infinite; }
+.rw-pair-wide { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 
-  .rw-hook-leaf { animation: rw-swing-on 10s ease-in-out 0.75s infinite; }
+.rw-pair > div { display: grid; gap: 1.05rem; }
 
-  .rw-visitors svg { animation: rw-hover 2.4s ease-in-out infinite alternate; }
+.rw-app .rw-boxes-app { display: grid; gap: 0.6rem; }
 
-  .rw-visitors svg:nth-child(2) { animation-delay: -0.9s; }
+.rw-card > .rw-boxes-app { padding: 1rem 1.2rem 1.1rem; }
 
-  .rw-visitors svg:nth-child(3) { animation-delay: -1.7s; }
+.rw-boxes-app li,
+.rw-file-in { padding: 0.6rem 0.9rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 9px; }
 
-  .rw-letter,
-  .rw-finding { animation: rw-arrive 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-}
+.rw-plus,
+.rw-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports selector(:has(*)) {
-    /* The gap the intermediate left does not swing, and the shop falls once. */
-    .rw-chain:has(input[value="missing"]:checked) .rw-hook-mid { animation: none; }
+.rw-drop { display: grid; justify-items: center; gap: 0.35rem; padding: 2.4rem 1.2rem; text-align: center; background: var(--rootwell-card); border: 2px dashed color-mix(in srgb, var(--ink) 18%, var(--rootwell-card)); border-radius: 14px; transition: border-color 150ms ease, background-color 150ms ease; }
 
-    .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf { animation: rw-drop 950ms both; }
+.rw-drop-in:hover .rw-drop { border-color: var(--ink-faint); }
 
-    .rw-chain:has(input[value="missing"]:checked) .rw-hook-leaf > .rw-links { animation: rw-slack 950ms both; }
+.rw-app .rw-drop .rw-i { width: 2.3rem; height: 2.3rem; stroke-width: 1.5; }
 
-    .rw-chain:has(input[value="missing"]:checked) .rw-dust i { animation: rw-dust 1s ease-out 400ms both; }
+.rw-drop strong { font-size: 1.05rem; }
 
-    .rw-chain:has(input[value="missing"]:checked) .rw-plate-root { animation: rw-recoil 700ms ease-out both; }
+.rw-drop-in > .rw-card { width: 100%; }
 
-    .rw-chain:has(input[value="ended"]:checked) .rw-shop-window { animation: rw-flicker 4s step-end infinite; }
+.rw-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.7rem; }
 
-    .rw-chain:has(input[value="name"]:checked) .rw-board { animation: rw-board 700ms ease-out both; }
-  }
-}
+.rw-kind { position: relative; display: grid; }
 
-@keyframes rw-bob {
-  from { transform: translateY(-2px) rotate(-5deg); }
-  to { transform: translateY(3px) rotate(4deg); }
-}
+.rw-choice { display: grid; align-content: start; gap: 0.15rem; padding: 0.8rem 0.9rem; line-height: 1.4; background: var(--rootwell-card); border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--rootwell-card)); border-radius: 9px; transition: border-color 150ms ease, box-shadow 150ms ease; }
 
-@keyframes rw-glint {
-  from { transform: translateX(-0.5rem); }
-  to { transform: translateX(0.6rem) scaleX(1.06); }
-}
+.rw-kind:hover .rw-choice { border-color: var(--ink-faint); }
 
-@keyframes rw-bubble {
-  0% { transform: translateY(calc(var(--rw-deep) - 1.2rem)); opacity: 0; }
-  12% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { transform: translate(0.4rem, 0.2rem); opacity: 0; }
-}
+.rw-about { display: grid; gap: 0.6rem; }
 
-/* There and back, turning at each wall. The fish is drawn facing left. */
-@keyframes rw-swim {
-  0% { transform: translate(var(--rw-swim), 0); }
-  44% { transform: translate(calc(-1.2 * var(--rw-swim)), -0.5rem); }
-  50% { transform: translate(calc(-1.2 * var(--rw-swim)), -0.4rem) scaleX(-1); }
-  94% { transform: translate(var(--rw-swim), 0.4rem) scaleX(-1); }
-  100% { transform: translate(var(--rw-swim), 0); }
-}
+.rw-app .rw-makes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
 
-@keyframes rw-tail {
-  from { transform: scaleX(1); }
-  to { transform: scaleX(0.6); }
-}
+.rw-makes li { padding: 0.9rem 1rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
 
-@keyframes rw-peck {
-  0%, 62%, 74%, 100% { transform: none; }
-  66%, 70% { transform: rotate(-9deg) translateY(1px); }
-}
+.rw-field { display: grid; gap: 0.4rem; min-width: 0; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
 
-@keyframes rw-land {
-  0% { transform: translate(-13rem, -7rem) rotate(-14deg); opacity: 0; }
-  15% { opacity: 1; }
-  80% { transform: translate(0, -0.5rem) rotate(6deg); }
-  100% { transform: none; opacity: 1; }
-}
+.rw-field small { margin-left: 0.45rem; font-weight: 400; }
 
-@keyframes rw-stamped {
-  from { transform: rotate(-8deg) scale(1.9); opacity: 0; }
-  to { transform: rotate(3deg); opacity: 1; }
-}
+.rw-field b { font-size: 0.92rem; color: var(--ink); }
 
-@keyframes rw-gust {
-  0% { stroke-dashoffset: 0.16; }
-  14%, 100% { stroke-dashoffset: -1.1; }
-}
+.rw-field .rw-empty-box { color: var(--ink-faint); }
 
-@keyframes rw-blown {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  9% { transform: translate(16rem, -2rem) rotate(260deg); }
-  20%, 100% { transform: translate(46rem, 3rem) rotate(700deg); }
-}
+.rw-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 
-@keyframes rw-swing {
-  0%, 82%, 100% { transform: none; }
-  8% { transform: rotate(-4.6deg); }
-  20% { transform: rotate(3.4deg); }
-  32% { transform: rotate(-2.4deg); }
-  44% { transform: rotate(1.6deg); }
-  56% { transform: rotate(-0.9deg); }
-  69% { transform: rotate(0.4deg); }
-}
+.rw-word { display: flex; align-items: center; gap: 0.4rem; }
 
-@keyframes rw-swing-on {
-  0%, 86%, 100% { transform: none; }
-  7% { transform: rotate(-6.5deg); }
-  17% { transform: rotate(5.4deg); }
-  28% { transform: rotate(-4.2deg); }
-  39% { transform: rotate(3deg); }
-  50% { transform: rotate(-2deg); }
-  62% { transform: rotate(1.1deg); }
-  74% { transform: rotate(-0.5deg); }
-}
+.rw-app .rw-word .rw-i { width: 0.85rem; height: 0.85rem; }
 
-@keyframes rw-drop {
-  0% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-  42% { transform: translateY(4.4rem) rotate(9deg); animation-timing-function: ease-out; }
-  58% { transform: translateY(3.3rem) rotate(3deg); animation-timing-function: ease-in; }
-  74% { transform: translateY(4.4rem) rotate(7deg); animation-timing-function: ease-out; }
-  84% { transform: translateY(4.1rem) rotate(5deg); animation-timing-function: ease-in; }
-  100% { transform: translateY(4.4rem) rotate(6deg); }
-}
+.rw-then b { display: grid; flex: none; place-items: center; align-self: start; width: 1.9rem; height: 1.9rem; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 50%; }
 
-@keyframes rw-slack {
-  0%, 40% { transform: none; }
-  100% { transform: translate(1.4rem, 1.1rem) rotate(74deg); }
-}
+.rw-then p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
 
-@keyframes rw-dust {
-  0% { transform: scale(0); opacity: 0.8; }
-  100% { transform: translateY(-1.6rem) scale(1.5); opacity: 0; }
-}
+.rw-dialog-app { position: absolute; top: 50%; left: 50%; width: min(33rem, calc(100% - 2rem)); padding: 1.3rem 1.4rem 1.4rem; background: var(--rootwell-card); border-radius: 14px; box-shadow: 0 24px 64px rgb(0 0 0 / 0.3); transform: translate(-50%, -50%); }
 
-@keyframes rw-recoil {
-  30% { transform: translateY(-0.45rem) rotate(-1.5deg); }
-  60% { transform: translateY(0.2rem) rotate(0.8deg); }
-}
+.rw-dialog-app h3 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; font-size: 1.3rem; }
 
-@keyframes rw-flicker {
-  0%, 58%, 66%, 100% { fill: #5c626d; }
-  55%, 63% { fill: #b9a673; }
-}
+.rw-dialog-app p { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.7rem; margin-top: 1.2rem; }
 
-@keyframes rw-board {
-  0% { transform: none; }
-  45% { transform: rotate(12deg); }
-  70% { transform: rotate(2deg); }
-  100% { transform: rotate(5deg); }
-}
+/* What is left of a certificate, as a line that runs out. */
+.rw-life { position: relative; height: 0.5rem; overflow: hidden; background: var(--rule); border-radius: 999px; }
 
-@keyframes rw-hover {
-  from { transform: translate(-0.35rem, 0.15rem); }
-  to { transform: translate(0.1rem, -0.55rem) rotate(-6deg); }
-}
+.rw-life::before { content: ""; position: absolute; inset: 0; background: var(--rw-state); border-radius: 999px; transform: translateX(calc(var(--rw-had) / 90 * 100% - 100%)); }
 
-@keyframes rw-arrive {
-  from { transform: translateY(0.9rem); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
+/* Keys to press, in a row. */
+.rw-keys { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.rw-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+
+.rw-keys legend { float: left; padding: 0 0.7rem 0 0; font-size: 0.95rem; color: var(--ink-faint); }
+
+.rw-key { position: relative; display: inline-flex; }
+
+.rw-key label { padding: 0.45rem 0.95rem; font-size: 0.95rem; font-weight: 550; color: var(--ink-soft); background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 9px; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+
+.rw-key:hover label { color: var(--ink); border-color: var(--ink-faint); }
+
+.rw-key input:checked + label { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+
+/* The phone in your pocket. */
+.rw-phone { min-width: 0; min-height: 36.6rem; padding: 1.3rem 0.9rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 30px; box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.55); }
+
+.rw-phone > p { margin: 0 0 1rem; font-size: 0.86rem; font-weight: 600; text-align: center; color: var(--ink-faint); }
+
+.rw-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.75rem; font-size: 0.86rem; font-weight: 600; white-space: nowrap; border-radius: 999px; }
+
+.rw-pill::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+
+.rw-pill-good { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
+
+.rw-pill-soon { color: var(--rootwell-soon); background: color-mix(in srgb, var(--rootwell-soon) 12%, var(--rootwell-card)); }
+
+.rw-pill-bad { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
+
+.rw-again { font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+/* The heading stands clear of its words. */
+.rw-release .band-prose { margin-top: 1.1rem; }
+
+.rw-own { max-width: var(--measure); margin: 0 0 1.8rem; font-size: 0.92rem; color: var(--ink-faint); }
+
+.rw-more { max-width: 40rem; margin: 1.6rem 0 0; color: var(--ink-soft); }
+
+/* A certificate as paper, in small. */
+.rw-paper { display: grid; justify-items: center; align-content: center; gap: 0.15rem; min-height: 11.5rem; padding: 1.5rem 1.3rem 1.4rem; text-align: center; background: repeating-radial-gradient(circle at 50% 150%, transparent 0 6px, color-mix(in srgb, var(--ink) 5%, transparent) 6px 7px), var(--rootwell-card); border-radius: 6px; outline: 3px double color-mix(in srgb, var(--ink) 26%, var(--rootwell-card)); outline-offset: -10px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.55), 0 0 0 1px var(--rule); }
+
+.rw-paper > small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); }
+
+.rw-paper > strong { font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+
+.rw-paper > span:not(.rw-pill) { font-size: 0.92rem; color: var(--ink-soft); }
+
+.rw-paper .rw-pill { margin-top: 0.6rem; }
+
+.rw-pill-plain { color: var(--ink-soft); background: var(--paper-sunk); }
+
+/* 01. The request goes out, and a certificate comes back. */
+.rw-renew,
+.rw-check,
+.rw-turn { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.rw-renew .rw-paper { --rw-from: translateX(calc(-100% - var(--rw-gap))); width: 100%; min-height: 14.5rem; }
+
+.rw-renew .rw-life { --rw-had: 12; --rw-state: var(--rootwell-soon); width: 9rem; margin: 0.8rem 0 0; }
+
+.rw-renew .rw-new .rw-life { --rw-had: 90; --rw-state: var(--rootwell-good); }
+
+/* The request is another colour of paper: it is not a certificate yet. */
+.rw-asked { background: var(--paper-sunk); }
+
+.rw-made { display: flex; align-items: center; gap: 0.8rem; margin: 0; font-size: 0.92rem; line-height: 1.4; color: var(--ink-soft); }
+
+.rw-made .rw-i { width: 1.9rem; height: 1.9rem; color: var(--rootwell-good); }
+
+.rw-made strong { display: block; font-size: 0.98rem; font-weight: 600; color: var(--ink); }
+
+/* 02. The chain, as certificates side by side, each held by the next. */
+.rw-check legend,
+.rw-turn legend { float: left; width: 100%; padding: 0 0 0.7rem; font-size: 0.95rem; color: var(--ink-faint); }
+
+.rw-check .rw-keys,
+.rw-turn .rw-keys,
+.rw-thief .rw-keys { clear: both; margin-bottom: 1.6rem; }
+
+.rw-chain { --rw-gap: 4.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rw-gap); margin: 0; padding: 0; list-style: none; }
+
+.rw-chain li { position: relative; display: grid; }
+
+/* The road from one to the one that signed it. */
+.rw-road { --rw-lit: var(--rootwell-good); position: absolute; top: 50%; right: 100%; display: grid; justify-items: center; width: var(--rw-gap); padding-bottom: 0.9rem; font-size: 0.84rem; font-style: normal; font-weight: 550; line-height: 1.2; white-space: nowrap; color: var(--ink-faint); transform: translateY(-100%); }
+
+.rw-road::before { content: ""; position: absolute; right: 1rem; bottom: -1px; left: 0.6rem; height: 2px; background: repeating-linear-gradient(90deg, var(--rw-lit) 0 8px, transparent 8px 14px) 0 0 / 14px 100%; }
+
+.rw-road::after { content: ""; position: absolute; right: 0.7rem; bottom: calc(-0.3rem - 1px); width: 0.6rem; height: 0.6rem; border: solid var(--rw-lit); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+/* Where the chain is broken the road ends. */
+.rw-link-gone .rw-road,
+.rw-link-gone + li .rw-road { --rw-lit: var(--rootwell-ended); }
+
+.rw-link-gone .rw-road::after,
+.rw-link-gone + li .rw-road::after { content: "\00d7"; right: calc(50% - 0.7rem); bottom: -0.95rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--rootwell-ended); background: var(--paper-sunk); border: 0; transform: none; }
+
+.rw-link-bad + li .rw-road { --rw-lit: var(--ink-faint); }
+
+.rw-paper-gone { background: none; outline: 0; border: 2px dashed var(--rootwell-ended); box-shadow: none; }
+
+.rw-paper-gone > strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.rw-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0.6rem 1.1rem; margin-top: 1.6rem; padding: 1.15rem 1.4rem 1.2rem; border-radius: 14px; }
+
+.rw-verdict .rw-i { width: 2.2rem; height: 2.2rem; }
+
+.rw-verdict h3 { margin: 0; font-size: 1.2rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; color: var(--ink); }
+
+.rw-verdict p { margin: 0.1rem 0 0; font-size: 0.98rem; line-height: 1.5; color: var(--ink-soft); }
+
+.rw-mend strong { color: var(--ink); }
+
+.rw-verdict-good { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
+
+.rw-verdict-bad { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
+
+/* 03. Three stops: asked, shown, given. */
+.rw-take { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.rw-take legend,
+.rw-renew legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* What presses a stop lies over its own words, so nothing is scrolled to. */
+.rw-press { position: relative; display: grid; }
+
+.rw-press input { position: absolute; z-index: 1; inset: 0; appearance: none; margin: 0; border-radius: 10px; cursor: pointer; }
+
+.rw-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rw-gap); margin: 0; padding: 0; list-style: none; }
+
+.rw-stops li { position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 1.5rem; min-width: 0; }
+
+.rw-stops h3 { display: flex; align-items: center; justify-self: start; gap: 0.7rem; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
+
+.rw-stops h3 b { display: grid; flex: none; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 0.95rem; font-weight: 650; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 50%; }
+
+/* The road runs from the middle of one thing to the middle of the next. */
+.rw-stops .rw-road { grid-area: 2 / 1 / 3 / 2; padding: 0; }
+
+.rw-renew .rw-road { top: 7.25rem; }
+
+/* The phone is narrower than its place, so the roads beside it are longer. */
+.rw-take .rw-road { width: calc(var(--rw-gap) + max(0rem, 100% - 14.5rem) / 2); }
+
+.rw-stop-code .rw-road { right: auto; left: calc(-1 * var(--rw-gap)); }
+
+.rw-stage { position: relative; display: grid; align-content: center; justify-items: center; gap: 1.1rem; width: 100%; min-height: 19rem; }
+
+.rw-stops .rw-btn,
+.rw-stops .rw-again { min-height: 2.6rem; margin: 0; }
+
+.rw-safe { display: grid; justify-items: center; align-content: center; gap: 0.15rem; box-sizing: border-box; width: 100%; min-height: 15.5rem; padding: 1.4rem 1rem; text-align: center; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
+
+.rw-safe .rw-i { width: 3.4rem; height: 3.4rem; margin-bottom: 0.7rem; stroke-width: 1.3; }
+
+.rw-safe strong { font-size: 1.2rem; font-weight: 650; }
+
+.rw-safe > span:not(.rw-pill) { color: var(--ink-soft); }
+
+.rw-safe .rw-pill { margin-top: 0.7rem; }
+
+.rw-stage .rw-phone { position: relative; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; width: 14.5rem; max-width: 100%; min-height: 19rem; padding: 2.7rem 0.9rem 1rem; border: 0.4rem solid color-mix(in srgb, var(--ink) 26%, rgb(8 9 11)); border-radius: 2.5rem; }
+
+/* The black island at the head of the screen, and the camera in it. */
+.rw-stage .rw-phone::before { content: ""; position: absolute; top: 0.65rem; left: 50%; width: 4.8rem; height: 1.4rem; background: radial-gradient(circle at calc(100% - 0.75rem) 50%, rgb(58 74 108) 0 0.11rem, rgb(24 28 38) 0.13rem 0.27rem, transparent 0.29rem), rgb(8 9 11); border-radius: 999px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); transform: translateX(-50%); }
+
+.rw-asleep,
+.rw-awake { grid-area: 2 / 1; display: grid; align-self: center; justify-items: center; gap: 0.35rem; }
+
+.rw-asleep .rw-i { width: 2.2rem; height: 2.2rem; color: var(--ink-faint); }
+
+.rw-awake { padding-bottom: 2rem; }
+
+.rw-awake small { font-size: 0.9rem; color: var(--ink-faint); }
+
+/* Six wheels of digits: they turn together, a step every ten seconds. */
+.rw-digits { display: flex; margin: 0; font-family: var(--mono); font-weight: 600; }
+
+.rw-digits b { height: 1.25em; overflow: hidden; font-size: 2.25rem; font-weight: 600; line-height: 1.25; }
+
+.rw-digits b:nth-child(3) { margin-right: 0.5rem; }
+
+.rw-digits i { display: block; font-style: normal; white-space: pre; }
+
+.rw-tick { display: grid; width: 9.5rem; max-width: 100%; height: 4px; margin-top: 0.6rem; }
+
+.rw-tick::before,
+.rw-tick::after { content: ""; grid-area: 1 / 1; background: var(--accent); border-radius: 999px; transform-origin: 0 50%; }
+
+.rw-tick::after { visibility: hidden; }
+
+.rw-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+
+.rw-boxes b { display: grid; justify-items: center; height: auto; font-size: 1.6rem; line-height: 2.1; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 10px; }
+
+.rw-boxes b:nth-child(3) { margin: 0; }
+
+.rw-boxes i { line-height: 2.1; }
+
+.rw-boxes b { height: calc(2.1em + 2px); }
+
+.rw-empty { box-sizing: border-box; display: grid; place-items: center; width: 100%; min-height: 15.5rem; padding: 1rem; text-align: center; color: var(--ink-faint); border: 2px dashed var(--rule); border-radius: 12px; }
+
+.rw-given { box-sizing: border-box; grid-template-rows: 1fr auto auto; justify-items: center; width: 100%; min-height: 12.5rem; }
+
+.rw-given b { justify-self: start; }
+
+.rw-given > .rw-i { position: absolute; top: 4.2rem; left: calc(50% - 1.5rem); width: 3rem; height: 3rem; color: var(--rootwell-good); }
+
+.rw-sheet.rw-given b::after { display: none; }
+
+.rw-renew .rw-stage { align-content: start; min-height: 0; }
+
+.rw-renew .rw-empty { min-height: 14.5rem; }
+
+/* 04. A sheet goes in, and others come out. */
+.rw-desk { display: grid; grid-template-columns: 12.5rem auto minmax(0, 1fr); gap: 1.8rem; align-items: center; }
+
+.rw-to { width: 2.2rem; height: 2.2rem; color: var(--ink-faint); }
+
+.rw-sheet { position: relative; display: grid; grid-template-rows: 1fr auto auto; gap: 0.1rem; min-height: 12.5rem; padding: 1rem 1.05rem 1.05rem; background: linear-gradient(225deg, transparent 1.55rem, var(--rootwell-card) 1.6rem); border-radius: 8px; filter: drop-shadow(0 0 0.6px var(--ink-faint)) drop-shadow(0 14px 16px rgb(0 0 0 / 0.1)); }
+
+/* The corner that is folded down. */
+.rw-sheet::before { content: ""; position: absolute; top: 0; right: 0; width: 2.25rem; height: 2.25rem; background: linear-gradient(225deg, transparent 50%, color-mix(in srgb, var(--ink) 16%, var(--rootwell-card)) 50%); border-bottom-left-radius: 6px; }
+
+/* What is written in it: a few lines, which say nothing. */
+.rw-sheet b::after { content: ""; display: block; width: 84%; height: 2.55rem; margin-top: 0.8rem; background: repeating-linear-gradient(color-mix(in srgb, var(--ink) 13%, var(--rootwell-card)) 0 0.3rem, transparent 0.3rem 0.75rem); -webkit-mask: linear-gradient(90deg, #000000 62%, transparent 62%) 0 100% / 100% 0.3rem no-repeat, linear-gradient(#000000, #000000) 0 0 / 100% 1.8rem no-repeat; mask: linear-gradient(90deg, #000000 62%, transparent 62%) 0 100% / 100% 0.3rem no-repeat, linear-gradient(#000000, #000000) 0 0 / 100% 1.8rem no-repeat; }
+
+.rw-sheet b { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; }
+
+.rw-sheet strong { font-weight: 600; line-height: 1.3; }
+
+.rw-sheet small { font-size: 0.86rem; line-height: 1.4; color: var(--ink-faint); }
+
+.rw-in .rw-sheet { min-height: 15rem; }
+
+.rw-in b { font-size: 2.1rem; }
+
+.rw-in b::after { height: 3.3rem; margin-top: 1.1rem; -webkit-mask: none; mask: none; }
+
+.rw-outs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+
+/* 05. The same certificates, to their owner and to a thief. */
+.rw-thief { min-width: 0; margin: 0 0 2.6rem; padding: 0; border: 0; }
+
+.rw-thief legend { float: left; width: 100%; padding: 0 0 0.7rem; font-size: 0.95rem; color: var(--ink-faint); }
+
+.rw-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rw-gap); }
+
+.rw-three .rw-paper { min-height: 13.5rem; overflow: hidden; }
+
+.rw-readable,
+.rw-noise { grid-area: 1 / 1; }
+
+.rw-readable { display: grid; justify-items: center; gap: 0.15rem; }
+
+.rw-readable > small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); }
+
+.rw-readable > strong { font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+
+.rw-readable > span:not(.rw-pill) { font-size: 0.92rem; color: var(--ink-soft); }
+
+.rw-readable .rw-with { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.7rem; }
+
+.rw-with .rw-i { width: 1.1rem; height: 1.1rem; color: var(--rootwell-good); }
+
+.rw-noise { margin: 0; padding: 0; overflow: hidden; font-family: var(--mono); font-size: 0.92rem; line-height: 1.75; color: var(--ink-soft); background: none; border: 0; }
+
+.rw-who { margin: 1.6rem 0 0; font-size: 1.05rem; }
+
+.rw-who span { display: block; }
+
+.rw-key input:focus-visible,
+.rw-app input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.rw-app > input:focus-visible { outline-offset: -4px; }
 
 /* Each promise names the test that holds it, which can be long. */
 .rw-promises code {
@@ -4596,405 +3787,12 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   border-radius: 3px;
 }
 
-/*
-  Beside "Not released yet", a well with one stone to go. The crane lowers it
-  to its gap, holds it there and takes it up again, by one loop of --laying for
-  the stone, the rope, the winch and the pigeon that has to make room. It runs
-  by the clock and not by the scroll, so there is nothing to wait for.
-*/
-.rw-yard {
-  --laying: 9s;
-  flex: none;
-  width: 23.75rem;
-  max-width: 100%;
-  margin: -2.6rem 0 -0.4rem;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-timber { stroke: var(--rootwell-wood); stroke-width: 7; }
-
-.rw-tackle { stroke: var(--rootwell-steel); stroke-width: 2; }
-
-.rw-winch { stroke: var(--ink); stroke-width: 3; transform-origin: 262px 142px; }
-
-.rw-winch circle,
-.rw-pulley { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
-
-.rw-lawn { stroke: var(--rootwell-grass); stroke-width: 3; }
-
-.rw-gap { stroke: var(--rootwell-steel); stroke-width: 1.5; stroke-dasharray: 4 5; }
-
-.rw-sway,
-.rw-line { transform-origin: 127px 24px; }
-
-.rw-spare { stroke: var(--rootwell-steel); stroke-width: 3; }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .rw-sway { animation: rw-sway 2.6s ease-in-out infinite alternate; }
-
-  .rw-last { animation: rw-last var(--laying) ease-in-out infinite; }
-
-  .rw-line { animation: rw-line var(--laying) ease-in-out infinite; }
-
-  .rw-winch { animation: rw-winch var(--laying) ease-in-out infinite; }
-
-  .rw-wary { animation: rw-wary var(--laying) ease-in-out infinite; }
-}
-
-@keyframes rw-sway {
-  from { transform: rotate(-2.2deg); }
-  to { transform: rotate(2.2deg); }
-}
-
-/* The rope is as long as the stone is low, so the two keep the same steps. */
-@keyframes rw-last {
-  0%, 60%, 100% { transform: none; }
-  24%, 34% { transform: translateY(-30px); }
-}
-
-@keyframes rw-line {
-  0%, 60%, 100% { transform: none; }
-  24%, 34% { transform: scaleY(0.3182); }
-}
-
-@keyframes rw-winch {
-  0%, 60%, 100% { transform: none; }
-  24%, 34% { transform: rotate(-260deg); }
-}
-
-@keyframes rw-wary {
-  0%, 60%, 100% { transform: none; }
-  20%, 44% { transform: translateX(-7px); }
-}
-
-/* Text beside the machine the files go through. */
-.rw-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 2.5rem 3rem;
-  align-items: center;
-}
-
-.rw-split-text .band-title { margin-bottom: 1.2rem; text-wrap: balance; }
-
-.rw-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rw-tools li {
-  padding: 0.35rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-}
-
-/*
-  A machine in a browser window. Files ride a belt into it and out of it again
-  in the shape a server needs, one after another; its gears turn, its lamp is
-  lit, and the plug of the window lies beside the internet's socket.
-*/
-.rw-press {
-  container: rw-press / inline-size;
-  min-width: 0;
-  margin: 0;
-}
-
-.rw-press-top {
-  display: flex;
-  align-items: center;
-  padding: 0.7rem 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  color: var(--term-faint);
-  background: var(--term-bar);
-  border: 1px solid var(--term-rule);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-}
-
-.rw-press-top .terminal-dots { margin-right: 2.8rem; }
-
-.rw-press-body {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 12.5rem minmax(0, 1fr);
-  height: 19.5rem;
-  overflow: hidden;
-  background:
-    radial-gradient(18rem 13rem at 50% 45%, #1e2127, transparent),
-    var(--term-bg);
-  border: 1px solid var(--term-rule);
-  border-radius: 0 0 12px 12px;
-}
-
-/* The belt, on its rollers. */
-.rw-belt {
-  position: absolute;
-  right: 0;
-  bottom: 2.6rem;
-  left: 0;
-  height: 0.65rem;
-  background: repeating-linear-gradient(to right, #3d434d 0 1.1rem, #2b2f36 1.1rem 1.25rem);
-  border-block: 2px solid #596170;
-}
-
-.rw-belt::after {
-  content: "";
-  position: absolute;
-  inset: 0.8rem 0 auto;
-  height: 1.1rem;
-  background: radial-gradient(circle, #15171b 0 0.16rem, #596170 0.2rem 0.46rem, transparent 0.5rem) 0.6rem 0 / 2.2rem 1.1rem repeat-x;
-}
-
-.rw-lane {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 0.5rem;
-  align-content: end;
-  justify-content: center;
-  grid-row: 1;
-  margin: 0;
-  padding: 0 0 3.3rem;
-  list-style: none;
-}
-
-.rw-lane-in { grid-column: 1; }
-
-.rw-lane-out { grid-column: 3; grid-template-columns: max-content; }
-
-/* A file, its corner folded. */
-.rw-lane li {
-  display: grid;
-  place-items: end center;
-  min-width: 3.9rem;
-  height: 4.7rem;
-  padding: 0 0.5rem 0.55rem;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--term-ink);
-  background:
-    linear-gradient(225deg, transparent 0.72rem, #596170 0 1.05rem, transparent 0) 100% 0 / 1.6rem 1.6rem no-repeat,
-    linear-gradient(#596170, #596170) 0.6rem 1.35rem / 1.5rem 2px no-repeat,
-    linear-gradient(#596170, #596170) 0.6rem 1.8rem / 2.3rem 2px no-repeat,
-    linear-gradient(225deg, transparent 0.78rem, #2b2f36 0);
-  border-radius: 5px 0 5px 5px;
-}
-
-.rw-lane-out li {
-  height: 2.3rem;
-  padding: 0 0.8rem 0.5rem;
-  background: linear-gradient(225deg, transparent 0.6rem, #26361f 0);
-  box-shadow: inset 0 -3px 0 var(--term-str);
-}
-
-.rw-mill {
-  position: relative;
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  width: 12.5rem;
-  height: 13.4rem;
-  margin-bottom: 2.1rem;
-}
-
-.rw-mill-drawn {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-iron { fill: #353b45; stroke: #7a828e; stroke-width: 2.5; }
-
-.rw-iron-dark { fill: #14161a; stroke: #7a828e; stroke-width: 2.5; }
-
-.rw-glass { fill: #101216; stroke: #a4abb6; stroke-width: 4; }
-
-.rw-rivets { stroke: #a4abb6; stroke-width: 6; }
-
-.rw-maker { fill: #e4e6ea; }
-
-.rw-maker-name {
-  font-family: var(--sans);
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  text-anchor: middle;
-  fill: #16181d;
-}
-
-.rw-gear { position: absolute; fill: #aeb5c0; }
-
-.rw-gear-big { top: 3.75rem; left: 4.15rem; width: 3.3rem; height: 3.3rem; }
-
-.rw-gear-small { top: 5.75rem; left: 6.55rem; width: 2.15rem; height: 2.15rem; fill: #d5a24a; }
-
-.rw-lamp {
-  position: absolute;
-  top: 2.75rem;
-  right: 1.75rem;
-  width: 0.65rem;
-  height: 0.65rem;
-  background: var(--term-str);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #14161a, 0 0 0.9rem 0.15rem rgb(166 220 133 / 0.55);
-}
-
-.rw-steam {
-  position: absolute;
-  top: -0.6rem;
-  right: 3rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: #4a515d;
-  border-radius: 50%;
-  filter: blur(2px);
-  transform: translate(0.4rem, -0.7rem);
-}
-
-.rw-steam:nth-of-type(3) { width: 0.8rem; height: 0.8rem; transform: translate(-0.2rem, -1.5rem); }
-
-.rw-steam:nth-of-type(4) { width: 0.5rem; height: 0.5rem; transform: translate(0.9rem, -2.2rem); }
-
-.rw-cut { text-align: center; }
-
-.rw-cut p { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
-
-.rw-cut strong { color: var(--ink); }
-
-.rw-plug {
-  display: block;
-  width: 18.75rem;
-  max-width: 100%;
-  height: 5.75rem;
-  margin: 0 auto;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rw-cord { stroke: var(--rootwell-steel); stroke-width: 4; }
-
-.rw-plug-body { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
-
-.rw-plug-pins { stroke: var(--ink); stroke-width: 4; }
-
-.rw-socket { fill: var(--paper); stroke: var(--rootwell-steel); stroke-width: 3; }
-
-.rw-spark { stroke: var(--rootwell-amber); stroke-width: 3; }
-
-.rw-plug-swing { transform-origin: 110px 0; }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  /* On the belt there is one place, and four files take it in turn. */
-  .rw-lane { display: block; }
-
-  .rw-lane li { position: absolute; bottom: 3.25rem; }
-
-  .rw-lane-in li { left: 0; animation: rw-feed 12s linear infinite; }
-
-  .rw-lane-out li { right: 0; animation: rw-make 12s linear infinite; }
-
-  .rw-lane li:nth-child(2) { animation-delay: -9s; }
-
-  .rw-lane li:nth-child(3) { animation-delay: -6s; }
-
-  .rw-lane li:nth-child(4) { animation-delay: -3s; }
-
-  .rw-belt { animation: rw-belt 0.32s linear infinite; }
-
-  .rw-gear-big { animation: rw-turn 5s linear infinite; }
-
-  .rw-gear-small { animation: rw-turn 3.2s linear infinite reverse; }
-
-  .rw-lamp { animation: rw-lamp 3s step-end infinite; }
-
-  .rw-steam { animation: rw-steam 3s ease-out infinite; }
-
-  .rw-steam:nth-of-type(3) { animation-delay: 0.3s; }
-
-  .rw-steam:nth-of-type(4) { animation-delay: 0.6s; }
-
-  .rw-mill { animation: rw-shake 3s linear infinite; }
-
-  .rw-plug-swing { animation: rw-dangle 5s ease-in-out infinite; }
-
-  .rw-spark { animation: rw-spark 5s step-end infinite; }
-}
-
-/* The files keep the belt's pace: in from the window's edge, under the
-   machine, and out from under it to the other edge. */
-@keyframes rw-feed {
-  0% { transform: translateX(-5rem); }
-  50%, 100% { transform: translateX(calc(50cqw - 2.2rem)); }
-}
-
-@keyframes rw-make {
-  0%, 50% { transform: translateX(calc(-50cqw + 4rem)); }
-  100% { transform: translateX(8.5rem); }
-}
-
-@keyframes rw-belt {
-  to { background-position-x: 1.25rem; }
-}
-
-@keyframes rw-turn {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes rw-lamp {
-  0% { background-color: #d5a24a; }
-  22% { background-color: #a6dc85; }
-}
-
-@keyframes rw-steam {
-  0%, 18% { transform: translate(0, 0.8rem) scale(0.4); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translate(2.2rem, -3.6rem) scale(2.4); opacity: 0; }
-}
-
-@keyframes rw-shake {
-  0%, 12%, 30%, 100% { transform: none; }
-  15%, 21%, 27% { transform: translate(1px, -1px); }
-  18%, 24% { transform: translate(-1px, 0); }
-}
-
-@keyframes rw-dangle {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(5deg); }
-}
-
-@keyframes rw-spark {
-  0% { visibility: hidden; }
-  48% { visibility: visible; }
-  51% { visibility: hidden; }
-  53% { visibility: visible; }
-  56% { visibility: hidden; }
-}
-
 .rw-release {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 2rem 3.5rem;
   align-items: center;
 }
-
-.rw-release .band-prose { margin-top: 0; }
 
 .rw-source { margin: 0 0 1.8rem; }
 
@@ -5014,142 +3812,504 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-later strong { color: var(--ink); }
 
-/* The page's depth, in the margin of a wide window: decoration, drawn only
-   where the stylesheet itself can follow the scroll. */
-.rw-depth { display: none; }
+/* What is pressed is shown, where a browser can tell which; one that cannot
+   shows it all. */
+@supports selector(:has(*)) {
+  /* One page of Rootwell's, one certificate, one website: the one pressed. */
+  .rw-app:not(:has(#rw-page-certificates:checked)) .rw-page-certificates,
+  .rw-app:not(:has(#rw-page-website-check:checked)) .rw-page-website-check,
+  .rw-app:not(:has(#rw-page-watched:checked)) .rw-page-watched,
+  .rw-app:not(:has(#rw-page-inspect:checked)) .rw-page-inspect,
+  .rw-app:not(:has(#rw-page-convert:checked)) .rw-page-convert,
+  .rw-app:not(:has(#rw-page-request:checked)) .rw-page-request,
+  .rw-app:not(:has(#rw-page-alerts:checked)) .rw-page-alerts,
+  .rw-app:not(:has(#rw-page-account:checked)) .rw-page-account,
+  .rw-app:not(:has(#rw-page-installation:checked)) .rw-page-installation,
+  .rw-app:not(:has(#rw-row-shop:checked)) .rw-open-shop,
+  .rw-app:not(:has(#rw-row-mail:checked)) .rw-open-mail,
+  .rw-app:not(:has(#rw-row-vpn:checked)) .rw-open-vpn,
+  .rw-app:not(:has(#rw-row-wiki:checked)) .rw-open-wiki,
+  .rw-app:not(:has(#rw-row-add:checked)) .rw-dialog-app,
+  .rw-app:not(:has(#rw-look-shop:checked)) .rw-found-shop,
+  .rw-app:not(:has(#rw-look-shop:checked)) .rw-asked-shop,
+  .rw-app:not(:has(#rw-look-mail:checked)) .rw-found-mail,
+  .rw-app:not(:has(#rw-look-mail:checked)) .rw-asked-mail,
+  .rw-app:not(:has(#rw-look-vpn:checked)) .rw-found-vpn,
+  .rw-app:not(:has(#rw-look-vpn:checked)) .rw-asked-vpn,
+  .rw-app:not(:has(#rw-look-wiki:checked)) .rw-found-wiki,
+  .rw-app:not(:has(#rw-look-wiki:checked)) .rw-asked-wiki,
+  .rw-app:has(#rw-show-good:checked) .rw-rows .rw-row:not(.rw-is-good),
+  .rw-app:has(#rw-show-soon:checked) .rw-rows .rw-row:not(.rw-is-soon),
+  .rw-app:has(#rw-show-bad:checked) .rw-rows .rw-row:not(.rw-is-bad),
+  .rw-app:not(:has(#rw-give:checked)) .rw-drop-in > .rw-card,
+  .rw-app:has(#rw-give:checked) .rw-drop,
+  .rw-app:has(#rw-give:checked) .rw-about,
+  .rw-app:not(:has(#rw-make:checked)) .rw-ready,
+  .rw-app:has(#rw-kind-own:checked) .rw-kept,
+  .rw-app:not(:has(#rw-kind-own:checked)) .rw-owned { display: none; }
 
-@media screen and (min-width: 88rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .rw-depth {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: calc((100vw - var(--page)) / 4 - 0.7rem);
-      z-index: 1; /* over the tinted bands, which would hide it */
-      display: block;
-      width: 1.4rem;
-      pointer-events: none;
-    }
+  /* Nothing is open over the page, so nothing closes it. */
+  .rw-app > input:checked { clip-path: none; pointer-events: none; }
 
-    .rw-depth-rope {
-      position: absolute;
-      top: 0;
-      left: calc(50% - 1px);
-      width: 2px;
-      height: calc(100% - 5rem);
-      background: var(--rootwell-steel);
-      transform-origin: 50% 0;
-      animation: rw-rope linear both;
-      animation-timeline: scroll();
-    }
+  .rw-app > input:not(:checked) ~ .rw-sheets { background: rgb(12 14 18 / 0.44); }
 
-    .rw-depth-bucket {
-      position: absolute;
-      top: calc(100% - 5rem);
-      left: 0;
-      width: 1.4rem;
-      height: 1.4rem;
-      background: var(--ink);
-      clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
-      animation: rw-sink linear both;
-      animation-timeline: scroll();
-    }
-  }
+  .rw-app:has(#rw-row-add:checked) > input { clip-path: none; }
+
+  /* The file is chosen: what was pressed to choose it now takes it back. */
+  .rw-drop-in > input:checked { top: 1.2rem; right: 2.1rem; left: auto; width: 10rem; height: 3.3rem; }
+
+  /* One stop can be pressed at a time. The radio button that is on stays where
+     the keyboard finds it, and lends its ring to the words that come next. */
+  .rw-press label { visibility: hidden; }
+
+  .rw-press input { pointer-events: none; }
+
+  .rw-renew:has(input[value="ask"]:checked) .rw-stop-old label,
+  .rw-renew:has(input[value="wait"]:checked) .rw-stop-asked label,
+  .rw-renew:has(input[value="done"]:checked) .rw-stop-new label,
+  .rw-take:has(input[value="ask"]:checked) .rw-stop-ask label,
+  .rw-take:has(input[value="code"]:checked) .rw-stop-code label,
+  .rw-take:has(input[value="out"]:checked) .rw-stop-out label { visibility: visible; }
+
+  .rw-renew:has(input[value="ask"]:checked) .rw-stop-old input,
+  .rw-renew:has(input[value="wait"]:checked) .rw-stop-asked input,
+  .rw-renew:has(input[value="done"]:checked) .rw-stop-new input,
+  .rw-take:has(input[value="ask"]:checked) .rw-stop-ask input,
+  .rw-take:has(input[value="code"]:checked) .rw-stop-code input,
+  .rw-take:has(input[value="out"]:checked) .rw-stop-out input { pointer-events: auto; }
+
+  .rw-renew:has(input[value="ask"]:focus-visible:checked) .rw-stop-old .rw-btn,
+  .rw-renew:has(input[value="wait"]:focus-visible:checked) .rw-stop-asked .rw-btn,
+  .rw-renew:has(input[value="done"]:focus-visible:checked) .rw-again,
+  .rw-take:has(input[value="ask"]:focus-visible:checked) .rw-stop-ask .rw-btn,
+  .rw-take:has(input[value="code"]:focus-visible:checked) .rw-stop-code .rw-btn,
+  .rw-take:has(input[value="out"]:focus-visible:checked) .rw-again { outline: 2px solid var(--link); outline-offset: 3px; }
+
+  /* Renewing: the request goes to the provider, the certificate comes back. */
+  .rw-renew:has(input[value="ask"]:checked) .rw-asked,
+  .rw-renew:has(input[value="ask"]:checked) .rw-stop-asked .rw-made,
+  .rw-renew:not(:has(input[value="done"]:checked)) .rw-new,
+  .rw-renew:not(:has(input[value="done"]:checked)) .rw-stop-new .rw-made { visibility: hidden; }
+
+  .rw-renew:has(input[value="done"]:checked) .rw-was,
+  .rw-renew:not(:has(input[value="done"]:checked)) .rw-is,
+  .rw-renew:not(:has(input[value="ask"]:checked)) .rw-made .rw-was { display: none; }
+
+  .rw-renew:has(input[value="wait"]:checked) .rw-made .rw-is { display: inline; }
+
+  .rw-renew .rw-asked,
+  .rw-renew .rw-new { position: absolute; z-index: 1; top: 0; left: 0; }
+
+  .rw-renew:not(:has(input[value="ask"]:checked)) .rw-stop-asked .rw-empty,
+  .rw-renew:has(input[value="done"]:checked) .rw-stop-new .rw-empty { visibility: hidden; }
+
+  .rw-renew:has(input[value="done"]:checked) .rw-old { background: var(--paper-sunk); transform: rotate(-3deg) scale(0.94); }
+
+  .rw-renew:has(input[value="done"]:checked) .rw-old .rw-life { --rw-state: var(--ink-faint); }
+
+  .rw-renew:has(input[value="ask"]:checked) .rw-road { --rw-lit: var(--rule); }
+
+  .rw-renew:has(input[value="wait"]:checked) .rw-stop-new .rw-road { --rw-lit: var(--rule); }
+
+  .rw-renew:not(:has(input[value="ask"]:checked)) .rw-stop-old h3 b,
+  .rw-renew:has(input[value="done"]:checked) h3 b { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
+
+  /* The key: the phone wakes when it is asked, and nothing comes out until its
+     code is typed. */
+  .rw-take:has(input[value="ask"]:checked) .rw-awake,
+  .rw-take:not(:has(input[value="ask"]:checked)) .rw-asleep,
+  .rw-take:not(:has(input[value="out"]:checked)) .rw-boxes,
+  .rw-take:not(:has(input[value="out"]:checked)) .rw-given { visibility: hidden; }
+
+  .rw-take:has(input[value="out"]:checked) .rw-empty { display: none; }
+
+  .rw-take:not(:has(input[value="out"]:checked)) :is(.rw-boxes, .rw-given) { position: absolute; }
+
+  .rw-take:has(input[value="ask"]:checked) .rw-road { --rw-lit: var(--rule); }
+
+  .rw-take:has(input[value="code"]:checked) .rw-stop-out .rw-road { --rw-lit: var(--rule); }
+
+  /* The code is typed: the phone goes on to its next one, with a bar of its own. */
+  .rw-take:has(input[value="out"]:checked) .rw-tick::before { visibility: hidden; }
+
+  .rw-take:has(input[value="out"]:checked) .rw-tick::after { visibility: visible; }
+
+  .rw-take:not(:has(input[value="ask"]:checked)) .rw-stop-ask h3 b,
+  .rw-take:has(input[value="out"]:checked) h3 b { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 11%, var(--rootwell-card)); }
+
+  /* Who is looking. */
+  .rw-thief:has(input[value="thief"]:checked) .rw-readable,
+  .rw-thief:not(:has(input[value="thief"]:checked)) .rw-noise { visibility: hidden; }
+
+  .rw-thief:has(input[value="thief"]:checked) .rw-who-you,
+  .rw-thief:not(:has(input[value="thief"]:checked)) .rw-who-thief { display: none; }
+
+  /* Website check, one website at a time. */
+  .rw-check:not(:has(input[value="shop"]:checked)) .rw-result-shop,
+  .rw-check:not(:has(input[value="mail"]:checked)) .rw-result-mail,
+  .rw-check:not(:has(input[value="vpn"]:checked)) .rw-result-vpn,
+  .rw-check:not(:has(input[value="wiki"]:checked)) .rw-result-wiki { display: none; }
+
+  /* What Convert makes of each. */
+  .rw-turn:not(:has(input[value="pfx"]:checked)) .rw-in-pfx,
+  .rw-turn:has(input[value="pfx"]:checked) .rw-outs li:not(.rw-of-pfx),
+  .rw-turn:not(:has(input[value="p7b"]:checked)) .rw-in-p7b,
+  .rw-turn:has(input[value="p7b"]:checked) .rw-outs li:not(.rw-of-p7b),
+  .rw-turn:not(:has(input[value="both"]:checked)) .rw-in-both,
+  .rw-turn:has(input[value="both"]:checked) .rw-outs li:not(.rw-of-both),
+  .rw-turn:not(:has(input[value="key"]:checked)) .rw-in-key,
+  .rw-turn:has(input[value="key"]:checked) .rw-outs li:not(.rw-of-key) { display: none; }
 }
 
-@keyframes rw-rope {
-  from { transform: scaleY(0.12); }
-  to { transform: scaleY(1); }
+/* What is shown comes in, and the padlock asks to be pressed. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rw-result,
+  .rw-outs li,
+  .rw-in .rw-sheet { animation: rw-come 320ms ease-out backwards; }
+
+  .rw-page,
+  .rw-found { animation: rw-come 260ms ease-out; }
+
+  .rw-sheet-app { animation: rw-slide 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  .rw-dialog-app,
+  .rw-ready { animation: rw-dim 220ms ease-out; }
+
+  .rw-old { transition: transform 600ms cubic-bezier(0.3, 0, 0.15, 1), background-color 400ms ease; }
+
+  /* Along the road, from the stop before. */
+  .rw-renew:has(input[value="wait"]:checked) .rw-asked,
+  .rw-renew:has(input[value="done"]:checked) .rw-new { animation: rw-travel 1000ms cubic-bezier(0.45, 0, 0.15, 1) backwards; }
+
+  .rw-renew:has(input[value="done"]:checked) .rw-new .rw-life::before { animation: rw-fill 900ms 850ms cubic-bezier(0.3, 0, 0.15, 1) backwards; }
+
+  .rw-renew:has(input[value="wait"]:checked) .rw-stop-old .rw-made { animation: rw-come 500ms ease-out backwards; }
+
+  .rw-renew:has(input[value="wait"]:checked) .rw-stop-asked :is(.rw-made, .rw-btn),
+  .rw-renew:has(input[value="done"]:checked) .rw-stop-new :is(.rw-made, .rw-again) { animation: rw-come 400ms 950ms ease-out backwards; }
+
+  /* What the paper lands on is seen until it lands. */
+  .rw-renew .rw-empty { transition: visibility 0s 950ms; }
+
+  .rw-road::before { animation: rw-road 900ms linear infinite; }
+
+  .rw-link-gone .rw-road::before,
+  .rw-link-gone + li .rw-road::before,
+  .rw-link-bad + li .rw-road::before { animation: none; }
+
+  .rw-digits i { animation: rw-code 80s steps(8) infinite; }
+
+  .rw-tick::before { animation: rw-tick 10s linear infinite; }
+
+  /* Typed, the code stands still in the boxes. On the phone it stands for ten
+     seconds more, and then the phone goes on to the next. */
+  .rw-take:has(input[value="out"]:checked) .rw-digits i,
+  .rw-take:has(input[value="out"]:checked) .rw-tick::before { animation-play-state: paused; }
+
+  .rw-take:has(input[value="out"]:checked) .rw-awake .rw-digits i { animation: rw-code 80s steps(8) infinite paused, rw-on 80s steps(8) infinite; }
+
+  .rw-take:has(input[value="out"]:checked) .rw-tick::after { animation: rw-tick 10s linear infinite; }
 }
 
-@keyframes rw-sink {
-  from { transform: translateY(calc(-0.88 * (100vh - 5rem))); }
-  to { transform: none; }
+@keyframes rw-come {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes rw-dim {
+  from { opacity: 0; }
+}
+
+@keyframes rw-slide {
+  from { opacity: 0; transform: translateX(2.5rem); }
+}
+
+@keyframes rw-travel {
+  from { opacity: 0; transform: var(--rw-from) scale(0.7); }
+  25% { opacity: 1; }
+}
+
+@keyframes rw-fill {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes rw-road {
+  to { background-position: 14px 0; }
+}
+
+@keyframes rw-code {
+  to { transform: translateY(-50%); }
+}
+
+@keyframes rw-on {
+  to { translate: 0 -50%; }
+}
+
+@keyframes rw-tick {
+  to { transform: scaleX(0); }
+}
+
+/* The three stops share their rows: a heading of two lines moves all of them. */
+@media (min-width: 52.01rem) {
+  .rw-stops { grid-template-rows: auto 1fr auto; gap: 1.5rem var(--rw-gap); }
+
+  .rw-stops li { grid-row: span 3; grid-template-rows: subgrid; gap: 1.5rem; }
+}
+
+/* Where the pages are narrower they are longer, and the window with them. */
+@media (max-width: 74rem) {
+  .rw-app { height: auto; min-height: 43.5rem; }
+}
+
+@media (max-width: 62rem) {
+  .rw-app { grid-template-columns: 11.4rem minmax(0, 1fr); }
+
+  .rw-paper { padding-inline: 0.9rem; }
+
+  .rw-paper > strong,
+  .rw-readable > strong { font-size: 1.08rem; }
+
+  .rw-page { padding-inline: 1.4rem; }
+
+  .rw-row { grid-template-columns: 2.25rem minmax(0, 1.6fr) minmax(0, 1fr) 9.2rem 1.2rem; }
+
+  .rw-saved,
+  .rw-row-top span:last-child { display: none; }
+
+  .rw-tile > span { padding-inline: 0.8rem; }
+
+  .rw-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .rw-outs .rw-sheet { min-height: 10.5rem; }
 }
 
 @media (max-width: 52rem) {
-  .rw-hero .hero-main,
-  .rw-days,
-  .rw-split,
+  .rw-hero > div:first-child { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-hero > div:first-child { gap: 1rem; margin-bottom: 1.8rem; }
+
+  .rw-hero .rw-what { grid-column: 1; grid-row: auto; }
+
+  .rw-band .band-head > div { flex: 1 1 100%; }
+
+  .rw-band .band-note { flex: 1 1 100%; width: auto; }
+
+  .rw-status,
+  .rw-name { margin-bottom: 0; }
+
+  /* Rootwell on a phone: its menu is a row that slides, its page is as tall as
+     what is on it, and a certificate comes up from below. */
+  .rw-app { --rw-tall: 42.5rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+
+  .rw-rail { padding: 1.1rem 0 0.7rem; border-right: 0; border-bottom: 1px solid var(--rule); }
+
+  .rw-app .rw-word-mark { margin: 0 1.2rem 0.8rem; }
+
+  .rw-app .rw-by { display: none; }
+
+  .rw-menu { display: flex; padding: 0 0.7rem 0.4rem; overflow-x: auto; scrollbar-width: none; }
+
+  .rw-item,
+  .rw-item:nth-of-type(7) { flex: none; margin: 0; padding: 0; border: 0; }
+
+  .rw-item:nth-of-type(7) input { top: 0; }
+
+  .rw-page { padding: 1.4rem 1.2rem 1.8rem; }
+
+  .rw-top,
+  .rw-lines li,
+  .rw-boxes-app li,
+  .rw-file-in { flex-wrap: wrap; }
+
+  .rw-top > div { flex: 1 1 100%; }
+
+  .rw-lines div,
+  .rw-boxes-app div,
+  .rw-file-in div { flex: 1 1 11rem; }
+
+  .rw-card-top h3 { min-width: 0; overflow-wrap: anywhere; }
+
+  .rw-pair,
+  .rw-app .rw-makes { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .rw-sheet-app { top: auto; right: 0; left: 0; width: auto; height: var(--rw-tall); border-left: 0; border-top: 1px solid var(--rule); border-radius: 18px 18px 0 0; }
+
+  .rw-app > input { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--rw-tall) + 3.6rem), calc(100% - 4rem) calc(100% - var(--rw-tall) + 3.6rem), calc(100% - 4rem) calc(100% - var(--rw-tall)), 0 calc(100% - var(--rw-tall))); }
+
+  .rw-dialog-app { top: 6rem; transform: translateX(-50%); }
+
+  /* The roads go down, and not across. */
+  .rw-chain,
+  .rw-stops,
+  .rw-three { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-chain,
+  .rw-stops { gap: 3.6rem; }
+
+  .rw-three { gap: 1rem; }
+
+  .rw-paper,
+  .rw-three .rw-paper { min-height: 9rem; }
+
+  .rw-paper > strong,
+  .rw-readable > strong { font-size: 1.3rem; }
+
+  .rw-road,
+  .rw-stops .rw-road { grid-area: auto; top: auto; right: auto; bottom: 100%; left: 50%; display: grid; align-items: center; width: auto; height: 3.6rem; padding: 0 0 0 1rem; transform: none; }
+
+  .rw-road::before { top: 0.45rem; right: auto; bottom: 0.8rem; left: -1px; width: 2px; height: auto; background: repeating-linear-gradient(var(--rw-lit) 0 8px, transparent 8px 14px) 0 0 / 100% 14px; }
+
+  .rw-road::after { right: auto; bottom: 0.6rem; left: calc(-0.3rem - 1px); transform: rotate(135deg); }
+
+  .rw-link-gone .rw-road::after,
+  .rw-link-gone + li .rw-road::after { right: auto; bottom: calc(50% - 0.85rem); left: -0.85rem; }
+
+  .rw-stops li { justify-items: start; gap: 0.9rem; }
+
+  .rw-press { width: 100%; }
+
+  .rw-press label { justify-content: center; text-align: center; }
+
+  .rw-renew .rw-stage { min-height: 0; }
+
+  .rw-renew .rw-paper { --rw-from: translateY(calc(-100% - 8rem)); }
+
+  .rw-renew .rw-paper,
+  .rw-renew .rw-empty { min-height: 12rem; }
+
+  .rw-stage { min-height: 0; }
+
+  .rw-stage .rw-phone { min-height: 17.5rem; }
+
+  .rw-empty { min-height: 6rem; }
+
+  .rw-verdict { grid-template-columns: auto minmax(0, 1fr); }
+
+  .rw-mend { grid-column: 1 / -1; }
+
   .rw-release { grid-template-columns: minmax(0, 1fr); }
-
-  .rw-chain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-
-  .rw-hang { width: 100%; max-width: 36rem; margin-inline: auto; }
-
-  .rw-yard { margin-top: 0; }
-
-  .rw-faults,
-  .rw-hang,
-  .rw-findings { grid-column: 1; grid-row: auto; }
 }
 
-@media (max-width: 30rem) {
-  .rw-well { --shaft: 7.4rem; --layer: 5.6rem; --vault: 8.6rem; }
+@media (max-width: 40rem) {
+  .rw-dots { margin-right: 2.7rem; }
 
-  .rw-strata li { gap: 0.6rem; padding-right: 0.7rem; font-size: 0.8rem; }
+  /* What is left stands under the name, and not beside it. */
+  .rw-row { grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; row-gap: 0.4rem; }
 
-  .rw-strata strong,
-  .rw-pocket strong { font-size: 0.88rem; }
+  .rw-row { padding: 0.75rem 1rem; }
 
-  .rw-trips { padding-left: 0.6rem; font-size: 0.8rem; }
+  .rw-row > span:nth-last-of-type(2) { grid-column: 2; justify-self: start; }
 
-  /* The words take the whole width there, and roots behind them are noise. */
-  .rw-roots,
-  .rw-fossils { display: none; }
+  .rw-links li { gap: 0.6rem; padding: 0.4rem 0; }
 
-  .rw-weather { width: 12rem; height: 4.5rem; }
+  .rw-links strong { font-size: 0.86rem; }
 
-  .rw-gauge { --rw-swim: 1.7rem; }
+  .rw-links .rw-pill { gap: 0.3rem; padding: 0.15rem 0.5rem; font-size: 0.74rem; }
 
-  .rw-frame { left: 0.55rem; width: 12.1rem; }
+  .rw-who-for { flex-wrap: wrap; }
 
-  .rw-tank { left: 1.1rem; width: 11rem; }
+  .rw-who-for > div { flex: 1 1 11.5rem; }
 
-  .rw-wall-left,
-  .rw-wall-right { width: 1.5rem; }
+  .rw-card .rw-who-for .rw-pill { margin-left: 3.15rem; }
 
-  .rw-tank-inside { inset: 0 1.5rem; }
+  .rw-ask .rw-empty-box { font-size: 0.8rem; }
 
-  .rw-pigeon-waits { left: 8.6rem; }
+  .rw-sheet-body { gap: 0.55rem; padding: 1rem; }
 
-  .rw-marks { left: 11.4rem; }
+  .rw-sheet-body .rw-label { margin-top: 0; }
 
-  .rw-letter { padding: 1.3rem 6.4rem 1.4rem 1.2rem; }
+  .rw-names span { padding-inline: 0.4rem; font-size: 0.8rem; }
 
-  .rw-letter-full { padding-right: 1.2rem; }
+  .rw-rows .rw-row:first-child { border-top: 0; }
 
-  .rw-stamp { right: 0.9rem; width: 3.7rem; height: 4.3rem; font-size: 1.5rem; }
+  .rw-chip .rw-i { display: none; }
+
+  .rw-chip > span { padding-inline: 0.6rem; font-size: 0.8rem; }
+
+  .rw-top h2 { font-size: 1.6rem; }
+
+  .rw-at,
+  .rw-row > .rw-i,
+  .rw-app .rw-row-top { display: none; }
+
+  .rw-two { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-sheet-foot { gap: 0.45rem; padding: 0.8rem 1rem; }
+
+  .rw-sheet-foot .rw-b { flex: 1 1 auto; padding: 0 0.6rem; font-size: 0.84rem; }
+
+  /* The file on the left and what it makes on the right, on one screen. */
+  .rw-desk { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.7fr); gap: 0.6rem; }
+
+  .rw-to { width: 1.4rem; height: 1.4rem; }
+
+  .rw-desk .rw-outs .rw-sheet { min-height: 0; }
+
+  .rw-desk .rw-sheet { padding: 0.75rem 0.8rem 0.8rem; background: linear-gradient(225deg, transparent 0.95rem, var(--rootwell-card) 1rem); }
+
+  .rw-desk .rw-sheet::before { width: 1.42rem; height: 1.42rem; }
+
+  .rw-desk .rw-sheet b { font-size: 1.1rem; }
+
+  .rw-desk .rw-sheet strong { font-size: 0.92rem; }
+
+  .rw-desk .rw-sheet small { font-size: 0.78rem; line-height: 1.3; }
+
+  .rw-in .rw-sheet { min-height: 11.5rem; }
+
+  .rw-desk .rw-in .rw-sheet b { font-size: 1.4rem; }
+
+  .rw-outs { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+
+  .rw-outs .rw-sheet b::after { display: none; }
+
+  .rw-in .rw-sheet b::after { height: 1.8rem; margin-bottom: 0.7rem; }
+
+  .rw-outs .rw-sheet { grid-template-columns: 3.3rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 0.4rem; }
+
+  .rw-outs .rw-sheet b { grid-row: 1 / 3; align-self: center; font-size: 1.05rem; }
 }
 
-@container rw-press (width < 30rem) {
-  .rw-press-body { grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); height: 19rem; }
-
-  .rw-mill { margin-left: -1.75rem; transform-origin: 50% 100%; scale: 0.7; }
-
-  .rw-lane li { min-width: 3.3rem; padding-inline: 0.45rem; font-size: 0.7rem; }
-}
-
-/* The narrowest phones: a narrower well, so that its marks keep their words. */
 @media (max-width: 23rem) {
-  .rw-frame { left: 0.25rem; width: 9.4rem; }
+  .rw-app { --rw-tall: 56.5rem; }
 
-  .rw-tank { left: 0.8rem; width: 8.3rem; }
+  .rw-ask { flex-wrap: wrap; }
 
-  .rw-pigeon-waits { left: 6.2rem; }
+  .rw-ask .rw-in-box { flex: 1 1 100%; }
 
-  .rw-marks { left: 8.4rem; }
+  .rw-field .rw-in-box { padding: 0 0.6rem; font-size: 0.74rem; }
 
-  .rw-mark-row label { font-size: 0.88rem; }
+  .rw-card-top { flex-wrap: wrap; padding-block: 0.6rem; }
+
+  .rw-say { gap: 0.7rem; padding: 0.9rem; }
+
+  .rw-say strong { font-size: 0.95rem; }
+
+  .rw-tiles,
+  .rw-choices { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-verdict { column-gap: 0.7rem; padding-inline: 0.9rem; }
+
+  .rw-verdict h3 { font-size: 1.05rem; }
+
+  .rw-outs .rw-sheet { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-outs .rw-sheet b { grid-row: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rw-level,
-  .rw-plate,
-  .rw-visitors,
-  .rw-mark-row label,
-  .rw-faults input + label { transition: none; }
-}
+  .rw-btn,
+  .rw-key label,
+  .rw-item label,
+  .rw-b,
+  a.rw-b,
+  a.rw-b-two,
+  .rw-tile > span,
+  .rw-rows .rw-row,
+  .rw-chip > span,
+  .rw-drop,
+  .rw-choice { transition: none; }
 }
 
 /*
@@ -5177,24 +4337,13 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .slip, .team-card, .sign-up, .bt-qr-card { transform: none; box-shadow: none; }
 
-  /* The well and the press are drawn in pale on dark, so their ground is
-     printed with them; what is pressed keeps its outline. */
-  .rw-ground,
-  .rw-earth,
-  .rw-soil,
-  .rw-rim,
-  .rw-tank-inside,
-  .rw-press-top,
-  .rw-press-body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rw-btn,
+  .rw-b,
+  .rw-key input:checked + label { color: #16181d; background: none; border: 1px solid #16181d; }
 
-  .rw-ground,
-  .rw-letter { box-shadow: none; }
-
-  .rw-faults input:checked + label,
-  .rw-plate-root,
-  .rw-plate-root small { color: #16181d; }
+  .rw-win, .rw-card, .rw-paper, .rw-safe, .rw-stage .rw-phone { box-shadow: none; }
 
   .eyebrow { break-after: avoid; }
 
-  .policy, .product-feature, .product-soon, .rules > li, .record, .team-card, .slip, .sign-up, .bt-view, .bt-qr, .rw-well, .rw-days, .rw-hang, .rw-press { break-inside: avoid; }
+  .policy, .product-feature, .product-soon, .rules > li, .record, .team-card, .slip, .sign-up, .bt-view, .bt-qr, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three { break-inside: avoid; }
 }
