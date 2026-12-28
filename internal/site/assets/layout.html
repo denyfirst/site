@@ -24,7 +24,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="{{.Icon}}" type="image/svg+xml">
+{{with .IconFile}}<link rel="icon" href="{{.}}" sizes="32x32">
+{{end}}<link rel="icon" href="{{.Icon}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{.TouchIcon}}">
 <link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
