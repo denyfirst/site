@@ -78,24 +78,27 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 	}
 }
 
-// What can be pressed on the page is radio buttons, two checkboxes and the
-// stylesheet. Each has words of its own and lies over them, each group opens
-// on one choice, and what a press opens is shown by that press alone. Nothing
-// is asked, sent or scripted, and a button that leads on leads to a part of
-// this page.
-func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
-	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
-	if !ok {
-		t.Fatal("the Rootwell page has no main")
-	}
+// choice is a group of radio buttons: how many it has, and the one it opens on.
+type choice struct {
+	n     int
+	opens string
+}
+
+// pressed reads what can be pressed on a product's page and gives back the id
+// of each. The page asks, sends and runs nothing; every input is a radio
+// button or a checkbox named for its page, with words of its own; every group
+// is one the test knows; a button that leads on leads to one part of the page;
+// and a screen reader is given no drawing.
+func pressed(t *testing.T, main, prefix string, want map[string]choice) map[string]bool {
+	t.Helper()
 	for _, never := range []string{"<form", "<script", "<button", "tabindex", "contenteditable", "action=", ` style="`} {
 		if strings.Contains(main, never) {
-			t.Errorf("the Rootwell page carries %s, and needs nothing of the kind", never)
+			t.Errorf("the page carries %s, and needs nothing of the kind", never)
 		}
 	}
-	inputs := regexp.MustCompile(`<input type="(radio" name="(rw-[a-z]+)|checkbox)" id="(rw-[a-z0-9-]+)"(?: value="([a-z0-9-]+)")?(?: aria-label="([^"]+)")?( checked)?>`).FindAllStringSubmatch(main, -1)
+	inputs := regexp.MustCompile(`<input type="(radio" name="(`+prefix+`-[a-z]+)|checkbox)" id="(`+prefix+`-[a-z0-9-]+)"(?: value="([a-z0-9-]+)")?(?: aria-label="([^"]+)")?( checked)?>`).FindAllStringSubmatch(main, -1)
 	if n := strings.Count(main, "<input"); len(inputs) != n {
-		t.Fatalf("the Rootwell page carries %d inputs, and %d of them are a radio button or a checkbox of its own", n, len(inputs))
+		t.Fatalf("the page carries %d inputs, and %d of them are a radio button or a checkbox of its own", n, len(inputs))
 	}
 	groups, opens, ids := map[string]int{}, map[string]string{}, map[string]bool{}
 	for _, m := range inputs {
@@ -113,7 +116,8 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 			}
 			continue
 		}
-		if id != group+"-"+value {
+		// A choice that can be made in two places says which after its value.
+		if id != group+"-"+value && !strings.HasPrefix(id, group+"-"+value+"-") {
 			t.Errorf("%s of %s has the value %q", id, group, value)
 		}
 		groups[group]++
@@ -121,13 +125,7 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 			opens[group] += value
 		}
 	}
-	for group, want := range map[string]struct {
-		n     int
-		opens string
-	}{
-		"rw-page": {9, "certificates"}, "rw-row": {6, "none"}, "rw-show": {4, "all"}, "rw-look": {4, "shop"}, "rw-kind": {3, "ec"},
-		"rw-renew": {3, "ask"}, "rw-site": {4, "shop"}, "rw-take": {3, "ask"}, "rw-file": {4, "pfx"}, "rw-who": {2, "you"},
-	} {
+	for group, want := range want {
 		if groups[group] != want.n || opens[group] != want.opens {
 			t.Errorf("%s has %d buttons and opens on %q, not %d and %q", group, groups[group], opens[group], want.n, want.opens)
 		}
@@ -136,6 +134,33 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	if len(groups) != 0 {
 		t.Errorf("this test does not know the groups %v", groups)
 	}
+	for _, m := range regexp.MustCompile(`href="#([a-z-]+)"`).FindAllStringSubmatch(main, -1) {
+		if strings.Count(main, ` id="`+m[1]+`"`) != 1 {
+			t.Errorf("a button leads to #%s, which is not one part of the page", m[1])
+		}
+	}
+	for _, svg := range regexp.MustCompile(`<svg[^>]*>`).FindAllString(main, -1) {
+		if !strings.Contains(svg, `aria-hidden="true"`) {
+			t.Errorf("a screen reader is given a drawing: %s", svg)
+		}
+	}
+	return ids
+}
+
+// What can be pressed on the page is radio buttons, two checkboxes and the
+// stylesheet. Each has words of its own and lies over them, each group opens
+// on one choice, and what a press opens is shown by that press alone. Nothing
+// is asked, sent or scripted, and a button that leads on leads to a part of
+// this page.
+func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
+	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
+	if !ok {
+		t.Fatal("the Rootwell page has no main")
+	}
+	ids := pressed(t, main, "rw", map[string]choice{
+		"rw-page": {9, "certificates"}, "rw-row": {6, "none"}, "rw-show": {4, "all"}, "rw-look": {4, "shop"}, "rw-kind": {3, "ec"},
+		"rw-renew": {3, "ask"}, "rw-site": {4, "shop"}, "rw-take": {3, "ask"}, "rw-with": {2, "digits"}, "rw-file": {4, "pfx"}, "rw-who": {2, "you"},
+	})
 
 	// In the window each press shows its own page, certificate or answer, and
 	// without it that is not there.
@@ -163,18 +188,8 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 			t.Errorf("%s is shown whatever is pressed", shown)
 		}
 	}
-	for _, m := range regexp.MustCompile(`href="#([a-z-]+)"`).FindAllStringSubmatch(main, -1) {
-		if strings.Count(main, ` id="`+m[1]+`"`) != 1 {
-			t.Errorf("a button leads to #%s, which is not one part of the page", m[1])
-		}
-	}
 	if n := strings.Count(main, `aria-live="polite"`); n != 3 {
 		t.Errorf("%d parts of the page say that they changed, not the two checks and who is looking", n)
-	}
-	for _, svg := range regexp.MustCompile(`<svg[^>]*>`).FindAllString(main, -1) {
-		if !strings.Contains(svg, `aria-hidden="true"`) {
-			t.Errorf("a screen reader is given a drawing: %s", svg)
-		}
 	}
 }
 
@@ -182,20 +197,54 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 // stood one pixel under its line on a common screen, and a measure of the
 // boxes did not see it.
 func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
-	main, _ := between(pageBody(t, "/rootwell"), "<main>", "</main>")
-	roads := strings.Split(main, `<i class="rw-road">`)[1:]
-	if len(roads) != 12 {
-		t.Fatalf("the Rootwell page has %d roads: two for a renewal, two for the key and two for each of four websites", len(roads))
-	}
-	for _, road := range roads {
-		road, _, _ = strings.Cut(road, "</i>")
-		drawing, ok := between(road, `<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="`, `"/></svg></svg>`)
-		if !ok || !strings.HasPrefix(drawing, "M-9 0H-1") {
-			t.Errorf("a road's arrow is not drawn with its line, at one height: %s", road)
+	for path, want := range map[string]struct {
+		roads int
+		which string
+	}{
+		"/rootwell": {12, "two for a renewal, two for the key and two for each of four websites"},
+		"/borte":    {7, "two in the opening, one from the pass to its door, two for a new device and two for the code"},
+	} {
+		main, _ := between(pageBody(t, path), "<main>", "</main>")
+		roads := regexp.MustCompile(`(?s)<i class="(?:rw-road|bt-road(?: bt-road-[12])?)"(?: aria-hidden="true")?>(.*?)</i>`).FindAllStringSubmatch(main, -1)
+		if len(roads) != want.roads {
+			t.Fatalf("%s has %d roads with an arrow, not %d: %s", path, len(roads), want.roads, want.which)
+		}
+		for _, road := range roads {
+			drawing, ok := between(road[1], `<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="`, `"/></svg></svg>`)
+			if !ok || !strings.HasPrefix(drawing, "M-9 0H-1") {
+				t.Errorf("on %s a road's arrow is not drawn with its line, at one height: %s", path, road[1])
+			}
 		}
 	}
-	if sheet := stylesheet(t); strings.Contains(sheet, ".rw-road::before") {
-		t.Error("the stylesheet draws a road beside its drawing")
+	sheet := stylesheet(t)
+	for _, beside := range []string{".rw-road::before", ".bt-road::before", ".bt-road::after"} {
+		if strings.Contains(sheet, beside) {
+			t.Errorf("the stylesheet draws a road beside its drawing: %s", beside)
+		}
+	}
+}
+
+// What stays with its owner is said on both pages in one way: what is on their
+// own server and what on their own device, that denyfirst gets nothing, and,
+// beside it and not hidden, what does go out and when.
+func TestThePagesSayWhatStaysAndWhatGoesOut(t *testing.T) {
+	for path, out := range map[string]string{
+		"/rootwell": "Out goes only what you ask for:",
+		"/borte":    "Out goes only what you choose:",
+	} {
+		part, ok := between(pageBody(t, path), `<section class="band rw-band" id="stays">`, "</section>")
+		if !ok {
+			t.Fatalf("%s does not say what stays with its owner", path)
+		}
+		if n := strings.Count(part, `<div class="st-box">`); n != 2 {
+			t.Errorf("%s shows %d places where things stay, not the server and the owner's own", path, n)
+		}
+		if !strings.Contains(part, `<strong>Nothing</strong>`) || !strings.Contains(part, `<p class="rw-more st-out">`+out) {
+			t.Errorf("%s says what stays without saying that we get nothing and what goes out", path)
+		}
+		if gone, with := strings.Count(part, "<s>"), len(regexp.MustCompile(`<li><s>[^<]+</s><span>[^<]+</span></li>`).FindAllString(part, -1)); gone != 6 || with != 6 {
+			t.Errorf("%s strikes out %d things and says for %d what is there in their place, not six and six", path, gone, with)
+		}
 	}
 }
 
@@ -205,32 +254,34 @@ func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
 // between two digits, on another code than the phone's. Typed, the boxes stand
 // still and the phone turns on by itself, ten seconds later.
 func TestTheCodeThatIsTypedIsTheOneOnThePhone(t *testing.T) {
-	main, _ := between(pageBody(t, "/rootwell"), "<main>", "</main>")
-	phone, ok := between(main, `<strong class="rw-digits" aria-hidden="true">`, "</strong>")
-	boxes, ok2 := between(main, `<p class="rw-digits rw-boxes" aria-hidden="true">`, "</p>")
-	if !ok || !ok2 || phone != boxes {
-		t.Fatal("the phone and the boxes do not carry the same digits")
-	}
-	wheels := regexp.MustCompile(`<b><i>([0-9\n]+)</i></b>`).FindAllStringSubmatch(phone, -1)
-	if len(wheels) != 6 {
-		t.Fatalf("a code has %d digits, not six", len(wheels))
-	}
-	codes := make([]string, 16)
-	for _, w := range wheels {
-		digits := strings.Split(w[1], "\n")
-		if len(digits) != 16 {
-			t.Fatalf("a wheel has %d digits: eight codes, and the same eight again for the phone to turn on to", len(digits))
+	for _, path := range []string{"/rootwell", "/borte"} {
+		main, _ := between(pageBody(t, path), "<main>", "</main>")
+		phone, ok := between(main, `<strong class="rw-digits" aria-hidden="true">`, "</strong>")
+		boxes, ok2 := between(main, `<p class="rw-digits rw-boxes rw-by-code" aria-hidden="true">`, "</p>")
+		if !ok || !ok2 || phone != boxes {
+			t.Fatalf("on %s the phone and the boxes do not carry the same digits", path)
 		}
-		for i, d := range digits {
-			codes[i] += d
+		wheels := regexp.MustCompile(`<b><i>([0-9\n]+)</i></b>`).FindAllStringSubmatch(phone, -1)
+		if len(wheels) != 6 {
+			t.Fatalf("on %s a code has %d digits, not six", path, len(wheels))
 		}
-	}
-	for i := range 8 {
-		if codes[i] != codes[i+8] {
-			t.Errorf("the wheel's second turn has %s where its first has %s", codes[i+8], codes[i])
+		codes := make([]string, 16)
+		for _, w := range wheels {
+			digits := strings.Split(w[1], "\n")
+			if len(digits) != 16 {
+				t.Fatalf("on %s a wheel has %d digits: eight codes, and the same eight again for the phone to turn on to", path, len(digits))
+			}
+			for i, d := range digits {
+				codes[i] += d
+			}
 		}
-		if codes[i] == codes[i+1] {
-			t.Errorf("the code %s does not change", codes[i])
+		for i := range 8 {
+			if codes[i] != codes[i+8] {
+				t.Errorf("on %s the wheel's second turn has %s where its first has %s", path, codes[i+8], codes[i])
+			}
+			if codes[i] == codes[i+1] {
+				t.Errorf("on %s the code %s does not change", path, codes[i])
+			}
 		}
 	}
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
@@ -253,22 +304,22 @@ func TestTheCodeThatIsTypedIsTheOneOnThePhone(t *testing.T) {
 	}
 }
 
-// Everything that moves on the page moves only for a reader who has not asked
+// Everything that moves on the two pages moves only for a reader who has not asked
 // for less motion, and never on paper; what fades when it is pressed is there
 // at once for one who has.
-func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
+func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
 	moving := ""
 	for _, b := range regexp.MustCompile(`(?s)@media screen and (?:\(min-width: [0-9]+rem\) and )?\(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		moving += b[1]
 	}
-	runs := regexp.MustCompile(`animation(?:-name)?: (rw-[a-z-]+)`)
+	runs := regexp.MustCompile(`animation(?:-name)?: ((?:rw|bt|st)-[a-z-]+)`)
 	all := runs.FindAllStringSubmatch(sheet, -1)
-	if len(all) < 12 {
-		t.Fatalf("found %d animations on Rootwell's page, and there are more: the check reads too little", len(all))
+	if len(all) < 24 {
+		t.Fatalf("found %d animations on the two pages, and there are more: the check reads too little", len(all))
 	}
 	if n := len(runs.FindAllStringSubmatch(moving, -1)); n != len(all) {
-		t.Errorf("%d of Rootwell's %d animations run for a reader who asked for less motion, or on paper", len(all)-n, len(all))
+		t.Errorf("%d of the two pages' %d animations run for a reader who asked for less motion, or on paper", len(all)-n, len(all))
 	}
 	for _, m := range all {
 		if !strings.Contains(sheet, "@keyframes "+m[1]+" {") {
@@ -281,12 +332,12 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	}
 	i := strings.Index(sheet, ".rw-sprite {")
 	if i < 0 {
-		t.Fatal("the stylesheet has no part for Rootwell's page")
+		t.Fatal("the stylesheet has no part for the two pages")
 	}
 	fades := 0
 	for _, r := range regexp.MustCompile(`(?m)^((?:[^{}@\n]+,\n)*[^{}@\n ][^{}@\n]*) \{[^}]*\btransition: `).FindAllStringSubmatch(sheet[i:], -1) {
 		for _, one := range strings.Split(r[1], ",\n") {
-			if !strings.Contains(one, "rw-") {
+			if !regexp.MustCompile(`\b(rw|bt|st)-`).MatchString(one) {
 				continue
 			}
 			fades++
@@ -295,8 +346,8 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 			}
 		}
 	}
-	if fades < 9 {
-		t.Errorf("found %d things that fade on Rootwell's page, and there are more: the check reads too little", fades)
+	if fades < 13 {
+		t.Errorf("found %d things that fade on the two pages, and there are more: the check reads too little", fades)
 	}
 }
 
@@ -486,6 +537,25 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"ready for nginx and Apache, or for Windows and IIS.", status, "for nginx and Apache"},
 		{"Rootwell checks it every six hours", status, "Rootwell checks each watched site every six hours"},
 		{"writes when it serves another certificate or has a new problem.", status, "when it serves another certificate or has a problem it did not have"},
+
+		// Signing in.
+		{"Your name and password, then the same: a code or a passkey.", invariants, "After the password, a passkey stands in for the phone code"},
+		{"A passkey works on Rootwell's own address, so a look-alike site gets nothing it can use.", invariants, "the browser lets it sign only for the name it was made on, so a look-alike site gets nothing it can use"},
+		{"It only signs in, and not without the second step. It unlocks no data.", status, "The account's password only signs in; it unlocks no data."},
+		{"Taking a key or a backup needs a code or a passkey from the last ten minutes.", status, "It downloads a backup while Rootwell runs, after a code from the phone, or a passkey, in the last ten minutes"},
+
+		// What stays, and what goes out.
+		{"Each record sealed under a key of its own", status, "Each record is sealed under its own key"},
+		{"A file of its own, kept outside the data", status, "in its own file outside the data directory"},
+		{"Sealed too, and never with that key in them", status, "all sealed, up to 64 MiB. It never holds the instance key"},
+		{"The mail password and the bot's token, sealed and never shown", status, "The mail password and the bot token are sealed apart and never shown"},
+		{"a file you inspect or convert does not leave your browser.", readme, "Inspect, Convert and Request work on files only inside the browser"},
+		{"Rootwell keeps only its public half", invariants, "its private key never leaves the authenticator"},
+		{"nothing sent to us.", readme, "Private material is never sent to Denyfirst"},
+		{"Alerts 30, 14 and 7 days before", status, "30, 14 and 7 days before a certificate ends"},
+		{"Locked with a password, always", status, "A key never leaves unlocked"},
+		{"Where each is used, and who answers for it", status, "note where it is used and who is responsible"},
+		{"alerts by e\u2011mail or Telegram.", status, "Alerts go by e-mail, Telegram or both"},
 
 		// The promises.
 		{"A download is always locked with a password", invariants, "always locked with the download password"},

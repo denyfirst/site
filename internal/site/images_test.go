@@ -81,35 +81,57 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 			icon = "/icon-denyfirst.svg"
 		}
 		body := pageBody(t, path)
-		if n := strings.Count(body, `rel="icon"`); n != 1 || !strings.Contains(body, `<link rel="icon" href="`+icon+`" type="image/svg+xml">`) {
-			t.Errorf("%s links %d icons, not %s once", path, n, icon)
+		links := `<link rel="icon" href="` + icon + `" type="image/svg+xml">`
+		if want[path] != "" {
+			// A browser that draws no SVG in a tab asks for /favicon.ico, the
+			// organisation's mark, unless the page names an .ico of its own.
+			links = `<link rel="icon" href="` + path + `.ico" sizes="32x32">` + "\n" + links
+		}
+		if n := strings.Count(body, `rel="icon"`); n != strings.Count(links, `rel="icon"`) || !strings.Contains(body, links) {
+			t.Errorf("%s links %d icons, not %s", path, n, links)
+		}
+	}
+	// The browser drawn on a product's page shows in its tab what the product
+	// shows in a real one: the same file.
+	for path, name := range map[string]string{"/rootwell": "Rootwell", "/borte": "Borte"} {
+		if n := strings.Count(pageBody(t, path), `<span class="rw-tab"><img src="`+want[path]+`" alt="" width="18" height="18">`+name+`</span>`); n != 1 {
+			t.Errorf("the browser drawn on %s shows the product's own icon %d times, not once", path, n)
 		}
 	}
 }
 
-// For what reads no SVG: the mark at 16, 32 and 48 pixels in an .ico, and
+// For what reads no SVG: each mark at 16, 32 and 48 pixels in an .ico, and
 // an opaque square of it at 180 for a phone's home screen.
 func TestTheFallbackIconsAreTheMarks(t *testing.T) {
-	raw := []byte(asset(t, "assets/denyfirst.ico"))
-	if len(raw) < 6 || binary.LittleEndian.Uint16(raw[0:]) != 0 || binary.LittleEndian.Uint16(raw[2:]) != 1 {
-		t.Fatal("denyfirst.ico is not an icon file")
-	}
-	var sizes []int
-	for i := 0; i < int(binary.LittleEndian.Uint16(raw[4:])); i++ {
-		entry := raw[6+16*i:]
-		size := int(entry[0])
-		length := int(binary.LittleEndian.Uint32(entry[8:]))
-		offset := int(binary.LittleEndian.Uint32(entry[12:]))
-		if offset+length > len(raw) {
-			t.Fatal("denyfirst.ico points past its end")
+	for _, name := range []string{"denyfirst.ico", "borte.ico", "rootwell.ico"} {
+		raw := []byte(asset(t, "assets/"+name))
+		if len(raw) < 6 || binary.LittleEndian.Uint16(raw[0:]) != 0 || binary.LittleEndian.Uint16(raw[2:]) != 1 {
+			t.Fatalf("%s is not an icon file", name)
 		}
-		if w, h, _ := pngShape(t, "denyfirst.ico", raw[offset:offset+length]); w != size || h != size {
-			t.Errorf("denyfirst.ico says %dx%d and holds %dx%d", size, size, w, h)
+		var sizes []int
+		for i := 0; i < int(binary.LittleEndian.Uint16(raw[4:])); i++ {
+			entry := raw[6+16*i:]
+			size := int(entry[0])
+			length := int(binary.LittleEndian.Uint32(entry[8:]))
+			offset := int(binary.LittleEndian.Uint32(entry[12:]))
+			if offset+length > len(raw) {
+				t.Fatalf("%s points past its end", name)
+			}
+			if w, h, _ := pngShape(t, name, raw[offset:offset+length]); w != size || h != size {
+				t.Errorf("%s says %dx%d and holds %dx%d", name, size, size, w, h)
+			}
+			sizes = append(sizes, size)
 		}
-		sizes = append(sizes, size)
+		if fmt.Sprint(sizes) != "[16 32 48]" {
+			t.Errorf("%s holds %v, want 16, 32 and 48", name, sizes)
+		}
+		if res := get(t, "/"+name); res.Body.String() != string(raw) || res.Header().Get("Content-Type") != "image/x-icon" {
+			t.Errorf("/%s does not serve assets/%s", name, name)
+		}
 	}
-	if fmt.Sprint(sizes) != "[16 32 48]" {
-		t.Errorf("denyfirst.ico holds %v, want 16, 32 and 48", sizes)
+	// The three are three marks, and none stands in for another.
+	if a, b, c := asset(t, "assets/denyfirst.ico"), asset(t, "assets/borte.ico"), asset(t, "assets/rootwell.ico"); a == b || b == c || a == c {
+		t.Error("two of the .ico files are the same mark")
 	}
 	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png"} {
 		if w, h, c := pngShape(t, name, []byte(asset(t, "assets/"+name))); w != 180 || h != 180 || c != 2 {
