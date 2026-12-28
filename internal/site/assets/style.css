@@ -618,6 +618,7 @@ h1 {
 .band:has(+ .band-tint) { border-bottom: 0; }
 
 .band-head .eyebrow::before,
+.rw-release .eyebrow::before,
 .team-text > .eyebrow::before,
 .release-text > .eyebrow::before,
 .receipt-text > .eyebrow::before {
@@ -2218,7 +2219,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-f { fill: color-mix(in srgb, currentColor 14%, transparent); }
 
-.rw-hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); gap: 0 var(--rw-gap); align-items: end; margin-bottom: 2.4rem; }
+.rw-hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); gap: 0 var(--rw-gap); align-items: end; align-items: last baseline; margin-bottom: 2.4rem; }
 
 .rw-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 1.4rem; }
 
@@ -2232,7 +2233,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-hero h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.2rem); text-wrap: balance; }
 
-.rw-hero .rw-what { grid-column: 2; grid-row: 2 / 4; margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.6; text-wrap: pretty; color: var(--ink-soft); }
+.rw-hero .rw-what { grid-column: 2; grid-row: 2 / 4; margin: 0; font-size: 1.05rem; line-height: 1.6; text-wrap: pretty; color: var(--ink-soft); }
 
 .rw-btn {
   display: inline-flex;
@@ -2258,11 +2259,13 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .rw-hero,
 .rw-band { --rw-gap: clamp(2.6rem, 6vw, 4.5rem); --rw-third: calc((100% - 2 * var(--rw-gap)) / 3); }
 
-.rw-band .band-head { gap: 1rem var(--rw-gap); }
+/* What is written beside a heading ends on the line the heading ends on,
+   however many lines it has. */
+.rw-band .band-head { align-items: end; align-items: last baseline; gap: 1rem var(--rw-gap); }
 
 .rw-band .band-head > div { flex: 1; }
 
-.rw-band .band-note { flex: none; width: var(--rw-third); max-width: none; }
+.rw-band .band-note { flex: none; width: var(--rw-third); max-width: none; text-wrap: pretty; }
 
 /* The window: Rootwell in a browser. Its pages, sizes and colours are the ones
    in its own source; only what does not fit is left out. */
@@ -2281,6 +2284,14 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .rw-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 2.3rem; margin: 0.5rem 0.8rem; padding: 0 0.9rem; font-size: 0.92rem; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 999px; }
 
 .rw-bar .rw-i { width: 1rem; height: 1rem; }
+
+/* Where the parts of a page do not fit beside their label they stand under it,
+   from the left. */
+@media (max-width: 62.5rem) {
+  .rw-hero .hero-index { justify-content: flex-start; }
+
+  .rw-hero .hero-index-label { flex-basis: 100%; }
+}
 
 .rw-how { margin: 1.1rem 0 1.4rem; font-size: 0.92rem; text-align: center; color: var(--ink-faint); }
 
@@ -2637,9 +2648,10 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* Keys to press, in a row. */
 .rw-keys { min-width: 0; margin: 0; padding: 0; border: 0; }
 
-.rw-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.rw-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.6rem; }
 
-.rw-keys legend { float: left; padding: 0 0.7rem 0 0; font-size: 0.95rem; color: var(--ink-faint); }
+/* What the keys choose is said over them, on every part in the same way. */
+.rw-it { flex: 1 0 100%; margin-bottom: 0.2rem; font-size: 0.95rem; color: var(--ink-faint); }
 
 .rw-key { position: relative; display: inline-flex; }
 
@@ -2667,11 +2679,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-again { font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
 /* The heading stands clear of its words. */
+.rw-release > div { align-self: start; }
+
 .rw-release .band-prose { margin-top: 1.1rem; }
 
 .rw-own { max-width: var(--measure); margin: 0 0 1.8rem; font-size: 0.92rem; color: var(--ink-faint); }
 
-.rw-more { max-width: 40rem; margin: 1.6rem 0 0; color: var(--ink-soft); }
+.rw-more { max-width: 40rem; margin: 1.6rem 0 0; text-wrap: pretty; color: var(--ink-soft); }
 
 /* A certificate as paper, in small. */
 .rw-paper { display: grid; justify-items: center; align-content: center; gap: 0.15rem; min-height: 11.5rem; padding: 1.5rem 1.3rem 1.4rem; text-align: center; background: repeating-radial-gradient(circle at 50% 150%, transparent 0 6px, color-mix(in srgb, var(--ink) 5%, transparent) 6px 7px), var(--rootwell-card); border-radius: 6px; outline: 3px double color-mix(in srgb, var(--ink) 26%, var(--rootwell-card)); outline-offset: -10px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.55), 0 0 0 1px var(--rule); }
@@ -2712,7 +2726,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-check .rw-keys,
 .rw-turn .rw-keys,
-.rw-thief .rw-keys { clear: both; margin-bottom: 1.6rem; }
+.rw-thief .rw-keys { clear: both; }
 
 .rw-chain { --rw-gap: 4.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rw-gap); margin: 0; padding: 0; list-style: none; }
 
@@ -2777,7 +2791,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-stops li { position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 1.5rem; min-width: 0; }
 
-.rw-stops h3 { display: flex; align-items: center; justify-self: start; gap: 0.7rem; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
+/* The heading of a step stands in the middle, over what it names, as the
+   paper, the phone and the button under it do. */
+.rw-stops h3 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
 
 .rw-stops h3 b { display: grid; flex: none; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 0.95rem; font-weight: 650; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 50%; }
 
@@ -2861,9 +2877,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-renew .rw-empty { min-height: 14.5rem; }
 
 /* 04. A sheet goes in, and others come out. */
-.rw-desk { display: grid; grid-template-columns: 12.5rem auto minmax(0, 1fr); gap: 1.8rem; align-items: center; }
+.rw-desk { display: grid; grid-template-columns: calc((100% - var(--rw-gap) - 3rem) / 5) var(--rw-gap) minmax(0, 1fr); align-items: center; }
 
-.rw-to { width: 2.2rem; height: 2.2rem; color: var(--ink-faint); }
+.rw-to { justify-self: center; width: 2.2rem; height: 2.2rem; color: var(--ink-faint); }
 
 .rw-sheet { position: relative; display: grid; grid-template-rows: 1fr auto auto; gap: 0.1rem; min-height: 12.5rem; padding: 1rem 1.05rem 1.05rem; background: linear-gradient(225deg, transparent 1.55rem, var(--rootwell-card) 1.6rem); border-radius: 8px; filter: drop-shadow(0 0 0.6px var(--ink-faint)) drop-shadow(0 14px 16px rgb(0 0 0 / 0.1)); }
 
@@ -2887,8 +2903,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-outs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 
+/* Sheets in one row are of one height. */
+.rw-outs li { display: grid; }
+
 /* 05. The same certificates, to their owner and to a thief. */
-.rw-thief { min-width: 0; margin: 0 0 2.6rem; padding: 0; border: 0; }
+.rw-thief { min-width: 0; margin: 0 0 2.8rem; padding: 0; border: 0; }
 
 .rw-thief legend { float: left; width: 100%; padding: 0 0 0.7rem; font-size: 0.95rem; color: var(--ink-faint); }
 
@@ -2921,6 +2940,16 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-app input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .rw-app > input:focus-visible { outline-offset: -4px; }
+
+/* The rows of the promises begin and end where everything else does. Under a
+   pointer their ground reaches past both ends, and the line runs down there. */
+.rw-promises > li { padding-inline: 0; }
+
+@media (hover: hover) {
+  .rw-promises > li::before { left: -1rem; }
+
+  .rw-promises > li:hover { box-shadow: -1rem 0 0 color-mix(in srgb, var(--accent) 4%, transparent), 1rem 0 0 color-mix(in srgb, var(--accent) 4%, transparent); }
+}
 
 /* Each promise names the test that holds it, which can be long. */
 .rw-promises code {
@@ -3225,9 +3254,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .rw-tile > span { padding-inline: 0.8rem; }
 
+  .rw-desk { grid-template-columns: calc((100% - var(--rw-gap) - 1rem) / 3) var(--rw-gap) minmax(0, 1fr); }
+
   .rw-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .rw-outs .rw-sheet { min-height: 10.5rem; }
+  .rw-outs .rw-sheet { min-height: 11.6rem; }
 }
 
 @media (max-width: 52rem) {
@@ -3312,7 +3343,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-link-gone .rw-road::after,
   .rw-link-gone + li .rw-road::after { bottom: calc(50% - 0.85rem); left: -0.85rem; }
 
-  .rw-stops li { justify-items: start; gap: 0.9rem; }
+  .rw-stops li { gap: 0.9rem; }
 
   .rw-press { width: 100%; }
 
@@ -3477,16 +3508,22 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-hero h1 { font-size: clamp(2.3rem, 4.3vw, 3.55rem); }
 
-/* The opening, in three steps: a device, the door, the services. */
-.bt-scene { display: grid; grid-template-columns: minmax(0, 1.42fr) 3.6rem 9.6rem 3.6rem minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 1.4rem 0; }
+@media (max-width: 76rem) {
+  .bt-hero .hero-index { justify-content: flex-start; }
 
-.bt-step { grid-row: 1; display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; }
+  .bt-hero .hero-index-label { flex-basis: 100%; }
+}
+
+/* The opening, in three steps: a device, the door, the services. */
+.bt-scene { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 9.6rem 3.6rem var(--rw-third); grid-template-rows: auto auto; align-items: center; gap: 1.4rem 0; }
+
+.bt-step { grid-row: 1; justify-self: center; display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
 
 .bt-step b { display: grid; flex: none; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 0.95rem; font-weight: 650; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 50%; }
 
 .bt-step-1 { grid-column: 1; }
 
-.bt-step-2 { grid-column: 2 / 5; justify-self: center; }
+.bt-step-2 { grid-column: 2 / 5; }
 
 .bt-step-3 { grid-column: 5; }
 
@@ -3545,7 +3582,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-road-2 { grid-area: 2 / 4; }
 
-.bt-line { grid-column: 1 / -1; max-width: 46rem; margin: 1.2rem 0 0; font-size: 1.05rem; }
+.bt-line { grid-column: 1 / -1; max-width: calc(100% - var(--rw-third) - var(--rw-gap)); margin: 1.2rem 0 0; font-size: 1.05rem; }
 
 .bt-line span { color: var(--ink-faint); }
 
@@ -3583,7 +3620,8 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-cross { display: block; width: 100%; height: 16px; overflow: visible; fill: none; stroke: var(--rootwell-ended); stroke-width: 2; }
 
-.bt-cross line { stroke-dasharray: 6 5; }
+/* From the cross outwards, the same on both sides of it. */
+.bt-cross line { stroke-dasharray: 5 3.4; stroke-dashoffset: -4.6; }
 
 .bt-cross path { stroke-width: 3; stroke-linecap: round; }
 
@@ -3613,7 +3651,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-tap > .bt-off { color: #ffffff; background: var(--accent); border-radius: 9px; }
 
-.bt-name { max-width: 52rem; margin: 2.6rem 0 0; padding-top: 1.4rem; font-size: 0.95rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+.bt-name { margin: 2.6rem 0 0; padding: 1.4rem calc(var(--rw-third) + var(--rw-gap)) 0 0; font-size: 0.95rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
 
 .bt-name strong { color: var(--ink); }
 
@@ -3901,17 +3939,23 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-knock legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.bt-knock .rw-keys { margin-bottom: 1.8rem; }
-
 .bt-knocks { display: grid; }
 
-.bt-knock-one { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; }
+.bt-knock-one { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); align-items: center; gap: 2rem var(--rw-gap); }
 
-.bt-sees { display: grid; align-items: center; min-height: 20rem; }
+/* What is seen has one height, whoever knocks. */
+.bt-sees { display: grid; min-height: 20rem; }
 
-.bt-scan { margin: 0; }
+.bt-scan { display: grid; grid-template-rows: auto 1fr auto; margin: 0; }
 
 .bt-scan .policy-bar { margin: 0; }
+
+/* What is said of each port begins in one column. */
+.bt-scan .policy-what { display: inline-block; min-width: 5ch; }
+
+@media (min-width: 62.01rem) {
+  .bt-scan .policy-rules { align-content: center; font-size: 1rem; line-height: 2.5; }
+}
 
 .bt-scan .rw-dots { margin-right: 3.2rem; }
 
@@ -3926,7 +3970,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-gets p { max-width: 30rem; margin: 0; color: var(--ink-soft); }
 
 /* A browser that waits. */
-.bt-web { overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
+.bt-web { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr); overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
 
 .bt-web p { margin: 0; }
 
@@ -3934,7 +3978,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-web .rw-bar { margin: 0.5rem 0.8rem; font-family: var(--mono); font-size: 0.86rem; }
 
-.bt-web-none { display: grid; justify-items: center; gap: 0.3rem; padding: 3rem 1.4rem 3.6rem; text-align: center; }
+.bt-web-none { display: grid; align-content: center; justify-items: center; gap: 0.3rem; padding: 3rem 1.4rem 3.6rem; text-align: center; }
 
 .bt-web-none strong { font-size: 1.15rem; font-weight: 650; }
 
@@ -3942,7 +3986,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-wait { width: 2.6rem; height: 2.6rem; margin-bottom: 0.9rem; border: 3px solid var(--rule); border-top-color: var(--ink-faint); border-radius: 50%; }
 
-.bt-note { display: grid; justify-items: center; gap: 0.7rem; padding: 2rem 1.4rem; text-align: center; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
+.bt-note { display: grid; align-content: center; justify-items: center; gap: 0.7rem; padding: 2rem 1.4rem; text-align: center; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
 
 .bt-note small { font-size: 0.9rem; color: var(--ink-faint); }
 
@@ -3970,13 +4014,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-until legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.rw-it { margin-right: 0.3rem; color: var(--ink-faint); }
+.bt-gate { display: grid; grid-template-columns: var(--rw-third) var(--rw-gap) minmax(0, 1fr); align-items: center; }
 
-.bt-until .rw-keys { margin-bottom: 1.8rem; }
-
-.bt-gate { display: grid; grid-template-columns: minmax(0, 25rem) 7rem minmax(0, 1fr); align-items: center; gap: 0 0.8rem; }
-
-.bt-pass { position: relative; display: grid; justify-items: center; padding: 3.1rem 1.6rem 1.6rem; text-align: center; background: radial-gradient(4.2rem 0.85rem at 50% 1.4rem, transparent 0, transparent), repeating-radial-gradient(circle at 50% 150%, transparent 0 6px, color-mix(in srgb, var(--ink) 5%, transparent) 6px 7px), var(--rootwell-card); border-top: 0.55rem solid var(--accent); border-radius: 18px; box-shadow: 0 34px 60px -34px rgb(0 0 0 / 0.55), 0 0 0 1px var(--rule); }
+.bt-pass { position: relative; display: grid; justify-items: center; padding: 3.1rem 1.2rem 1.6rem; text-align: center; background: radial-gradient(4.2rem 0.85rem at 50% 1.4rem, transparent 0, transparent), repeating-radial-gradient(circle at 50% 150%, transparent 0 6px, color-mix(in srgb, var(--ink) 5%, transparent) 6px 7px), var(--rootwell-card); border-top: 0.55rem solid var(--accent); border-radius: 18px; box-shadow: 0 34px 60px -34px rgb(0 0 0 / 0.55), 0 0 0 1px var(--rule); }
 
 /* The slot a pass hangs by. */
 .bt-pass::before { content: ""; position: absolute; top: 0.95rem; width: 4.2rem; height: 0.8rem; background: var(--paper-sunk); border-radius: 999px; box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35), 0 0 0 1px var(--rule); }
@@ -4058,8 +4098,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-two-minutes { width: 100%; height: 5px; margin-bottom: 0.45rem; background: var(--accent); border-radius: 999px; transform-origin: 0 50%; }
 
 /* 05. Open for ten hours, and locked again with nobody near. */
-.rw-take .rw-keys { margin-bottom: 1.8rem; }
-
 .rw-face { gap: 0.3rem; text-align: center; }
 
 .rw-face > span { position: relative; display: grid; place-items: center; width: 5rem; height: 5rem; margin-bottom: 0.6rem; color: var(--tool); }
@@ -4093,7 +4131,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-hours { width: 100%; height: 6px; margin-top: 0.9rem; background: var(--rootwell-good); border-radius: 999px; transform-origin: 0 50%; }
 
 /* 06. What stays, what is received, and what is gone. Rootwell's page has it too. */
-.st-scene { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 15rem; align-items: center; }
+.st-scene { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-gap) var(--rw-third); align-items: center; }
 
 .st-yours { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; padding: 1rem; background: color-mix(in srgb, var(--rootwell-good) 6%, var(--rootwell-card)); border: 2px solid var(--rootwell-good); border-radius: 20px; }
 
@@ -4125,20 +4163,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .st-gone-title { margin: 2.8rem 0 0.4rem; font-size: 1.1rem; font-weight: 650; }
 
-.st-gone { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4rem; margin: 0; padding: 0; list-style: none; }
+.st-gone { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap); margin: 0; padding: 0; list-style: none; }
 
 .st-gone li { display: grid; justify-items: start; gap: 0.1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
 
 .st-gone s { font-size: 1.12rem; font-weight: 600; text-decoration: none; color: var(--ink-faint); background: linear-gradient(var(--rootwell-ended), var(--rootwell-ended)) 0 55% / 100% 2px no-repeat; }
 
 .st-gone span { color: var(--ink); }
-
-/* Each promise names the test that holds it, which can be long. */
-.bt-promises code { display: inline-block; margin-top: 0.35rem; padding: 0.05rem 0.35rem; font-family: var(--mono); font-size: 0.74rem; overflow-wrap: anywhere; color: var(--ink); background: var(--paper-sunk); border-radius: 3px; }
-
-.bt-release { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
-
-.bt-own { margin: 1.4rem 0 0; }
 
 /* What is pressed is shown, where a browser can tell which; one that cannot
    shows it all, with no name struck out. */
@@ -4358,6 +4389,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .bt-hidden li { gap: 0.45rem; padding: 0 0.5rem; font-size: 0.88rem; }
 }
 
+/* Its longest page is named in the menu, and not past the end of it. */
+@media (min-width: 52.01rem) and (max-width: 62rem) {
+  .bt-app { grid-template-columns: 13.3rem minmax(0, 1fr); }
+
+  .bt-app .rw-top h2 { font-size: 1.5rem; }
+}
+
 @media (min-width: 52.01rem) and (max-width: 68rem) {
   .bt-who .bt-face { display: none; }
 }
@@ -4368,8 +4406,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .bt-scene > * { grid-area: auto; }
 
-  .bt-step { justify-self: start; }
-
   .bt-devs { box-sizing: border-box; width: min(100%, 36rem); }
 
   .bt-scene .bt-road { width: 5rem; margin: 1.4rem 0; transform: rotate(90deg); }
@@ -4378,9 +4414,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .bt-line { justify-self: start; }
 
-  .bt-knock-one { gap: 1.6rem 2.4rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-
-  .st-scene { grid-template-columns: minmax(0, 1fr) 4.4rem 12.5rem; }
+  .bt-knock-one { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 
   .st-yours { grid-template-columns: minmax(0, 1fr); }
 
@@ -4411,7 +4445,10 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 @media (max-width: 52rem) {
   .bt-status { margin-bottom: 0; }
 
-  .bt-release,
+  .bt-line { max-width: none; }
+
+  .bt-name { padding-right: 0; }
+
   .bt-gate,
   .bt-map { grid-template-columns: minmax(0, 1fr); }
 
@@ -4430,7 +4467,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .st-ours { min-height: 9rem; }
 
-  .st-scene .bt-road { width: 5rem; margin: 2.4rem 0; transform: rotate(90deg); }
+  .st-scene .bt-road { width: 4.5rem; margin: 2.2rem 0; transform: rotate(90deg); }
 
   .st-gone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 

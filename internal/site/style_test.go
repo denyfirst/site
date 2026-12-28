@@ -3,6 +3,7 @@ package site
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"html"
 	"math"
 	"regexp"
 	"sort"
@@ -497,6 +498,86 @@ func TestThePagesPrint(t *testing.T) {
 	} {
 		if !strings.Contains(paper, want) {
 			t.Errorf("the rules for paper do not include %q", want)
+		}
+	}
+}
+
+// Borte's and Rootwell's pages are laid out by one rule. Three columns with
+// one gap between them; what is written beside a heading stands over the
+// third, ends on the heading's own line and is three lines at the most; the
+// heading of a step stands in the middle, over what it names; and what a row
+// of keys chooses is said over them, never beside them.
+func TestTheProductPagesStandOnOneGrid(t *testing.T) {
+	sheet := stylesheet(t)
+	for selector, want := range map[string]string{
+		".rw-band .band-head":        "align-items: last baseline;",
+		".rw-hero > div:first-child": "align-items: last baseline;",
+		".rw-band .band-note":        "width: var(--rw-third);",
+		".rw-stops li":               "justify-items: center;",
+		".bt-step":                   "justify-self: center;",
+		".rw-it":                     "flex: 1 0 100%;",
+		".rw-stops":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
+		".rw-three":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
+		".st-gone":                   "repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap);",
+		".bt-scene":                  "3.6rem 9.6rem 3.6rem var(--rw-third);",
+		".bt-knock-one":              "minmax(0, 1fr) var(--rw-third); align-items: center; gap: 2rem var(--rw-gap);",
+		".bt-gate":                   "var(--rw-third) var(--rw-gap) minmax(0, 1fr);",
+		".st-scene":                  "minmax(0, 1fr) var(--rw-gap) var(--rw-third);",
+		".rw-promises > li":          "padding-inline: 0;",
+		".rw-release > div":          "align-self: start;",
+		".bt-app":                    "grid-template-columns: 13.3rem",
+	} {
+		held := false
+		for _, m := range regexp.MustCompile(`(?m)^\s*`+regexp.QuoteMeta(selector)+`\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
+			held = held || strings.Contains(m[1], want)
+		}
+		if !held {
+			t.Errorf("%s is not laid out by %q", selector, want)
+		}
+	}
+	// Nothing puts one heading of a step at the side again, at any width.
+	for _, m := range regexp.MustCompile(`(?m)^\s*(\.rw-stops h3|\.rw-stops li|\.bt-step(?:-\d)?)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
+		if regexp.MustCompile(`justify-(self|items): (start|end|left|right)`).MatchString(m[2]) {
+			t.Errorf("%s stands at the side at some width: %s", m[1], m[2])
+		}
+	}
+	number := regexp.MustCompile(`(?:<p class="bt-step bt-step-\d">|<h3>)<b>(\d)</b>`)
+	for _, path := range []string{"/borte", "/rootwell"} {
+		body := pageBody(t, path)
+		heads := strings.Split(body, `<div class="band-head">`)[1:]
+		for _, head := range heads {
+			head, _, _ = strings.Cut(head, "\n  </div>")
+			name, _ := between(head, `<h2 class="band-title">`, "</h2>")
+			note, ok := between(head, `<p class="band-note">`, "</p>")
+			if !ok {
+				t.Errorf("%s: nothing is written beside %q", path, name)
+			}
+			if n := len([]rune(html.UnescapeString(note))); n > 130 {
+				t.Errorf("%s: what is written beside %q has %d letters, and stands over it in more than three lines", path, name, n)
+			}
+		}
+		if len(heads) < 6 {
+			t.Errorf("%s has %d headings with something beside them, and this test holds at least six", path, len(heads))
+		}
+		// The steps are numbered from one, in order, wherever there are any.
+		steps := number.FindAllStringSubmatch(body, -1)
+		for i, m := range steps {
+			if m[1] != strconv.Itoa(i%3+1) {
+				t.Errorf("%s: step %d of the page is numbered %s", path, i+1, m[1])
+			}
+		}
+		if len(steps) == 0 || len(steps)%3 != 0 {
+			t.Errorf("%s has %d numbered steps, which is not threes", path, len(steps))
+		}
+		// Each row of keys has its words over it: a line of its own in the row,
+		// or the legend the row stands under, where the legend is one to see.
+		rows := strings.Split(body, `<div class="rw-keys">`)
+		for i, row := range rows[1:] {
+			before := rows[i][strings.LastIndex(rows[i], "<fieldset class=")+1:]
+			legend := strings.HasSuffix(strings.TrimSpace(before), "</legend>") && regexp.MustCompile(`^fieldset class="rw-(check|turn|thief)">`).MatchString(before)
+			if !strings.HasPrefix(row, `<span class="rw-it">`) && !legend {
+				t.Errorf("%s: row %d of keys does not say what it chooses", path, i+1)
+			}
 		}
 	}
 }
