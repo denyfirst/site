@@ -42,6 +42,7 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 	marks := map[string]struct{ file, label, stop string }{
 		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552"},
 		"/icon-borte.svg":     {"assets/borte-icon.svg", "borte", "#8fb0ff"},
+		"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "rootwell", "#959ba5"},
 	}
 	for address, m := range marks {
 		svg := strings.ToLower(asset(t, m.file))
@@ -56,23 +57,14 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 		if n := strings.Count(svg, "<path"); n != 2 {
 			t.Errorf("%s draws %d paths, not a letter and a stop", m.file, n)
 		}
+		// One family: the same square, the letter from 5.5 to 19.56 across it
+		// in the same white, and the stop at 23.67, whatever the letter.
+		if !strings.Contains(svg, `<rect width="32" height="32" rx="7" fill="#16181d"/>`) || !strings.Contains(svg, `<path fill="#f0f0f2" d="m`) || !strings.Contains(svg, `<path fill="`+m.stop+`" d="m23.67 `) {
+			t.Errorf("%s is not drawn on the family's square, with its stop in the family's place", m.file)
+		}
 		if res := get(t, address); res.Body.String() != asset(t, m.file) || res.Header().Get("Content-Type") != "image/svg+xml" {
 			t.Errorf("%s does not serve %s", address, m.file)
 		}
-	}
-	// Rootwell's is not a letter and a stop: the head of a well, a slot in it,
-	// on its own ground, and nothing in it can run either.
-	well := strings.ToLower(asset(t, "assets/rootwell-icon.svg"))
-	for _, banned := range []string{"<script", "href", "<image", "<use", "<foreignobject", "<style", "url(", "javascript:", " on"} {
-		if strings.Contains(well, banned) {
-			t.Errorf("assets/rootwell-icon.svg contains %q", banned)
-		}
-	}
-	if n := strings.Count(well, "<path"); n != 2 || !strings.Contains(well, `stroke="#ed4552"`) {
-		t.Errorf("assets/rootwell-icon.svg draws %d paths, not the head of a well in the brand's red and its slot", n)
-	}
-	if res := get(t, "/icon-rootwell.svg"); res.Body.String() != asset(t, "assets/rootwell-icon.svg") || res.Header().Get("Content-Type") != "image/svg+xml" {
-		t.Error("/icon-rootwell.svg does not serve assets/rootwell-icon.svg")
 	}
 	want := map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg"}
 	for path := range pages {

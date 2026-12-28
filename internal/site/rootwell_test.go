@@ -532,7 +532,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"Waiting for a certificate", certificates, ">Waiting for a certificate</h3>"},
 		{"It found its key", status, "the certificate that comes back finds its key and takes the old one's place"},
 		{"Your provider never gets one", request, "the provider never sees it"},
-		{"Rootwell gives it out only for a code from your phone, or a passkey, and locks it with a password.", status, "needs a code from the phone, or a passkey, in the last ten minutes"},
+		{"Rootwell gives a private key out only for a code from your phone, or a passkey, and locks it with a password.", status, "needs a code from the phone, or a passkey, in the last ten minutes"},
 		{"Locked with a password of yours", status, "download the key locked with a password"},
 		{"ready for nginx and Apache, or for Windows and IIS.", status, "for nginx and Apache"},
 		{"Rootwell checks it every six hours", status, "Rootwell checks each watched site every six hours"},
@@ -675,10 +675,16 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		t.Errorf("the front page's card for Rootwell lists %d things, and this test holds five", items)
 	}
 
-	// Its tab icon is its own, byte for byte, and its licence the one named.
-	if raw("web/workbench/favicon.svg") != asset(t, "assets/rootwell-icon.svg") {
+	// Its tab icon is the letter and the stop of its wordmark, the stop in the
+	// colour Rootwell gives it on a dark ground. Rootwell's own still draws a
+	// well; the day it draws anything else, that is this file, byte for byte.
+	if !strings.Contains(raw("web/workbench/rootwell.css"), "--stop:         #959ba5;") {
+		t.Error("Rootwell's stop is no longer the colour the icon here draws it in")
+	}
+	if own := raw("web/workbench/favicon.svg"); own != asset(t, "assets/rootwell-icon.svg") && !strings.Contains(own, `stroke="#ed4552"`) {
 		t.Error("the Rootwell page's tab icon is not Rootwell's own web/workbench/favicon.svg")
 	}
+	// Its licence is the one named.
 	if licence := raw("LICENSE"); !strings.Contains(licence, "GNU AFFERO GENERAL PUBLIC LICENSE") || !strings.Contains(licence, "Version 3") {
 		t.Error("Rootwell's licence is not the AGPL-3.0 the page names")
 	}

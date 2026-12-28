@@ -175,7 +175,7 @@
   </div>
   <fieldset class="bt-until">
     <legend>What day is it?</legend>
-    <div class="rw-keys"><span class="rw-it">It is</span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-wed" value="wed" checked><label for="bt-day-wed">Wednesday, 10:00</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-last" value="last"><label for="bt-day-last">Friday, 17:59</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-end" value="end"><label for="bt-day-end">Friday, 18:00</label></span></div>
+    <div class="rw-keys"><span class="rw-it">The time is</span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-wed" value="wed" checked><label for="bt-day-wed">Wednesday, 10:00</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-last" value="last"><label for="bt-day-last">Friday, 17:59</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-end" value="end"><label for="bt-day-end">Friday, 18:00</label></span></div>
     <div class="bt-gate">
       <div class="bt-pass"><small>Pass</small><strong>Sam Becker</strong><span>Contractor</span><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-remains"><span class="rw-pill rw-pill-good bt-wed">2 days left</span><span class="rw-pill rw-pill-soon bt-last">1 minute left</span></p><dl><div><dt>From</dt><dd>One enrolled laptop</dd></div><div><dt>Until</dt><dd>Friday, 18:00</dd></div></dl><b class="bt-stamp">Ended</b></div>
       <i class="bt-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
@@ -454,7 +454,7 @@
   </div>
   <div class="st-scene">
     <div class="st-yours"><div class="st-box"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg>Your own server</h3><ul><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg></span><div><strong>People, groups and places</strong><small>Who may reach what, and until when</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><strong>Who did what</strong><small>The audit log. Each record holds the one before it, so a change shows</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>The server&rsquo;s own keys</strong><small>Made there and never sent anywhere</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-backup"/></svg></span><div><strong>Backups</strong><small>Every day once root turns them on, on that server alone</small></div></li></ul></div><div class="st-box"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>Each device</h3><ul><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><strong>Its private key</strong><small>Borte never stores it</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg></span><div><strong>Your passkeys</strong><small>Borte keeps only their public halves</small></div></li></ul></div></div>
-    <i class="bt-road bt-road-no" aria-hidden="true"><svg class="bt-cross" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i>
+    <i class="bt-road bt-road-no" aria-hidden="true"><svg class="bt-cross" aria-hidden="true"><line x1="50%" x2="0" y1="8" y2="8"/><line x1="50%" x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i>
     <div class="st-ours"><b><span>deny</span>first<span>.</span></b><strong>Nothing</strong><p>No telemetry, accounts or licence checks.</p></div>
   </div>
   <p class="rw-more st-out">Out goes only what you choose: a certificate asked of Let&rsquo;s Encrypt, and notices by Telegram or mail, which hold no name, no address and no place.</p>
@@ -470,7 +470,7 @@
     </div>
     <p class="band-note">Each names the tests in Borte&rsquo;s source that fail if it breaks. The source is published on the day Borte is released.</p>
   </div>
-  <ol class="rules bt-promises">
+  <ol class="rules rw-promises">
     <li>
       <div class="rule-main">
         <span class="rule-no" aria-hidden="true">01</span>
@@ -530,16 +530,12 @@
 </section>
 
 <section class="band" id="release">
-  <div class="band-head">
+  <div class="rw-release">
     <div>
       <p class="eyebrow">08 / Release</p>
       <h2 class="band-title">Not released yet.</h2>
-    </div>
-  </div>
-  <div class="bt-release">
-    <div>
       <p class="band-prose">When Borte is released, its source, its signed releases and the tests named on this page are published together. Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party. No date is promised.</p>
-      <p class="rw-own bt-own">The people, names and addresses on this page are made up. What Borte says about them is in its own words.</p>
+      <p class="rw-own">The people, names and addresses on this page are made up. What Borte says about them is in its own words.</p>
     </div>
     <!-- The card the front page gives the team, given here to Borte's facts:
          it leans, and straightens under the pointer. -->
