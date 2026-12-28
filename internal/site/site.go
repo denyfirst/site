@@ -125,6 +125,12 @@ type page struct {
 	// product's page has its own.
 	Icon, TouchIcon string
 
+	// IconFile is a product's icon again, as an .ico for a browser that draws
+	// no SVG in a tab. Such a browser asks for /favicon.ico where a page names
+	// none, and that is the organisation's mark, so only a product's page
+	// names one.
+	IconFile string
+
 	// Body is filled in at startup. It is template.HTML because the fragment
 	// is a file in this repository rather than anything a visitor supplied.
 	Body template.HTML
@@ -160,6 +166,7 @@ var pages = map[string]*page{
 		Card:        "/og-borte.png",
 		CardAlt:     "borte. One door. Nothing else on the internet.",
 		Icon:        "/icon-borte.svg",
+		IconFile:    "/borte.ico",
 		TouchIcon:   "/borte-touch.png",
 	},
 	// Rootwell's page, before its release, as Borte's: it says so on its first
@@ -173,6 +180,7 @@ var pages = map[string]*page{
 		Card:        "/og-rootwell.png",
 		CardAlt:     "rootwell. Look behind the padlock.",
 		Icon:        "/icon-rootwell.svg",
+		IconFile:    "/rootwell.ico",
 		TouchIcon:   "/rootwell-touch.png",
 	},
 }
@@ -230,15 +238,19 @@ var files = map[string]servedFile{
 
 	// Borte's own tab icon, byte for byte the one in Borte's repository
 	// (web/borte-icon.svg, held there by TestIconIsTheSquareTheLetterAndTheStop
-	// and here by TestTheBortePagesFactsAboutBorteHold), and the opaque square
-	// of it a phone puts on its home screen. Only Borte's page links them.
+	// and here by TestTheBortePagesFactsAboutBorteHold), the same icon at 16,
+	// 32 and 48 pixels for a browser that draws no SVG in a tab, and the
+	// opaque square of it a phone puts on its home screen. Only Borte's page
+	// links them.
 	"/icon-borte.svg":  {"assets/borte-icon.svg", "image/svg+xml"},
+	"/borte.ico":       {"assets/borte.ico", "image/x-icon"},
 	"/borte-touch.png": {"assets/borte-touch.png", "image/png"},
 
 	// Rootwell's, in the same way: the tab icon is the one in Rootwell's
 	// repository (web/workbench/favicon.svg), byte for byte.
 	"/og-rootwell.png":    {"assets/og-rootwell.png", "image/png"},
 	"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "image/svg+xml"},
+	"/rootwell.ico":       {"assets/rootwell.ico", "image/x-icon"},
 	"/rootwell-touch.png": {"assets/rootwell-touch.png", "image/png"},
 
 	// Where to report a security problem, and the key to encrypt it to.

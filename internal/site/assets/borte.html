@@ -1,152 +1,471 @@
 <!--
-  Borte's page, before its release. What it says about Borte is Borte's own
-  wording, from its README, its brand notes and its security invariants, and
-  TestTheBortePagesFactsAboutBorteHold reads each sentence and each test it
-  names against a checkout of Borte. The first thing it says is that Borte is
-  not released.
+  Borte's page, before its release. It opens with three steps, from a device's
+  switch through one door to the services; then Borte itself in a browser
+  window, four who knock from outside, a pass that ends, a device added, a
+  passkey or a code, and what stays on the organisation's own server.
+  What it says about Borte is Borte's own wording, and
+  TestTheBortePagesFactsAboutBorteHold reads it against a checkout of Borte.
+  Everything that can be pressed is a radio button or a checkbox under its own
+  words, so nothing jumps, and nothing is scripted, asked or sent.
 -->
-<svg class="bt-sprite" aria-hidden="true">
-  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
-  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
-  <symbol id="i-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 13v5"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
-  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7"/><path d="M18 11.5c0 3-3 4-9.5 5.5"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
-  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/><path d="M12 16v4"/></symbol>
-  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/></symbol>
-</svg>
+<svg class="rw-sprite" aria-hidden="true"><symbol id="i-audit" viewBox="0 0 24 24"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3.5 6 1 1 2-2"/><path d="m3.5 12 1 1 2-2"/><path d="m3.5 18 1 1 2-2"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol><symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse class="rw-f" cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol><symbol id="i-devices" viewBox="0 0 24 24"><rect class="rw-f" x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 17h12"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M18.5 17.5h1"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3h-.8M9 15c1.8 1.4 4.2 1.4 6 0"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-git" viewBox="0 0 24 24"><circle class="rw-f" cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7"/><path d="M18 11.5c0 3-3 4-9.5 5.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle class="rw-f" cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/></symbol><symbol id="i-keyhole" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="10" r="3"/><path d="M12 13v5"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect class="rw-f" x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-passkey" viewBox="0 0 24 24"><circle class="rw-f" cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 10-5.5"/><circle cx="18" cy="11.5" r="2.5"/><path d="M18 14v7"/><path d="M18 18.5h2"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle class="rw-f" cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect class="rw-f" x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-places" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect class="rw-f" x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/></symbol><symbol id="i-reach" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle class="rw-f" cx="14.5" cy="12.5" r="1"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect class="rw-f" x="4" y="4" width="16" height="7" rx="1.5"/><path d="M4 14.5A1.5 1.5 0 0 1 5.5 13h13a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m9 8-4 4 4 4"/><path d="M5 12h10"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V6.5a4 4 0 0 1 7.75-1.4"/></symbol></svg>
 
-<section class="hero bt-hero">
-  <div class="hero-main">
-    <!--
-      What Borte is, said to a search engine with what the page already shows
-      and the release card states. No version and no price, and nothing to
-      fetch, until there is a release to have;
-      TestTheBortePageSaysWhatItIsAndNoMore holds that.
-    -->
-    <div itemscope itemtype="https://schema.org/SoftwareApplication">
-      <p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>
-      <p class="bt-mark">borte<span class="bt-stop">.</span></p>
-      <h1>One door.<br><span class="hero-soft">Nothing else on the internet.</span></h1>
-      <div class="hero-bottom">
-        <p itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
-        <a class="button bt-button" href="#promises">What it promises</a>
-      </div>
-      <meta itemprop="name" content="Borte">
-      <link itemprop="url" href="https://denyfirst.dev/borte">
-      <meta itemprop="applicationCategory" content="SecurityApplication">
-      <meta itemprop="operatingSystem" content="Linux">
-      <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
-    </div>
-
-    <figure class="policy bt-door">
-      <div class="policy-bar" aria-hidden="true"><span class="terminal-dots"></span><span>who can reach what</span></div>
-      <div class="bt-door-body">
-        <p class="bt-door-side">The internet</p>
-        <ul class="bt-devices" aria-label="Who comes to the door">
-          <li class="bt-device"><svg class="bt-icon"><use href="#i-laptop"/></svg><span class="bt-device-name">Finance</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>enrolled laptop</span></li>
-          <li class="bt-device"><svg class="bt-icon"><use href="#i-phone"/></svg><span class="bt-device-name">Engineering</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>enrolled phone</span></li>
-          <li class="bt-device"><svg class="bt-icon"><use href="#i-laptop"/></svg><span class="bt-device-name">Contractor</span><span class="bt-device-note"><span class="bt-on" aria-hidden="true"></span>until Friday</span></li>
-          <li class="bt-device bt-stranger"><svg class="bt-icon"><use href="#i-ban"/></svg><span class="bt-device-name">A scanner</span><span class="bt-device-note">no key, no answer</span></li>
-        </ul>
-        <svg class="bt-lines bt-lines-in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M12.5 0C12.5 55 50 45 50 100"/>
-          <path d="M37.5 0C37.5 55 50 45 50 100"/>
-          <path d="M62.5 0C62.5 55 50 45 50 100"/>
-          <path class="bt-line-flow" d="M12.5 0C12.5 55 50 45 50 100"/>
-          <path class="bt-line-flow" d="M37.5 0C37.5 55 50 45 50 100"/>
-          <path class="bt-line-flow" d="M62.5 0C62.5 55 50 45 50 100"/>
-          <path class="bt-line-refused" d="M87.5 0V62"/>
-        </svg>
-        <div class="bt-wall">
-          <p class="bt-port"><svg class="bt-icon"><use href="#i-keyhole"/></svg><span><strong>UDP 51820</strong> the one port the internet sees</span></p>
-        </div>
-        <svg class="bt-lines bt-lines-out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 0C50 55 16.7 45 16.7 100"/>
-          <path d="M50 0V100"/>
-          <path d="M50 0C50 55 83.3 45 83.3 100"/>
-          <path class="bt-line-flow" d="M50 0C50 55 16.7 45 16.7 100"/>
-          <path class="bt-line-flow" d="M50 0V100"/>
-          <path class="bt-line-flow" d="M50 0C50 55 83.3 45 83.3 100"/>
-        </svg>
-        <ul class="bt-places" aria-label="What stays inside">
-          <li><svg class="bt-icon"><use href="#i-globe"/></svg>Web apps</li>
-          <li><svg class="bt-icon"><use href="#i-book"/></svg>The wiki</li>
-          <li><svg class="bt-icon"><use href="#i-git"/></svg>Git</li>
-          <li><svg class="bt-icon"><use href="#i-folder"/></svg>File servers</li>
-          <li><svg class="bt-icon"><use href="#i-database"/></svg>Databases</li>
-          <li><svg class="bt-icon"><use href="#i-terminal"/></svg>SSH, RDP</li>
-        </ul>
-        <p class="bt-door-side">Inside, where they are</p>
-      </div>
-    </figure>
+<section class="hero rw-hero bt-hero">
+  <!--
+    What Borte is, said to a search engine with what the page already shows
+    and the release card states. No version and no price, and nothing to
+    fetch, until there is a release to have;
+    TestTheBortePageSaysWhatItIsAndNoMore holds that.
+  -->
+  <div itemscope itemtype="https://schema.org/SoftwareApplication">
+    <p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>
+    <p class="rw-name">borte<span class="bt-stop">.</span></p>
+    <h1>One door.<br><span class="hero-soft">Nothing else on the internet.</span></h1>
+    <p class="rw-what" itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet. They stay where they are; Borte becomes the only way in.</p>
+    <meta itemprop="name" content="Borte">
+    <link itemprop="url" href="https://denyfirst.dev/borte">
+    <meta itemprop="applicationCategory" content="SecurityApplication">
+    <meta itemprop="operatingSystem" content="Linux">
+    <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
   </div>
+  <!--
+    Three steps, from the left to the right. The laptop and the phone each
+    have a switch of their own, a checkbox over the whole screen of it, and
+    the stylesheet does the rest: one of them on, the door is open and the
+    names are there.
+  -->
+  <div class="bt-scene">
+    <p class="bt-step bt-step-1"><b>1</b>Switch the tunnel on</p>
+    <div class="bt-devs">
+      <div class="bt-laptop"><div class="bt-lid"><div class="bt-desk"><p class="bt-desk-bar"><span class="rw-dots" aria-hidden="true"></span>WireGuard</p><p class="bt-tunnel"><span><strong>Office</strong><span class="bt-off">Off</span><span class="bt-on">On</span></span><i class="bt-switch"></i></p><p class="bt-tap"><span class="bt-off">Switch it on</span><span class="bt-on"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>You are in</span></p></div></div><i class="bt-base"></i><input type="checkbox" id="bt-laptop" aria-label="Switch the tunnel on, on your laptop"></div>
+      <div class="bt-hand"><div class="rw-phone"><div class="bt-wg"><small>WireGuard</small><p class="bt-tunnel"><span><strong>Office</strong><span class="bt-off">Off</span><span class="bt-on">On</span></span><i class="bt-switch"></i></p><p class="bt-tap"><span class="bt-off">Switch it on</span><span class="bt-on"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>You are in</span></p></div></div><input type="checkbox" id="bt-phone" aria-label="Switch the tunnel on, on your phone"></div>
+    </div>
+    <i class="bt-road bt-road-1" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+    <p class="bt-step bt-step-2"><b>2</b>One door opens</p>
+    <div class="bt-gateway"><div class="bt-frame" aria-hidden="true"><i></i></div><p><span class="rw-mono">UDP 51820</span><small>the one port the internet sees</small></p></div>
+    <i class="bt-road bt-road-2" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+    <p class="bt-step bt-step-3"><b>3</b>Your services are there</p>
+    <div class="bt-hides">
+      <ul class="bt-hidden" aria-label="What Borte hides from the internet"><li><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg><span>Web apps</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg><span>The wiki</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg><span>Git</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><span>File servers</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-database"/></svg><span>Databases</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg><span>SSH, RDP</span></li></ul>
+      <p class="bt-seen" aria-live="polite"><span class="bt-seen-none"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg>Gone, as far as the internet can tell</span><span class="bt-seen-laptop"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg>Here, for your laptop alone</span><span class="bt-seen-phone"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg>Here, for your phone alone</span><span class="bt-seen-both"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg>Here, for your laptop and your phone</span></p>
+    </div>
+    <p class="bt-line">People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows. <span>iPhone, Android, Windows, macOS or Linux.</span></p>
+  </div>
+  <p class="bt-name"><strong>Why &ldquo;Borte&rdquo;.</strong> In Norwegian <em>borte</em> means &ldquo;gone&rdquo;: what Borte does to an organisation&rsquo;s services, as far as the internet can tell. <em>B&ouml;rte</em> is Mongolian for &ldquo;blue-grey&rdquo;; <em>B&ouml;rte Chino</em>, the &ldquo;blue-grey wolf&rdquo;, is the ancestor in the Mongol origin story. A wolf at the door suits a door.</p>
   <nav class="hero-index" aria-label="On this page">
     <span class="hero-index-label">On this page</span>
-    <a href="#hides"><span>01</span> What it hides</a>
-    <a href="#promises"><span>02</span> What it promises</a>
-    <a href="#internet"><span>03</span> What the internet sees</a>
+    <a href="#who"><span>01</span> Who can reach what</a>
+    <a href="#internet"><span>02</span> Who knocks</a>
+    <a href="#until"><span>03</span> Until when</a>
     <a href="#devices"><span>04</span> Your devices</a>
-    <a href="#release"><span>05</span> Release</a>
+    <a href="#unlock"><span>05</span> Getting in</a>
+    <a href="#stays"><span>06</span> What stays</a>
+    <a href="#promises"><span>07</span> What it promises</a>
+    <a href="#release"><span>08</span> Release</a>
   </nav>
 </section>
 
-<section class="band" id="hides">
+<section class="band rw-band band-tint" id="who">
   <div class="band-head">
     <div>
-      <p class="eyebrow">01 / What it hides</p>
-      <h2 class="band-title">Your services stay where they are.</h2>
+      <p class="eyebrow">01 / Who can reach what</p>
+      <h2 class="band-title">One question, answered on every screen.</h2>
     </div>
-    <p class="band-note">Nothing moves to anybody&rsquo;s cloud. Borte becomes the only way in.</p>
+    <p class="band-note">Who can reach what, from which device, until when. In plain words, and as the firewall has it.</p>
   </div>
-  <!--
-    Two ways of looking at the same services, switched by two radio buttons
-    and the stylesheet alone: nothing is scripted, sent or kept. From the
-    internet each name is struck out, as a censor would; from an enrolled
-    device each one is there. The two buttons are drawn as one switch: a
-    click anywhere on it flips it, and a chalk arrow points at it until it
-    has been flipped.
-  -->
-  <div class="bt-view">
-    <fieldset class="bt-view-switch">
-      <legend class="visually-hidden">Look at them from</legend>
-      <input class="bt-view-input" type="radio" name="bt-view" id="bt-view-internet" value="internet" checked>
-      <input class="bt-view-input" type="radio" name="bt-view" id="bt-view-inside" value="inside">
-      <span class="bt-view-from" aria-hidden="true">Look from</span>
-      <label class="bt-view-option bt-view-option-internet" for="bt-view-internet">The internet</label>
-      <span class="bt-view-track" aria-hidden="true">
-        <span class="bt-view-knob"><svg class="bt-icon bt-knob-shut"><use href="#i-ban"/></svg><svg class="bt-icon bt-knob-open"><use href="#i-keyhole"/></svg></span>
-        <label class="bt-view-flip bt-view-flip-in" for="bt-view-inside"></label>
-        <label class="bt-view-flip bt-view-flip-out" for="bt-view-internet"></label>
-        <span class="bt-view-hint"><svg class="bt-chalk" viewBox="0 0 112 60"><defs><filter id="bt-chalk-grain" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.1 1.72" result="grain"/><feComposite in="rough" in2="grain" operator="in"/></filter></defs><g filter="url(#bt-chalk-grain)"><path d="M99.7 15.8L94 14c-16-5-36-3-52 7-14 9-22 19-27 31"/><path d="M15 52l-1.1-10.9M15 52l8.9-6.4"/><path d="M95.9 14.6l6.5 10.1M95.9 14.6l11.1-4.6M89.2 12.5l6.5 10.1M89.2 12.5l11.1-4.6"/></g></svg></span>
-      </span>
-      <label class="bt-view-option bt-view-option-inside" for="bt-view-inside">An enrolled device</label>
-    </fieldset>
-    <ul class="bt-hidden" aria-label="What Borte hides from the internet">
-      <li><svg class="bt-icon"><use href="#i-globe"/></svg><span>Web apps</span></li>
-      <li><svg class="bt-icon"><use href="#i-book"/></svg><span>The wiki</span></li>
-      <li><svg class="bt-icon"><use href="#i-git"/></svg><span>Git</span></li>
-      <li><svg class="bt-icon"><use href="#i-folder"/></svg><span>File servers</span></li>
-      <li><svg class="bt-icon"><use href="#i-database"/></svg><span>Databases</span></li>
-      <li><svg class="bt-icon"><use href="#i-terminal"/></svg><span>SSH</span></li>
-      <li><svg class="bt-icon"><use href="#i-monitor"/></svg><span>RDP</span></li>
-    </ul>
-    <div class="bt-view-notes" aria-live="polite">
-      <p class="bt-view-note bt-view-note-internet"><svg class="bt-icon" aria-hidden="true"><use href="#i-ban"/></svg><span>A packet without a valid key gets no answer at all.</span></p>
-      <p class="bt-view-note bt-view-note-inside"><svg class="bt-icon" aria-hidden="true"><use href="#i-keyhole"/></svg><span>People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.</span></p>
+  <!-- Borte in a browser window: its own six pages, copied from its source,
+       with made-up people and places in them. Only the door is drawn larger. -->
+  <div class="rw-win">
+    <div class="rw-tabs" aria-hidden="true"><span class="rw-dots"></span><span class="rw-tab"><img src="/icon-borte.svg" alt="" width="18" height="18">Borte</span></div>
+    <p class="rw-bar"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>gate.example.org</span><span class="bt-inside">Only inside the tunnel</span></p>
+    <div class="rw-app bt-app">
+        <div class="rw-rail">
+          <p class="rw-word-mark">borte<span class="bt-stop">.</span></p>
+          <fieldset class="rw-menu"><legend>Borte&rsquo;s pages</legend><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-reach" value="reach" checked><label for="bt-page-reach"><svg class="rw-i" aria-hidden="true"><use href="#i-reach"/></svg>Who can reach what</label></span><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-people" value="people"><label for="bt-page-people"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg>People<small>5</small></label></span><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-devices" value="devices"><label for="bt-page-devices"><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>Devices<small>7</small></label></span><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-places" value="places"><label for="bt-page-places"><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg>Places<small>6</small></label></span><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-audit" value="audit"><label for="bt-page-audit"><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg>Audit log</label></span><span class="rw-item"><input type="radio" name="bt-page" id="bt-page-gate" value="gate"><label for="bt-page-gate"><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg>The gate</label></span></fieldset>
+          <p class="rw-by">by <b><span>deny</span>first<span>.</span></b></p>
+        </div>
+        <div class="rw-pages">
+          <div class="rw-page bt-page-reach"><div class="rw-top"><h2>Who can reach what</h2><div class="bt-acts"><span class="rw-press-in"><input type="radio" name="bt-page" id="bt-page-places-2" value="places" aria-label="Add place"><span class="rw-b rw-b-two"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add place</span></span><span class="rw-press-in"><input type="radio" name="bt-page" id="bt-page-people-2" value="people" aria-label="Add person"><span class="rw-b"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add person</span></span></div></div>
+            <p class="bt-tally"><span><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg>5 people</span><span><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>7 devices <b class="bt-state bt-state-on">4 on</b></span><span><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg>6 places</span></p>
+            <section class="rw-card bt-map">
+              <p class="bt-cap">People</p><p class="bt-cap bt-cap-door"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>UDP 51820</p><p class="bt-cap">Places</p>
+              <fieldset class="bt-whos"><legend>Whose way in</legend><span class="bt-who"><input type="radio" name="bt-who" id="bt-who-ada" value="ada" checked><label for="bt-who-ada"><span class="bt-face">AL</span><span><strong>Ada Lind</strong><small>Finance</small></span><span class="bt-state bt-state-on">On</span></label></span><span class="bt-who"><input type="radio" name="bt-who" id="bt-who-omar" value="omar"><label for="bt-who-omar"><span class="bt-face">OH</span><span><strong>Omar Haddad</strong><small>Engineering</small></span><span class="bt-state bt-state-on">On</span></label></span><span class="bt-who"><input type="radio" name="bt-who" id="bt-who-mei" value="mei"><label for="bt-who-mei"><span class="bt-face">MT</span><span><strong>Mei Tan</strong><small>Finance, Everyone</small></span><span class="bt-state">Off</span></label></span><span class="bt-who"><input type="radio" name="bt-who" id="bt-who-sam" value="sam"><label for="bt-who-sam"><span class="bt-face">SB</span><span><strong>Sam Becker</strong><small>Contractors</small></span><span class="bt-state bt-state-soon">Ends Fri</span></label></span><span class="bt-who"><input type="radio" name="bt-who" id="bt-who-elif" value="elif"><label for="bt-who-elif"><span class="bt-face">EK</span><span><strong>Elif Kaya</strong><small>Everyone</small></span><span class="bt-state">Off</span></label></span></fieldset>
+              <div class="bt-door"><svg class="bt-ways" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="bt-way bt-way-ada"><path d="M0 10.0C24 10.0 22 50 50 50"/><path d="M50 50C78 50 76 8.33 100 8.33"/><path d="M50 50C78 50 76 25.0 100 25.0"/><path d="M50 50C78 50 76 41.67 100 41.67"/></g><g class="bt-way bt-way-omar"><path d="M0 30.0C24 30.0 22 50 50 50"/><path d="M50 50C78 50 76 41.67 100 41.67"/><path d="M50 50C78 50 76 58.33 100 58.33"/><path d="M50 50C78 50 76 75.0 100 75.0"/></g><g class="bt-way bt-way-mei"><path d="M0 50.0C24 50.0 22 50 50 50"/><path d="M50 50C78 50 76 8.33 100 8.33"/><path d="M50 50C78 50 76 25.0 100 25.0"/><path d="M50 50C78 50 76 41.67 100 41.67"/><path d="M50 50C78 50 76 91.67 100 91.67"/></g><g class="bt-way bt-way-sam"><path d="M0 70.0C24 70.0 22 50 50 50"/><path d="M50 50C78 50 76 41.67 100 41.67"/><path d="M50 50C78 50 76 58.33 100 58.33"/></g><g class="bt-way bt-way-elif"><path d="M0 90.0C24 90.0 22 50 50 50"/><path d="M50 50C78 50 76 41.67 100 41.67"/><path d="M50 50C78 50 76 91.67 100 91.67"/></g></svg><i class="bt-leaf"></i></div>
+              <ul class="bt-where"><li class="bt-place bt-for-ada bt-for-mei"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg></span><span><strong>Accounting</strong><small>accounting.<wbr>gate.<wbr>example.<wbr>org</small></span><span class="bt-lock"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span class="visually-hidden">needs a code</span></span><em class="bt-not">Not reached</em></li><li class="bt-place bt-for-ada bt-for-mei"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg></span><span><strong>File server</strong><small>10.20.1.20 · SMB 445</small></span><span class="bt-lock"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span class="visually-hidden">needs a code</span></span><em class="bt-not">Not reached</em></li><li class="bt-place bt-for-ada bt-for-omar bt-for-mei bt-for-sam bt-for-elif"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg></span><span><strong>Wiki</strong><small>wiki.<wbr>gate.<wbr>example.<wbr>org</small></span><em class="bt-not">Not reached</em></li><li class="bt-place bt-for-omar bt-for-sam"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg></span><span><strong>Git</strong><small>git.<wbr>gate.<wbr>example.<wbr>org</small></span><span class="bt-lock"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span class="visually-hidden">needs a code</span></span><em class="bt-not">Not reached</em></li><li class="bt-place bt-for-omar"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><span><strong>Servers</strong><small>10.20.2.0/24 · SSH 22</small></span><span class="bt-lock"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span class="visually-hidden">needs a code</span></span><em class="bt-not">Not reached</em></li><li class="bt-place bt-for-mei bt-for-elif"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-printer"/></svg></span><span><strong>Office printer</strong><small>10.20.1.40 · IPP 631</small></span><em class="bt-not">Not reached</em></li></ul>
+              <p class="bt-says" aria-live="polite"><svg class="rw-i" aria-hidden="true"><use href="#i-reach"/></svg><span><span class="bt-say-ada">Ada Lind reaches Accounting and File server with a code, 10 hours at a time, and Wiki always, from 2 devices, with no end date.</span><span class="bt-say-omar">Omar Haddad reaches Git and Servers with a code, 10 hours at a time, and Wiki always, from 1 device, with no end date.</span><span class="bt-say-mei">Mei Tan reaches Accounting and File server with a code, 10 hours at a time, and Office printer and Wiki always, from 1 device, with no end date.</span><span class="bt-say-sam">Sam Becker reaches Git with a code, 10 hours at a time, and Wiki always, from 1 device, until Friday 18:00.</span><span class="bt-say-elif">Elif Kaya reaches Office printer and Wiki always, from 1 device, with no end date.</span></span></p>
+            </section></div>
+          <div class="rw-page bt-page-people"><div class="rw-top"><h2>People</h2><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-person" value="person" aria-label="Add person"><span class="rw-b"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add person</span></span></div>
+            <section class="rw-card"><p class="bt-row bt-row-top" aria-hidden="true"><span>Person</span><span>Groups</span><span>Devices</span><span>Access ends</span></p><ul class="bt-rows"><li class="bt-row"><span class="bt-face">AL</span><div><strong>Ada Lind</strong><small>ada@example.org</small></div><span class="bt-chips"><span class="bt-chip">Finance</span></span><span class="bt-state bt-state-on">2 devices, 1 on</span><span class="bt-end">No end</span></li><li class="bt-row"><span class="bt-face">OH</span><div><strong>Omar Haddad</strong><small>omar@example.org</small></div><span class="bt-chips"><span class="bt-chip">Engineering</span></span><span class="bt-state bt-state-on">1 device, on</span><span class="bt-end">No end</span></li><li class="bt-row"><span class="bt-face">MT</span><div><strong>Mei Tan</strong><small>mei@example.org</small></div><span class="bt-chips"><span class="bt-chip">Finance</span><span class="bt-chip">Everyone</span></span><span class="bt-state">1 device</span><span class="bt-end">No end</span></li><li class="bt-row"><span class="bt-face">SB</span><div><strong>Sam Becker</strong><small>sam@example.org</small></div><span class="bt-chips"><span class="bt-chip">Contractors</span></span><span class="bt-state bt-state-on">1 device, on</span><span class="bt-end bt-end-set"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Fri 18:00</span></li><li class="bt-row"><span class="bt-face">EK</span><div><strong>Elif Kaya</strong><small>elif@example.org</small></div><span class="bt-chips"><span class="bt-chip">Everyone</span></span><span class="bt-state">1 device</span><span class="bt-end">No end</span></li></ul></section>
+            <h3 class="bt-sub">Groups</h3>
+            <div class="bt-groups"><section class="rw-card bt-group"><h3>Finance<span class="bt-faces"><span class="bt-face">AL</span><span class="bt-face">MT</span></span></h3><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Accounting</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>File server</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-lasts"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Each unlock lasts 10 hours</p></section><section class="rw-card bt-group"><h3>Engineering<span class="bt-faces"><span class="bt-face">OH</span></span></h3><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg>Servers</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-lasts"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Each unlock lasts 10 hours</p></section><section class="rw-card bt-group"><h3>Contractors<span class="bt-faces"><span class="bt-face">SB</span></span></h3><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-lasts"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Each unlock lasts 10 hours</p></section><section class="rw-card bt-group"><h3>Everyone<span class="bt-faces"><span class="bt-face">MT</span><span class="bt-face">EK</span></span></h3><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-printer"/></svg>Office printer</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-lasts"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg>Always open</p></section></div></div>
+          <div class="rw-page bt-page-devices"><div class="rw-top"><h2>Devices</h2><a class="rw-b" href="#devices"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add device</a></div>
+            <section class="rw-card"><div class="rw-card-top"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg>Admin devices</h3><small>They open these pages.</small></div><ul class="bt-rows"><li class="bt-row bt-dev"><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Nora&rsquo;s laptop</strong><small>10.77.0.10</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg>These pages</span></span><span class="bt-end">No end</span><span class="bt-here"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>This device</span></li></ul></section>
+            <section class="rw-card"><div class="rw-card-top"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg>People&rsquo;s devices</h3><small>They reach what their person&rsquo;s groups open.</small></div><ul class="bt-rows"><li class="bt-row bt-dev"><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><strong>Ada&rsquo;s phone</strong><small>10.77.0.21</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Accounting</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>File server</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></span><span class="bt-end">No end</span><span></span></li><li class="bt-row bt-dev"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Ada&rsquo;s laptop</strong><small>10.77.0.22</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Accounting</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>File server</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></span><span class="bt-end">No end</span><span></span></li><li class="bt-row bt-dev bt-dev-lost"><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Omar&rsquo;s laptop</strong><small>10.77.0.23</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg>Servers</span></span><span class="bt-end">No end</span><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-lost" value="lost" aria-label="Lost device"><span class="rw-b rw-b-two rw-b-s">Lost device</span></span><ul class="bt-four"><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Removed from the tunnel</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Open connections cut</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Left every place</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Address held for a day</li></ul></li><li class="bt-row bt-dev"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Mei&rsquo;s laptop</strong><small>10.77.0.24</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Accounting</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>File server</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></span><span class="bt-end">No end</span><span></span></li><li class="bt-row bt-dev"><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Sam&rsquo;s laptop</strong><small>10.77.0.25</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span></span><span class="bt-end bt-end-set"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Fri 18:00</span><span></span></li><li class="bt-row bt-dev"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><strong>Elif&rsquo;s phone</strong><small>10.77.0.26</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-printer"/></svg>Office printer</span></span><span class="bt-end">No end</span><span></span></li></ul></section></div>
+          <div class="rw-page bt-page-places"><div class="rw-top"><h2>Places</h2></div>
+            <section class="rw-card bt-ceiling"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Ceiling</h3><p>Set by root at install. No place goes past it.</p></div><p class="bt-chips"><span class="rw-word rw-mono">10.20.0.0/16 · TCP 22, 80, 443, 445, 631</span></p></section>
+            <div class="bt-cards"><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3>Accounting</h3><small>accounting.<wbr>gate.<wbr>example.<wbr>org</small></div><p class="bt-chips"><span class="bt-chip">Finance</span></p></section><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg></span><div><h3>File server</h3><small>10.20.1.20 · SMB 445</small></div><p class="bt-chips"><span class="bt-chip">Finance</span></p></section><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg></span><div><h3>Wiki</h3><small>wiki.<wbr>gate.<wbr>example.<wbr>org</small></div><p class="bt-chips"><span class="bt-chip">Finance</span><span class="bt-chip">Engineering</span><span class="bt-chip">Contractors</span><span class="bt-chip">Everyone</span></p></section><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg></span><div><h3>Git</h3><small>git.<wbr>gate.<wbr>example.<wbr>org</small></div><p class="bt-chips"><span class="bt-chip">Engineering</span><span class="bt-chip">Contractors</span></p></section><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><h3>Servers</h3><small>10.20.2.0/24 · SSH 22</small></div><p class="bt-chips"><span class="bt-chip">Engineering</span></p></section><section class="rw-card bt-card"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-printer"/></svg></span><div><h3>Office printer</h3><small>10.20.1.40 · IPP 631</small></div><p class="bt-chips"><span class="bt-chip">Everyone</span></p></section></div>
+            <section class="rw-card bt-try"><div class="rw-card-top"><h3>Add a place</h3></div><div class="bt-try-in"><div><p class="rw-label">Name people will see</p><div class="rw-in-box">Remote desktops</div></div><div><p class="rw-label">Where it is</p><div class="rw-in-box rw-mono bt-bad">10.20.3.0/24:3389</div></div></div><p class="bt-refused"><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg><span>Outside the ceiling: root allowed TCP 22, 80, 443, 445 and 631 on 10.20.0.0/16, not 3389. Ask root to widen it on the server.</span></p></section></div>
+          <div class="rw-page bt-page-audit"><div class="rw-top"><h2>Audit log</h2></div><p class="bt-whole"><svg class="rw-i" aria-hidden="true"><use href="#i-chain"/></svg><span><strong>The chain is whole:</strong> 214 records, from the first on 2 December to now. Checked just now.</span></p><p class="bt-cap">Today</p><section class="rw-card"><ul class="bt-log"><li class="bt-log-no"><time>14:32</time><span class="rw-mark rw-mark-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg></span><div><p><strong>Nora Vik</strong> could not add the place Remote desktops, at 10.20.3.0/24 · TCP 3389: it is outside the ceiling.</p><small>record 214 · sha256 7be3 41d0</small></div><span class="bt-word">Refused</span></li><li><time>14:05</time><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><p><strong>Nora Vik</strong> signed in.</p><small>record 213 · sha256 9f2c 03aa</small></div><span class="bt-word">Sign-in</span></li><li><time>11:48</time><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-qr"/></svg></span><div><p><strong>Nora Vik</strong> added the device Phone (10.77.0.21) for Ada Lind, shown once as a QR code.</p><small>record 212 · sha256 c40f 9e11</small></div><span class="bt-word">Enrol</span></li><li><time>09:15</time><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg></span><div><p><strong>Nora Vik</strong> added Sam Becker, in Contractors, until Friday 18:00.</p><small>record 211 · sha256 5d8e 1ec2</small></div></li></ul></section><p class="bt-cap">Yesterday</p><section class="rw-card"><ul class="bt-log"><li><time>17:52</time><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg></span><div><p><strong>Nora Vik</strong> made the group Contractors, opening Git with a code, 10 hours at a time, and Wiki always, with no one in it.</p><small>record 210 · sha256 3f9a c271</small></div></li><li><time>17:40</time><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg></span><div><p><strong>Nora Vik</strong> added the web place Git, named git in the browser, from https://10.20.1.90.</p><small>record 209 · sha256 0b44 8d5e</small></div></li></ul></section></div>
+          <div class="rw-page bt-page-gate"><div class="rw-top"><h2>The gate</h2></div>
+            <section class="rw-card"><dl class="bt-facts"><div><dt><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>The internet sees</dt><dd>gate.example.org <span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-keyhole"/></svg>UDP 51820</span></dd></div><div><dt><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>Tunnel addresses</dt><dd class="rw-mono">10.77.0.0/24</dd></div><div><dt><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg>These pages</dt><dd class="rw-mono">gate.<wbr>example.<wbr>org</dd></div><div><dt><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg>Installed</dt><dd>by root</dd></div></dl></section>
+            <section class="rw-card"><div class="rw-card-top"><h3>Admins</h3></div><ul class="bt-rows"><li class="bt-row bt-admin"><span class="bt-face">NV</span><div><strong>Nora Vik</strong><small>Signed in now</small></div><span class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>10.77.0.10 · this one</span></span><span class="bt-left"><b aria-hidden="true"></b>9 recovery codes left</span></li></ul><p class="bt-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg><span>Lost every admin device or every code? Root runs <code>sudo borte admin add</code> on the server. There is no other way in.</span></p></section>
+            <div class="bt-two">
+            <section class="rw-card"><div class="rw-card-top"><h3>Certificate</h3><span class="rw-pill rw-pill-good">Renews on its own</span></div><dl class="bt-list"><div><dt>Names</dt><dd class="rw-mono">gate.<wbr>example.<wbr>org, *.<wbr>gate.<wbr>example.<wbr>org</dd></div><div><dt>Proved by</dt><dd>A DNS record, removed after the check</dd></div><div><dt>Key</dt><dd>Made on this server and never sent anywhere</dd></div></dl></section>
+            <section class="rw-card"><div class="rw-card-top"><h3>Backups</h3><span class="rw-pill rw-pill-good">Every day on its own</span></div><dl class="bt-list"><div><dt>Kept</dt><dd>The newest 14, on this server alone. Borte sends none anywhere</dd></div><div><dt>Opens with</dt><dd>The recovery code root wrote down. This server does not have it</dd></div></dl></section>
+            </div>
+            <section class="rw-card bt-out"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h3>Everyone out</h3><p>For the day the server&rsquo;s key may have leaked: every device leaves at once, and the server gets a new key.</p></div><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-out" value="out" aria-label="Everyone out…"><span class="rw-b rw-b-two bt-b-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-signout"/></svg>Everyone out…</span></span></section></div>
+        </div>
+        <input type="radio" name="bt-do" id="bt-do-none" value="none" aria-label="Close" checked>
+        <div class="bt-dialogs">
+          <section class="bt-dialog bt-dialog-person"><header><div><small>People</small><h3>Add a person</h3></div><span class="rw-press-in bt-x"><input type="radio" name="bt-do" id="bt-do-none-person" value="none" aria-label="Close"><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></span></header>
+            <p class="rw-label">Name</p><div class="rw-in-box">Sam Becker</div>
+            <p class="rw-label">Groups</p><p class="bt-tags"><span>Finance</span><span>Engineering</span><span class="bt-tag-on"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Contractors</span><span>Everyone</span></p>
+            <p class="rw-label">Access ends</p><div class="bt-choice"><p><strong>No end</strong>Until you remove them</p><p class="bt-choice-on"><strong>On a date</strong>It ends by itself</p></div><div class="rw-in-box"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Friday, 18:00</div>
+            <p class="bt-hint">It ends at that minute even if these pages are down.</p>
+            <footer><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-none-person-2" value="none" aria-label="Cancel"><span class="rw-b rw-b-two">Cancel</span></span><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-none-person-3" value="none" aria-label="Add person"><span class="rw-b"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add person</span></span></footer></section>
+          <section class="bt-dialog bt-dialog-lost"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3>Remove Omar&rsquo;s laptop?</h3><p>It leaves the tunnel at once and its open connections are cut. To come back, it must be added again with a new code.</p>
+            <footer><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-none-lost" value="none" aria-label="Keep"><span class="rw-b rw-b-two">Keep</span></span><span class="rw-press-in"><input type="checkbox" id="bt-gone" aria-label="Remove device"><span class="rw-b">Remove device</span></span></footer></section>
+          <section class="bt-dialog bt-dialog-out"><header><div><small>Everyone out</small><h3>Send all 7 devices out?</h3></div><span class="rw-press-in bt-x"><input type="radio" name="bt-do" id="bt-do-none-out" value="none" aria-label="Close"><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></span></header>
+            <ul class="bt-means"><li><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg><span><strong>All 7 devices leave at once,</strong> this one too, so this page closes as soon as you confirm.</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg><span><strong>The server gets a new key.</strong> Every configuration made so far stops working for good.</span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg><span><strong>The audit log keeps it:</strong> who sent everyone out, from which device, and when.</span></li></ul>
+            <p class="rw-label">To go on, the six-digit code from your authenticator app</p><p class="bt-six" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></p>
+            <footer><span class="rw-press-in"><input type="radio" name="bt-do" id="bt-do-none-out-2" value="none" aria-label="Keep everyone in"><span class="rw-b rw-b-two">Keep everyone in</span></span><span class="rw-b rw-b-off">Send everyone out</span></footer></section>
+        </div>
     </div>
   </div>
-  <p class="bt-name"><strong>Why &ldquo;Borte&rdquo;.</strong> In Norwegian <em>borte</em> means &ldquo;gone&rdquo;: what Borte does to an organisation&rsquo;s services, as far as the internet can tell. <em>B&ouml;rte</em> is Mongolian for &ldquo;blue-grey&rdquo;; <em>B&ouml;rte Chino</em>, the &ldquo;blue-grey wolf&rdquo;, is the ancestor in the Mongol origin story. A wolf at the door suits a door.</p>
+  <p class="rw-how">Press a person, a page, a button.</p>
 </section>
 
-<section class="band band-tint" id="promises">
+<section class="band rw-band" id="internet">
   <div class="band-head">
     <div>
-      <p class="eyebrow">02 / What it promises</p>
+      <p class="eyebrow">02 / What the internet sees</p>
+      <h2 class="band-title">Almost nothing.</h2>
+    </div>
+    <p class="band-note">A packet without a valid key gets no answer at all. Choose who knocks.</p>
+  </div>
+  <!-- Who knocks is one of four radio buttons, and each has what they see and what they get. -->
+  <fieldset class="bt-knock">
+    <legend>Who knocks?</legend>
+    <div class="rw-keys"><span class="rw-it">Who knocks</span><span class="rw-key"><input type="radio" name="bt-knock" id="bt-knock-scan" value="scan" checked><label for="bt-knock-scan">A scanner</label></span><span class="rw-key"><input type="radio" name="bt-knock" id="bt-knock-web" value="web"><label for="bt-knock-web">A browser</label></span><span class="rw-key"><input type="radio" name="bt-knock" id="bt-knock-code" value="code"><label for="bt-knock-code">A stolen code</label></span><span class="rw-key"><input type="radio" name="bt-knock" id="bt-knock-lost" value="lost"><label for="bt-knock-lost">A lost laptop</label></span></div>
+    <div class="bt-knocks" aria-live="polite">
+      <div class="bt-knock-one bt-knock-scan"><div class="bt-sees"><figure class="policy bt-scan">
+        <p class="policy-bar" aria-hidden="true"><span class="rw-dots"></span><span>a scan of a Borte gate</span></p>
+        <ol class="policy-rules" aria-label="What Borte answers on the public side">
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">443</span> <span class="policy-why"><span aria-hidden="true">#</span> no admin page out here</span></li>
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">80</span> <span class="policy-why"><span aria-hidden="true">#</span> no certificate challenge</span></li>
+        <li><span class="policy-deny">tcp</span> <span class="policy-what">any</span> <span class="policy-why"><span aria-hidden="true">#</span> not even a reset</span></li>
+        <li><span class="policy-allow">udp</span> <span class="policy-what">51820</span> <span class="policy-why"><span aria-hidden="true">#</span> silent without a valid key</span></li>
+      </ol>
+        <figcaption>The port is 51820 unless you choose another. How you reach the server&rsquo;s shell is yours to keep narrow.</figcaption>
+      </figure></div><div class="bt-gets"><span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg></span><h3>Not even a reset.</h3><p>Somebody who scans your server finds one port of Borte&rsquo;s, a UDP one, and it says nothing to a packet without a valid key.</p></div></div>
+      <div class="bt-knock-one bt-knock-web"><div class="bt-sees"><div class="bt-web"><p class="bt-web-bar" aria-hidden="true"><span class="rw-dots"></span></p><p class="rw-bar"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg><span>https://gate.example.org</span></p><div class="bt-web-none"><i class="bt-wait" aria-hidden="true"></i><strong>This page took too long to answer</strong><span>gate.example.org did not say a word.</span></div></div></div><div class="bt-gets"><span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>No page out here.</h3><p>There is no login page to guess at. The admin and unlock pages live inside the tunnel, and the admin page is reachable only from admin devices.</p></div></div>
+      <div class="bt-knock-one bt-knock-code"><div class="bt-sees"><div class="bt-note"><small>Read over a shoulder</small><p class="bt-stolen"><b>4</b><b>0</b><b>7</b><b>9</b><b>3</b><b>1</b></p><span>The six digits, still fresh</span></div></div><div class="bt-gets"><span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><h3>Not without the device.</h3><p>A code works once, and only from a device of the person it belongs to, inside the tunnel.</p></div></div>
+      <div class="bt-knock-one bt-knock-lost"><div class="bt-sees"><div class="bt-note bt-note-lost"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg><strong>Ada&rsquo;s laptop</strong><small>left on a train</small><ul class="bt-four"><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Removed from the tunnel</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Open connections cut</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Left every place</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Address held for a day</li></ul></div></div><div class="bt-gets"><span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3>Out at once.</h3><p>An admin presses Lost device. It leaves the tunnel at once and its open connections are cut. To come back, it must be added again with a new code.</p></div></div>
+    </div>
+  </fieldset>
+</section>
+
+<section class="band rw-band band-tint" id="until">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">03 / Until when</p>
+      <h2 class="band-title">A pass that ends by itself.</h2>
+    </div>
+    <p class="band-note">Give a contractor what the work needs, until the day it ends. Nobody has to remember to take it back.</p>
+  </div>
+  <fieldset class="bt-until">
+    <legend>What day is it?</legend>
+    <div class="rw-keys"><span class="rw-it">It is</span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-wed" value="wed" checked><label for="bt-day-wed">Wednesday, 10:00</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-last" value="last"><label for="bt-day-last">Friday, 17:59</label></span><span class="rw-key"><input type="radio" name="bt-day" id="bt-day-end" value="end"><label for="bt-day-end">Friday, 18:00</label></span></div>
+    <div class="bt-gate">
+      <div class="bt-pass"><small>Pass</small><strong>Sam Becker</strong><span>Contractor</span><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-git"/></svg>Git</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-book"/></svg>Wiki</span></p><p class="bt-remains"><span class="rw-pill rw-pill-good bt-wed">2 days left</span><span class="rw-pill rw-pill-soon bt-last">1 minute left</span></p><dl><div><dt>From</dt><dd>One enrolled laptop</dd></div><div><dt>Until</dt><dd>Friday, 18:00</dd></div></dl><b class="bt-stamp">Ended</b></div>
+      <i class="bt-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+      <div class="bt-doorway"><div class="bt-frame" aria-hidden="true"><i></i></div><p aria-live="polite"><span class="bt-open"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg>Git and the wiki, and nothing else</span><span class="bt-shut"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg>Closed, at that minute</span></p></div>
+    </div>
+    <p class="rw-more">It ends at that minute even if Borte&rsquo;s own pages are down: the server&rsquo;s kernel counts the time.</p>
+  </fieldset>
+</section>
+
+<section class="band rw-band" id="devices">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">04 / Your devices</p>
+      <h2 class="band-title">No app of ours.</h2>
+    </div>
+    <p class="band-note">Borte works with the official WireGuard apps for iOS, Android, Windows, macOS and Linux; there is no client of ours to install.</p>
+  </div>
+  <!-- Three stops, and one of three radio buttons is on. The code runs out in
+       two minutes by the stylesheet alone, as Borte's own does by its clock.
+       What the drawn code says is that it is a drawing. -->
+  <fieldset class="rw-take bt-add">
+    <legend>Add a phone</legend>
+    <ol class="rw-stops">
+      <li class="rw-stop-ask">
+        <h3><b>1</b>An admin adds it</h3>
+        <div class="rw-stage"><div class="bt-sheet"><strong>Add a device</strong><p class="rw-label">Person</p><div class="rw-in-box"><span class="bt-face">AL</span>Ada Lind</div><p class="rw-label">Device name</p><div class="rw-in-box"><svg class="rw-i" aria-hidden="true"><use href="#i-phone"/></svg>Ada&rsquo;s phone</div></div></div>
+        <span class="rw-press"><input type="radio" name="bt-add" id="bt-add-code" value="code"><label class="rw-btn" for="bt-add-code">Show the QR code</label></span>
+      </li>
+      <li class="rw-stop-code">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>2</b>Its code is shown once</h3>
+        <div class="rw-stage"><div class="bt-sheet bt-shown"><div class="bt-qr"><svg class="bt-code" viewBox="-2 -2 37 37" aria-hidden="true"><path d="M0 0h7v1h-7zM10 0h4v1h-4zM17 0h1v1h-1zM19 0h5v1h-5zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM13 1h3v1h-3zM17 1h1v1h-1zM20 1h3v1h-3zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM19 2h4v1h-4zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h5v1h-5zM18 4h4v1h-4zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM15 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h4v1h-4zM15 7h2v1h-2zM18 7h2v1h-2zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h2v1h-2zM14 8h2v1h-2zM17 8h2v1h-2zM22 8h3v1h-3zM26 8h5v1h-5zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM31 9h2v1h-2zM0 10h1v1h-1zM2 10h7v1h-7zM10 10h7v1h-7zM21 10h1v1h-1zM24 10h3v1h-3zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h1v1h-1zM8 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h4v1h-4zM23 11h5v1h-5zM29 11h2v1h-2zM32 11h1v1h-1zM1 12h1v1h-1zM3 12h2v1h-2zM6 12h3v1h-3zM10 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h2v1h-2zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h3v1h-3zM16 13h1v1h-1zM18 13h3v1h-3zM22 13h2v1h-2zM25 13h2v1h-2zM29 13h2v1h-2zM32 13h1v1h-1zM1 14h2v1h-2zM4 14h6v1h-6zM11 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h2v1h-2zM3 15h2v1h-2zM7 15h3v1h-3zM11 15h1v1h-1zM13 15h2v1h-2zM18 15h1v1h-1zM21 15h2v1h-2zM27 15h4v1h-4zM1 16h1v1h-1zM4 16h3v1h-3zM13 16h1v1h-1zM15 16h3v1h-3zM22 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h4v1h-4zM8 17h2v1h-2zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h4v1h-4zM23 17h1v1h-1zM26 17h1v1h-1zM31 17h2v1h-2zM5 18h2v1h-2zM9 18h8v1h-8zM24 18h2v1h-2zM29 18h3v1h-3zM0 19h1v1h-1zM3 19h3v1h-3zM7 19h5v1h-5zM13 19h4v1h-4zM21 19h1v1h-1zM25 19h8v1h-8zM0 20h2v1h-2zM4 20h1v1h-1zM6 20h2v1h-2zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h2v1h-2zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h1v1h-1zM4 21h1v1h-1zM10 21h2v1h-2zM13 21h1v1h-1zM16 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h2v1h-2zM29 21h3v1h-3zM0 22h1v1h-1zM3 22h2v1h-2zM6 22h2v1h-2zM9 22h3v1h-3zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM3 23h1v1h-1zM7 23h4v1h-4zM13 23h1v1h-1zM16 23h1v1h-1zM20 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h2v1h-2zM0 24h1v1h-1zM2 24h2v1h-2zM5 24h3v1h-3zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h3v1h-3zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h6v1h-6zM16 25h1v1h-1zM18 25h2v1h-2zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM13 27h2v1h-2zM18 27h1v1h-1zM20 27h5v1h-5zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h4v1h-4zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h5v1h-5zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM18 29h4v1h-4zM24 29h1v1h-1zM27 29h2v1h-2zM30 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM12 30h5v1h-5zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM16 31h1v1h-1zM18 31h1v1h-1zM21 31h2v1h-2zM27 31h1v1h-1zM29 31h2v1h-2zM0 32h7v1h-7zM8 32h1v1h-1zM12 32h3v1h-3zM17 32h1v1h-1zM24 32h4v1h-4zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg><span class="bt-qr-none"><svg class="rw-i" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="bt-qr-gone"><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg>The code is gone</span></div><p class="bt-soon"><i class="bt-two-minutes" aria-hidden="true"></i><span class="bt-soon-now">Two minutes, and it is gone</span><span class="bt-soon-not">Not made yet</span><span class="bt-soon-gone">Borte never kept its key</span></p></div></div>
+        <span class="rw-press"><input type="radio" name="bt-add" id="bt-add-out" value="out"><label class="rw-btn" for="bt-add-out">Scan it with the phone</label></span>
+      </li>
+      <li class="rw-stop-out">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>3</b>The phone is enrolled</h3>
+        <div class="rw-stage"><div class="rw-phone"><p>Ada&rsquo;s phone</p><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-qr"/></svg></span><div class="bt-wg"><small>WireGuard</small><p class="bt-tunnel bt-tunnel-on"><span><strong>Office</strong><span>On</span></span><i class="bt-switch"></i></p><p class="bt-tap"><span><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Connected</span></p></div></div></div>
+        <span class="rw-press"><input type="radio" name="bt-add" id="bt-add-ask" value="ask" checked><label class="rw-again" for="bt-add-ask">Once more</label></span>
+      </li>
+    </ol>
+  </fieldset>
+  <p class="rw-more">A QR code is shown once; a remote device makes its own key and sends only the public half.</p>
+</section>
+
+<section class="band rw-band band-tint" id="unlock">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">05 / Getting in</p>
+      <h2 class="band-title">No password to steal.</h2>
+    </div>
+    <p class="band-note">Nobody gets into Borte with one. A passkey or a six-digit code opens your places, from your own device, inside the tunnel.</p>
+  </div>
+  <!-- The same three stops, with a passkey or with a code: one of two radio
+       buttons says which. The phone's code is another every ten seconds, by
+       the stylesheet alone, and the boxes run with it unseen: typed, they
+       keep the digits. -->
+  <fieldset class="rw-take bt-unlock">
+    <legend>Unlock your places</legend>
+    <div class="rw-keys"><span class="rw-it">Open with</span><span class="rw-key"><input type="radio" name="bt-with" id="bt-with-passkey" value="passkey" checked><label for="bt-with-passkey">A passkey</label></span><span class="rw-key"><input type="radio" name="bt-with" id="bt-with-digits" value="digits"><label for="bt-with-digits">A six-digit code</label></span></div>
+    <ol class="rw-stops">
+      <li class="rw-stop-ask">
+        <h3><b>1</b>You unlock your places</h3>
+        <div class="rw-stage"><div class="rw-safe"><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg><strong>2 places</strong><span><span class="rw-by-key">need your passkey</span><span class="rw-by-code">need your code</span></span><p class="bt-chips"><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Accounting</span><span class="bt-chip"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>File server</span></p></div></div>
+        <span class="rw-press"><input type="radio" name="bt-code" id="bt-code-code" value="code"><label class="rw-btn" for="bt-code-code">Unlock for 10 hours</label></span>
+      </li>
+      <li class="rw-stop-code">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>2</b><span class="rw-by-key">Your face or fingerprint</span><span class="rw-by-code">Your app shows a code</span></h3>
+        <div class="rw-stage"><div class="rw-phone"><p><span class="rw-by-key">Your phone</span><span class="rw-by-code">Authenticator app</span></p><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="rw-awake rw-by-code"><small>borte</small><strong class="rw-digits" aria-hidden="true"><b><i>9
+8
+0
+1
+6
+4
+5
+3
+9
+8
+0
+1
+6
+4
+5
+3</i></b><b><i>1
+7
+6
+5
+3
+2
+0
+8
+1
+7
+6
+5
+3
+2
+0
+8</i></b><b><i>3
+2
+4
+9
+7
+8
+1
+6
+3
+2
+4
+9
+7
+8
+1
+6</i></b><b><i>4
+3
+1
+2
+9
+0
+3
+5
+4
+3
+1
+2
+9
+0
+3
+5</i></b><b><i>0
+5
+8
+0
+4
+6
+7
+9
+0
+5
+8
+0
+4
+6
+7
+9</i></b><b><i>6
+9
+7
+8
+5
+1
+2
+4
+6
+9
+7
+8
+5
+1
+2
+4</i></b></strong><i class="rw-tick" aria-hidden="true"></i></div><div class="rw-awake rw-face rw-by-key"><span><svg class="rw-i" aria-hidden="true"><use href="#i-face"/></svg></span><strong><span class="rw-face-ask">Use your passkey?</span><span class="rw-face-yes">It is you</span></strong><small>gate.example.org</small></div></div></div>
+        <span class="rw-press"><input type="radio" name="bt-code" id="bt-code-out" value="out"><label class="rw-btn" for="bt-code-out"><span class="rw-by-key">Look at the phone</span><span class="rw-by-code">Type the code</span></label></span>
+      </li>
+      <li class="rw-stop-out">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>3</b>They lock by themselves</h3>
+        <div class="rw-stage"><p class="rw-digits rw-boxes rw-by-code" aria-hidden="true"><b><i>9
+8
+0
+1
+6
+4
+5
+3
+9
+8
+0
+1
+6
+4
+5
+3</i></b><b><i>1
+7
+6
+5
+3
+2
+0
+8
+1
+7
+6
+5
+3
+2
+0
+8</i></b><b><i>3
+2
+4
+9
+7
+8
+1
+6
+3
+2
+4
+9
+7
+8
+1
+6</i></b><b><i>4
+3
+1
+2
+9
+0
+3
+5
+4
+3
+1
+2
+9
+0
+3
+5</i></b><b><i>0
+5
+8
+0
+4
+6
+7
+9
+0
+5
+8
+0
+4
+6
+7
+9</i></b><b><i>6
+9
+7
+8
+5
+1
+2
+4
+6
+9
+7
+8
+5
+1
+2
+4</i></b></p><div class="rw-empty">Locked until it is you</div><div class="rw-safe rw-given bt-open-until"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg><strong>Open until 19:12</strong><span>It locks by itself at 19:12, even with this phone off.</span><i class="bt-hours" aria-hidden="true"></i><span class="bt-hours-say">10 hours</span></div></div>
+        <span class="rw-press"><input type="radio" name="bt-code" id="bt-code-ask" value="ask" checked><label class="rw-again" for="bt-code-ask">Once more</label></span>
+      </li>
+    </ol>
+  </fieldset>
+  <ul class="rw-facts">
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg><strong>Admins too</strong>An admin signs in the same way, and only from an admin device of their own.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg><strong>The public half</strong>Of a passkey Borte keeps only that. The rest never leaves your device.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg><strong>Guessing ends</strong>The fifth wrong code closes the way in for 15 minutes, and each one after it for longer.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg><strong>As long as you say</strong>An admin chooses how long each group&rsquo;s unlock lasts: 1, 4, 10 or 24 hours.</li>
+  </ul>
+</section>
+
+<section class="band rw-band" id="stays">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">06 / What stays with you</p>
+      <h2 class="band-title">All of it.</h2>
+    </div>
+    <p class="band-note">The organisation&rsquo;s own logs stay on its own server, and so does everything else Borte knows.</p>
+  </div>
+  <div class="st-scene">
+    <div class="st-yours"><div class="st-box"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg>Your own server</h3><ul><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg></span><div><strong>People, groups and places</strong><small>Who may reach what, and until when</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><strong>Who did what</strong><small>The audit log. Each record holds the one before it, so a change shows</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>The server&rsquo;s own keys</strong><small>Made there and never sent anywhere</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-backup"/></svg></span><div><strong>Backups</strong><small>Every day once root turns them on, on that server alone</small></div></li></ul></div><div class="st-box"><h3><svg class="rw-i" aria-hidden="true"><use href="#i-devices"/></svg>Each device</h3><ul><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><strong>Its private key</strong><small>Borte never stores it</small></div></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg></span><div><strong>Your passkeys</strong><small>Borte keeps only their public halves</small></div></li></ul></div></div>
+    <i class="bt-road bt-road-no" aria-hidden="true"><svg class="bt-cross" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i>
+    <div class="st-ours"><b><span>deny</span>first<span>.</span></b><strong>Nothing</strong><p>No telemetry, accounts or licence checks.</p></div>
+  </div>
+  <p class="rw-more st-out">Out goes only what you choose: a certificate asked of Let&rsquo;s Encrypt, and notices by Telegram or mail, which hold no name, no address and no place.</p>
+  <h3 class="st-gone-title">Gone with it</h3>
+  <ul class="st-gone"><li><s>Passwords</s><span>A passkey, or a code from an app</span></li><li><s>A login page on the internet</s><span>Pages that live inside the tunnel</span></li><li><s>Somebody&rsquo;s cloud in the middle</s><span>Your own Linux server</span></li><li><s>Access nobody ended</s><span>An end date the server&rsquo;s kernel keeps</span></li><li><s>An app of ours</s><span>The official WireGuard apps</span></li><li><s>Telemetry</s><span>Nothing reaches us</span></li></ul>
+</section>
+
+<section class="band rw-band band-tint" id="promises">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">07 / What it promises</p>
       <h2 class="band-title">Five promises, and what holds them.</h2>
     </div>
     <p class="band-note">Each names the tests in Borte&rsquo;s source that fail if it breaks. The source is published on the day Borte is released.</p>
@@ -210,59 +529,18 @@
   </ol>
 </section>
 
-<section class="band" id="internet">
-  <div class="bt-split">
-    <div class="bt-split-text">
-      <p class="eyebrow">03 / What the internet sees</p>
-      <h2 class="band-title">Almost nothing.</h2>
-      <p class="band-prose">Somebody who scans your server finds one port of Borte&rsquo;s, a UDP one, and it says nothing to a packet without a valid key. There is no login page to guess at.</p>
-      <p class="band-prose">The admin and unlock pages live inside the tunnel, and the admin page is reachable only from admin devices.</p>
-    </div>
-    <figure class="policy bt-scan">
-      <div class="policy-bar" aria-hidden="true"><span class="terminal-dots"></span><span>a scan of a Borte gate</span></div>
-      <ol class="policy-rules" aria-label="What Borte answers on the public side">
-        <li><span class="policy-deny">tcp</span> <span class="policy-what">443</span> <span class="policy-why"><span aria-hidden="true">#</span> no admin page out here</span></li>
-        <li><span class="policy-deny">tcp</span> <span class="policy-what">80</span> <span class="policy-why"><span aria-hidden="true">#</span> no certificate challenge</span></li>
-        <li><span class="policy-deny">tcp</span> <span class="policy-what">any</span> <span class="policy-why"><span aria-hidden="true">#</span> not even a reset</span></li>
-        <li><span class="policy-allow">udp</span> <span class="policy-what">51820</span> <span class="policy-why"><span aria-hidden="true">#</span> silent without a valid key</span></li>
-      </ol>
-      <figcaption>The port is 51820 unless you choose another. How you reach the server&rsquo;s shell is yours to keep narrow.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="band band-tint" id="devices">
-  <div class="bt-split bt-split-flip">
-    <div class="bt-split-text">
-      <p class="eyebrow">04 / Your devices</p>
-      <h2 class="band-title">No app of ours.</h2>
-      <p class="band-prose">Borte works with the official WireGuard apps for iOS, Android, Windows, macOS and Linux; there is no client of ours to install.</p>
-      <ul class="bt-platforms" aria-label="The WireGuard apps Borte works with">
-        <li>iOS</li><li>Android</li><li>Windows</li><li>macOS</li><li>Linux</li>
-      </ul>
-      <p class="band-prose">A QR code is shown once; a remote device makes its own key and sends only the public half.</p>
-    </div>
-    <figure class="bt-qr">
-      <div class="bt-qr-card">
-        <p class="bt-qr-title">Add a device</p>
-        <svg class="bt-qr-code" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-qr"/></svg>
-        <p class="bt-qr-note">Scan it with the WireGuard app.</p>
-        <p class="bt-qr-stamp" aria-hidden="true">Shown<br><b>once</b></p>
-      </div>
-      <figcaption>The key in the code is made for that device, and is not kept.</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="band" id="release">
   <div class="band-head">
     <div>
-      <p class="eyebrow">05 / Release</p>
+      <p class="eyebrow">08 / Release</p>
       <h2 class="band-title">Not released yet.</h2>
     </div>
   </div>
   <div class="bt-release">
-    <p class="band-prose">When Borte is released, its source, its signed releases and the tests named on this page are published together. Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party. No date is promised.</p>
+    <div>
+      <p class="band-prose">When Borte is released, its source, its signed releases and the tests named on this page are published together. Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party. No date is promised.</p>
+      <p class="rw-own bt-own">The people, names and addresses on this page are made up. What Borte says about them is in its own words.</p>
+    </div>
     <!-- The card the front page gives the team, given here to Borte's facts:
          it leans, and straightens under the pointer. -->
     <article class="team-card" aria-labelledby="bt-card-name">

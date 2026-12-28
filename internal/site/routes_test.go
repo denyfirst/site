@@ -28,6 +28,8 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 		"/icon-denyfirst.svg":   "image/svg+xml",
 		"/favicon.svg":          "image/svg+xml",
 		"/favicon.ico":          "image/x-icon",
+		"/borte.ico":            "image/x-icon",
+		"/rootwell.ico":         "image/x-icon",
 		"/denyfirst.ico":        "image/x-icon",
 		"/apple-touch-icon.png": "image/png",
 		"/denyfirst-touch.png":  "image/png",
