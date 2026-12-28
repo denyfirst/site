@@ -1,11 +1,14 @@
 package site
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"html"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -51,7 +54,7 @@ func TestTheBortePageSaysWhatItIsAndNoMore(t *testing.T) {
 	if n := strings.Count(body, `itemtype="https://schema.org/SoftwareApplication"`); n != 1 {
 		t.Fatalf("the Borte page says %d times that it describes a program, not once", n)
 	}
-	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<figure class="policy bt-door">`)
+	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<div class="bt-scene">`)
 	if !ok {
 		t.Fatal("the Borte page's description of Borte is not where the page introduces it")
 	}
@@ -61,7 +64,7 @@ func TestTheBortePageSaysWhatItIsAndNoMore(t *testing.T) {
 		`<meta itemprop="applicationCategory" content="SecurityApplication">`,
 		`<meta itemprop="operatingSystem" content="Linux">`,
 		`<div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="` + SiteURL + `/"></div>`,
-		`<p itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet.`,
+		`<p class="rw-what" itemprop="description">Borte hides an organisation&rsquo;s internal services from the internet.`,
 	} {
 		if !strings.Contains(app, want) {
 			t.Errorf("the Borte page does not tell a search engine %s", want)
@@ -82,117 +85,130 @@ func TestTheBortePageSaysWhatItIsAndNoMore(t *testing.T) {
 	}
 }
 
-// The switch in "What it hides" is two radio buttons and the stylesheet. It
-// asks nothing, sends nothing and runs no script; it opens on the view from
-// the internet; and its motion is only for a reader who has not asked for
-// less.
-func TestBortesViewSwitchIsTheStylesheetAlone(t *testing.T) {
+// What can be pressed on Borte's page is radio buttons, three checkboxes and
+// the stylesheet, as on Rootwell's. Each has words of its own and lies over
+// them, each group opens on one choice, and what a press opens is shown by
+// that press alone. Nothing is asked, sent or scripted.
+func TestBortesPageIsTheStylesheetAlone(t *testing.T) {
 	main, ok := between(pageBody(t, "/borte"), "<main>", "</main>")
 	if !ok {
 		t.Fatal("the Borte page has no main")
 	}
-	view, ok := between(main, `<div class="bt-view">`, `<ul class="bt-hidden"`)
-	if !ok {
-		t.Fatal("the Borte page has no switch over what it hides")
-	}
-	if n := strings.Count(main, "<input"); n != 2 || strings.Count(view, `<input class="bt-view-input" type="radio" name="bt-view" id="bt-view-`) != 2 {
-		t.Errorf("the Borte page carries %d inputs; the switch's two radio buttons are all it may", n)
-	}
-	if !strings.Contains(view, `<input class="bt-view-input" type="radio" name="bt-view" id="bt-view-internet" value="internet" checked>`) {
-		t.Error("the switch does not open on the view from the internet")
-	}
-	if !strings.Contains(view, `<legend class="visually-hidden">Look at them from</legend>`) {
-		t.Error("the switch does not say to a screen reader what it chooses")
-	}
-	for _, never := range []string{"<form", "<script", "tabindex", "contenteditable", "action="} {
-		if strings.Contains(main, never) {
-			t.Errorf("the Borte page carries %s, and its switch needs nothing of the kind", never)
-		}
-	}
-	notes, ok := between(main, `<div class="bt-view-notes" aria-live="polite">`, "</div>")
-	if !ok || !strings.Contains(notes, "A packet without a valid key gets no answer at all.") ||
-		!strings.Contains(notes, "People reach them through one WireGuard port, from the devices the organisation enrolled, for as long as it allows.") {
-		t.Error("the switch's two views do not each say, in Borte's words, what they show")
-	}
-
+	ids := pressed(t, main, "bt", map[string]choice{
+		"bt-page": {8, "reach"}, "bt-who": {5, "ada"}, "bt-do": {10, "none"}, "bt-knock": {4, "scan"},
+		"bt-day": {3, "wed"}, "bt-add": {3, "ask"}, "bt-with": {2, "passkey"}, "bt-code": {3, "ask"},
+	})
 	sheet := stylesheet(t)
-	moving := ""
-	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
-		moving += b[1]
-	}
-	for _, light := range []string{"bt-light", "bt-deny"} {
-		if n := strings.Count(sheet, "animation: "+light+" "); n == 0 || n != strings.Count(moving, "animation: "+light+" ") {
-			t.Errorf("%s runs %d times in the stylesheet, and not only for a reader who has not asked for less motion", light, n)
+	hidden := func(rule string) {
+		t.Helper()
+		if !strings.Contains(sheet, rule) {
+			t.Errorf("the stylesheet does not hide what was not pressed: no %q", strings.TrimSpace(rule))
 		}
 	}
-	still := ""
-	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
-		still += b[1]
+	for id := range ids {
+		group, value, _ := strings.Cut(strings.TrimPrefix(id, "bt-"), "-")
+		shown, rule := "", ""
+		switch group {
+		case "page":
+			if strings.Contains(value, "-") {
+				continue // A second way to a page the menu has too.
+			}
+			shown, rule = "rw-page bt-page-"+value, `  .bt-app:not(:has(input[name="bt-page"][value="`+value+`"]:checked)) .bt-page-`+value
+		case "do":
+			if strings.HasPrefix(value, "none") {
+				continue
+			}
+			shown, rule = "bt-dialog bt-dialog-"+value, `  .bt-app:not(:has(input[name="bt-do"][value="`+value+`"]:checked)) .bt-dialog-`+value
+		case "knock":
+			shown, rule = "bt-knock-one bt-knock-"+value, `  .bt-knock:not(:has(input[value="`+value+`"]:checked)) .bt-knock-`+value
+		case "who":
+			shown, rule = "bt-say-"+value, `  .bt-map:not(:has(#`+id+`:checked)) .bt-say-`+value
+			hidden(`  .bt-map:not(:has(#` + id + `:checked)) .bt-way-` + value + ",\n")
+		default:
+			continue
+		}
+		if n := strings.Count(main, `class="`+shown+`"`); n != 1 {
+			t.Errorf("the page carries %s %d times, not once", shown, n)
+		}
+		if !strings.Contains(sheet, rule+",\n") && !strings.Contains(sheet, rule+" { display: none; }") {
+			t.Errorf("%s is shown whatever is pressed", shown)
+		}
 	}
+	// The opening: with neither device's switch on the door is shut and every
+	// name struck out, and what is said follows the devices that are in.
 	for _, want := range []string{
-		".bt-hidden li,",
-		".bt-hidden li > span::after,",
-		".bt-view-knob { transition: none; }",
-		".bt-hidden li:hover { transform: none; }",
+		"  .bt-scene:not(:has(input:checked)) .bt-hidden span::after,\n  .bt-scene:not(:has(input:checked)) .bt-frame i { transform: none; }",
+		"  .bt-scene:has(input:checked) .bt-seen-none,",
+		"  .bt-scene:not(:has(#bt-laptop:checked):not(:has(#bt-phone:checked))) .bt-seen-laptop,",
+		"  .bt-scene:not(:has(#bt-phone:checked):not(:has(#bt-laptop:checked))) .bt-seen-phone,",
+		"  .bt-scene:not(:has(#bt-laptop:checked):has(#bt-phone:checked)) .bt-seen-both { visibility: hidden; }",
 	} {
-		if !strings.Contains(still, want) {
-			t.Errorf("the reduced-motion rules do not include %q: the switch still moves for a reader who asked for less", want)
-		}
+		hidden(want)
 	}
-
-	// From the internet each name is struck out by a drawn bar, which a
-	// screen reader passes over: the names stay in the page's text.
-	bar := cssRule(t, sheet, ".bt-hidden li > span::after")
-	if !strings.Contains(bar, `content: "";`) || !strings.Contains(bar, "background: var(--borte-redact);") {
-		t.Error("the bar over each name is not a drawn bar in the page's ink")
+	// A drawn bar strikes a name out, and a screen reader passes over it: the
+	// names stay in the page's text.
+	bar := cssRule(t, sheet, ".bt-hidden span::after")
+	if !strings.Contains(bar, `content: "";`) || !strings.Contains(bar, "background: var(--borte-redact);") || !strings.Contains(bar, "scaleX(0)") {
+		t.Error("the bar over each name is not a drawn bar in the page's ink that draws back")
 	}
-	if !strings.Contains(cssRule(t, sheet, `.bt-view:has(input[value="inside"]:checked) .bt-hidden li > span::after`), "scaleX(0)") {
-		t.Error("from an enrolled device the bars do not draw back")
-	}
-	// A tile leans under a pointer that can hover, as the front page's cards do.
-	if !strings.Contains(sheet, "@media (hover: hover) {\n  .bt-hidden li:hover { transform: translateY(-3px) rotate(-1.4deg); }") {
-		t.Error("a tile does not lean under the pointer, or leans for a finger too")
+	if n := strings.Count(main, `aria-live="polite"`); n != 4 {
+		t.Errorf("%d parts of the page say that they changed, not the services, who reaches what, who knocks and the pass", n)
 	}
 }
 
-// Where the door is narrower than four cards fit, on a phone or beside the
-// heading, its cards stand two by two, the lines drawn for four columns are
-// put away, and each list draws one trunk down the gap to the port, with a
-// still branch from each card. The rows are one height, so a trunk meets its
-// first and last branch. Only the trunks move, as the wide lines do, and only
-// for a reader who has not asked for less motion.
-func TestTheDoorsLinesFlowWhenItIsNarrowToo(t *testing.T) {
-	sheet := stylesheet(t)
-	if !strings.Contains(cssRule(t, sheet, ".bt-door"), "container: bt-door / inline-size;") {
-		t.Fatal("the door is not laid out by its own width")
-	}
-	phone, ok := between(sheet, "@container bt-door (width < 32rem) {\n  .bt-door-body {", "\n}")
+// In the window the roads that are drawn, the places that light up and the
+// sentence under them are one answer, for each of the five people.
+func TestTheRoadsGoWhereTheSentenceSays(t *testing.T) {
+	main, _ := between(pageBody(t, "/borte"), "<main>", "</main>")
+	places, ok := between(main, `<ul class="bt-where">`, "</ul>")
 	if !ok {
-		t.Fatal("the door has no layout of its own for when it is narrow")
+		t.Fatal("the window shows no places")
 	}
-	for _, want := range []string{
-		".bt-lines { display: none; }",
-		"grid-auto-rows: 1fr;",
-		".bt-device:not(.bt-stranger)::before,",
-		".bt-devices::after,\n  .bt-places::after {",
-		".bt-stranger::before {",
-	} {
-		if !strings.Contains(phone, want) {
-			t.Errorf("a narrow door does not draw %q", want)
+	items := regexp.MustCompile(`<li class="bt-place ([a-z -]+)">.*?<strong>([^<]+)</strong>`).FindAllStringSubmatch(places, -1)
+	if len(items) != 6 {
+		t.Fatalf("the window shows %d places, not six", len(items))
+	}
+	people := regexp.MustCompile(`id="bt-who-([a-z]+)"`).FindAllStringSubmatch(main, -1)
+	if len(people) != 5 {
+		t.Fatalf("the window shows %d people, not five", len(people))
+	}
+	for _, p := range people {
+		roads, _ := between(main, `<g class="bt-way bt-way-`+p[1]+`">`, "</g>")
+		says, _ := between(main, `<span class="bt-say-`+p[1]+`">`, "</span>")
+		reached := 0
+		for i, place := range items {
+			lit := slices.Contains(strings.Fields(place[1]), "bt-for-"+p[1])
+			end := strings.TrimRight(strings.TrimRight(fmt.Sprintf("%.2f", (float64(i)+0.5)/6*100), "0"), ".")
+			road := regexp.MustCompile(` 100 ` + regexp.QuoteMeta(end) + `(\.0)?"`).MatchString(roads)
+			said := strings.Contains(says, place[2])
+			if lit != road || lit != said {
+				t.Errorf("%s and %s: lit %v, a road %v, said %v", p[1], place[2], lit, road, said)
+			}
+			if lit {
+				reached++
+			}
+		}
+		if reached == 0 || strings.Count(roads, "<path ") != reached+1 {
+			t.Errorf("%s reaches %d places by %d roads, and one more leads to the door", p[1], reached, strings.Count(roads, "<path "))
 		}
 	}
-	moving, ok := between(sheet, "@media (prefers-reduced-motion: no-preference) {\n  @container bt-door (width < 32rem) {", "\n}")
+}
+
+// drawnCode is the sum of the drawn code's squares. Read back when it was made,
+// they say: This is a drawing, not a key. Borte shows the real code once.
+const drawnCode = "497d62a8c22d6485722f4ad09328757293c7f9bce9d5e4c372c4f5760b219b2b"
+
+// The code drawn in "Your devices" is a drawing: what it says, read by a
+// phone that is held up to it, is that it is no key. The page's comment says
+// so, and the drawing is the one that was read when it was made.
+func TestTheDrawnCodeIsNoKey(t *testing.T) {
+	main, _ := between(pageBody(t, "/borte"), "<main>", "</main>")
+	code, ok := between(main, `<svg class="bt-code" viewBox="-2 -2 37 37" aria-hidden="true">`, "</svg>")
 	if !ok {
-		t.Fatal("a narrow door's lines do not move")
+		t.Fatal("the page draws no code of 33 by 33 squares")
 	}
-	if !strings.Contains(moving, ".bt-devices::after,\n    .bt-places::after { animation: bt-flow-down 1.4s linear infinite; }") {
-		t.Error("a narrow door's trunks do not move at the wide lines' pace")
-	}
-	if strings.Contains(moving, "::before") {
-		t.Error("a narrow door moves its branches too, and a dozen flows on a small screen read as noise")
-	}
-	if n := strings.Count(sheet, "animation: bt-flow-down "); n != strings.Count(moving, "animation: bt-flow-down ") {
-		t.Errorf("bt-flow-down runs %d times in the stylesheet, and not only in a narrow door for a reader who has not asked for less motion", n)
+	if sum := fmt.Sprintf("%x", sha256.Sum256([]byte(code))); sum != drawnCode {
+		t.Errorf("the drawn code changed (%s): read it with a phone, and see that it still says it is a drawing and not a key", sum)
 	}
 }
 
@@ -318,7 +334,13 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 	// sentence leaves out the README's list of services, which the page shows
 	// as tiles and checks below.
 	const services = " (web apps, the wiki, Git, file servers, databases, SSH, RDP)"
-	text := pageText(main)
+	// A break in the page is a space to a reader.
+	text := pageText(strings.NewReplacer("<br>", " ", "</small>", " ", "</strong>", " ", "</h3>", " ", "</p>", " ", "</span>", " ", "<wbr>", "").Replace(main))
+	// Borte's own pages and papers, as a reader reads them.
+	drawn := func(name string) string { return pageText(strings.ReplaceAll(read(name), ">", "> ")) }
+	devices, people, places, gate, unlock, audit := drawn("web/templates/devices.html"), drawn("web/templates/people.html"), drawn("web/templates/places.html"),
+		drawn("web/templates/gate.html"), drawn("web/templates/unlock.html"), drawn("web/templates/audit.html")
+	passkeys, sentences := read("docs/adr/0011-passkeys.md"), read("internal/pages/people.go")
 	// Where a sentence begins in the middle of Borte's, quote says how Borte
 	// writes it.
 	for _, c := range []struct{ page, quote, file, where string }{
@@ -336,6 +358,61 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		{"How you reach the server's shell is yours to keep narrow.", "How you reach the server's shell is yours to keep narrow", install, "docs/INSTALL.md"},
 		{"Its builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party.",
 			"builds are reproducible, signed by a key GitHub does not hold, and rebuilt by a second party", threats, "docs/THREAT-MODEL.md"},
+
+		// The window: Borte's own words, page by page.
+		{"Who can reach what, from which device, until when.", "who can reach what, from which device, until when.", readme, "README.md"},
+		{"with a code, 10 hours at a time, and Wiki always, from 2 devices, with no end date.", `tail := " with a code, " + hours(window) + " at a time"`, sentences, "internal/pages/people.go"},
+		{"Each unlock lasts 10 hours", "Each unlock lasts", people, "web/templates/people.html"},
+		{"No end Until you remove them", "No end Until you remove them", people, "web/templates/people.html"},
+		{"On a date It ends by itself", "On a date It ends by itself", people, "web/templates/people.html"},
+		{"It ends at that minute even if these pages are down.", "", people, "web/templates/people.html"},
+		{"They open these pages.", "", devices, "web/templates/devices.html"},
+		{"They reach what their person's groups open.", "", devices, "web/templates/devices.html"},
+		{"It leaves the tunnel at once and its open connections are cut. To come back, it must be added again with a new code.", "", devices, "web/templates/devices.html"},
+		{"Removed from the tunnel", "", devices, "web/templates/devices.html"},
+		{"Open connections cut", "", devices, "web/templates/devices.html"},
+		{"Left every place", "", devices, "web/templates/devices.html"},
+		{"Address held for a day", "", devices, "web/templates/devices.html"},
+		{"Set by root at install. No place goes past it.", "", places, "web/templates/places.html"},
+		{"Name people will see", "", places, "web/templates/places.html"},
+		{"it is outside the ceiling.", "is outside the ceiling", read("internal/pages/places.go"), "internal/pages/places.go"},
+		{"The chain is whole:", "", audit, "web/templates/audit.html"},
+		{"The internet sees", "", gate, "web/templates/gate.html"},
+		{"Renews on its own", "", gate, "web/templates/gate.html"},
+		{"Every day on its own", "", gate, "web/templates/gate.html"},
+		{"The recovery code root wrote down. This server does not have it", "This server does not have it", gate, "web/templates/gate.html"},
+		{"For the day the server's key may have leaked: every device leaves at once, and the server gets a new key.", "", gate, "web/templates/gate.html"},
+		{"this one too, so this page closes as soon as you confirm.", "", gate, "web/templates/gate.html"},
+		{"Every configuration made so far stops working for good.", "", gate, "web/templates/gate.html"},
+		{"who sent everyone out, from which device, and when.", "", gate, "web/templates/gate.html"},
+		{"There is no other way in.", "", gate, "web/templates/gate.html"},
+
+		// Who knocks.
+		{"A code works once, and only from a device of the person it belongs to, inside the tunnel.", "A person's code is taken only from one of their own devices, and once", held, "docs/SECURITY-INVARIANTS.md"},
+
+		// Until when.
+		{"It ends at that minute even if Borte's own pages are down: the server's kernel counts the time.", "Grants and unlock windows end by kernel timeout with nothing else running", held, "docs/SECURITY-INVARIANTS.md"},
+
+		// A new device.
+		{"The code is gone", "The code is gone.", devices, "web/templates/devices.html"},
+		{"Two minutes, and it is gone", "2:00 until the code is gone", devices, "web/templates/devices.html"},
+		{"Borte never kept its key", "Borte never keeps it", devices, "web/templates/devices.html"},
+
+		// Getting in.
+		{"Nobody gets into Borte with one.", "people who have no password", passkeys, "docs/adr/0011-passkeys.md"},
+		{"Your face or fingerprint", "PIN, fingerprint or face", passkeys, "docs/adr/0011-passkeys.md"},
+		{"It locks by itself at 19:12, even with this phone off.", "It locks by itself at", unlock, "web/templates/unlock.html"},
+		{"An admin signs in the same way, and only from an admin device of their own.", "An admin signs in with a passkey only on their own admin device", held, "docs/SECURITY-INVARIANTS.md"},
+		{"Of a passkey Borte keeps only that.", "Only its public key is kept", held, "docs/SECURITY-INVARIANTS.md"},
+		{"The fifth wrong code closes the way in for 15 minutes, and each one after it for longer.", "the fifth closes sign-in for 15 minutes, and each later one doubles the wait up to a day", held, "docs/SECURITY-INVARIANTS.md"},
+		{"1, 4, 10 or 24 hours.", "A group's window is one of 1, 4, 10 or 24 hours", held, "docs/SECURITY-INVARIANTS.md"},
+
+		// What stays, and what goes out.
+		{"Each record holds the one before it, so a change shows", "each record holds the hash of the one before", held, "docs/SECURITY-INVARIANTS.md"},
+		{"Made there and never sent anywhere", "made on this server and never sent anywhere", gate, "web/templates/gate.html"},
+		{"Every day once root turns them on, on that server alone", "That is on this server alone, and Borte sends none anywhere", gate, "web/templates/gate.html"},
+		{"a certificate asked of Let's Encrypt", "certificate from Let's Encrypt", install, "docs/INSTALL.md"},
+		{"notices by Telegram or mail, which hold no name, no address and no place.", "Never holds A name, an address, a place or a link", gate, "web/templates/gate.html"},
 		{`In Norwegian borte means "gone": what Borte does to an organisation's services, as far as the internet can tell.`, "", brand, "docs/brand.md"},
 		{`Börte Chino, the "blue-grey wolf", is the ancestor in the Mongol origin story. A wolf at the door suits a door.`, "", brand, "docs/brand.md"},
 	} {
@@ -364,6 +441,21 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		if !strings.Contains(tiles, service) {
 			t.Errorf("the Borte page does not show %s", service)
 		}
+	}
+
+	// The window's menu is Borte's own: its pages, in its order.
+	shell := read("web/templates/shell.html")
+	rail, _ := between(shell, `<ul class="nav">`, "</ul>")
+	menu, _ := between(main, `<fieldset class="rw-menu">`, "</fieldset>")
+	names := func(s, item string) []string {
+		var out []string
+		for _, m := range regexp.MustCompile(item).FindAllStringSubmatch(s, -1) {
+			out = append(out, m[1])
+		}
+		return out
+	}
+	if want, got := names(rail, `<span class="rail-label">([^<]+)</span>`), names(menu, `</svg>([^<]+)<`); len(want) != 6 || !slices.Equal(want, got) {
+		t.Errorf("the window's menu is %q, and Borte's is %q", got, want)
 	}
 
 	// The port, and that it is the default rather than the only choice.

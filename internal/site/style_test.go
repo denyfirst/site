@@ -452,11 +452,11 @@ func TestThePolicysCommentsAreNotCutShort(t *testing.T) {
 	}
 }
 
-// The links in the bars and the switch's two names are at least the 24
+// The links in the bars are at least the 24
 // pixels high WCAG 2.2 asks of a target (2.5.8).
 func TestTheBarsLinksAreTallEnoughToPress(t *testing.T) {
 	sheet := stylesheet(t)
-	for _, selector := range []string{".masthead-nav a", ".colophon-links a", ".bt-view-option"} {
+	for _, selector := range []string{".masthead-nav a", ".colophon-links a"} {
 		if !strings.Contains(cssRule(t, sheet, selector), "padding-block: 0.3rem;") {
 			t.Errorf("%s has no room above and below its words to press", selector)
 		}

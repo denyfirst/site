@@ -91,10 +91,12 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 			t.Errorf("%s links %d icons, not %s", path, n, links)
 		}
 	}
-	// The browser drawn on Rootwell's page shows in its tab what Rootwell
+	// The browser drawn on a product's page shows in its tab what the product
 	// shows in a real one: the same file.
-	if n := strings.Count(pageBody(t, "/rootwell"), `<span class="rw-tab"><img src="/icon-rootwell.svg" alt="" width="18" height="18">Rootwell</span>`); n != 1 {
-		t.Errorf("the browser drawn on Rootwell's page shows Rootwell's own icon %d times, not once", n)
+	for path, name := range map[string]string{"/rootwell": "Rootwell", "/borte": "Borte"} {
+		if n := strings.Count(pageBody(t, path), `<span class="rw-tab"><img src="`+want[path]+`" alt="" width="18" height="18">`+name+`</span>`); n != 1 {
+			t.Errorf("the browser drawn on %s shows the product's own icon %d times, not once", path, n)
+		}
 	}
 }
 
