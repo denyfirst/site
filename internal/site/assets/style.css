@@ -3134,7 +3134,8 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-tabs { display: flex; align-items: end; height: 2.8rem; padding: 0 1rem; background: color-mix(in srgb, var(--ink) 9%, var(--paper-sunk)); }
 
-.rw-dots { align-self: center; width: 0.65rem; height: 0.65rem; margin-right: 3.1rem; color: color-mix(in srgb, var(--ink) 26%, var(--paper-sunk)); background: currentColor; border-radius: 50%; box-shadow: 1rem 0 0, 2rem 0 0; }
+/* Close, minimise and maximise, in the colours they have. */
+.rw-dots { align-self: center; width: 0.75rem; height: 0.75rem; margin-right: 3.4rem; background: rgb(255 95 87); border-radius: 50%; box-shadow: 1.2rem 0 0 rgb(254 188 46), 2.4rem 0 0 rgb(40 200 64); }
 
 .rw-tab { display: flex; align-items: center; gap: 0.6rem; height: 2.2rem; padding: 0 3.5rem 0 0.9rem; font-size: 0.88rem; font-weight: 550; background: var(--rootwell-card); border-radius: 9px 9px 0 0; }
 
@@ -3580,19 +3581,29 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-chain li { position: relative; display: grid; }
 
-/* The road from one to the one that signed it. */
-.rw-road { --rw-lit: var(--rootwell-good); position: absolute; top: 50%; right: 100%; display: grid; justify-items: center; width: var(--rw-gap); padding-bottom: 0.9rem; font-size: 0.84rem; font-style: normal; font-weight: 550; line-height: 1.2; white-space: nowrap; color: var(--ink-faint); transform: translateY(-100%); }
+/* The road from one to the one that signed it: its line and its arrow are one
+   drawing, in the middle of what they join. */
+.rw-road { --rw-lit: var(--rootwell-good); position: absolute; right: 100%; bottom: 50%; width: var(--rw-gap); padding-bottom: 0.8rem; font-size: 0.84rem; font-style: normal; font-weight: 550; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink-faint); }
 
-.rw-road::before { content: ""; position: absolute; right: 1rem; bottom: -1px; left: 0.6rem; height: 2px; background: repeating-linear-gradient(90deg, var(--rw-lit) 0 8px, transparent 8px 14px) 0 0 / 14px 100%; }
+.rw-arrow { position: absolute; bottom: -8px; left: 0.6rem; width: calc(100% - 1.2rem); height: 16px; overflow: visible; fill: none; stroke: var(--rw-lit); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.rw-road::after { content: ""; position: absolute; right: 0.7rem; bottom: calc(-0.3rem - 1px); width: 0.6rem; height: 0.6rem; border: solid var(--rw-lit); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.rw-arrow line { stroke-linecap: butt; stroke-dasharray: 8 6; }
 
 /* Where the chain is broken the road ends. */
 .rw-link-gone .rw-road,
 .rw-link-gone + li .rw-road { --rw-lit: var(--rootwell-ended); }
 
+.rw-link-gone .rw-arrow path,
+.rw-link-gone + li .rw-arrow path { display: none; }
+
+.rw-link-gone .rw-arrow line,
+.rw-link-gone + li .rw-arrow line { stroke-dasharray: none; }
+
+.rw-link-gone .rw-arrow,
+.rw-link-gone + li .rw-arrow { -webkit-mask: linear-gradient(90deg, #000000 calc(50% - 0.7rem), transparent 0 calc(50% + 0.7rem), #000000 0); mask: linear-gradient(90deg, #000000 calc(50% - 0.7rem), transparent 0 calc(50% + 0.7rem), #000000 0); }
+
 .rw-link-gone .rw-road::after,
-.rw-link-gone + li .rw-road::after { content: "\00d7"; right: calc(50% - 0.7rem); bottom: -0.95rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--rootwell-ended); background: var(--paper-sunk); border: 0; transform: none; }
+.rw-link-gone + li .rw-road::after { content: "\00d7"; position: absolute; bottom: -0.85rem; left: calc(50% - 0.85rem); display: grid; place-items: center; width: 1.7rem; height: 1.7rem; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--rootwell-ended); }
 
 .rw-link-bad + li .rw-road { --rw-lit: var(--ink-faint); }
 
@@ -3634,9 +3645,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-stops h3 b { display: grid; flex: none; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 0.95rem; font-weight: 650; color: var(--ink-soft); background: var(--paper-sunk); border-radius: 50%; }
 
 /* The road runs from the middle of one thing to the middle of the next. */
-.rw-stops .rw-road { grid-area: 2 / 1 / 3 / 2; padding: 0; }
+.rw-stops .rw-road { grid-area: 2 / 1 / 3 / 2; height: 0; padding: 0; }
 
-.rw-renew .rw-road { top: 7.25rem; }
+.rw-renew .rw-road { top: 7.25rem; bottom: auto; }
 
 /* The phone is narrower than its place, so the roads beside it are longer. */
 .rw-take .rw-road { width: calc(var(--rw-gap) + max(0rem, 100% - 14.5rem) / 2); }
@@ -3991,11 +4002,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   /* What the paper lands on is seen until it lands. */
   .rw-renew .rw-empty { transition: visibility 0s 950ms; }
 
-  .rw-road::before { animation: rw-road 900ms linear infinite; }
+  .rw-arrow line { animation: rw-road 900ms linear infinite; }
 
-  .rw-link-gone .rw-road::before,
-  .rw-link-gone + li .rw-road::before,
-  .rw-link-bad + li .rw-road::before { animation: none; }
+  .rw-link-gone .rw-arrow line,
+  .rw-link-gone + li .rw-arrow line,
+  .rw-link-bad + li .rw-arrow line { animation: none; }
 
   .rw-digits i { animation: rw-code 80s steps(8) infinite; }
 
@@ -4033,7 +4044,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 }
 
 @keyframes rw-road {
-  to { background-position: 14px 0; }
+  to { stroke-dashoffset: -14; }
 }
 
 @keyframes rw-code {
@@ -4156,14 +4167,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-readable > strong { font-size: 1.3rem; }
 
   .rw-road,
-  .rw-stops .rw-road { grid-area: auto; top: auto; right: auto; bottom: 100%; left: 50%; display: grid; align-items: center; width: auto; height: 3.6rem; padding: 0 0 0 1rem; transform: none; }
+  .rw-stops .rw-road,
+  .rw-take .rw-road { grid-area: auto; top: auto; right: auto; bottom: 100%; left: 50%; display: grid; align-items: center; width: auto; height: 3.6rem; padding: 0 0 0 1rem; }
 
-  .rw-road::before { top: 0.45rem; right: auto; bottom: 0.8rem; left: -1px; width: 2px; height: auto; background: repeating-linear-gradient(var(--rw-lit) 0 8px, transparent 8px 14px) 0 0 / 100% 14px; }
-
-  .rw-road::after { right: auto; bottom: 0.6rem; left: calc(-0.3rem - 1px); transform: rotate(135deg); }
+  .rw-arrow { bottom: calc(50% - 8px); left: -1.35rem; width: 2.7rem; transform: rotate(90deg); }
 
   .rw-link-gone .rw-road::after,
-  .rw-link-gone + li .rw-road::after { right: auto; bottom: calc(50% - 0.85rem); left: -0.85rem; }
+  .rw-link-gone + li .rw-road::after { bottom: calc(50% - 0.85rem); left: -0.85rem; }
 
   .rw-stops li { justify-items: start; gap: 0.9rem; }
 
@@ -4192,8 +4202,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 }
 
 @media (max-width: 40rem) {
-  .rw-dots { margin-right: 2.7rem; }
-
   /* What is left stands under the name, and not beside it. */
   .rw-row { grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; row-gap: 0.4rem; }
 

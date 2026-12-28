@@ -178,6 +178,27 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	}
 }
 
+// An arrow and the line it ends are one drawing. Drawn as two boxes, the head
+// stood one pixel under its line on a common screen, and a measure of the
+// boxes did not see it.
+func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
+	main, _ := between(pageBody(t, "/rootwell"), "<main>", "</main>")
+	roads := strings.Split(main, `<i class="rw-road">`)[1:]
+	if len(roads) != 12 {
+		t.Fatalf("the Rootwell page has %d roads: two for a renewal, two for the key and two for each of four websites", len(roads))
+	}
+	for _, road := range roads {
+		road, _, _ = strings.Cut(road, "</i>")
+		drawing, ok := between(road, `<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="`, `"/></svg></svg>`)
+		if !ok || !strings.HasPrefix(drawing, "M-9 0H-1") {
+			t.Errorf("a road's arrow is not drawn with its line, at one height: %s", road)
+		}
+	}
+	if sheet := stylesheet(t); strings.Contains(sheet, ".rw-road::before") {
+		t.Error("the stylesheet draws a road beside its drawing")
+	}
+}
+
 // The code on the phone and the one that is typed are the same wheels of
 // digits, turned by the same steps. In the first preview the boxes had a
 // height of one line, and a turn is a share of the height: they stopped
