@@ -265,7 +265,7 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 	}
 
 	// Each promise, its heading and its explanation, as the README makes it.
-	promisesList, ok := between(main, `<ol class="rules bt-promises">`, "</ol>")
+	promisesList, ok := between(main, `<ol class="rules rw-promises">`, "</ol>")
 	if !ok {
 		t.Fatal("the Borte page has no list of promises")
 	}
