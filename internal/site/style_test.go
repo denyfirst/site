@@ -581,3 +581,25 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 }
+
+// One phone is drawn on the products' pages, and it is a phone: twice as tall
+// as it is wide, with what a phone has on its glass. A place may say how wide
+// its phone is and nothing else, so none is squat again.
+func TestThePhoneIsTheSameOneEverywhere(t *testing.T) {
+	sheet := stylesheet(t)
+	if rule := cssRule(t, sheet, ".rw-phone"); !strings.Contains(rule, "height: calc(var(--w) * 2.06);") || !strings.Contains(rule, "width: var(--w);") {
+		t.Errorf("the phone is not twice as tall as it is wide: %s", rule)
+	}
+	for _, m := range regexp.MustCompile(`(?m)^\s*([^{}\n]*\.rw-phone)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
+		if m[1] != ".rw-phone" && regexp.MustCompile(`(?:^|[\s;])(?:min-|max-)?(?:width|height|aspect-ratio)\s*:`).MatchString(m[2]) {
+			t.Errorf("%s gives the phone a size of its own: %s", m[1], m[2])
+		}
+	}
+	for path, want := range map[string]int{"/borte": 3, "/rootwell": 1} {
+		body := pageBody(t, path)
+		phones, lines := strings.Count(body, `class="rw-phone"`), strings.Count(body, `<div class="rw-phone"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg`)
+		if phones != want || lines != want {
+			t.Errorf("%s draws %d phones, %d of them with the line at the top, not %d", path, phones, lines, want)
+		}
+	}
+}
