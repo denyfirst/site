@@ -246,8 +246,10 @@ var files = map[string]servedFile{
 	"/borte.ico":       {"assets/borte.ico", "image/x-icon"},
 	"/borte-touch.png": {"assets/borte-touch.png", "image/png"},
 
-	// Rootwell's, in the same way: the tab icon is the one in Rootwell's
-	// repository (web/workbench/favicon.svg), byte for byte.
+	// Rootwell's, in the same way: the letter and the stop of its wordmark, in
+	// the form the family's other marks have. Rootwell's own tab icon
+	// (web/workbench/favicon.svg) still draws a well, and is this file from the
+	// day it draws anything else.
 	"/og-rootwell.png":    {"assets/og-rootwell.png", "image/png"},
 	"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "image/svg+xml"},
 	"/rootwell.ico":       {"assets/rootwell.ico", "image/x-icon"},
