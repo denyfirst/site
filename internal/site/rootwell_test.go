@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -29,7 +30,8 @@ func TestTheRootwellPageSaysItIsNotReleased(t *testing.T) {
 	if !strings.Contains(main, `<h2 class="band-title">Not released yet.</h2>`) {
 		t.Error("the Rootwell page's release section does not say Rootwell is not released")
 	}
-	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(html.UnescapeString(main)) {
+	// 2048 is the size of a key.
+	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(strings.ReplaceAll(html.UnescapeString(main), "RSA 2048", "")) {
 		t.Error("the Rootwell page names a year, and no date is promised")
 	}
 	// The source is public, and is the only thing of Rootwell's to go to.
@@ -50,7 +52,7 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 	if n := strings.Count(body, `itemtype="https://schema.org/SoftwareApplication"`); n != 1 {
 		t.Fatalf("the Rootwell page says %d times that it describes a program, not once", n)
 	}
-	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<figure class="rw-well">`)
+	app, ok := between(body, `<div itemscope itemtype="https://schema.org/SoftwareApplication">`, `<div class="rw-win">`)
 	if !ok {
 		t.Fatal("the Rootwell page's description of Rootwell is not where the page introduces it")
 	}
@@ -60,7 +62,7 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 		`<meta itemprop="applicationCategory" content="SecurityApplication">`,
 		`<meta itemprop="operatingSystem" content="Linux">`,
 		`<div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="` + SiteURL + `/"></div>`,
-		`<p itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys.`,
+		`<p class="rw-what" itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys.`,
 	} {
 		if !strings.Contains(app, want) {
 			t.Errorf("the Rootwell page does not tell a search engine %s", want)
@@ -76,123 +78,184 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 	}
 }
 
-// What can be pressed on the page is nine radio buttons and the stylesheet:
-// five marks on the well, four ways a chain can be. Each has a label, each has
-// the one thing it shows, and nothing is asked, sent or scripted.
-func TestRootwellsWellAndChainAreTheStylesheetAlone(t *testing.T) {
+// What can be pressed on the page is radio buttons, two checkboxes and the
+// stylesheet. Each has words of its own and lies over them, each group opens
+// on one choice, and what a press opens is shown by that press alone. Nothing
+// is asked, sent or scripted, and a button that leads on leads to a part of
+// this page.
+func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
 	if !ok {
 		t.Fatal("the Rootwell page has no main")
 	}
-	for _, never := range []string{"<form", "<script", "tabindex", "contenteditable", "action="} {
+	for _, never := range []string{"<form", "<script", "<button", "tabindex", "contenteditable", "action=", ` style="`} {
 		if strings.Contains(main, never) {
 			t.Errorf("the Rootwell page carries %s, and needs nothing of the kind", never)
 		}
 	}
-	sheet := stylesheet(t)
-	where, ok := between(sheet, "@supports selector(:has(*)) {\n  .rw-letter + .rw-letter,", "\n}")
-	if !ok {
-		t.Fatal("the stylesheet does not show one letter and one finding at a time")
+	inputs := regexp.MustCompile(`<input type="(radio" name="(rw-[a-z]+)|checkbox)" id="(rw-[a-z0-9-]+)"(?: value="([a-z0-9-]+)")?(?: aria-label="([^"]+)")?( checked)?>`).FindAllStringSubmatch(main, -1)
+	if n := strings.Count(main, "<input"); len(inputs) != n {
+		t.Fatalf("the Rootwell page carries %d inputs, and %d of them are a radio button or a checkbox of its own", n, len(inputs))
 	}
-	inputs := regexp.MustCompile(`<input type="radio" name="(rw-days|rw-fault)" id="(rw-(?:days|fault)-([a-z]+))" value="([a-z0-9]+)"( checked)?><label for="([^"]+)">`).FindAllStringSubmatch(main, -1)
-	if len(inputs) != 9 || strings.Count(main, "<input") != 9 {
-		t.Fatalf("the Rootwell page carries %d inputs, %d of them a labelled mark; it may have nine and no other", strings.Count(main, "<input"), len(inputs))
-	}
-	first := map[string]string{}
+	groups, opens, ids := map[string]int{}, map[string]string{}, map[string]bool{}
 	for _, m := range inputs {
-		group, id, name, value, label := m[1], m[2], m[3], m[4], m[6]
-		if label != id {
-			t.Errorf("%s has the label of %s", id, label)
+		group, id, value, said, checked := m[2], m[3], m[4], m[5], m[6] != ""
+		if ids[id] {
+			t.Errorf("two inputs are %s", id)
 		}
-		if m[5] != "" {
-			first[group] += value
+		ids[id] = true
+		if said == "" && !regexp.MustCompile(`<label(?: class="[a-z -]+")? for="`+regexp.QuoteMeta(id)+`">`).MatchString(main) {
+			t.Errorf("%s has no words: neither a label nor an aria-label", id)
 		}
-		holder, shown := ".rw-days", ".rw-letter-"+name
-		if group == "rw-fault" {
-			holder, shown = ".rw-chain", ".rw-finding-"+name
+		if group == "" {
+			if checked {
+				t.Errorf("the page opens with %s pressed", id)
+			}
+			continue
 		}
-		if !strings.Contains(where, holder+`:not(:has(input[value="`+value+`"]:checked)) `+shown) {
+		if id != group+"-"+value {
+			t.Errorf("%s of %s has the value %q", id, group, value)
+		}
+		groups[group]++
+		if checked {
+			opens[group] += value
+		}
+	}
+	for group, want := range map[string]struct {
+		n     int
+		opens string
+	}{
+		"rw-page": {9, "certificates"}, "rw-row": {6, "none"}, "rw-show": {4, "all"}, "rw-look": {4, "shop"}, "rw-kind": {3, "ec"},
+		"rw-renew": {3, "ask"}, "rw-site": {4, "shop"}, "rw-take": {3, "ask"}, "rw-file": {4, "pfx"}, "rw-who": {2, "you"},
+	} {
+		if groups[group] != want.n || opens[group] != want.opens {
+			t.Errorf("%s has %d buttons and opens on %q, not %d and %q", group, groups[group], opens[group], want.n, want.opens)
+		}
+		delete(groups, group)
+	}
+	if len(groups) != 0 {
+		t.Errorf("this test does not know the groups %v", groups)
+	}
+
+	// In the window each press shows its own page, certificate or answer, and
+	// without it that is not there.
+	sheet := stylesheet(t)
+	for id := range ids {
+		shown := ""
+		switch {
+		case strings.HasPrefix(id, "rw-page-"):
+			shown = id
+		case id == "rw-row-add":
+			shown = "rw-dialog-app"
+		case strings.HasPrefix(id, "rw-row-") && id != "rw-row-none":
+			shown = "rw-open-" + strings.TrimPrefix(id, "rw-row-")
+		case strings.HasPrefix(id, "rw-look-"):
+			shown = "rw-found-" + strings.TrimPrefix(id, "rw-look-")
+		case id == "rw-make":
+			shown = "rw-ready"
+		default:
+			continue
+		}
+		if n := len(regexp.MustCompile(`class="[a-z -]*\b`+shown+`"`).FindAllString(main, -1)); n != 1 {
+			t.Errorf("the page carries %s %d times, not once", shown, n)
+		}
+		if !strings.Contains(sheet, "  .rw-app:not(:has(#"+id+":checked)) ."+shown+",\n") {
 			t.Errorf("%s is shown whatever is pressed", shown)
 		}
-		if strings.Count(main, `<article class="`+shown[1:strings.LastIndex(shown, "-")]+` `+shown[1:]+`">`) != 1 {
-			t.Errorf("the page does not carry %s once", shown)
+	}
+	for _, m := range regexp.MustCompile(`href="#([a-z-]+)"`).FindAllStringSubmatch(main, -1) {
+		if strings.Count(main, ` id="`+m[1]+`"`) != 1 {
+			t.Errorf("a button leads to #%s, which is not one part of the page", m[1])
 		}
 	}
-	if first["rw-days"] != "64" || first["rw-fault"] != "none" {
-		t.Errorf("the page opens on %v, not on a full well and a whole chain", first)
+	if n := strings.Count(main, `aria-live="polite"`); n != 3 {
+		t.Errorf("%d parts of the page say that they changed, not the two checks and who is looking", n)
 	}
-	if n := strings.Count(main, `aria-live="polite"`); n != 2 {
-		t.Errorf("%d parts of the page say that they changed, not the letters and the findings", n)
-	}
-}
-
-// The scenes are drawn and not told: each drawing is passed over by a screen
-// reader, by itself or with the scene it stands in, and what a scene says is
-// said in words beside it. A letter's stamp has the day its letter names, and
-// there is a letter for each day Rootwell writes on. On the last day nothing
-// swims, and the machine makes as many files as it is given.
-func TestRootwellsScenesAreDrawnAndNotTold(t *testing.T) {
-	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
-	if !ok {
-		t.Fatal("the Rootwell page has no main")
-	}
-	// Leave out what is hidden with its scene, then look at what is left.
-	open := main
-	for _, scene := range []struct{ from, to string }{
-		{`<span class="rw-scene" aria-hidden="true">`, `<span class="rw-marks">`},
-		{`<div class="rw-hang" aria-hidden="true">`, `<div class="rw-findings"`},
-		{`<div class="rw-haul" aria-hidden="true">`, "</figure>"},
-		{`<span class="rw-mill" aria-hidden="true">`, `<div class="rw-cut">`},
-	} {
-		inside, ok := between(open, scene.from, scene.to)
-		if !ok {
-			t.Fatalf("the page has no scene that begins %s", scene.from)
-		}
-		open = strings.Replace(open, scene.from+inside, "", 1)
-	}
-	drawings := regexp.MustCompile(`<svg[^>]*>`).FindAllString(open, -1)
-	if len(drawings) < 20 {
-		t.Fatalf("found %d drawings outside the scenes, and there are more: the check reads too little", len(drawings))
-	}
-	for _, svg := range drawings {
+	for _, svg := range regexp.MustCompile(`<svg[^>]*>`).FindAllString(main, -1) {
 		if !strings.Contains(svg, `aria-hidden="true"`) {
 			t.Errorf("a screen reader is given a drawing: %s", svg)
 		}
 	}
+}
 
-	for name, day := range map[string]string{"thirty": "30", "fourteen": "14", "seven": "7", "none": "0"} {
-		letter, ok := between(main, `<article class="rw-letter rw-letter-`+name+`">`, "</article>")
-		if !ok {
-			t.Errorf("there is no letter for %s days", day)
-			continue
-		}
-		if !strings.Contains(letter, `<span class="rw-stamp" aria-hidden="true">`+day+`<small>days</small></span>`) {
-			t.Errorf("the letter for %s days does not have that day on its stamp", day)
-		}
-		if says := "ends in " + day + " days</h3>"; day != "0" && !strings.Contains(letter, says) {
-			t.Errorf("the letter stamped %s does not say %q", day, says)
+// An arrow and the line it ends are one drawing. Drawn as two boxes, the head
+// stood one pixel under its line on a common screen, and a measure of the
+// boxes did not see it.
+func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
+	main, _ := between(pageBody(t, "/rootwell"), "<main>", "</main>")
+	roads := strings.Split(main, `<i class="rw-road">`)[1:]
+	if len(roads) != 12 {
+		t.Fatalf("the Rootwell page has %d roads: two for a renewal, two for the key and two for each of four websites", len(roads))
+	}
+	for _, road := range roads {
+		road, _, _ = strings.Cut(road, "</i>")
+		drawing, ok := between(road, `<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="`, `"/></svg></svg>`)
+		if !ok || !strings.HasPrefix(drawing, "M-9 0H-1") {
+			t.Errorf("a road's arrow is not drawn with its line, at one height: %s", road)
 		}
 	}
-	if full, _ := between(main, `<article class="rw-letter rw-letter-full">`, "</article>"); strings.Contains(full, "rw-stamp") || strings.Contains(full, "rw-pigeon") {
-		t.Error("a letter is delivered while there is nothing to say")
+	if sheet := stylesheet(t); strings.Contains(sheet, ".rw-road::before") {
+		t.Error("the stylesheet draws a road beside its drawing")
 	}
+}
 
-	sheet := stylesheet(t)
-	for _, gone := range []string{".rw-fish", ".rw-bubble", ".rw-glints"} {
-		if !strings.Contains(sheet, `  .rw-gauge:has(input[value="0"]:checked) `+gone+",\n") {
-			t.Errorf("%s is still in the well when it is dry", gone)
+// The code on the phone and the one that is typed are the same wheels of
+// digits, turned by the same steps. In the first preview the boxes had a
+// height of one line, and a turn is a share of the height: they stopped
+// between two digits, on another code than the phone's. Typed, the boxes stand
+// still and the phone turns on by itself, ten seconds later.
+func TestTheCodeThatIsTypedIsTheOneOnThePhone(t *testing.T) {
+	main, _ := between(pageBody(t, "/rootwell"), "<main>", "</main>")
+	phone, ok := between(main, `<strong class="rw-digits" aria-hidden="true">`, "</strong>")
+	boxes, ok2 := between(main, `<p class="rw-digits rw-boxes" aria-hidden="true">`, "</p>")
+	if !ok || !ok2 || phone != boxes {
+		t.Fatal("the phone and the boxes do not carry the same digits")
+	}
+	wheels := regexp.MustCompile(`<b><i>([0-9\n]+)</i></b>`).FindAllStringSubmatch(phone, -1)
+	if len(wheels) != 6 {
+		t.Fatalf("a code has %d digits, not six", len(wheels))
+	}
+	codes := make([]string, 16)
+	for _, w := range wheels {
+		digits := strings.Split(w[1], "\n")
+		if len(digits) != 16 {
+			t.Fatalf("a wheel has %d digits: eight codes, and the same eight again for the phone to turn on to", len(digits))
+		}
+		for i, d := range digits {
+			codes[i] += d
 		}
 	}
-	in, _ := between(main, `<ul class="rw-lane rw-lane-in" aria-label="What goes in">`, "</ul>")
-	out, _ := between(main, `<ul class="rw-lane rw-lane-out" aria-label="What comes out">`, "</ul>")
-	if a, b := strings.Count(in, "<li>"), strings.Count(out, "<li>"); a != 4 || b != 4 {
-		t.Errorf("%d files go into the machine and %d come out, and its belt is timed for four", a, b)
+	for i := range 8 {
+		if codes[i] != codes[i+8] {
+			t.Errorf("the wheel's second turn has %s where its first has %s", codes[i+8], codes[i])
+		}
+		if codes[i] == codes[i+1] {
+			t.Errorf("the code %s does not change", codes[i])
+		}
+	}
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	for _, want := range []string{
+		"@keyframes rw-code {\n  to { transform: translateY(-50%); }\n}",
+		"@keyframes rw-on {\n  to { translate: 0 -50%; }\n}",
+		"  .rw-digits i { animation: rw-code 80s steps(8) infinite; }",
+		"  .rw-tick::before { animation: rw-tick 10s linear infinite; }",
+		`  .rw-take:has(input[value="out"]:checked) .rw-awake .rw-digits i { animation: rw-code 80s steps(8) infinite paused, rw-on 80s steps(8) infinite; }`,
+		`  .rw-take:has(input[value="out"]:checked) .rw-tick::after { animation: rw-tick 10s linear infinite; }`,
+	} {
+		if !strings.Contains(sheet, want) {
+			t.Errorf("eight codes no longer take eighty seconds, on the phone and typed alike: no %q", want)
+		}
+	}
+	for _, rule := range []string{".rw-digits i", ".rw-boxes i"} {
+		if strings.Contains(cssRule(t, sheet, rule), "height: ") && regexp.MustCompile(`(^|[^-])height: `).MatchString(cssRule(t, sheet, rule)) {
+			t.Errorf("%s has a height of its own, and a turn is a share of it: the digits stop between two", rule)
+		}
 	}
 }
 
 // Everything that moves on the page moves only for a reader who has not asked
-// for less motion, and never on paper; what glides when a mark is pressed goes
-// there at once for one who has.
+// for less motion, and never on paper; what fades when it is pressed is there
+// at once for one who has.
 func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
 	moving := ""
@@ -201,7 +264,7 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	}
 	runs := regexp.MustCompile(`animation(?:-name)?: (rw-[a-z-]+)`)
 	all := runs.FindAllStringSubmatch(sheet, -1)
-	if len(all) < 15 {
+	if len(all) < 12 {
 		t.Fatalf("found %d animations on Rootwell's page, and there are more: the check reads too little", len(all))
 	}
 	if n := len(runs.FindAllStringSubmatch(moving, -1)); n != len(all) {
@@ -216,13 +279,24 @@ func TestRootwellsPageStandsStillWhenAsked(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		still += b[1]
 	}
-	if !strings.Contains(still, "  .rw-level,\n  .rw-plate,\n  .rw-visitors,\n  .rw-mark-row label,\n  .rw-faults input + label { transition: none; }") {
-		t.Error("the water, the chain or their marks still glide for a reader who asked for less motion")
+	i := strings.Index(sheet, ".rw-sprite {")
+	if i < 0 {
+		t.Fatal("the stylesheet has no part for Rootwell's page")
 	}
-	// The key the bucket takes down and the lock it comes up with are one
-	// place: without motion only the open key is drawn, and never both.
-	if !strings.Contains(cssRule(t, sheet, ".rw-load-shut"), "display: none;") {
-		t.Error("without motion the bucket holds an open key and a lock at once")
+	fades := 0
+	for _, r := range regexp.MustCompile(`(?m)^((?:[^{}@\n]+,\n)*[^{}@\n ][^{}@\n]*) \{[^}]*\btransition: `).FindAllStringSubmatch(sheet[i:], -1) {
+		for _, one := range strings.Split(r[1], ",\n") {
+			if !strings.Contains(one, "rw-") {
+				continue
+			}
+			fades++
+			if !strings.Contains(still, "  "+one+",\n") && !strings.Contains(still, "  "+one+" { transition: none; }") {
+				t.Errorf("%s still fades for a reader who asked for less motion", one)
+			}
+		}
+	}
+	if fades < 9 {
+		t.Errorf("found %d things that fade on Rootwell's page, and there are more: the check reads too little", fades)
 	}
 }
 
@@ -251,14 +325,36 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		status     = "docs/STATUS.md"
 		invariants = "docs/SECURITY-INVARIANTS.md"
 		findings   = "internal/websitechain/report.go"
-		letters    = "internal/alerts/service.go"
 		days       = "internal/alerts/due.go"
+		letters    = "internal/alerts/service.go"
+
+		// Rootwell's own pages, which the window shows.
+		certificates = "web/workbench/certificates.html"
+		sheet        = "web/workbench/certificates.js"
+		check        = "cmd/rootwelld/auth/website-check.html"
+		answer       = "cmd/rootwelld/auth/website-check.js"
+		watched      = "cmd/rootwelld/auth/watched.html"
+		watchedList  = "cmd/rootwelld/auth/watched.js"
+		inspect      = "web/workbench/inspect.html"
+		inspected    = "web/workbench/inspect.js"
+		convert      = "web/workbench/convert.html"
+		converted    = "web/workbench/convert.js"
+		request      = "web/workbench/request.html"
+		requested    = "web/workbench/request.js"
+		alerts       = "web/workbench/alerts.html"
+		alerted      = "web/workbench/alerts.js"
+		account      = "cmd/rootwelld/auth/account.html"
+		signIn       = "cmd/rootwelld/auth/auth.js"
+		installation = "cmd/rootwelld/auth/installation.html"
 	)
 	files := map[string]string{}
 	for _, name := range []string{readme, status, invariants} {
 		files[name] = prose(name)
 	}
-	for _, name := range []string{findings, letters, days, "web/workbench/ui.js", "cmd/rootwelld/certificate_api.go"} {
+	for _, name := range []string{
+		findings, letters, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
+		convert, converted, request, requested, alerts, alerted, account, signIn, installation,
+	} {
 		files[name] = flat(raw(name))
 	}
 
@@ -267,47 +363,127 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		t.Fatal("the Rootwell page has no main")
 	}
 	// A break in the page is a space to a reader.
-	text := pageText(strings.NewReplacer("<br>", " ", "</small>", " ", "<wbr>", "").Replace(main))
+	text := pageText(strings.NewReplacer("<br>", " ", "</small>", " ", "</strong>", " ", "</h3>", " ", "</p>", " ", "</span>", " ", "<wbr>", "").Replace(main))
 
 	for _, c := range []struct{ page, where, quote string }{
-		// The opening, and the layers of the well.
+		// The opening.
 		{"Rootwell is a self-hosted place for TLS certificates and their private keys.", readme, "Rootwell is a self-hosted place for TLS certificates and their private keys."},
 		{"It keeps them encrypted, and checks what a website really serves.", readme, "It keeps them encrypted, will renew them without anyone signing in, and checks what a website really serves."},
-		{"None comes up unlocked.", status, "A key never leaves unlocked"},
-		{"the same key, locked with a password", status, "download the key locked with a password"},
-		{"HTTPS, TLS 1.3 only", invariants, "speaks HTTPS only, with TLS 1.3 only"},
-		{"Anything older is refused.", invariants, "A TLS 1.2 client is refused"},
-		{"A password and a phone code", status, "the name and password, then a six-digit code from the phone"},
-		{"Or a passkey in the code's place.", status, "signs in in place of the phone code"},
-		{"A fresh code to take a key From the last ten minutes.", status, "needs a code from the phone, or a passkey, in the last ten minutes"},
-		{"Each record is sealed under its own key.", status, "Each record is sealed under its own key"},
-		{"The one that opens the vault, in a file of its own, outside the data.", status, "An instance key, in its own file outside the data directory, opens the vault."},
 
-		// Days left.
-		{"by e-mail, Telegram or both.", status, "Alerts go by e-mail, Telegram or both, 30, 14 and 7 days before a certificate ends and on the day it ends, once each"},
-		{"30 days", days, "var Steps = []int{30, 14, 7, 0}"},
-		{"Rootwell: shop.example.com ends in 30 days", letters, `return fmt.Sprintf("ends in %d days", a.DaysLeft)`},
-		{"Rootwell: shop.example.com ends in 14 days", letters, `subject := "Rootwell: " + plain(due[0].Certificate.Name) + " " + what(due[0])`},
-		{"Rootwell: shop.example.com ends in 7 days", letters, `return fmt.Sprintf("ends in %d days", a.DaysLeft)`},
-		{"Rootwell: shop.example.com has expired", letters, `return "has expired"`},
-		{"Used on: web-1, web-2", letters, `b.WriteString("Used on: " + strings.Join(c.Places, ", ") + "\n")`},
-		{"Owner: the platform team", letters, `b.WriteString("Owner: " + c.Owner + "\n")`},
-		{"Once each. A certificate you have already replaced gets none.", status, "a replaced certificate gets none"},
-		{"You say where each one is used and who looks after it", status, "note where it is used and who is responsible"},
-		{"64 days", "web/workbench/ui.js", `kind: left <= 30 ? "soon" : "good"`},
+		// The window: Certificates, and one of them opened.
+		{"The certificates you keep here, with their keys. Rootwell tells you before one ends.", certificates, "The certificates you keep here, with their keys. Rootwell tells you before one ends."},
+		{"Add certificate", certificates, "</svg>Add certificate</button>"},
+		{"Needs your attention", certificates, ">Needs your attention</h3>"},
+		{"vpn.example.com has ended Expired yesterday. Renew it, or delete it if nothing uses it.", sheet, `kind === "bad" ? " Renew it, or delete it if nothing uses it." : " Renew it before it ends."`},
+		{"shop.example.com ends soon 12 days left. Renew it before it ends.", sheet, `(kind === "bad" ? " has ended" : " ends soon")`},
+		{"Expiring soon", sheet, `statTile("soon", "Expiring soon", counts.soon, "alert")`},
+		{"Certificate Used on Expires Private key", sheet, `["Certificate", "Used on", "Expires", "Private key", ""]`},
+		{"Issued by Example Trust · Example CA 2", sheet, `issuerOrganization + " \u00b7 " + issuerCertificate`},
+		{"Works for", certificates, `<span class="label">Works for</span>`},
+		{"Drop a certificate or PFX", certificates, "Drop a certificate or PFX"},
+		{"or click to choose · add the key file with the certificate", certificates, "or click to choose · add the key file with the certificate"},
 
-		// The chain, in the words Website check answers with.
-		{"Website check reads what your server really sends, and says which link is wrong and how to mend it.", status, "explains its chain: missing or wrong intermediates"},
+		// Website check, in the words it answers with.
+		{"See what a website or internal server really sends to visitors. A check keeps nothing.", check, "See what a website or internal server really sends to visitors. A check keeps nothing."},
+		{"Your sites", check, ">Your sites<"},
+		{"The chain visitors get", answer, `"The chain visitors get"`},
+		{"Missing · The server does not send it", answer, `["Missing", "The server does not send it"]`},
+		{"Root · Built into devices", answer, `facts.push("Built into devices")`},
+		{"The certificate covers this name, the chain is complete and every date is valid.", answer, "The certificate covers this name, the chain is complete and every date is valid."},
+		{"Rootwell does not check whether the certificate authority has revoked a certificate.", answer, "Rootwell does not check whether the certificate authority has revoked a certificate."},
+		{"Everything is in order", answer, `"Everything is in order"`},
+		{"shop.example.com sends a complete, valid certificate.", answer, "`${siteName(report)} sends a complete, valid certificate.`"},
 		{`"Example CA 2" is missing from the chain`, findings, `issuer+" is missing from the chain"`},
 		{"any browsers and apps cannot reach a trusted root.", findings, "so many browsers and apps cannot reach a trusted root."},
-		{`dd it after "shop.example.com" in the server's certificate file; the provider's bundle (often called fullchain or ca-bundle) contains it.`, findings,
-			`add it after "+name(last)+" in the server's certificate file; the provider's bundle (often called fullchain or ca-bundle) contains it.`},
-		{`"shop.example.com" has expired`, findings, `name(c)+" has expired"`},
+		{`dd it after "mail.example.com" in the server's certificate file; the provider's bundle (often called fullchain or ca-bundle) contains it.`, findings, `add it after "+name(last)+" in the server's certificate file; the provider's bundle (often called fullchain or ca-bundle) contains it.`},
+		{`"vpn.example.com" has expired`, findings, `name(c)+" has expired"`},
 		{"Browsers refuse the website.", findings, "Browsers refuse the website."},
 		{"Install a current certificate.", findings, "Install a current certificate."},
-		{"The certificate does not cover shop.example.com", findings, `"The certificate does not cover "+hostname`},
+		{"The certificate does not cover wiki.example.com", findings, `"The certificate does not cover "+hostname`},
 		{"The server sent a certificate for other names. It covers old.example.com.", findings, `"The server sent a certificate for other names. "+covered`},
-		{"Install a certificate that includes shop.example.com.", findings, `"Install a certificate that includes "+hostname`},
+		{"Install a certificate that includes wiki.example.com.", findings, `"Install a certificate that includes "+hostname`},
+
+		// Watched sites.
+		{"Rootwell checks these websites every six hours, and writes to you when one sends another certificate or has a problem.", watched, "Rootwell checks these websites every six hours, and writes to you when one sends another certificate or has a problem."},
+		{"its certificate lasts until 9 January", watchedList, `"its certificate lasts until " + dateOf(site.not_after)`},
+		{"Stop watching", watchedList, `"Stop watching"`},
+		{"Names in the certificates you keep that Rootwell does not watch yet. Watch one with a press.", watched, "Names in the certificates you keep that Rootwell does not watch yet. Watch one with a press."},
+
+		// Inspect.
+		{"See what is inside a certificate file. It never leaves this browser.", inspect, "See what is inside a certificate file. It never leaves this browser."},
+		{"The public half of the key, carried in every copy of this certificate and safe to share.", inspected, "The public half of the key, carried in every copy of this certificate and safe to share."},
+		{"Pin (SHA-256, base64)", inspected, "Pin (SHA-256, base64)"},
+		{"Choose another file", inspect, "Choose another file"},
+
+		// Convert.
+		{"Turn a certificate, key or PFX into the format your server needs. Files, keys and passwords stay in this browser.", convert, "Turn a certificate, key or PFX into the format your server needs. Files, keys and passwords stay in this browser; Rootwell keeps nothing from this page."},
+		{"Drop a certificate, key or PFX", convert, "Drop a certificate, key or PFX"},
+		{"or click to choose · drop a certificate and its key together to make a PFX", convert, "or click to choose · drop a certificate and its key together to make a PFX"},
+		{"Certificate, 1 intermediate and the private key", converted, `c.intermediates.length === 1 ? "1 intermediate"`},
+		{"PEM files nginx, Apache, most Linux servers", converted, `title: "PEM files", hint: "nginx, Apache, most Linux servers"`},
+		{"Certificate only .crt · Windows, browsers", converted, `title: "Certificate only", hint: ".crt · Windows, browsers"`},
+		{"DER .cer · Java, older systems", converted, `title: "DER", hint: ".cer · Java, older systems"`},
+		{"New PFX Same contents, new password", converted, `"Same contents, new password"`},
+		{"Save as", convert, ">Save as</span>"},
+		{"What Convert makes", convert, "What Convert makes"},
+		{"PFX for Windows and IIS", convert, "PFX for Windows and IIS"},
+		{"PEM files for nginx and Apache", convert, "PEM files for nginx and Apache"},
+		{"DER for Java and older systems", convert, "DER for Java and older systems"},
+		{"A key with a new password", convert, "A key with a new password"},
+		{"A certificate or a key as one binary file.", convert, "A certificate or a key as one binary file."},
+		{"Lock a key with a password you choose, or open a locked one.", convert, "Lock a key with a password you choose, or open a locked one."},
+
+		// Request.
+		{"Rootwell makes the private key and keeps it; the provider never sees it.", request, "Rootwell makes the private key and keeps it; the provider never sees it."},
+		{"The website names it is for; press Enter after each", request, "The website names it is for; press Enter after each"},
+		{"ECDSA P-256 Recommended · kept in Rootwell", request, "Recommended · kept in Rootwell"},
+		{"RSA 2048 For older systems · kept in Rootwell", request, "For older systems · kept in Rootwell"},
+		{"My own key Used here, not kept in Rootwell", request, "Used here, not kept in Rootwell"},
+		{"Request ready for shop.example.com", requested, `"Request ready for " + covered[0]`},
+		{"Download the request", requested, `step("Download the request"`},
+		{"Give it to your certificate provider They send the certificate back.", requested, `step("Give it to your certificate provider", "They send the certificate back.")`},
+		{"Rootwell puts it with the key it keeps. The request waits there until then.", requested, "Rootwell puts it with the key it keeps. The request waits there until then."},
+		{"Add your key with it.", requested, "Add your key with it."},
+
+		// Alerts.
+		{"Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends.", alerts, "Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends."},
+		{"Rootwell: shop.example.com ends in 14 days", letters, `subject := "Rootwell: " + plain(due[0].Certificate.Name) + " " + what(due[0])`},
+		{"ends in 14 days", letters, `return fmt.Sprintf("ends in %d days", a.DaysLeft)`},
+		{"14 days", days, "var Steps = []int{30, 14, 7, 0}"},
+		{"Saved. Leave empty to keep it.", alerted, "Saved. Leave empty to keep it."},
+		{"A number, or @channel", alerts, "A number, or @channel"},
+		{"Sent lately", alerts, "Sent lately"},
+		{"Send a test", alerts, "Send a test"},
+
+		// Account.
+		{"You sign in with your password and a code from your phone.", account, "You sign in with your password and a code from your phone."},
+		{"Asked at every sign-in.", account, "Asked at every sign-in."},
+		{"Asked at sign-in, unless a passkey stands in.", signIn, "Asked at sign-in, unless a passkey stands in."},
+		{"Signs you in with a fingerprint, face or PIN.", signIn, "Signs you in with a fingerprint, face or PIN."},
+		{"Each signs you in once without the phone.", signIn, "Each signs you in once without the phone."},
+		{"All set", signIn, `"All set"`},
+		{"8 recovery codes left", signIn, `n + " recovery codes left"`},
+		{"A change here needs a code from your phone, or a passkey, from the last ten minutes.", account, "A change here needs a code from your phone, or a passkey, from the last ten minutes."},
+		{"A new phone, or a new authenticator app: add Rootwell to it here. The old phone's codes stop working.", account, "A new phone, or a new authenticator app: add Rootwell to it here. The old phone's codes stop working."},
+		{"A passkey signs you in with this device's fingerprint, face or PIN, in place of the phone code.", account, "A passkey signs you in with this device's fingerprint, face or PIN, in place of the phone code."},
+
+		// Installation.
+		{"How browsers reach this Rootwell, and its backups.", installation, "How browsers reach this Rootwell, and its backups."},
+		{"Rootwell answers over HTTPS on these names, on port 4180:", installation, "Rootwell answers over HTTPS on these names, on port 4180:"},
+		{"Browsers trust it through Rootwell's own certificate authority, or through a certificate of your own.", installation, "Browsers trust it through Rootwell's own certificate authority"},
+		{"Open Rootwell at a name of yours, with a certificate your browsers trust already. At localhost it keeps its own, so a wrong choice shuts nobody out.", installation, "Open Rootwell at a name of yours, with a certificate your browsers trust already."},
+		{"A backup holds every certificate, key, account and passkey, sealed. It opens only with the instance key, which it never holds", installation, "A backup holds every certificate, key, account and passkey, sealed. It opens only with the instance key, which it never holds"},
+		{"rootwelld restore puts a backup back into an empty data directory.", installation, "puts a backup back into an empty data directory."},
+		{"rootwelld key-rotate moves Rootwell to a new instance key.", installation, "moves Rootwell to a new instance key"},
+
+		// Renewal, and the key.
+		{"The new key is made in Rootwell, and only a request goes out.", request, "Rootwell makes the private key and keeps it; the provider never sees it."},
+		{"Waiting for a certificate", certificates, ">Waiting for a certificate</h3>"},
+		{"It found its key", status, "the certificate that comes back finds its key and takes the old one's place"},
+		{"Your provider never gets one", request, "the provider never sees it"},
+		{"Rootwell gives it out only for a code from your phone, or a passkey, and locks it with a password.", status, "needs a code from the phone, or a passkey, in the last ten minutes"},
+		{"Locked with a password of yours", status, "download the key locked with a password"},
+		{"ready for nginx and Apache, or for Windows and IIS.", status, "for nginx and Apache"},
 		{"Rootwell checks it every six hours", status, "Rootwell checks each watched site every six hours"},
 		{"writes when it serves another certificate or has a new problem.", status, "when it serves another certificate or has a problem it did not have"},
 
@@ -326,15 +502,12 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"the file you chose stays there.", status, "Selected files stay in the browser"},
 		{"It reads files as Windows, .NET, OpenSSL and Java write them", status, "PFX files from Windows, .NET, OpenSSL (old and new) and Java"},
 		{"by what they hold and not by their name.", status, "by content, not name"},
-		{"P7B", status, "P7B bundles"},
-		{"fullchain.pem", "cmd/rootwelld/certificate_api.go", `{"fullchain.pem", `},
-		{"privkey.pem", "cmd/rootwelld/certificate_api.go", `{"privkey.pem", encrypted}`},
+		{"A P7B", status, "P7B bundles"},
 
 		// The release, and what it does not do.
 		{"A workflow builds them in public and cannot sign; the maintainer builds them again and signs only if every byte matches.", status, "a workflow builds from the signed tag and cannot sign; the maintainer rebuilds, compares and signs"},
 		{"Renew by itself.", status, "Renewal through ACME and delivery to servers come after the first one."},
 		{"Rootwell makes the request and keeps its new key, and the certificate that comes back takes the old one's place.", status, "the certificate that comes back finds its key and takes the old one's place"},
-		{"ready for nginx and Apache, or for Windows and IIS.", status, "for nginx and Apache"},
 		{"Ask about revocation.", status, "Does not check revocation."},
 		{"Up to 500 certificates", status, "The list holds up to 500 certificates"},
 		{"Up to 50 websites", status, "Up to 50 sites"},
@@ -346,6 +519,21 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		if !strings.Contains(files[c.where], c.quote) {
 			t.Errorf("Rootwell's %s no longer says %q, which the page rests on: %q", c.where, c.quote, c.page)
 		}
+	}
+
+	// The window's menu is Rootwell's own: its pages, in its order.
+	menu := func(s, item string) []string {
+		var names []string
+		for _, m := range regexp.MustCompile(item).FindAllStringSubmatch(s, -1) {
+			names = append(names, m[1])
+		}
+		return names
+	}
+	theirs, _ := between(raw(certificates), `<div class="rail-pages">`, `<div class="rail-foot">`)
+	ours, _ := between(main, `<fieldset class="rw-menu">`, "</fieldset>")
+	want, got := menu(theirs, `</svg>([^<]+)</a>`), menu(ours, `</svg>([^<]+)</label>`)
+	if len(want) != 9 || !slices.Equal(got, want) {
+		t.Errorf("the window's menu is %q, and Rootwell's is %q", got, want)
 	}
 
 	// Each test a promise is held by is in Rootwell's source, and among those

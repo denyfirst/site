@@ -1,272 +1,750 @@
 <!--
-  Rootwell's page, before its release. What it says about Rootwell is what
-  Rootwell's own STATUS.md, security invariants and source say, and
-  TestTheRootwellPagesFactsAboutRootwellHold reads each against a checkout of
-  Rootwell. The first thing it says is that Rootwell is not released. What
-  moves and what can be pressed is the stylesheet alone.
+  Rootwell's page, before its release: Rootwell itself in a browser window,
+  its nine pages to open, and under it what it does, each as what it is about: a
+  certificate, a phone, a file. What it says of Rootwell
+  is held by a test that reads Rootwell's source. Everything that can be pressed
+  is a radio button or a checkbox under its own words, so nothing jumps, and
+  nothing is scripted, asked or sent.
 -->
-<svg class="rw-sprite" aria-hidden="true">
-  <symbol id="r-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21"/><path d="M17 12v3.5"/><path d="M20.5 12v2.5"/></symbol>
-  <symbol id="r-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
-  <symbol id="r-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
-  <symbol id="r-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-  <symbol id="r-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.7 7 9.8 4.1-2.1 7-5.4 7-9.8V5.8z"/></symbol>
-  <symbol id="r-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></symbol>
-  <symbol id="r-pail" viewBox="0 0 48 52"><path class="rw-bail" d="M7 20C7 7 41 7 41 20"/><path class="rw-tub" d="M5 20h38l-5 29H10z"/><path class="rw-hoop" d="M7 29h34M9 40h30"/></symbol>
-  <symbol id="r-wave" viewBox="0 0 240 10" preserveAspectRatio="none"><path d="M0 5q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V10H0z"/></symbol>
-  <symbol id="r-pigeon" viewBox="0 0 56 44"><path class="rw-bird" d="M6 15q1-7 8-7 6 0 8 6 8 2 15 8l16 5-15 3q-6 6-15 5-11-1-12-12-1-3-5-8z"/><path class="rw-bird-wing" d="M18 19q12-3 24 8-12 6-21 2-5-4-3-10z"/><path class="rw-bird-line" d="M12.5 13v.1M23 35v6M28 35v6M20 41h5M26 41h5"/></symbol>
-  <symbol id="r-leaf" viewBox="0 0 24 16"><path d="M1 13Q5 1 22 2 20 15 6 14 12 9 16 7 8 8 1 13z"/></symbol>
-  <symbol id="r-cursor" viewBox="0 0 18 24"><path d="M1.5 1.5v17l4.4-3.8 3 6.8 3.2-1.4-3-6.7 5.9-.5z"/></symbol>
-  <symbol id="r-gear" viewBox="-32 -32 64 64"><path fill-rule="evenodd" d="M21.6 -4.3 29.8 -3.4 29.8 3.4 21.6 4.3 20.0 9.2 26.1 14.8 22.1 20.2 14.9 16.2 10.8 19.2 12.4 27.3 6.0 29.4 2.6 21.9 -2.6 21.9 -6.0 29.4 -12.4 27.3 -10.8 19.2 -14.9 16.2 -22.1 20.2 -26.1 14.8 -20.0 9.2 -21.6 4.3 -29.8 3.4 -29.8 -3.4 -21.6 -4.3 -20.0 -9.2 -26.1 -14.8 -22.1 -20.2 -14.9 -16.2 -10.8 -19.2 -12.4 -27.3 -6.0 -29.4 -2.6 -21.9 2.6 -21.9 6.0 -29.4 12.4 -27.3 10.8 -19.2 14.9 -16.2 22.1 -20.2 26.1 -14.8 20.0 -9.2zM8 0a8 8 0 1 0-16 0 8 8 0 1 0 16 0z"/></symbol>
-  <!-- Stone laid in courses, for every wall of a well; turf; and pebbles. -->
-  <pattern id="r-stones" width="120" height="96" patternUnits="userSpaceOnUse">
-    <rect class="rw-mortar" width="120" height="96"/>
-    <g class="rw-stone-a"><rect x="1" y="1" width="37" height="21" rx="7"/><rect x="24" y="25" width="44" height="21" rx="8"/><rect x="78" y="49" width="40" height="21" rx="7"/><rect x="20" y="73" width="33" height="21" rx="8"/></g>
-    <g class="rw-stone-b"><rect x="40" y="1" width="29" height="21" rx="9"/><rect x="-12" y="25" width="34" height="21" rx="7"/><rect x="108" y="25" width="34" height="21" rx="7"/><rect x="30" y="49" width="46" height="21" rx="8"/><rect x="100" y="73" width="38" height="21" rx="7"/><rect x="-20" y="73" width="38" height="21" rx="7"/></g>
-    <g class="rw-stone-c"><rect x="71" y="1" width="47" height="21" rx="7"/><rect x="70" y="25" width="36" height="21" rx="9"/><rect x="1" y="49" width="27" height="21" rx="9"/><rect x="55" y="73" width="43" height="21" rx="7"/></g>
-    <path class="rw-stone-light" d="M7 5h20M46 5h12M79 5h26M31 29h22M76 29h15M7 53h9M38 53h26M85 53h18M28 77h12M62 77h20M106 77h10"/>
-  </pattern>
-  <pattern id="r-turf" width="120" height="16" patternUnits="userSpaceOnUse">
-    <path d="M0 13h120v3H0zM1.0 14Q1.1 9.8 1.2 7.0 3.3 10.1 4.1 14zM4.4 14Q3.9 10.4 2.7 8.0 5.8 10.7 7.1 14zM8.3 14Q8.1 10.4 7.7 8.0 10.1 10.7 11.1 14zM11.0 14Q12.3 9.8 14.5 7.0 14.0 10.1 13.5 14zM14.6 14Q16.1 10.4 18.5 8.0 18.3 10.7 17.8 14zM18.9 14Q18.6 9.8 17.8 7.0 20.4 10.1 21.5 14zM22.5 14Q22.1 9.2 21.1 6.0 24.1 9.6 25.4 14zM26.2 14Q26.0 8.0 25.7 4.0 27.8 8.5 28.7 14zM28.6 14Q29.8 8.0 32.0 4.0 31.4 8.5 30.8 14zM30.7 14Q32.3 6.8 35.0 2.0 34.5 7.4 33.9 14zM34.3 14Q34.7 8.6 35.1 5.0 36.4 9.1 36.9 14zM37.1 14Q37.3 9.8 37.3 7.0 39.5 10.1 40.3 14zM39.6 14Q40.2 10.4 41.0 8.0 42.6 10.7 43.0 14zM43.5 14Q43.9 6.8 44.6 2.0 45.7 7.4 46.1 14zM47.4 14Q47.0 9.8 46.0 7.0 49.3 10.1 50.7 14zM51.4 14Q51.4 8.6 51.2 5.0 53.2 9.1 54.0 14zM54.9 14Q55.7 9.2 57.0 6.0 57.4 9.6 57.3 14zM57.3 14Q58.3 10.4 60.0 8.0 60.1 10.7 59.8 14zM60.3 14Q60.0 9.8 59.3 7.0 62.3 10.1 63.6 14zM63.5 14Q63.0 10.4 61.8 8.0 65.1 10.7 66.5 14zM67.8 14Q69.1 9.2 71.1 6.0 71.4 9.6 71.2 14zM70.4 14Q70.4 9.2 70.3 6.0 72.1 9.6 72.8 14zM73.3 14Q74.2 8.0 75.7 4.0 75.8 8.5 75.6 14zM76.1 14Q76.1 8.6 75.9 5.0 77.9 9.1 78.6 14zM79.1 14Q79.1 9.8 79.0 7.0 80.7 10.1 81.3 14zM80.8 14Q81.1 9.8 81.5 7.0 83.4 10.1 84.0 14zM85.6 14Q85.3 8.0 84.5 4.0 87.6 8.5 89.0 14zM89.2 14Q88.7 9.8 87.6 7.0 90.3 10.1 91.5 14zM92.2 14Q93.1 8.0 94.6 4.0 94.7 8.5 94.5 14zM94.0 14Q94.7 8.6 95.9 5.0 96.5 9.1 96.6 14zM96.0 14Q96.2 8.0 96.3 4.0 98.6 8.5 99.4 14zM100.2 14Q100.7 9.8 101.3 7.0 102.4 10.1 102.7 14zM102.9 14Q102.7 10.4 102.3 8.0 104.6 10.7 105.6 14zM106.2 14Q107.6 8.6 110.0 5.0 109.6 9.1 109.0 14zM108.4 14Q108.4 9.2 108.1 6.0 110.3 9.6 111.2 14zM112.2 14Q113.5 8.6 115.9 5.0 115.2 9.1 114.5 14zM114.0 14Q114.9 9.2 116.2 6.0 117.2 9.6 117.4 14z"/>
-  </pattern>
-  <pattern id="r-pebbles" width="190" height="170" patternUnits="userSpaceOnUse">
-    <path d="M18 30q7-7 15-1 4 7-4 10-10 1-11-9zM120 18q5-4 10 0 2 5-4 6-6 0-6-6zM66 74q9-6 17 2 1 9-8 9-10-1-9-11zM150 92q6-5 12 1 1 6-5 7-7-1-7-8zM30 122q6-4 11 1 0 6-6 6-6-1-5-7zM98 138q10-7 19 2 1 9-9 10-11-1-10-12zM168 148q4-3 8 1 0 4-4 4-4-1-4-5z"/>
-  </pattern>
-</svg>
-
-<!-- The page's own depth, on a screen wide enough to have a margin: a bucket
-     that goes down the side as the page is read. Decoration, and only where
-     the stylesheet can follow the scroll by itself. -->
-<div class="rw-depth" aria-hidden="true"><span class="rw-depth-rope"></span><span class="rw-depth-bucket"></span></div>
+<svg class="rw-sprite" aria-hidden="true"><symbol id="i-lock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-cert" viewBox="0 0 24 24"><path class="rw-f" d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8.5 11h7M8.5 14.5h4.5"/></symbol><symbol id="i-root" viewBox="0 0 24 24"><path class="rw-f" d="M12 3.5l7 3v5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5v-5z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle class="rw-f" cx="8" cy="15.5" r="4"/><path d="M11 12.5L19 4.5M16 7.5l2.2 2.2M13.8 9.7l1.8 1.8"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.8-5"/></symbol><symbol id="i-bad" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5.4 5 11.6 0 17M12 3.5c-5 5.4-5 11.6 0 17"/></symbol><symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8.5h15M15.5 5L19 8.5M20 15.5H5M8.5 12L5 15.5 8.5 19"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-renew" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4.5V9h-4.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path class="rw-f" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-look" viewBox="0 0 24 24"><circle class="rw-f" cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path class="rw-f" d="M2.5 12c2.2-4.3 5.4-6.5 9.5-6.5s7.3 2.2 9.5 6.5c-2.2 4.3-5.4 6.5-9.5 6.5S4.7 16.3 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-csr" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M12 11v6M9 14h6"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.2c1.3-1.9 3.1-2.9 5.3-2.9s4 1 5.3 2.9"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path class="rw-f" d="M5 4.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/><path d="M5 13.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM7.5 7.5h1M7.5 16.5h1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path class="rw-f" d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect class="rw-f" x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect class="rw-f" x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol><symbol id="i-der" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9.5 11.5v5M13 11.5h1.5v5H13z"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path class="rw-f" d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.2v.2"/></symbol></svg>
 
 <section class="hero rw-hero">
-  <div class="hero-main">
-    <!--
-      What Rootwell is, said to a search engine with what the page already
-      shows and the release card states. No version and no price, and nothing
-      to fetch, until there is a release to have.
-    -->
-    <div itemscope itemtype="https://schema.org/SoftwareApplication">
-      <p class="rw-status"><span class="badge rw-badge">Not released yet</span> <span class="rw-status-note">No date is promised.</span></p>
-      <p class="rw-mark">rootwell<span class="rw-stop">.</span></p>
-      <h1>Keys go down the well.<br><span class="hero-soft">None comes up unlocked.</span></h1>
-      <div class="hero-bottom">
-        <p itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys. It keeps them encrypted, and checks what a website really serves.</p>
-        <a class="button rw-button" href="#promises">What it promises</a>
-      </div>
-      <meta itemprop="name" content="Rootwell">
-      <link itemprop="url" href="https://denyfirst.dev/rootwell">
-      <meta itemprop="applicationCategory" content="SecurityApplication">
-      <meta itemprop="operatingSystem" content="Linux">
-      <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
-    </div>
-
-    <figure class="rw-well">
-      <div class="rw-sky">
-        <svg class="rw-weather" viewBox="0 0 272 102" aria-hidden="true"><g class="rw-stars"><path d="M14 40v.1M120 12v.1M176 34v.1M254 66v.1"/><path d="M60 18v.1M150 56v.1M210 14v.1M96 62v.1"/></g><circle class="rw-sun" cx="236" cy="28" r="15"/><circle class="rw-moon-bite" cx="229" cy="23" r="13"/><path class="rw-cloud" d="M182 48a9 9 0 0 1 9-9 13 13 0 0 1 25-2 10 10 0 0 1 14 11z"/><path class="rw-cloud" d="M40 26a7 7 0 0 1 7-7 10 10 0 0 1 19-1 8 8 0 0 1 10 8z"/></svg>
-        <svg class="rw-windlass" viewBox="0 0 152 136" aria-hidden="true">
-          <path class="rw-roof" d="M20 34 76 8l56 26"/>
-          <path class="rw-post" d="M36 30v106M116 30v106"/>
-          <path class="rw-post" d="M36 58h80"/>
-          <g class="rw-drum"><circle cx="76" cy="58" r="13"/><path d="M76 45v26M63 58h26"/></g>
-          <path class="rw-crank" d="M116 58h14v12"/>
-          <path class="rw-curb" d="M24 118h104v18H24z"/>
-          <path class="rw-curb" d="M50 118v18M76 118v18M102 118v18"/>
-        </svg>
-        <ul class="rw-trips" aria-label="What the bucket carries">
-          <li class="rw-trip rw-trip-down"><svg class="rw-icon" aria-hidden="true"><use href="#r-key"/></svg><span><strong>Down</strong> a private key</span></li>
-          <li class="rw-trip rw-trip-up"><svg class="rw-icon" aria-hidden="true"><use href="#r-lock"/></svg><span><strong>Up</strong> the same key, locked with a password</span></li>
-        </ul>
-      </div>
-      <div class="rw-ground">
-        <svg class="rw-fill" aria-hidden="true"><rect width="100%" height="100%" fill="url(#r-pebbles)"/></svg>
-        <svg class="rw-fossils" viewBox="0 0 144 352" aria-hidden="true"><text x="62" y="58" transform="rotate(-8 62 58)">SSL 3</text><path d="M118 132a5 5 0 1 0-6 5 10 10 0 1 0-6-11 15 15 0 1 0 10-15 20 20 0 0 1 17 21M96 112l6 6M94 128l8-1M102 142l5-6M128 116l-6 5"/><text x="38" y="200" transform="rotate(6 38 200)">SHA-1</text><path d="M66 300h34M72 294v12M79 292v16M86 294v12M100 300l9-6v12z"/></svg>
-        <svg class="rw-wall rw-shaft-left" aria-hidden="true"><rect width="100%" height="100%" fill="url(#r-stones)"/></svg>
-        <svg class="rw-wall rw-shaft-right" aria-hidden="true"><rect width="100%" height="100%" fill="url(#r-stones)"/></svg>
-        <svg class="rw-roots" viewBox="0 0 220 420" aria-hidden="true">
-          <path pathLength="1" d="M196 0c-3 34-30 42-32 78s26 46 22 88-34 48-30 92 30 44 30 92"/>
-          <path pathLength="1" d="M164 78c-20 14-42 8-62 26s-14 34-38 46"/>
-          <path pathLength="1" d="M186 166c14 6 18 20 34 26"/>
-          <path pathLength="1" d="M156 258c-18 8-40 4-54 22s-6 30-26 42"/>
-          <path pathLength="1" d="M186 118c12-2 20-12 34-14"/>
-          <path pathLength="1" d="M186 350c-12 12-30 14-36 34"/>
-        </svg>
-        <span class="rw-glow" aria-hidden="true"></span>
-        <ol class="rw-strata" aria-label="What is between the internet and a key">
-          <li><svg class="rw-icon" aria-hidden="true"><use href="#r-shield"/></svg><span><strong>HTTPS, TLS 1.3 only</strong> Anything older is refused.</span></li>
-          <li><svg class="rw-icon" aria-hidden="true"><use href="#r-phone"/></svg><span><strong>A password and a phone code</strong> Or a passkey in the code&rsquo;s place.</span></li>
-          <li><svg class="rw-icon" aria-hidden="true"><use href="#r-clock"/></svg><span><strong>A fresh code to take a key</strong> From the last ten minutes.</span></li>
-          <li class="rw-vault"><svg class="rw-icon" aria-hidden="true"><use href="#r-lock"/></svg><span><strong>The vault</strong> Each record is sealed under its own key.<span class="rw-records" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></li>
-        </ol>
-        <p class="rw-pocket"><svg class="rw-icon" aria-hidden="true"><use href="#r-key"/></svg><span><strong>The instance key</strong> The one that opens the vault, in a file of its own, outside the data.</span></p>
-      </div>
-      <svg class="rw-turf" aria-hidden="true"><rect width="100%" height="16" fill="url(#r-turf)"/></svg>
-      <div class="rw-haul" aria-hidden="true">
-        <span class="rw-bucket"><svg class="rw-pail"><use href="#r-pail"/></svg><svg class="rw-icon rw-load rw-load-open"><use href="#r-key"/></svg><svg class="rw-icon rw-load rw-load-shut"><use href="#r-lock"/></svg></span>
-        <span class="rw-water"><svg class="rw-wave"><use href="#r-wave"/></svg></span>
-        <span class="rw-ripple"></span>
-      </div>
-    </figure>
+  <div itemscope itemtype="https://schema.org/SoftwareApplication">
+    <p class="rw-status"><span class="badge rw-badge">Not released yet</span> <span class="rw-status-note">No date is promised.</span></p>
+    <p class="rw-name">rootwell<span class="rw-stop">.</span></p>
+    <h1>Look behind the padlock.</h1>
+    <p class="rw-what" itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys. It keeps them encrypted, and checks what a website really serves.</p>
+    <meta itemprop="name" content="Rootwell">
+    <link itemprop="url" href="https://denyfirst.dev/rootwell">
+    <meta itemprop="applicationCategory" content="SecurityApplication">
+    <meta itemprop="operatingSystem" content="Linux">
+    <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
   </div>
+  <!-- Rootwell in a browser window: its own nine pages, copied from its source,
+       with made-up certificates in them. -->
+    <div class="rw-win">
+      <div class="rw-tabs" aria-hidden="true"><span class="rw-dots"></span><span class="rw-tab"><i>r.</i>Rootwell</span></div>
+      <p class="rw-bar"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>rootwell.example.com</span></p>
+      <div class="rw-app">
+        <div class="rw-rail">
+          <p class="rw-word-mark">rootwell<span class="rw-stop">.</span></p>
+          <fieldset class="rw-menu"><legend>Rootwell&rsquo;s pages</legend><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-certificates" value="certificates" checked><label for="rw-page-certificates"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg>Certificates</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-website-check" value="website-check"><label for="rw-page-website-check"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Website check</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-watched" value="watched"><label for="rw-page-watched"><svg class="rw-i" aria-hidden="true"><use href="#i-eye"/></svg>Watched sites</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-inspect" value="inspect"><label for="rw-page-inspect"><svg class="rw-i" aria-hidden="true"><use href="#i-look"/></svg>Inspect</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-convert" value="convert"><label for="rw-page-convert"><svg class="rw-i" aria-hidden="true"><use href="#i-convert"/></svg>Convert</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-request" value="request"><label for="rw-page-request"><svg class="rw-i" aria-hidden="true"><use href="#i-csr"/></svg>Request</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-alerts" value="alerts"><label for="rw-page-alerts"><svg class="rw-i" aria-hidden="true"><use href="#i-bell"/></svg>Alerts</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-account" value="account"><label for="rw-page-account"><svg class="rw-i" aria-hidden="true"><use href="#i-person"/></svg>Account</label></span><span class="rw-item"><input type="radio" name="rw-page" id="rw-page-installation" value="installation"><label for="rw-page-installation"><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg>Installation</label></span></fieldset>
+          <p class="rw-by">by <b><span>deny</span>first<span>.</span></b></p>
+        </div>
+        <div class="rw-pages">
+          <div class="rw-page rw-page-certificates"><div class="rw-top">
+            <div>
+            <h2>Certificates</h2>
+            <p>The certificates you keep here, with their keys. Rootwell tells you before one ends.</p></div><span class="rw-press-in"><input type="radio" name="rw-row" id="rw-row-add" value="add" aria-label="Add certificate"><span class="rw-b"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>Add certificate</span></span></div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Needs your attention</h3><span class="rw-pill rw-pill-plain">2 things</span></div>
+            <ul class="rw-lines">
+            <li><span class="rw-mark rw-mark-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg></span>
+            <div><strong>vpn.example.com has ended</strong><small>Expired yesterday. Renew it, or delete it if nothing uses it.</small></div><a class="rw-b rw-b-two rw-b-s" href="#renewal">Renew</a></li>
+            <li><span class="rw-mark rw-mark-soon"><svg class="rw-i" aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <div><strong>shop.example.com ends soon</strong><small>12 days left. Renew it before it ends.</small></div><a class="rw-b rw-b-two rw-b-s" href="#renewal">Renew</a></li></ul></section>
+            <div class="rw-tiles"><span class="rw-tile"><input type="radio" name="rw-show" id="rw-show-all" value="all" aria-label="All" checked><span><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><span><strong>4</strong>All</span></span></span><span class="rw-tile"><input type="radio" name="rw-show" id="rw-show-good" value="good" aria-label="Good"><span><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-ok"/></svg></span><span><strong>2</strong>Good</span></span></span><span class="rw-tile"><input type="radio" name="rw-show" id="rw-show-soon" value="soon" aria-label="Expiring soon"><span><span class="rw-mark rw-mark-soon"><svg class="rw-i" aria-hidden="true"><use href="#i-alert"/></svg></span><span><strong>1</strong>Expiring soon</span></span></span><span class="rw-tile"><input type="radio" name="rw-show" id="rw-show-bad" value="bad" aria-label="Expired"><span><span class="rw-mark rw-mark-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg></span><span><strong>1</strong>Expired</span></span></span></div>
+            <section class="rw-card">
+            <p class="rw-row rw-row-top" aria-hidden="true"><span>Certificate</span><span>Used on</span><span>Expires</span><span>Private key</span></p>
+            <ul class="rw-rows">
+            <li class="rw-row rw-is-bad"><input type="radio" name="rw-row" id="rw-row-vpn" value="vpn" aria-label="Open vpn.example.com"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>vpn.example.com</strong><small>Example Trust</small></div><span class="rw-at">vpn-1</span><span><span class="rw-pill rw-pill-bad">Expired yesterday</span></span><span class="rw-saved"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>Saved</span><svg class="rw-i" aria-hidden="true"><use href="#i-chev"/></svg></li>
+            <li class="rw-row rw-is-soon"><input type="radio" name="rw-row" id="rw-row-shop" value="shop" aria-label="Open shop.example.com"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>shop.example.com</strong><small>Example Trust</small></div><span class="rw-at">web-1, web-2</span><span><span class="rw-pill rw-pill-soon">12 days left</span></span><span class="rw-saved"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>Saved</span><svg class="rw-i" aria-hidden="true"><use href="#i-chev"/></svg></li>
+            <li class="rw-row rw-is-good"><input type="radio" name="rw-row" id="rw-row-mail" value="mail" aria-label="Open mail.example.com"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>mail.example.com</strong><small>Example Trust</small></div><span class="rw-at">mail-1</span><span><span class="rw-pill rw-pill-good">64 days left</span></span><span class="rw-saved"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>Saved</span><svg class="rw-i" aria-hidden="true"><use href="#i-chev"/></svg></li>
+            <li class="rw-row rw-is-good"><input type="radio" name="rw-row" id="rw-row-wiki" value="wiki" aria-label="Open wiki.example.com"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>wiki.example.com</strong><small>Example Trust</small></div><span class="rw-at">web-3</span><span><span class="rw-pill rw-pill-good">81 days left</span></span><span class="rw-saved"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>Saved</span><svg class="rw-i" aria-hidden="true"><use href="#i-chev"/></svg></li></ul></section>
+          </div>
+          <div class="rw-page rw-page-website-check"><div class="rw-top">
+            <div>
+            <h2>Website check</h2>
+            <p>See what a website or internal server really sends to visitors. A check keeps nothing.</p></div></div>
+            <div class="rw-ask"><b class="rw-in-box"><span class="rw-asked-shop">shop.example.com</span><span class="rw-asked-mail">mail.example.com</span><span class="rw-asked-vpn">vpn.example.com</span><span class="rw-asked-wiki">wiki.example.com</span></b><span class="rw-b">Check</span></div>
+            <p class="rw-label">Your sites</p>
+            <div class="rw-chips"><span class="rw-chip"><input type="radio" name="rw-look" id="rw-look-shop" value="shop" aria-label="Check shop.example.com" checked><span><svg class="rw-i" aria-hidden="true"><use href="#i-eye"/></svg>shop.example.com</span></span><span class="rw-chip"><input type="radio" name="rw-look" id="rw-look-mail" value="mail" aria-label="Check mail.example.com"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg>mail.example.com</span></span><span class="rw-chip"><input type="radio" name="rw-look" id="rw-look-vpn" value="vpn" aria-label="Check vpn.example.com"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg>vpn.example.com</span></span><span class="rw-chip"><input type="radio" name="rw-look" id="rw-look-wiki" value="wiki" aria-label="Check wiki.example.com"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg>wiki.example.com</span></span></div>
+            <div aria-live="polite">
+            <div class="rw-found rw-found-shop">
+            <div class="rw-say rw-say-good"><svg class="rw-i" aria-hidden="true"><use href="#i-ok"/></svg>
+            <div><strong>Everything is in order</strong>
+            <p>shop.example.com sends a complete, valid certificate.</p></div></div>
+            <div class="rw-pair">
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>The chain visitors get</h3></div>
+            <ol class="rw-links">
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>shop.example.com</strong><small>Website certificate</small></div><span class="rw-pill rw-pill-good">90 days left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span>
+            <div><strong>Example Root</strong><small>Root &middot; Built into devices</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Nothing to fix</h3></div>
+            <div class="rw-card-body">
+            <p>The certificate covers this name, the chain is complete and every date is valid.</p>
+            <p class="rw-meta">Rootwell does not check whether the certificate authority has revoked a certificate.</p></div></section></div></div>
+            <div class="rw-found rw-found-mail">
+            <div class="rw-say rw-say-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg>
+            <div><strong>&ldquo;Example CA 2&rdquo; is missing from the chain</strong>
+            <p>Many browsers and apps cannot reach a trusted root.</p></div></div>
+            <div class="rw-pair">
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>The chain visitors get</h3></div>
+            <ol class="rw-links">
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>mail.example.com</strong><small>Website certificate</small></div><span class="rw-pill rw-pill-good">64 days left</span></li>
+            <li class="rw-l-gone"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>Example CA 2</strong><small>Missing &middot; The server does not send it</small></div></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span>
+            <div><strong>Example Root</strong><small>Root &middot; Built into devices</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>How to fix it</h3></div>
+            <div class="rw-card-body">
+            <p>Add it after &ldquo;mail.example.com&rdquo; in the server&rsquo;s certificate file; the provider&rsquo;s bundle (often called fullchain or ca-bundle) contains it.</p>
+            <p class="rw-meta">Rootwell does not check whether the certificate authority has revoked a certificate.</p></div></section></div></div>
+            <div class="rw-found rw-found-vpn">
+            <div class="rw-say rw-say-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg>
+            <div><strong>&ldquo;vpn.example.com&rdquo; has expired</strong>
+            <p>Browsers refuse the website.</p></div></div>
+            <div class="rw-pair">
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>The chain visitors get</h3></div>
+            <ol class="rw-links">
+            <li class="rw-l-bad"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>vpn.example.com</strong><small>Website certificate</small></div><span class="rw-pill rw-pill-bad">Expired yesterday</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span>
+            <div><strong>Example Root</strong><small>Root &middot; Built into devices</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>How to fix it</h3></div>
+            <div class="rw-card-body">
+            <p>Install a current certificate.</p>
+            <p class="rw-meta">Rootwell does not check whether the certificate authority has revoked a certificate.</p></div></section></div></div>
+            <div class="rw-found rw-found-wiki">
+            <div class="rw-say rw-say-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg>
+            <div><strong>The certificate does not cover wiki.example.com</strong>
+            <p>The server sent a certificate for other names. It covers old.example.com.</p></div></div>
+            <div class="rw-pair">
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>The chain visitors get</h3></div>
+            <ol class="rw-links">
+            <li class="rw-l-bad"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>old.example.com</strong><small>Website certificate</small></div><span class="rw-pill rw-pill-bad">Another name</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span>
+            <div><strong>Example Root</strong><small>Root &middot; Built into devices</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>How to fix it</h3></div>
+            <div class="rw-card-body">
+            <p>Install a certificate that includes wiki.example.com.</p>
+            <p class="rw-meta">Rootwell does not check whether the certificate authority has revoked a certificate.</p></div></section></div></div></div>
+          </div>
+          <div class="rw-page rw-page-watched"><div class="rw-top">
+            <div>
+            <h2>Watched sites</h2>
+            <p>Rootwell checks these websites every six hours, and writes to you when one sends another certificate or has a problem.</p></div></div>
+            <div class="rw-ask"><b class="rw-in-box rw-empty-box">example.com or 10.0.0.5:8443</b><span class="rw-b">Watch</span></div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Watched</h3><span class="rw-pill rw-pill-plain">2 websites</span></div>
+            <ul class="rw-boxes-app">
+            <li>
+            <div><strong>shop.example.com</strong><small>Checked today &middot; its certificate lasts until 9 January</small></div><span class="rw-pill rw-pill-good">Good</span><span class="rw-b rw-b-no rw-b-s">Stop watching</span></li>
+            <li>
+            <div><strong>www.shop.example.com</strong><small>Checked today &middot; its certificate lasts until 9 January</small></div><span class="rw-pill rw-pill-good">Good</span><span class="rw-b rw-b-no rw-b-s">Stop watching</span></li></ul></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>From your certificates</h3></div>
+            <div class="rw-card-body">
+            <p class="rw-meta">Names in the certificates you keep that Rootwell does not watch yet. Watch one with a press.</p>
+            <p class="rw-plus"><span class="rw-b rw-b-two rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>vpn.example.com</span><span class="rw-b rw-b-two rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>mail.example.com</span><span class="rw-b rw-b-two rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-plus"/></svg>wiki.example.com</span></p></div></section>
+          </div>
+          <div class="rw-page rw-page-inspect"><div class="rw-top">
+            <div>
+            <h2>Inspect</h2>
+            <p>See what is inside a certificate file. It never leaves this browser.</p></div></div>
+            <div class="rw-file-in"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div><strong>shop.pem</strong><small>3 certificates</small></div><span class="rw-b rw-b-two rw-b-s">Choose another file</span></div>
+            <section class="rw-card rw-card-body">
+            <div class="rw-who-for"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div>
+            <h3>shop.example.com</h3>
+            <p>Issued by Example CA 2</p></div><span class="rw-pill rw-pill-soon">12 days left</span></div>
+            <div class="rw-span rw-span-soon"><i class="rw-gone-shop"></i><small>11 Oct</small><small>9 Jan</small></div>
+            <dl>
+            <div><dt>Works for</dt><dd>shop.example.com, www.shop.example.com</dd></div>
+            <div><dt>Key</dt><dd>ECDSA P-256</dd></div>
+            <div><dt>Fingerprint</dt><dd class="rw-mono">8C:41:0F:B7:&hellip;:D9:63</dd></div></dl></section>
+            <div class="rw-pair">
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Chain</h3><span class="rw-pill rw-pill-good">Complete</span></div>
+            <ol class="rw-links">
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>shop.example.com</strong><small>Website certificate</small></div><span class="rw-pill rw-pill-soon">12 days left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li>
+            <li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span>
+            <div><strong>Example Root</strong><small>Root</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Public key</h3></div>
+            <div class="rw-card-body">
+            <p class="rw-meta">The public half of the key, carried in every copy of this certificate and safe to share.</p>
+            <p class="rw-label">Pin (SHA-256, base64)</p>
+            <p class="rw-mono">2RHsSbVe1FUFovdZ4G5chFUlxhtniEe6jenCZPlyhu8=</p><span class="rw-b rw-b-two rw-b-s">Copy pin</span></div></section></div>
+          </div>
+          <div class="rw-page rw-page-convert"><div class="rw-top">
+            <div>
+            <h2>Convert</h2>
+            <p>Turn a certificate, key or PFX into the format your server needs. Files, keys and passwords stay in this browser.</p></div></div>
+            <div class="rw-press-in rw-drop-in"><input type="checkbox" id="rw-give" aria-label="Choose shop.pfx">
+            <div class="rw-drop"><svg class="rw-i" aria-hidden="true"><use href="#i-upload"/></svg><strong>Drop a certificate, key or PFX</strong><small>or click to choose &middot; drop a certificate and its key together to make a PFX</small></div>
+              <section class="rw-card rw-card-body">
+            <div class="rw-file-in"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div><strong>shop.pfx</strong><small>Certificate, 1 intermediate and the private key</small></div><span class="rw-b rw-b-two rw-b-s">Choose other files</span></div>
+            <p class="rw-label">Save as</p>
+            <div class="rw-choices"><span class="rw-choice rw-chosen"><strong>PEM files</strong><small>nginx, Apache, most Linux servers</small></span><span class="rw-choice"><strong>Certificate only</strong><small>.crt &middot; Windows, browsers</small></span><span class="rw-choice"><strong>DER</strong><small>.cer &middot; Java, older systems</small></span><span class="rw-choice"><strong>New PFX</strong><small>Same contents, new password</small></span></div></section></div>
+            <div class="rw-about">
+            <p class="rw-label">What Convert makes</p>
+            <ul class="rw-makes">
+            <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-window"/></svg></span>
+            <div><strong>PFX for Windows and IIS</strong><small>A certificate with its key and a password.</small></div></li>
+            <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-text"/></svg></span>
+            <div><strong>PEM files for nginx and Apache</strong><small>The certificate, its chain and its key.</small></div></li>
+            <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-der"/></svg></span>
+            <div><strong>DER for Java and older systems</strong><small>A certificate or a key as one binary file.</small></div></li>
+            <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <div><strong>A key with a new password</strong><small>Lock a key with a password you choose, or open a locked one.</small></div></li></ul></div>
+          </div>
+          <div class="rw-page rw-page-request"><div class="rw-top">
+            <div>
+            <h2>Request</h2>
+            <p>To get a certificate from a provider, make the request here. Rootwell makes the private key and keeps it; the provider never sees it.</p></div></div>
+            <section class="rw-card rw-card-body">
+            <div class="rw-field"><span>Names<small>The website names it is for; press Enter after each</small></span><b class="rw-in-box"><i class="rw-word">shop.example.com<svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></i></b></div>
+              <p class="rw-label">Key</p>
+            <div class="rw-choices"><span class="rw-kind"><input type="radio" name="rw-kind" id="rw-kind-ec" value="ec" aria-label="ECDSA P-256" checked><span class="rw-choice"><strong>ECDSA P-256</strong><small>Recommended &middot; kept in Rootwell</small></span></span><span class="rw-kind"><input type="radio" name="rw-kind" id="rw-kind-rsa" value="rsa" aria-label="RSA 2048"><span class="rw-choice"><strong>RSA 2048</strong><small>For older systems &middot; kept in Rootwell</small></span></span><span class="rw-kind"><input type="radio" name="rw-kind" id="rw-kind-own" value="own" aria-label="My own key"><span class="rw-choice"><strong>My own key</strong><small>Used here, not kept in Rootwell</small></span></span></div>
+              <div class="rw-press-in rw-make"><input type="checkbox" id="rw-make" aria-label="Create request"><span class="rw-b">Create request</span></div></section>
+            <section class="rw-card rw-ready">
+            <div class="rw-card-top">
+            <h3>Request ready for shop.example.com</h3><span class="rw-pill rw-pill-good">Ready</span></div>
+            <ol class="rw-lines rw-then">
+            <li><b>1</b>
+            <div><strong>Download the request</strong>
+            <p><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-down"/></svg>shop.example.com.csr</span><span class="rw-b rw-b-two rw-b-s">Copy</span></p></div></li>
+            <li><b>2</b>
+            <div><strong>Give it to your certificate provider</strong><small>They send the certificate back.</small></div></li>
+            <li><b>3</b>
+            <div><strong>Add the certificate in Certificates</strong><small class="rw-kept">Rootwell puts it with the key it keeps. The request waits there until then.</small><small class="rw-owned">Add your key with it.</small></div></li></ol></section>
+          </div>
+          <div class="rw-page rw-page-alerts"><div class="rw-top">
+            <div>
+            <h2>Alerts</h2>
+            <p>Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends.</p></div></div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Telegram</h3><span class="rw-pill rw-pill-good">On</span></div>
+            <div class="rw-card-body">
+            <div class="rw-two">
+            <div class="rw-field"><span>Bot token</span><b class="rw-in-box rw-empty-box">Saved. Leave empty to keep it.</b></div>
+            <div class="rw-field"><span>Chat ID<small>A number, or @channel</small></span><b class="rw-in-box">Your chat</b></div></div>
+            <div class="rw-acts"><span class="rw-b">Save</span><span class="rw-b rw-b-two">Send a test</span></div></div></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>E-mail</h3><span class="rw-pill rw-pill-good">On</span></div>
+            <div class="rw-card-body">
+            <div class="rw-two">
+            <div class="rw-field"><span>Mail server</span><b class="rw-in-box">mail.example.com</b></div>
+            <div class="rw-field"><span>Port</span><b class="rw-in-box">465</b></div></div></div></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Sent lately</h3></div>
+            <ul class="rw-boxes-app">
+            <li>
+            <div><strong>Rootwell: shop.example.com ends in 14 days</strong><small>26 December</small></div><span class="rw-pill rw-pill-good">E-mail</span><span class="rw-pill rw-pill-good">Telegram</span></li></ul></section>
+          </div>
+          <div class="rw-page rw-page-account"><div class="rw-top">
+            <div>
+            <h2>Account</h2>
+            <p>Signed in as <strong>owner</strong>. You sign in with your password and a code from your phone.</p></div></div>
+            <div class="rw-pair rw-pair-wide">
+            <div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Phone</h3></div>
+            <div class="rw-card-body">
+            <p>A new phone, or a new authenticator app: add Rootwell to it here. The old phone&rsquo;s codes stop working.</p><span class="rw-b rw-b-two">Move to a new phone</span></div></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Passkeys</h3></div>
+            <div class="rw-card-body">
+            <p>A passkey signs you in with this device&rsquo;s fingerprint, face or PIN, in place of the phone code.</p>
+            <ul class="rw-boxes-app">
+            <li>
+            <div><strong>Laptop</strong><small>added 18 November &middot; last used today</small></div><span class="rw-b rw-b-no rw-b-s">Remove</span></li></ul><span class="rw-b rw-b-two">Add a passkey</span></div></section></div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>How you sign in</h3><span class="rw-pill rw-pill-good">All set</span></div>
+            <ul class="rw-lines">
+            <li><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <div><strong>Password</strong><small>Asked at every sign-in.</small></div></li>
+            <li><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div><strong>Code from your phone</strong><small>Asked at sign-in, unless a passkey stands in.</small></div></li>
+            <li><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <div><strong>1 passkey</strong><small>Signs you in with a fingerprint, face or PIN.</small></div></li>
+            <li><span class="rw-mark rw-mark-good"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span>
+            <div><strong>8 recovery codes left</strong><small>Each signs you in once without the phone.</small></div></li></ul>
+            <p class="rw-card-body rw-meta">A change here needs a code from your phone, or a passkey, from the last ten minutes.</p></section></div>
+          </div>
+          <div class="rw-page rw-page-installation"><div class="rw-top">
+            <div>
+            <h2>Installation</h2>
+            <p>How browsers reach this Rootwell, and its backups.</p></div></div>
+            <div class="rw-pair">
+            <div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>How browsers reach it</h3></div>
+            <div class="rw-card-body">
+            <p>Rootwell answers over HTTPS on these names, on port 4180:</p>
+            <p class="rw-mono">rootwell.example.com</p>
+            <p>Browsers trust it through Rootwell&rsquo;s own certificate authority, or through a certificate of your own.</p></div></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>A certificate of your own</h3></div>
+            <div class="rw-card-body">
+            <p>Open Rootwell at a name of yours, with a certificate your browsers trust already. At localhost it keeps its own, so a wrong choice shuts nobody out.</p></div></section></div>
+            <div>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>Backup</h3></div>
+            <div class="rw-card-body">
+            <p>A backup holds every certificate, key, account and passkey, sealed. It opens only with the instance key, which it never holds.</p>
+            <p class="rw-meta">4 certificates are saved.</p><span class="rw-b">Download a backup</span></div></section>
+            <section class="rw-card">
+            <div class="rw-card-top">
+            <h3>On the server</h3></div>
+            <div class="rw-card-body">
+            <p><code>rootwelld restore</code> puts a backup back into an empty data directory.</p>
+            <p><code>rootwelld key-rotate</code> moves Rootwell to a new instance key.</p></div></section></div></div>
+          </div>
+        </div>
+        <input type="radio" name="rw-row" id="rw-row-none" value="none" aria-label="Close" checked>
+        <div class="rw-sheets">
+            <section class="rw-sheet-app rw-open-vpn">
+              <div class="rw-sheet-top"><span class="rw-pill rw-pill-bad">Expired yesterday</span><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></div>
+              <div class="rw-sheet-body">
+                <div class="rw-who-for"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><h3>vpn.example.com</h3><p>Issued by Example Trust &middot; Example CA 2</p></div></div>
+                <div class="rw-span rw-span-bad"><i class="rw-gone-vpn"></i><small>28 Sep</small><small>27 Dec</small></div>
+                <p class="rw-label">Works for</p><p class="rw-names"><span>vpn.example.com</span><span>www.vpn.example.com</span></p>
+                <p class="rw-label">Chain</p><ol class="rw-links"><li class="rw-l-bad"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>vpn.example.com</strong><small>This certificate</small></div><span class="rw-pill rw-pill-bad">Expired yesterday</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span><div><strong>Example Root</strong><small>Root</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol>
+                <dl><div><dt>Private key</dt><dd>Saved</dd></div><div><dt>Key type</dt><dd>ECDSA P-256</dd></div><div><dt>Used on</dt><dd>vpn-1</dd></div><div><dt>Owner</dt><dd>the network team</dd></div></dl>
+              </div>
+              <div class="rw-sheet-foot"><a class="rw-b" href="#key"><svg class="rw-i" aria-hidden="true"><use href="#i-down"/></svg>Download</a><a class="rw-b rw-b-two" href="#renewal"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg>Renew</a><a class="rw-b rw-b-two" href="#website-check"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Check website</a></div>
+            </section>
+<section class="rw-sheet-app rw-open-shop">
+              <div class="rw-sheet-top"><span class="rw-pill rw-pill-soon">12 days left</span><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></div>
+              <div class="rw-sheet-body">
+                <div class="rw-who-for"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><h3>shop.example.com</h3><p>Issued by Example Trust &middot; Example CA 2</p></div></div>
+                <div class="rw-span rw-span-soon"><i class="rw-gone-shop"></i><small>11 Oct</small><small>9 Jan</small></div>
+                <p class="rw-label">Works for</p><p class="rw-names"><span>shop.example.com</span><span>www.shop.example.com</span></p>
+                <p class="rw-label">Chain</p><ol class="rw-links"><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>shop.example.com</strong><small>This certificate</small></div><span class="rw-pill rw-pill-soon">12 days left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span><div><strong>Example Root</strong><small>Root</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol>
+                <dl><div><dt>Private key</dt><dd>Saved</dd></div><div><dt>Key type</dt><dd>ECDSA P-256</dd></div><div><dt>Used on</dt><dd>web-1, web-2</dd></div><div><dt>Owner</dt><dd>the platform team</dd></div></dl>
+              </div>
+              <div class="rw-sheet-foot"><a class="rw-b" href="#key"><svg class="rw-i" aria-hidden="true"><use href="#i-down"/></svg>Download</a><a class="rw-b rw-b-two" href="#renewal"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg>Renew</a><a class="rw-b rw-b-two" href="#website-check"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Check website</a></div>
+            </section>
+<section class="rw-sheet-app rw-open-mail">
+              <div class="rw-sheet-top"><span class="rw-pill rw-pill-good">64 days left</span><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></div>
+              <div class="rw-sheet-body">
+                <div class="rw-who-for"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><h3>mail.example.com</h3><p>Issued by Example Trust &middot; Example CA 2</p></div></div>
+                <div class="rw-span rw-span-good"><i class="rw-gone-mail"></i><small>2 Dec</small><small>2 Mar</small></div>
+                <p class="rw-label">Works for</p><p class="rw-names"><span>mail.example.com</span><span>www.mail.example.com</span></p>
+                <p class="rw-label">Chain</p><ol class="rw-links"><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>mail.example.com</strong><small>This certificate</small></div><span class="rw-pill rw-pill-good">64 days left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span><div><strong>Example Root</strong><small>Root</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol>
+                <dl><div><dt>Private key</dt><dd>Saved</dd></div><div><dt>Key type</dt><dd>ECDSA P-256</dd></div><div><dt>Used on</dt><dd>mail-1</dd></div><div><dt>Owner</dt><dd>the platform team</dd></div></dl>
+              </div>
+              <div class="rw-sheet-foot"><a class="rw-b" href="#key"><svg class="rw-i" aria-hidden="true"><use href="#i-down"/></svg>Download</a><a class="rw-b rw-b-two" href="#renewal"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg>Renew</a><a class="rw-b rw-b-two" href="#website-check"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Check website</a></div>
+            </section>
+<section class="rw-sheet-app rw-open-wiki">
+              <div class="rw-sheet-top"><span class="rw-pill rw-pill-good">81 days left</span><svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></div>
+              <div class="rw-sheet-body">
+                <div class="rw-who-for"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><h3>wiki.example.com</h3><p>Issued by Example Trust &middot; Example CA 2</p></div></div>
+                <div class="rw-span rw-span-good"><i class="rw-gone-wiki"></i><small>19 Dec</small><small>19 Mar</small></div>
+                <p class="rw-label">Works for</p><p class="rw-names"><span>wiki.example.com</span><span>www.wiki.example.com</span></p>
+                <p class="rw-label">Chain</p><ol class="rw-links"><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>wiki.example.com</strong><small>This certificate</small></div><span class="rw-pill rw-pill-good">81 days left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-cert"/></svg></span><div><strong>Example CA 2</strong><small>Intermediate</small></div><span class="rw-pill rw-pill-good">2 years left</span></li><li class="rw-l-ok"><span><svg class="rw-i" aria-hidden="true"><use href="#i-root"/></svg></span><div><strong>Example Root</strong><small>Root</small></div><span class="rw-pill rw-pill-good">8 years left</span></li></ol>
+                <dl><div><dt>Private key</dt><dd>Saved</dd></div><div><dt>Key type</dt><dd>ECDSA P-256</dd></div><div><dt>Used on</dt><dd>web-3</dd></div><div><dt>Owner</dt><dd>the platform team</dd></div></dl>
+              </div>
+              <div class="rw-sheet-foot"><a class="rw-b" href="#key"><svg class="rw-i" aria-hidden="true"><use href="#i-down"/></svg>Download</a><a class="rw-b rw-b-two" href="#renewal"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg>Renew</a><a class="rw-b rw-b-two" href="#website-check"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg>Check website</a></div>
+            </section>
+            <section class="rw-dialog-app"><h3>Add certificate<svg class="rw-i" aria-hidden="true"><use href="#i-close"/></svg></h3><div class="rw-drop"><svg class="rw-i" aria-hidden="true"><use href="#i-upload"/></svg><strong>Drop a certificate or PFX</strong><small>or click to choose &middot; add the key file with the certificate</small></div><p><span class="rw-b rw-b-two">Cancel</span><span class="rw-b rw-b-off">Save certificate</span></p></section>
+        </div>
+      </div>
+    </div>
+    <p class="rw-how">This is how Rootwell looks, with made-up certificates in it. Open any page from its menu.</p>
   <nav class="hero-index" aria-label="On this page">
     <span class="hero-index-label">On this page</span>
-    <a href="#days"><span>01</span> Days left</a>
-    <a href="#chain"><span>02</span> The chain</a>
-    <a href="#promises"><span>03</span> What it promises</a>
+    <a href="#renewal"><span>01</span> Renewal</a>
+    <a href="#website-check"><span>02</span> Website check</a>
+    <a href="#key"><span>03</span> The key</a>
     <a href="#files"><span>04</span> Your files</a>
-    <a href="#release"><span>05</span> Release</a>
+    <a href="#promises"><span>05</span> What it promises</a>
+    <a href="#release"><span>06</span> Release</a>
   </nav>
 </section>
 
-<section class="band" id="days">
+<section class="band rw-band" id="renewal">
   <div class="band-head">
     <div>
-      <p class="eyebrow">01 / Days left</p>
-      <h2 class="band-title">Every certificate runs dry.</h2>
+      <p class="eyebrow">01 / Renewal</p>
+      <h2 class="band-title">A new one takes its place.</h2>
     </div>
-    <p class="band-note">Rootwell writes to you before it does, by <span class="rw-whole">e-mail</span>, Telegram or both.</p>
+    <p class="band-note">You renew by hand, in three steps. The new key is made in Rootwell, and only a request goes out. A certificate comes back.</p>
   </div>
-  <!--
-    A certificate as a well, and its days as the water in it. Five radio
-    buttons on the well's wall and the stylesheet alone: pressing a mark lets
-    the water down to it, and shows what Rootwell sends that day, in the
-    words its own alerts use.
-  -->
-  <div class="rw-days">
-    <fieldset class="rw-gauge">
-      <legend class="visually-hidden">Days the certificate has left</legend>
-      <span class="rw-scene" aria-hidden="true">
-        <span class="rw-earth"><svg class="rw-fill"><rect width="100%" height="100%" fill="url(#r-pebbles)"/></svg></span>
-        <svg class="rw-turf"><rect width="100%" height="16" fill="url(#r-turf)"/></svg>
-        <svg class="rw-frame" viewBox="0 0 236 78" preserveAspectRatio="none">
-          <path class="rw-timber" d="M26 78V14M210 78V14"/>
-          <path class="rw-timber rw-timber-log" d="M10 16h216"/>
-          <path class="rw-grain" d="M20 14h34M70 18h40M150 14h50M26 34v18M210 40v20"/>
-          <path class="rw-coil" d="M108 9v14M113 9v14M118 9v14M123 9v14M128 9v14"/>
-          <path class="rw-line" d="M118 22v56"/>
-        </svg>
-        <span class="rw-tank">
-          <svg class="rw-wall rw-wall-left"><rect width="100%" height="100%" fill="url(#r-stones)"/></svg>
-          <svg class="rw-wall rw-wall-right"><rect width="100%" height="100%" fill="url(#r-stones)"/></svg>
-          <span class="rw-tank-inside">
-            <svg class="rw-fill rw-back"><rect width="100%" height="100%" fill="url(#r-stones)"/></svg>
-            <span class="rw-beam-of-day"></span>
-            <svg class="rw-bed" viewBox="0 0 154 40"><path class="rw-mud" d="M0 40V22q20-9 44-5t46-2 40 1 24-3v27z"/><path class="rw-crack" d="M18 40l6-10-5-8M24 30l12 2 6-9M60 40l-4-10 8-10M56 30l-9 4M92 40l6-12-6-9M98 28l14 3 4-9M130 40l-3-12 8-8"/><path class="rw-bones" d="M52 12h36M60 6v12M68 5v14M76 6v12M88 12l9-6v12zM52 12a8 6.5 0 1 0-15 0 8 6.5 0 1 0 15 0M42 10.5v.1"/></svg>
-            <span class="rw-level">
-              <span class="rw-float"><svg class="rw-pail"><use href="#r-pail"/></svg></span>
-              <svg class="rw-wave rw-wave-back"><use href="#r-wave"/></svg>
-              <svg class="rw-wave"><use href="#r-wave"/></svg>
-              <svg class="rw-glints" viewBox="0 0 154 60"><path d="M12 12q8-4 16 0M58 22q10-5 20 0M112 10q8-4 16 0M30 40q7-3 14 0M96 44q9-4 18 0"/></svg>
-              <i class="rw-bubble"></i><i class="rw-bubble"></i><i class="rw-bubble"></i>
-              <svg class="rw-fish" viewBox="0 0 52 28"><path class="rw-fish-tail" d="M38 14l12-10q-3 10 0 20z"/><path class="rw-fish-body" d="M2 15Q12 2 26 4t15 10q-6 10-18 11T2 15z"/><path class="rw-fish-fin" d="M20 5q5-5 11-3-1 4-4 4zM22 17q5 1 7 7-7 0-9-3z"/><path class="rw-fish-eye" d="M11 12.5v.1"/></svg>
-            </span>
-          </span>
-          <svg class="rw-moss" viewBox="0 0 214 400"><path d="M22 96q6 6 3 14t2 12q-6 3-9-3-6 1-6-6 4-4 3-9 3-6 7-8zM188 232q7 2 6 10t3 12q-5 5-9 0-7 0-7-7 5-4 3-9 1-5 4-6zM16 300q7 3 5 10 5 5 1 10-6 3-9-2-6-2-4-7 4-2 4-6 1-4 3-5z"/></svg>
-          <span class="rw-rim"></span>
-        </span>
-        <svg class="rw-pigeon rw-pigeon-waits" viewBox="0 0 56 44"><use href="#r-pigeon"/></svg>
-      </span>
-      <span class="rw-marks">
-      <span class="rw-mark-row rw-at-full"><input type="radio" name="rw-days" id="rw-days-full" value="64" checked><label for="rw-days-full">64 days</label></span>
-      <span class="rw-mark-row rw-at-thirty"><input type="radio" name="rw-days" id="rw-days-thirty" value="30"><label for="rw-days-thirty">30 days</label></span>
-      <span class="rw-mark-row rw-at-fourteen"><input type="radio" name="rw-days" id="rw-days-fourteen" value="14"><label for="rw-days-fourteen">14 days</label></span>
-      <span class="rw-mark-row rw-at-seven"><input type="radio" name="rw-days" id="rw-days-seven" value="7"><label for="rw-days-seven">7 days</label></span>
-      <span class="rw-mark-row rw-at-none"><input type="radio" name="rw-days" id="rw-days-none" value="0"><label for="rw-days-none">The day it ends</label></span>
-      </span>
-    </fieldset>
-    <div class="rw-letters" aria-live="polite">
-      <article class="rw-letter rw-letter-full"><p class="rw-letter-from"><svg class="rw-icon" aria-hidden="true"><use href="#r-mail"/></svg>No message</p><h3>Nothing to say yet.</h3><p>Press a mark on the wall and let the water down.</p></article>
-      <article class="rw-letter rw-letter-thirty"><svg class="rw-pigeon rw-pigeon-lands" viewBox="0 0 56 44" aria-hidden="true"><use href="#r-pigeon"/></svg><span class="rw-stamp" aria-hidden="true">30<small>days</small></span><p class="rw-letter-from"><svg class="rw-icon" aria-hidden="true"><use href="#r-mail"/></svg>The first message</p><h3>Rootwell: shop.example.com ends in 30 days</h3><p>Used on: web-1, web-2<br>Owner: the platform team</p></article>
-      <article class="rw-letter rw-letter-fourteen"><svg class="rw-pigeon rw-pigeon-lands" viewBox="0 0 56 44" aria-hidden="true"><use href="#r-pigeon"/></svg><span class="rw-stamp" aria-hidden="true">14<small>days</small></span><p class="rw-letter-from"><svg class="rw-icon" aria-hidden="true"><use href="#r-mail"/></svg>The second message</p><h3>Rootwell: shop.example.com ends in 14 days</h3><p>Used on: web-1, web-2<br>Owner: the platform team</p></article>
-      <article class="rw-letter rw-letter-seven"><svg class="rw-pigeon rw-pigeon-lands" viewBox="0 0 56 44" aria-hidden="true"><use href="#r-pigeon"/></svg><span class="rw-stamp" aria-hidden="true">7<small>days</small></span><p class="rw-letter-from"><svg class="rw-icon" aria-hidden="true"><use href="#r-mail"/></svg>The third message</p><h3>Rootwell: shop.example.com ends in 7 days</h3><p>Used on: web-1, web-2<br>Owner: the platform team</p></article>
-      <article class="rw-letter rw-letter-none"><svg class="rw-pigeon rw-pigeon-lands" viewBox="0 0 56 44" aria-hidden="true"><use href="#r-pigeon"/></svg><span class="rw-stamp" aria-hidden="true">0<small>days</small></span><p class="rw-letter-from"><svg class="rw-icon" aria-hidden="true"><use href="#r-mail"/></svg>The last message</p><h3>Rootwell: shop.example.com has expired</h3><p>Used on: web-1, web-2<br>Owner: the platform team</p></article>
-      <p class="rw-letters-note">Once each. A certificate you have already replaced gets none. You say where each one is used and who looks after it, so the message can.</p>
-    </div>
-  </div>
+  <!-- Three radio buttons, one for each stop, each laid over the words that
+       press it. The request and the new certificate come along the road. -->
+  <fieldset class="rw-renew">
+    <legend>Renew shop.example.com</legend>
+    <ol class="rw-stops">
+      <li class="rw-stop-old">
+        <h3><b>1</b>The old one runs out</h3>
+        <div class="rw-stage"><div class="rw-paper rw-old"><small>Certificate</small><strong>shop.example.com</strong><span>Example CA 2</span><span class="rw-life" aria-hidden="true"></span><span class="rw-was"><span class="rw-pill rw-pill-soon">12 days left</span></span><span class="rw-is"><span class="rw-pill rw-pill-plain">Replaced</span></span></div><p class="rw-made"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg><span><strong><span class="rw-was">Its private key</span><span class="rw-is">A new private key</span></strong>Sealed in Rootwell</span></p></div>
+        <span class="rw-press"><input type="radio" name="rw-renew" id="rw-renew-wait" value="wait"><label class="rw-btn" for="rw-renew-wait">Create request</label></span>
+      </li>
+      <li class="rw-stop-asked">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>2</b>Your provider signs</h3>
+        <div class="rw-stage"><div class="rw-empty">Your certificate provider</div><div class="rw-paper rw-asked"><small>Request</small><strong>shop.example.com</strong><span>The same names, the new key</span><span class="rw-was"><span class="rw-pill rw-pill-plain">Waiting for a certificate</span></span><span class="rw-is"><span class="rw-pill rw-pill-good">Signed</span></span></div><p class="rw-made"><svg class="rw-i" aria-hidden="true"><use href="#i-ok"/></svg><span><strong>No private key in it</strong>Your provider never gets one</span></p></div>
+        <span class="rw-press"><input type="radio" name="rw-renew" id="rw-renew-done" value="done"><label class="rw-btn" for="rw-renew-done">Add certificate</label></span>
+      </li>
+      <li class="rw-stop-new">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>3</b>The new one is in place</h3>
+        <div class="rw-stage"><div class="rw-empty">Until then, the old one serves</div><div class="rw-paper rw-new"><small>Certificate</small><strong>shop.example.com</strong><span>Example CA 2</span><span class="rw-life" aria-hidden="true"></span><span class="rw-pill rw-pill-good">90 days left</span></div><p class="rw-made"><svg class="rw-i" aria-hidden="true"><use href="#i-ok"/></svg><span><strong>It found its key</strong>Both are in Rootwell</span></p></div>
+        <span class="rw-press"><input type="radio" name="rw-renew" id="rw-renew-ask" value="ask" checked><label class="rw-again" for="rw-renew-ask">Once more</label></span>
+      </li>
+    </ol>
+  </fieldset>
 </section>
 
-<section class="band band-tint" id="chain">
+<section class="band rw-band band-tint" id="website-check">
   <div class="band-head">
     <div>
-      <p class="eyebrow">02 / The chain</p>
-      <h2 class="band-title">A website hangs from its root.</h2>
+      <p class="eyebrow">02 / Website check</p>
+      <h2 class="band-title">What does your server really send?</h2>
     </div>
-    <p class="band-note">Website check reads what your server really sends, and says which link is wrong and how to mend it.</p>
+    <p class="band-note">Rootwell looks at a website as a visitor does, and follows its certificate to a root that browsers know.</p>
   </div>
-  <!--
-    The same three certificates, hung from the root as browsers hang them.
-    Four radio buttons choose what is wrong; what Rootwell answers is in its
-    own words, from its source.
-  -->
-  <div class="rw-chain">
-    <fieldset class="rw-faults">
-      <legend>What the server sends</legend>
-      <span><input type="radio" name="rw-fault" id="rw-fault-none" value="none" checked><label for="rw-fault-none">The whole chain</label></span>
-      <span><input type="radio" name="rw-fault" id="rw-fault-missing" value="missing"><label for="rw-fault-missing">No intermediate</label></span>
-      <span><input type="radio" name="rw-fault" id="rw-fault-ended" value="ended"><label for="rw-fault-ended">An expired one</label></span>
-      <span><input type="radio" name="rw-fault" id="rw-fault-name" value="name"><label for="rw-fault-name">One for another name</label></span>
-    </fieldset>
-    <div class="rw-hang" aria-hidden="true">
-      <svg class="rw-grip" viewBox="0 0 320 170">
-        <path class="rw-grip-thick" d="M92 0c-2 22-26 30-30 54M228 0c2 22 26 30 30 54M138 0c-4 18-16 26-18 46M186 0c4 18 14 26 16 46"/>
-        <path d="M62 54c-6 22 4 34-8 56M258 54c6 22-4 34 8 56M120 46c-4 14-14 18-18 34M202 46c4 14 14 18 18 34M160 0c-8 20 8 34 0 60"/>
-        <path class="rw-grip-thin" d="M66 40C46 46 40 62 20 66M254 40c20 6 26 22 46 26M82 18C62 20 54 34 34 36M238 18c20 2 28 16 48 18M124 34c-14 6-20 16-34 18M198 34c14 6 20 16 34 18M54 92c-10 6-20 4-28 14M266 92c10 6 20 4 28 14"/>
-      </svg>
-      <span class="rw-soil"><svg class="rw-fill"><rect width="100%" height="100%" fill="url(#r-pebbles)"/></svg></span>
-      <svg class="rw-turf"><rect width="100%" height="16" fill="url(#r-turf)"/></svg>
-      <svg class="rw-wind" viewBox="0 0 520 300"><path pathLength="1" d="M0 70q60-22 120-4t120-2 60-34-26-4 10 30 120 8"/><path pathLength="1" d="M20 170q70 16 140 0t130 4 90-6"/><path pathLength="1" d="M0 252q80-18 150-2t96-8 34-28-22 0 8 26 96 2"/></svg>
-      <svg class="rw-leaf-blown" viewBox="0 0 24 16"><use href="#r-leaf"/></svg>
-      <svg class="rw-leaf-blown" viewBox="0 0 24 16"><use href="#r-leaf"/></svg>
-      <p class="rw-plate rw-plate-root"><small>Root, already in the browser</small>Example Root</p>
-      <svg class="rw-grip rw-grip-front" viewBox="0 0 320 170">
-        <path d="M58 66c-10 18-6 52 2 74q4 9 13 6M262 66c10 18 6 52-2 74q-4 9-13 6"/>
-        <path class="rw-grip-thin" d="M106 74c-6 8-20 6-26 14M214 74c6 8 20 6 26 14"/>
-      </svg>
-      <div class="rw-hook rw-hook-mid">
-        <span class="rw-links"></span>
-        <p class="rw-plate rw-plate-mid"><small>Intermediate</small>Example CA 2</p>
-        <div class="rw-hook rw-hook-leaf">
-          <span class="rw-links"></span>
-          <svg class="rw-shop" viewBox="0 0 240 172">
-            <path class="rw-sling" d="M120 2 50 30M120 2l70 28"/>
-            <path class="rw-shop-body" d="M36 88h168v72H36z"/>
-            <path class="rw-shop-window" d="M106 104h84v36h-84z"/>
-            <path class="rw-shop-door" d="M52 104h38v56H52z"/>
-            <path class="rw-shop-line" d="M106 122h84M148 104v18M83 134v.1M60 112h22v16H60z"/>
-            <path class="rw-shop-base" d="M26 160h188v8H26z"/>
-            <g class="rw-awning"><path class="rw-awning-cloth" d="M32 64h176l14 26a11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-23 0 11 11 0 0 1-23 0 11 11 0 0 1-23 0 11 11 0 0 1-23 0 11 11 0 0 1-23 0 11 11 0 0 1-22 0 11 11 0 0 1-23 0z"/><path class="rw-awning-stripe" d="M52 64h20l-9 26a11 11 0 0 1-22 0zM92 64h18l-1 26a11 11 0 0 1-23 0zM130 64h18l7 26a11 11 0 0 1-23 0zM168 64h20l12 26a11 11 0 0 1-22 0z"/></g>
-            <g class="rw-board"><rect x="20" y="28" width="200" height="38" rx="8"/><text class="rw-leaf-name" x="120" y="53">shop.example.com</text><text class="rw-leaf-other" x="120" y="53">old.example.com</text></g>
-            <text class="rw-sign rw-sign-open" x="148" y="136">OPEN</text><text class="rw-sign rw-sign-shut" x="148" y="136">CLOSED</text>
-            <path class="rw-web" d="M36 90c14 2 24 10 28 26M36 90l34 8M36 90l24 22M36 90l8 32M48 93q-2 6-9 8M60 97q-6 12-20 16"/>
-          </svg>
-        </div>
-      </div>
-      <span class="rw-dust"><i></i><i></i><i></i><i></i></span>
-      <span class="rw-visitors"><svg viewBox="0 0 18 24"><use href="#r-cursor"/></svg><svg viewBox="0 0 18 24"><use href="#r-cursor"/></svg><svg viewBox="0 0 18 24"><use href="#r-cursor"/></svg></span>
-      <svg class="rw-turf rw-turf-floor"><rect width="100%" height="16" fill="url(#r-turf)"/></svg>
+  <!-- Four radio buttons, one for each website. What Rootwell finds is in its
+       own words, from its source. -->
+  <fieldset class="rw-check">
+    <legend>Press a website</legend>
+    <div class="rw-keys"><span class="rw-key"><input type="radio" name="rw-site" id="rw-site-shop" value="shop" checked><label for="rw-site-shop">shop.example.com</label></span><span class="rw-key"><input type="radio" name="rw-site" id="rw-site-mail" value="mail"><label for="rw-site-mail">mail.example.com</label></span><span class="rw-key"><input type="radio" name="rw-site" id="rw-site-vpn" value="vpn"><label for="rw-site-vpn">vpn.example.com</label></span><span class="rw-key"><input type="radio" name="rw-site" id="rw-site-wiki" value="wiki"><label for="rw-site-wiki">wiki.example.com</label></span></div>
+    <div class="rw-results" aria-live="polite">
+    <div class="rw-result rw-result-shop">
+      <ol class="rw-chain"><li class="rw-link-good"><div class="rw-paper"><small>Certificate</small><strong>shop.example.com</strong><span>The website</span><span class="rw-pill rw-pill-good">90 days left</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example CA 2</strong><span>Intermediate</span><span class="rw-pill rw-pill-good">2 years left</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example Root</strong><span>Root</span><span class="rw-pill rw-pill-good">8 years left</span></div></li></ol>
+      <div class="rw-verdict rw-verdict-good"><svg class="rw-i" aria-hidden="true"><use href="#i-ok"/></svg><div><h3>Everything is in order</h3><p>shop.example.com sends a complete, valid certificate.</p></div></div>
     </div>
-    <div class="rw-findings" aria-live="polite">
-      <article class="rw-finding rw-finding-none"><p class="rw-verdict rw-verdict-good">Works</p><h3>Every link holds.</h3><p>The certificate, its intermediate, and a root that devices already have.</p></article>
-      <article class="rw-finding rw-finding-missing"><p class="rw-verdict rw-verdict-bad">Broken</p><h3>&ldquo;Example CA 2&rdquo; is missing from the chain</h3><p>Many browsers and apps cannot reach a trusted root.</p><p class="rw-mend"><strong>To mend it</strong> Add it after &ldquo;shop.example.com&rdquo; in the server&rsquo;s certificate file; the provider&rsquo;s bundle (often called fullchain or ca-bundle) contains it.</p></article>
-      <article class="rw-finding rw-finding-ended"><p class="rw-verdict rw-verdict-bad">Broken</p><h3>&ldquo;shop.example.com&rdquo; has expired</h3><p>Browsers refuse the website.</p><p class="rw-mend"><strong>To mend it</strong> Install a current certificate.</p></article>
-      <article class="rw-finding rw-finding-name"><p class="rw-verdict rw-verdict-bad">Broken</p><h3>The certificate does not cover shop.example.com</h3><p>The server sent a certificate for other names. It covers old.example.com.</p><p class="rw-mend"><strong>To mend it</strong> Install a certificate that includes shop.example.com.</p></article>
-      <p class="rw-findings-note">Watch a website, and Rootwell checks it every six hours and writes when it serves another certificate or has a new problem.</p>
+    <div class="rw-result rw-result-mail">
+      <ol class="rw-chain"><li class="rw-link-good"><div class="rw-paper"><small>Certificate</small><strong>mail.example.com</strong><span>The website</span><span class="rw-pill rw-pill-good">64 days left</span></div></li><li class="rw-link-gone"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper rw-paper-gone"><small>Missing</small><strong>Example CA 2</strong><span>Intermediate</span><span class="rw-pill rw-pill-bad">Not sent</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example Root</strong><span>Root</span><span class="rw-pill rw-pill-good">8 years left</span></div></li></ol>
+      <div class="rw-verdict rw-verdict-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg><div><h3>&ldquo;Example CA 2&rdquo; is missing from the chain</h3><p>Many browsers and apps cannot reach a trusted root.</p></div><p class="rw-mend"><strong>To mend it</strong> Add it after &ldquo;mail.example.com&rdquo; in the server&rsquo;s certificate file; the provider&rsquo;s bundle (often called fullchain or ca-bundle) contains it.</p></div>
     </div>
-  </div>
+    <div class="rw-result rw-result-vpn">
+      <ol class="rw-chain"><li class="rw-link-bad"><div class="rw-paper"><small>Certificate</small><strong>vpn.example.com</strong><span>The website</span><span class="rw-pill rw-pill-bad">Expired yesterday</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example CA 2</strong><span>Intermediate</span><span class="rw-pill rw-pill-good">2 years left</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example Root</strong><span>Root</span><span class="rw-pill rw-pill-good">8 years left</span></div></li></ol>
+      <div class="rw-verdict rw-verdict-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg><div><h3>&ldquo;vpn.example.com&rdquo; has expired</h3><p>Browsers refuse the website.</p></div><p class="rw-mend"><strong>To mend it</strong> Install a current certificate.</p></div>
+    </div>
+    <div class="rw-result rw-result-wiki">
+      <ol class="rw-chain"><li class="rw-link-bad"><div class="rw-paper"><small>Certificate</small><strong>old.example.com</strong><span>The website</span><span class="rw-pill rw-pill-bad">Another name</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example CA 2</strong><span>Intermediate</span><span class="rw-pill rw-pill-good">2 years left</span></div></li><li class="rw-link-good"><i class="rw-road">signed by<svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-paper"><small>Certificate</small><strong>Example Root</strong><span>Root</span><span class="rw-pill rw-pill-good">8 years left</span></div></li></ol>
+      <div class="rw-verdict rw-verdict-bad"><svg class="rw-i" aria-hidden="true"><use href="#i-bad"/></svg><div><h3>The certificate does not cover wiki.example.com</h3><p>The server sent a certificate for other names. It covers old.example.com.</p></div><p class="rw-mend"><strong>To mend it</strong> Install a certificate that includes wiki.example.com.</p></div>
+    </div>
+    </div>
+  </fieldset>
+  <p class="rw-more">Watch a website, and Rootwell checks it every six hours and writes when it serves another certificate or has a new problem.</p>
 </section>
 
-<section class="band" id="promises">
+<section class="band rw-band" id="key">
   <div class="band-head">
     <div>
-      <p class="eyebrow">03 / What it promises</p>
+      <p class="eyebrow">03 / The key</p>
+      <h2 class="band-title">Nobody takes a key without a code.</h2>
+    </div>
+    <p class="band-note">A private key is the one thing nobody else may have. Rootwell gives it out only for a code from your phone, or a passkey, and locks it with a password.</p>
+  </div>
+  <!-- Three radio buttons, one for each stop. The code on the phone changes
+       every ten seconds by the stylesheet alone, and the boxes run with it
+       unseen: typed, they keep the digits, and the phone goes on. -->
+  <fieldset class="rw-take">
+    <legend>Take the private key of shop.example.com</legend>
+    <ol class="rw-stops">
+      <li class="rw-stop-ask">
+        <h3><b>1</b>You ask for the key</h3>
+        <div class="rw-stage"><div class="rw-safe"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><strong>Private key</strong><span>shop.example.com</span><span class="rw-pill rw-pill-plain">Sealed in Rootwell</span></div></div>
+        <span class="rw-press"><input type="radio" name="rw-take" id="rw-take-code" value="code"><label class="rw-btn" for="rw-take-code">Ask for the key</label></span>
+      </li>
+      <li class="rw-stop-code">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>2</b>Your phone shows a code</h3>
+        <div class="rw-stage"><div class="rw-phone"><p>Your phone</p><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="rw-awake"><small>Rootwell</small><strong class="rw-digits" aria-hidden="true"><b><i>4
+7
+1
+8
+3
+9
+6
+2
+4
+7
+1
+8
+3
+9
+6
+2</i></b><b><i>8
+0
+3
+6
+2
+5
+1
+7
+8
+0
+3
+6
+2
+5
+1
+7</i></b><b><i>2
+5
+9
+4
+0
+7
+8
+3
+2
+5
+9
+4
+0
+7
+8
+3</i></b><b><i>9
+2
+8
+5
+4
+1
+2
+6
+9
+2
+8
+5
+4
+1
+2
+6</i></b><b><i>1
+6
+7
+1
+9
+3
+0
+4
+1
+6
+7
+1
+9
+3
+0
+4</i></b><b><i>3
+4
+0
+7
+6
+8
+5
+9
+3
+4
+0
+7
+6
+8
+5
+9</i></b></strong><i class="rw-tick" aria-hidden="true"></i></div></div></div>
+        <span class="rw-press"><input type="radio" name="rw-take" id="rw-take-out" value="out"><label class="rw-btn" for="rw-take-out">Type the code</label></span>
+      </li>
+      <li class="rw-stop-out">
+        <i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+        <h3><b>3</b>It comes out locked</h3>
+        <div class="rw-stage"><p class="rw-digits rw-boxes" aria-hidden="true"><b><i>4
+7
+1
+8
+3
+9
+6
+2
+4
+7
+1
+8
+3
+9
+6
+2</i></b><b><i>8
+0
+3
+6
+2
+5
+1
+7
+8
+0
+3
+6
+2
+5
+1
+7</i></b><b><i>2
+5
+9
+4
+0
+7
+8
+3
+2
+5
+9
+4
+0
+7
+8
+3</i></b><b><i>9
+2
+8
+5
+4
+1
+2
+6
+9
+2
+8
+5
+4
+1
+2
+6</i></b><b><i>1
+6
+7
+1
+9
+3
+0
+4
+1
+6
+7
+1
+9
+3
+0
+4</i></b><b><i>3
+4
+0
+7
+6
+8
+5
+9
+3
+4
+0
+7
+6
+8
+5
+9</i></b></p><div class="rw-empty">Nothing without the code</div><div class="rw-sheet rw-given"><b aria-hidden="true">.key</b><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><strong>shop.example.com</strong><small>Locked with a password of yours</small></div></div>
+        <span class="rw-press"><input type="radio" name="rw-take" id="rw-take-ask" value="ask" checked><label class="rw-again" for="rw-take-ask">Once more</label></span>
+      </li>
+    </ol>
+  </fieldset>
+  <p class="rw-more">With its certificate it comes ready for nginx and Apache, or for Windows and IIS.</p>
+</section>
+
+<section class="band rw-band band-tint" id="files">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">04 / Your files</p>
+      <h2 class="band-title">No converter website, ever again.</h2>
+    </div>
+    <p class="band-note">The page does it inside your browser, and the file you chose stays there.</p>
+  </div>
+  <!-- Four radio buttons, one for each kind of file, and the sheets that
+       Rootwell's Convert makes of it. -->
+  <fieldset class="rw-turn">
+    <legend>You have</legend>
+    <div class="rw-keys"><span class="rw-key"><input type="radio" name="rw-file" id="rw-file-pfx" value="pfx" checked><label for="rw-file-pfx">A PFX</label></span><span class="rw-key"><input type="radio" name="rw-file" id="rw-file-p7b" value="p7b"><label for="rw-file-p7b">A P7B</label></span><span class="rw-key"><input type="radio" name="rw-file" id="rw-file-both" value="both"><label for="rw-file-both">A certificate and its key</label></span><span class="rw-key"><input type="radio" name="rw-file" id="rw-file-key" value="key"><label for="rw-file-key">A key alone</label></span></div>
+    <div class="rw-desk">
+      <div class="rw-in"><div class="rw-sheet rw-in-pfx"><b aria-hidden="true">.pfx</b><strong>A PFX</strong><small>Certificate, chain and key</small></div><div class="rw-sheet rw-in-p7b"><b aria-hidden="true">.p7b</b><strong>A P7B</strong><small>Certificate and chain</small></div><div class="rw-sheet rw-in-both"><b aria-hidden="true">.pem</b><strong>A certificate and its key</strong><small>Two files</small></div><div class="rw-sheet rw-in-key"><b aria-hidden="true">.key</b><strong>A key alone</strong><small>Nothing else</small></div></div>
+      <svg class="rw-i rw-to" aria-hidden="true"><use href="#i-next"/></svg>
+      <ul class="rw-outs" aria-label="What Convert makes"><li class="rw-of-pfx rw-of-both"><div class="rw-sheet"><b aria-hidden="true">.pem</b><strong>PEM files</strong><small>nginx, Apache, most Linux servers</small></div></li><li class="rw-of-p7b"><div class="rw-sheet"><b aria-hidden="true">.pem</b><strong>PEM</strong><small>Full chain, nginx, Apache</small></div></li><li class="rw-of-pfx rw-of-p7b rw-of-both"><div class="rw-sheet"><b aria-hidden="true">.crt</b><strong>Certificate only</strong><small>Windows, browsers</small></div></li><li class="rw-of-pfx rw-of-p7b rw-of-both"><div class="rw-sheet"><b aria-hidden="true">.cer</b><strong>DER</strong><small>Java, older systems</small></div></li><li class="rw-of-pfx"><div class="rw-sheet"><b aria-hidden="true">.pfx</b><strong>New PFX</strong><small>Same contents, new password</small></div></li><li class="rw-of-both"><div class="rw-sheet"><b aria-hidden="true">.pfx</b><strong>PFX</strong><small>With the key, IIS, Windows</small></div></li><li class="rw-of-key"><div class="rw-sheet"><b aria-hidden="true">.key</b><strong>PEM</strong><small>nginx, Apache</small></div></li><li class="rw-of-key"><div class="rw-sheet"><b aria-hidden="true">.der</b><strong>DER</strong><small>Java, older systems</small></div></li></ul>
+    </div>
+  </fieldset>
+  <p class="rw-more">It reads files as Windows, .NET, OpenSSL and Java write them, by what they hold and not by their name.</p>
+</section>
+
+<section class="band rw-band" id="promises">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">05 / What it promises</p>
       <h2 class="band-title">Five promises, and what holds them.</h2>
     </div>
     <p class="band-note">Each names a test in Rootwell&rsquo;s source that fails if it breaks.</p>
   </div>
+  <!-- The same three certificates twice: as their owner has them, and as the
+       vault's file has them. Two radio buttons turn one into the other. -->
+  <fieldset class="rw-thief">
+    <legend>Who is looking?</legend>
+    <div class="rw-keys"><span class="rw-key"><input type="radio" name="rw-who" id="rw-who-you" value="you" checked><label for="rw-who-you">You, signed in</label></span><span class="rw-key"><input type="radio" name="rw-who" id="rw-who-thief" value="thief"><label for="rw-who-thief">Somebody who stole the file</label></span></div>
+    <div class="rw-three"><div class="rw-paper"><div class="rw-readable"><small>Certificate</small><strong>shop.example.com</strong><span>Example CA 2</span><span class="rw-pill rw-pill-good">90 days left</span><span class="rw-with"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>with its private key</span></div><pre class="rw-noise" aria-hidden="true">f2 95 24 7e fd f1 c0 1b 0d
+64 d3 ff a5 bb 58 da 08 71
+54 cd 4c 0d c0 0d 77 8a 0c
+7e c5 5f 16 a7 5e fa 20 14
+61 bd 5c 8d f8 2c e0 08 9e
+36 9b c7 22 a3 e0 be 5b 2b</pre></div><div class="rw-paper"><div class="rw-readable"><small>Certificate</small><strong>mail.example.com</strong><span>Example CA 2</span><span class="rw-pill rw-pill-good">64 days left</span><span class="rw-with"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>with its private key</span></div><pre class="rw-noise" aria-hidden="true">24 bd c7 b3 52 ea 58 87 51
+2d 21 07 a1 9d a0 a5 08 63
+1a d8 3c 08 4c 8d 8c b1 56
+f1 ce f7 81 8b 52 7d 0d 8d
+1b 62 a4 90 91 80 95 8a 92
+2f 22 87 9c 4f cf 06 bf 77</pre></div><div class="rw-paper"><div class="rw-readable"><small>Certificate</small><strong>wiki.example.com</strong><span>Example CA 2</span><span class="rw-pill rw-pill-good">81 days left</span><span class="rw-with"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>with its private key</span></div><pre class="rw-noise" aria-hidden="true">bf d4 e6 d6 71 13 67 1f 97
+bd 0a 58 fd d7 2d f1 18 3d
+cf ea 2a 2e 08 2c 8c e7 dc
+c6 8a 11 4e 2c cf c5 b5 f0
+66 bd 2c 51 94 69 5e 8a 8a
+f8 fc 2d 7d 72 52 0d 29 2c</pre></div></div>
+    <p class="rw-who" aria-live="polite"><span class="rw-who-you">Your certificates, with their keys.</span><span class="rw-who-thief">Not a name, not a date, not a key. The key that opens the file is kept somewhere else.</span></p>
+  </fieldset>
   <ol class="rules rw-promises">
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-lock" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-move rw-shackle" d="M24 34V24a12 12 0 0 1 24 0v10"/><rect class="rw-vig-fill" x="16" y="33" width="40" height="29" rx="6"/><path class="rw-vig-cut" d="M36 44v8"/></svg><span aria-hidden="true">01</span></div>
+        <span class="rule-no" aria-hidden="true">01</span>
         <div>
           <h3>A key never leaves unlocked.</h3>
           <p>A download is always locked with a password, and asks for a code from your phone, or a passkey, in the last ten minutes.</p>
@@ -277,7 +755,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-safe" viewBox="0 0 72 72" aria-hidden="true"><rect class="rw-vig-fill" x="10" y="12" width="52" height="46" rx="6"/><path d="M18 58v6M54 58v6"/><g class="rw-vig-move rw-dial"><circle class="rw-vig-hole" cx="36" cy="35" r="12"/><path class="rw-vig-cut" d="M36 23v24M24 35h24"/></g></svg><span aria-hidden="true">02</span></div>
+        <span class="rule-no" aria-hidden="true">02</span>
         <div>
           <h3>A stolen vault file opens nothing.</h3>
           <p>The key that opens it is a file of its own, kept outside the data. The file does not even list your domain names.</p>
@@ -288,7 +766,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-crate" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-fill" d="M10 28h52v34H10z"/><path class="rw-vig-cut" d="M10 40h52M28 28v34M44 28v34"/><g class="rw-vig-move rw-key-out"><circle cx="28" cy="13" r="6"/><path d="M34 13h16M45 13v5"/></g></svg><span aria-hidden="true">03</span></div>
+        <span class="rule-no" aria-hidden="true">03</span>
         <div>
           <h3>A backup never carries the key.</h3>
           <p>It is a whole copy of the vault, all sealed, and opens only with the key the vault had when it was made.</p>
@@ -299,7 +777,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-shred" viewBox="0 0 72 72" aria-hidden="true"><g class="rw-vig-move rw-page-in"><path class="rw-vig-hole" d="M20 2h32v34H20z"/><path d="M27 12h18M27 19h18M27 26h10"/></g><rect class="rw-vig-fill" x="8" y="32" width="56" height="13" rx="4"/><path class="rw-vig-move rw-strips" d="M20 48v16M27 48v20M34 48v14M41 48v19M48 48v15M53 48v18"/></svg><span aria-hidden="true">04</span></div>
+        <span class="rule-no" aria-hidden="true">04</span>
         <div>
           <h3>What you delete is gone.</h3>
           <p>When the page says it is done, the vault has already rewritten its file without it. Backups made before keep what they held.</p>
@@ -310,7 +788,7 @@
     </li>
     <li>
       <div class="rule-main">
-        <div class="rw-no"><svg class="rw-vig rw-vig-cookie" viewBox="0 0 72 72" aria-hidden="true"><path class="rw-vig-fill" d="M40 10a27 27 0 1 0 23 30 9 9 0 0 1-12-9 9 9 0 0 1-11-10 8 8 0 0 1 0-11z"/><path class="rw-vig-chips" d="M26 28v.1M22 42v.1M36 40v.1M34 54v.1M48 50v.1"/><path class="rw-vig-move rw-crumbs" d="M52 14v.1M60 20v.1M57 28v.1"/></svg><span aria-hidden="true">05</span></div>
+        <span class="rule-no" aria-hidden="true">05</span>
         <div>
           <h3>A stolen cookie signs nobody in.</h3>
           <p>A session needs a second secret, which the browser keeps for Rootwell&rsquo;s own address, and ends after fifteen minutes without use.</p>
@@ -322,81 +800,14 @@
   </ol>
 </section>
 
-<section class="band band-tint" id="files">
-  <div class="rw-split">
-    <div class="rw-split-text">
-      <p class="eyebrow">04 / Your files</p>
-      <h2 class="band-title">No converter website, ever again.</h2>
-      <p class="band-prose">Inspect a certificate, convert a key or a PFX, make a request. The page does it inside your browser, and the file you chose stays there.</p>
-      <p class="band-prose">It reads files as Windows, .NET, OpenSSL and Java write them, by what they hold and not by their name.</p>
-      <ul class="rw-tools" aria-label="The tools">
-        <li>Inspect</li><li>Convert</li><li>Request</li>
-      </ul>
-    </div>
-    <figure class="rw-press">
-      <div class="rw-press-top" aria-hidden="true"><span class="terminal-dots"></span><span>your browser</span></div>
-      <!-- A machine for files: they ride in at one side, and out at the other
-           in the shape a server needs. The belt, the gears and the steam are
-           drawn; the two lists are what a reader is told. -->
-      <div class="rw-press-body">
-        <span class="rw-belt" aria-hidden="true"></span>
-        <ul class="rw-lane rw-lane-in" aria-label="What goes in">
-          <li>PFX</li><li>P7B</li><li>PEM</li><li>DER</li>
-        </ul>
-        <ul class="rw-lane rw-lane-out" aria-label="What comes out">
-          <li>privkey.pem</li><li>fullchain.pem</li><li>server.pfx</li><li>cert.pem</li>
-        </ul>
-        <span class="rw-mill" aria-hidden="true">
-          <svg class="rw-mill-drawn" viewBox="0 0 200 214">
-            <path class="rw-iron" d="M132 34V10h22v24"/>
-            <path class="rw-iron" d="M126 10h34"/>
-            <rect class="rw-iron" x="18" y="34" width="164" height="168" rx="16"/>
-            <path class="rw-iron-dark" d="M8 118h20v66H8zM172 118h20v66h-20z"/>
-            <circle class="rw-glass" cx="100" cy="92" r="46"/>
-            <path class="rw-rivets" d="M32 48v.1M168 48v.1M32 188v.1M168 188v.1"/>
-            <path class="rw-gauge-line" d="M36 66a12 12 0 0 1 0-1"/>
-            <rect class="rw-maker" x="52" y="156" width="96" height="28" rx="6"/>
-            <text class="rw-maker-name" x="100" y="175">rootwell.</text>
-          </svg>
-          <svg class="rw-gear rw-gear-big"><use href="#r-gear"/></svg>
-          <svg class="rw-gear rw-gear-small"><use href="#r-gear"/></svg>
-          <i class="rw-lamp"></i>
-          <i class="rw-steam"></i><i class="rw-steam"></i><i class="rw-steam"></i>
-        </span>
-      </div>
-      <div class="rw-cut">
-        <svg class="rw-plug" viewBox="0 0 300 92" aria-hidden="true">
-          <g class="rw-plug-swing"><path class="rw-cord" d="M110 0c0 26-34 24-34 46"/><path class="rw-plug-body" d="M64 46h24v14a12 12 0 0 1-24 0z"/><path class="rw-plug-pins" d="M71 72v10M81 72v10"/></g>
-          <path class="rw-socket" d="M206 40h44v36h-44z"/><path class="rw-plug-pins" d="M220 54v8M236 54v8"/><path class="rw-cord" d="M250 58h50"/>
-          <path class="rw-spark" d="M120 60l10-6M122 70h12M118 80l9 6"/>
-        </svg>
-        <p><strong>The internet</strong> gets none of it</p>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<section class="band" id="release">
-  <div class="band-head">
-    <div>
-      <p class="eyebrow">05 / Release</p>
-      <h2 class="band-title">Not released yet.</h2>
-    </div>
-    <!-- Not a tree yet. It comes up as the page is read, and where the
-         stylesheet cannot follow that it has come up already. -->
-    <svg class="rw-sprout" viewBox="0 0 150 120" aria-hidden="true">
-      <path class="rw-sprout-root" pathLength="1" d="M75 74c-2 12 6 18 2 34M75 86c-10 4-12 12-22 14M77 92c8 2 12 10 22 10"/>
-      <path class="rw-sprout-seed" d="M66 74q9-9 18 0-9 9-18 0z"/>
-      <path class="rw-sprout-stem" pathLength="1" d="M75 72C72 54 80 44 75 28"/>
-      <path class="rw-sprout-leaf rw-sprout-left" d="M76 40C62 42 52 34 50 20c14 0 24 6 26 20z"/>
-      <path class="rw-sprout-leaf rw-sprout-right" d="M75 30c2-14 12-20 26-20-2 14-12 22-26 20z"/>
-      <path class="rw-sprout-ground" d="M2 70q18-4 36 0t37 0 37 0 36 0"/>
-    </svg>
-  </div>
+<section class="band band-tint" id="release">
   <div class="rw-release">
     <div>
+      <p class="eyebrow">06 / Release</p>
+      <h2 class="band-title">Not released yet.</h2>
       <p class="band-prose">When Rootwell is released, its signed files are published with the way to check them. A workflow builds them in public and cannot sign; the maintainer builds them again and signs only if every byte matches. No date is promised.</p>
       <p class="rw-source"><a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell">Read the source</a></p>
+      <p class="rw-own">The websites and names on this page are made up. What Rootwell says about them is in its own words.</p>
       <h3 class="rw-later-title">What the first release does not do</h3>
       <ul class="rw-later">
         <li><strong>Renew by itself.</strong> You renew by hand: Rootwell makes the request and keeps its new key, and the certificate that comes back takes the old one&rsquo;s place.</li>

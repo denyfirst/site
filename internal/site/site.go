@@ -171,7 +171,7 @@ var pages = map[string]*page{
 		Fragment:    "assets/rootwell.html",
 		Owner:       "rootwell",
 		Card:        "/og-rootwell.png",
-		CardAlt:     "rootwell. Keys go down the well. None comes up unlocked.",
+		CardAlt:     "rootwell. Look behind the padlock.",
 		Icon:        "/icon-rootwell.svg",
 		TouchIcon:   "/rootwell-touch.png",
 	},
