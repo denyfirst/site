@@ -349,7 +349,8 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		// What stays, and what goes out.
 		{"We run nothing for you, so nothing can leak from us.", "no vendor relay, cloud account or telemetry", readmeAt},
 		{"Each sealed on its own", "sealed under its own data key", readmeAt},
-		{"Each entry holds the one before it, so a change shows", "Each entry is chained to the one before it.", guideAt},
+		{"Each entry holds the one before it, so a change shows", "Each entry is chained to the one before it", guideAt},
+		{"so a change shows", "If the file was changed outside Keybash, you get an alert, and this page says so in red", guideAt},
 		{"Made every day, and opened again before they count", "Each copy is read back and opened with this installation's key before it counts", statusAt},
 		{"The fonts and the pages come from your server alone", "with bundled local assets", readmeAt},
 		{"a look for a new release, once a day or when you press it.", "only when you press Check now, or once a day if you turn on Check daily", guideAt},
