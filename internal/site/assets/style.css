@@ -1840,8 +1840,6 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 1.4rem; }
 
-.rw-badge { color: var(--link); border-color: var(--accent); }
-
 .rw-status-note { font-size: 0.85rem; color: var(--ink-faint); }
 
 .rw-name { grid-column: 1; margin: 0 0 0.7rem; font-size: 1.7rem; font-weight: 750; line-height: 1; letter-spacing: -0.04em; }
@@ -2636,7 +2634,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   align-items: center;
 }
 
-.rw-source { margin: 0 0 1.8rem; }
+.rw-source { display: flex; flex-wrap: wrap; gap: 0.55rem 1.7rem; margin: 0 0 1.8rem; }
 
 .rw-later-title { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 650; }
 
@@ -2653,6 +2651,151 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-later li { padding-left: 1rem; border-left: 2px solid var(--rule); }
 
 .rw-later strong { color: var(--ink); }
+
+/* 07. The lines that install it, where each is run, and what it opens. */
+
+/* A step's number stands before its words. */
+.rw-start .rw-key b { margin-right: 0.5rem; font-weight: 400; }
+
+/* What a line does stands under it, and takes the rest of the height. */
+.rw-start .bt-sees { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+
+.rw-start-connect .bt-sees { grid-template-rows: auto 1fr; }
+
+.rw-start .bt-knock-one { align-items: stretch; }
+
+.rw-start .bt-gets { display: grid; align-content: start; gap: 0.9rem; }
+
+.rw-start .bt-gets h3 { margin: 0; text-wrap: balance; }
+
+.rw-start .bt-gets code { padding: 0.08rem 0.35rem; font-family: var(--mono); font-size: 0.82em; overflow-wrap: anywhere; color: var(--ink); background: var(--paper-sunk); border-radius: 5px; }
+
+.rw-start .bt-gets .rw-print { display: block; padding: 0.6rem 0.8rem; font-size: 0.76rem; line-height: 1.6; border: 1px solid var(--rule); border-radius: 9px; }
+
+.rw-why { font-size: 0.93rem; }
+
+.rw-why summary { width: fit-content; font-weight: 600; color: var(--link); cursor: pointer; }
+
+.rw-why p { margin-top: 0.5rem; }
+
+/* A terminal: the prompt is drawn here, so it is on the screen and never in
+   what is copied. */
+.rw-term { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); min-width: 0; overflow: hidden; color: var(--term-ink); background: var(--term-bg); border: 1px solid var(--term-rule); border-radius: 14px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
+
+.rw-term-bar { display: flex; align-items: center; min-height: 2.6rem; margin: 0; padding: 0 0.6rem 0 1rem; font-size: 0.84rem; color: var(--term-faint); background: var(--term-bar); border-bottom: 1px solid var(--term-rule); }
+
+.rw-copy { min-height: 1.75rem; margin-left: auto; padding: 0 0.8rem; font: inherit; font-weight: 600; color: var(--term-ink); background: none; border: 1px solid color-mix(in srgb, var(--term-faint) 55%, transparent); border-radius: 7px; cursor: pointer; transition: border-color 150ms ease; }
+
+.rw-copy:hover { border-color: var(--term-ink); }
+
+.rw-copy:focus-visible { outline: 2px solid var(--term-ink); outline-offset: 2px; }
+
+.rw-term pre { margin: 0; padding: 1.1rem 1.2rem 1.2rem; color: inherit; background: none; border: 0; }
+
+.rw-term code { display: grid; gap: 0.3rem; font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; white-space: normal; }
+
+.rw-ln { display: block; padding-left: 1.3rem; text-indent: -1.3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.rw-ln::before { content: "$ "; color: var(--term-prompt); user-select: none; }
+
+.rw-ln b { font-weight: 600; color: var(--term-str); }
+
+/* The way in, and the one there is not. */
+.rw-way { display: grid; grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr); align-content: space-evenly; align-items: center; gap: 1.6rem 1.2rem; padding: 1.7rem 1.6rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
+
+.rw-end { display: flex; align-items: center; gap: 0.8rem; min-width: 0; padding: 0.95rem 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+
+.rw-end div { min-width: 0; }
+
+.rw-end :is(strong, small) { display: block; }
+
+.rw-end strong { font-size: 0.98rem; font-weight: 600; }
+
+.rw-end small { font-size: 0.84rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--ink-faint); }
+
+.rw-way p { margin: 0; font-size: 0.95rem; text-wrap: balance; color: var(--ink-soft); }
+
+.rw-way-road { --rw-lit: var(--rootwell-good); position: relative; display: block; height: 16px; font-size: 0.84rem; font-style: normal; font-weight: 550; line-height: 1.2; text-align: center; color: var(--ink-soft); }
+
+.rw-way-road > span { position: absolute; right: 0; bottom: 100%; left: 0; }
+
+.rw-way-road .rw-arrow { bottom: 0; left: 0; width: 100%; }
+
+.rw-way-no .bt-cross rect { fill: var(--rootwell-card); }
+
+/* The account, in the three steps Rootwell's own page takes. */
+.rw-first ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; margin: 0; padding: 0.7rem 0 1.4rem; list-style: none; }
+
+.rw-first li { display: grid; align-content: start; justify-items: start; gap: 0.6rem; padding: 1.3rem 1.5rem; border-left: 1px solid var(--rule); }
+
+.rw-first li:first-child { border-left: 0; }
+
+.rw-first li small { font-size: 0.82rem; color: var(--ink-faint); }
+
+.rw-first li .rw-mark { width: 3rem; height: 3rem; margin: 0.4rem 0 0.6rem; }
+
+.rw-first li .rw-i { width: 1.5rem; height: 1.5rem; }
+
+.rw-first li strong { min-height: 2lh; font-size: 1.12rem; font-weight: 650; line-height: 1.3; text-wrap: balance; }
+
+.rw-first li > span:last-child { font-size: 0.95rem; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-copy { transition: none; }
+}
+
+@media print {
+  .rw-copy { display: none; }
+}
+
+/* Every step has the height of the longest, where there is room, so a press
+   moves nothing under it. */
+@supports selector(:has(*)) {
+  .rw-start:not(:has(input[value="install"]:checked)) .rw-start-install,
+  .rw-start:not(:has(input[value="connect"]:checked)) .rw-start-connect,
+  .rw-start:not(:has(input[value="account"]:checked)) .rw-start-account,
+  .rw-start:not(:has(input[value="later"]:checked)) .rw-start-later { visibility: hidden; }
+
+  @media (max-width: 52rem) {
+    .rw-start:not(:has(input[value="install"]:checked)) .rw-start-install,
+    .rw-start:not(:has(input[value="connect"]:checked)) .rw-start-connect,
+    .rw-start:not(:has(input[value="account"]:checked)) .rw-start-account,
+    .rw-start:not(:has(input[value="later"]:checked)) .rw-start-later { display: none; }
+  }
+}
+
+@media (max-width: 52rem) {
+  /* The way goes down, with its word beside it. */
+  .rw-way { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.6rem 0.7rem; }
+
+  .rw-end { grid-column: 1 / -1; }
+
+  .rw-way-road + :is(.rw-end, p) + .rw-end { margin-top: 1.1rem; }
+
+  .rw-way-road { grid-column: 1; width: 3.4rem; height: 3.4rem; }
+
+  .rw-way-road :is(.rw-arrow, .bt-cross) { position: absolute; top: calc(50% - 8px); bottom: auto; left: 0; transform: rotate(90deg); }
+
+  .rw-way-road > span { top: calc(50% - 0.6em); right: auto; bottom: auto; left: calc(100% + 0.7rem); white-space: nowrap; }
+
+  .rw-way p { grid-column: 2; }
+}
+
+@media (max-width: 40rem) {
+  .rw-first ol { grid-template-columns: minmax(0, 1fr); }
+
+  .rw-first li { border-left: 0; }
+
+  .rw-first li strong { min-height: 0; }
+
+  .rw-first li + li { border-top: 1px solid var(--rule); }
+
+  .rw-term pre { padding: 0.95rem 0.95rem 1.05rem; }
+
+  .rw-term code { font-size: 0.74rem; }
+}
+
+/* 07 ends. */
 
 /* What is pressed is shown, where a browser can tell which; one that cannot
    shows it all. */
@@ -5658,11 +5801,12 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .dn-five,
   .dn-build .rw-stops li { break-inside: avoid; }
 
-  /* Keybash's sessions are light on a dark ground, which paper does not get,
-     and its steps part between their cards as well. */
-  .kb-screen {
+  /* Keybash's sessions and Rootwell's lines are light on a dark ground, which
+     paper does not get, and Keybash's steps part between their cards as well. */
+  .kb-screen,
+  .rw-term {
     --term-bg: #ffffff; --term-bar: #ffffff; --term-rule: #c9ccd4; --term-ink: #16181d;
-    --term-faint: #5c6270; --term-prompt: #16181d; --term-tool: #0c6a84; --term-live: #1f6b3f;
+    --term-faint: #5c6270; --term-prompt: #16181d; --term-tool: #0c6a84; --term-live: #1f6b3f; --term-str: #16181d;
     box-shadow: none;
   }
 

@@ -4,16 +4,18 @@
 #
 #   - behind is said once a newer version has been out for fourteen days, of the
 #     newest that has, and not of a younger one or of a release candidate;
+#   - of the Rootwell the site installs, behind is said the same day;
 #   - a pin its author has withdrawn is behind at once;
 #   - a pin or an answer it cannot read is an error, and never "current";
-#   - every version this repository's own workflows name is one it compares.
+#   - every version this repository's own workflows name, and the Rootwell its
+#     page installs, is one it compares.
 #
 #   sh scripts/test-pins.sh
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "${tmp}"' EXIT
-mkdir -p "${tmp}/bin" "${tmp}/work/scripts" "${tmp}/work/.github/workflows"
+mkdir -p "${tmp}/bin" "${tmp}/work/scripts" "${tmp}/work/.github/workflows" "${tmp}/work/internal/site"
 cp "${here}/scripts/pins.sh" "${tmp}/work/scripts/"
 HUB="${tmp}/table"
 export HUB
@@ -81,20 +83,38 @@ says 'an answer that breaks off' 2 '' "${tool}" "${old}" example.org/tool
 says 'an answer with no version in it' 2 '' "${tool}" 'example.org/another v1.0.0 1\n'
 says 'a version whose time is not told' 2 '' "${tool}" "${old}example.org/tool v1.3.0 -\n"
 
+# The Rootwell the site installs.
+page() { printf 'package site\n\nconst RootwellRelease = "%s"\n' "$1" >"${tmp}/work/internal/site/site.go"; }
+its='github.com/denyfirst/rootwell v0.1.0 9\n'
+page v0.1.0
+says 'the Rootwell the site installs is the newest' 0 'ok      example.org/tool v1.2.0
+ok      github.com/denyfirst/rootwell v0.1.0' "${tool}" "${old}${its}"
+says 'a newer Rootwell counts the day it is out' 1 'ok      example.org/tool v1.2.0
+BEHIND  github.com/denyfirst/rootwell v0.1.0: v0.1.1, out since day-0' "${tool}" "${old}${its}github.com/denyfirst/rootwell v0.1.1 0\n"
+says 'a release candidate of Rootwell does not' 0 'ok      example.org/tool v1.2.0
+ok      github.com/denyfirst/rootwell v0.1.0' "${tool}" "${old}${its}github.com/denyfirst/rootwell v0.2.0-rc1 3\n"
+page newest
+says 'the site names no version of Rootwell' 2 '' "${tool}" "${old}${its}"
+
 # This repository's own workflows: whatever the table says, each version they
 # name is one the script compared.
 rm "${tmp}/work/.github/workflows/a.yml"
 cp "${here}"/.github/workflows/*.yml "${tmp}/work/.github/workflows/"
-sed '/^[[:space:]]*#/d' "${here}"/.github/workflows/*.yml | tr -d '\r' |
-	grep -oE '(@|porch-version: )v[0-9]+\.[0-9]+\.[0-9]+' | sed 's/.*v/v/' | sort -u >"${tmp}/named"
+cp "${here}/internal/site/site.go" "${tmp}/work/internal/site/"
+installs=$(tr -d '\r' <"${here}/internal/site/site.go" | grep -E '^const RootwellRelease = "v[0-9.]+"$' | cut -d '"' -f 2) || installs='no Rootwell named in site.go'
+{
+	echo "${installs}"
+	sed '/^[[:space:]]*#/d' "${here}"/.github/workflows/*.yml | tr -d '\r' |
+		grep -oE '(@|porch-version: )v[0-9]+\.[0-9]+\.[0-9]+' | sed 's/.*v/v/'
+} | sort -u >"${tmp}/named"
 cat >"${tmp}/bin/go" <<'EOF'
 #!/bin/sh
 if [ "$3" = -versions ]; then echo v0.0.1; else echo '0 day-0'; fi
 EOF
 sh "${tmp}/work/scripts/pins.sh" >"${tmp}/out" 2>"${tmp}/err" || true
 awk '/^(ok|BEHIND) / { print $3 }' "${tmp}/out" | sort -u >"${tmp}/compared"
-if [ -s "${tmp}/named" ] && cmp -s "${tmp}/named" "${tmp}/compared"; then echo 'ok    every version the workflows here name is compared'; else
-	echo 'WRONG: the workflows here name versions the script does not compare'
+if [ -s "${tmp}/named" ] && cmp -s "${tmp}/named" "${tmp}/compared"; then echo 'ok    every version the workflows and the page here name is compared'; else
+	echo 'WRONG: the workflows or the page here name versions the script does not compare'
 	diff "${tmp}/named" "${tmp}/compared" | sed 's/^/      /' || true
 	failed=1
 fi

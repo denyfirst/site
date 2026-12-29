@@ -45,7 +45,9 @@
     <div class="nav-menu">
       <a class="nav-menu-button" href="{{.SiteURL}}/#products">Products</a>
       <ul class="nav-menu-list">
-        <li><a href="{{.PorchURL}}/"><span class="nav-menu-name">Porch</span><span class="nav-menu-note">Infrastructure checks</span></a></li>
+        {{- range .Products}}
+        <li><a href="{{.Home}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">{{.Note}}</span></a></li>
+        {{- end}}
         {{- range .Coming}}
         {{- if .Page}}
         <li><a href="{{$.SiteURL}}{{.Page}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Not released yet</span></a></li>

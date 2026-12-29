@@ -58,7 +58,7 @@
           <section class="rw-card dn-pq"><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Post-quantum key exchange</strong><small>Whether a recording made today stays sealed. Reported, not graded.</small></div><p><small>Transport</small><b>Yes</b></p><p><small>Mail</small><b>No</b></p></section>
       </div>
       <div class="rw-page dn-app dn-app-rootwell" data-of="rootwell">
-        <div class="rw-top"><div><h2>rootwell<span class="dn-stop dn-stop-soft">.</span> <span class="badge">Not released yet</span></h2><p>Your certificates and their keys, encrypted on your own server.</p></div><a class="rw-b" href="/rootwell">See Rootwell</a></div>
+        <div class="rw-top"><div><h2>rootwell<span class="dn-stop dn-stop-soft">.</span> <span class="badge badge-live">Available</span></h2><p>Your certificates and their keys, encrypted on your own server.</p></div><a class="rw-b" href="/rootwell">See Rootwell</a></div>
           <section class="rw-card">
             <div class="rw-card-top"><h3>Needs your attention</h3><span class="rw-pill rw-pill-plain">2 things</span></div>
             <ul class="rw-lines">
@@ -186,7 +186,7 @@
       <a class="rw-btn" href="https://porch.denyfirst.dev/">Try it on our domain</a>
     </li>
     <li data-of="rootwell">
-      <p class="dn-make-top"><svg class="dn-mark" aria-hidden="true"><use href="#m-rootwell"/></svg><span class="badge">Not released yet</span></p>
+      <p class="dn-make-top"><svg class="dn-mark" aria-hidden="true"><use href="#m-rootwell"/></svg><span class="badge badge-live">Available</span></p>
       <h3>rootwell<span class="dn-stop dn-stop-soft">.</span></h3>
       <p>Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.</p>
       <ul>
@@ -197,7 +197,7 @@
         <li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Signing in with a code or a passkey</li>
         <li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Backups that never carry the key</li>
       </ul>
-      <a class="rw-btn" href="/rootwell">How it works</a>
+      <a class="rw-btn" href="/rootwell">Look inside, and run it</a>
     </li>
     <li data-of="borte">
       <p class="dn-make-top"><svg class="dn-mark" aria-hidden="true"><use href="#m-borte"/></svg><span class="badge">Not released yet</span></p>
@@ -238,7 +238,7 @@
       {{- end}}
     </ul>
   </div>
-  <p class="rw-comment">Only Porch is available today. No date is promised for the others.</p>
+  <p class="rw-comment">Porch and Rootwell are available today. No date is promised for the others.</p>
 </section>
 
 <section class="band rw-band" id="principles">
@@ -297,14 +297,14 @@
             <p class="dn-edge-top" aria-hidden="true"><span></span><span>What it does</span><span>What it never does</span></p>
             <ul>
               <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-porch"/></svg><span><strong>Porch</strong><small>available</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Reads what a server shows any visitor</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Tries an exploit or a password</s></span></li>
-              <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-rootwell"/></svg><span><strong>Rootwell</strong><small>not released yet</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Looks only at the websites you name or watch</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Lets a key out unlocked</s></span></li>
+              <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-rootwell"/></svg><span><strong>Rootwell</strong><small>available</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Looks only at the websites you name or watch</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Lets a key out unlocked</s></span></li>
               <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-borte"/></svg><span><strong>Borte</strong><small>not released yet</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Opens one UDP port, silent without a valid key</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Puts a login page on the internet</s></span></li>
               <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-mohur"/></svg><span><strong>Mohur</strong><small>coming soon</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Carries messages that arrive already sealed</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Lets a server read one</s></span></li>
               <li><p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-keybash"/></svg><span><strong>Keybash</strong><small>not released yet</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Opens your servers in a browser</span><span class="dn-never"><span class="visually-hidden">Never: </span><s>Shows a saved password again</s></span></li>
             </ul>
           </div>
         </div>
-        <div class="bt-gets"><h3>A clear scope.</h3><p>Each tool does one job, and stops there.</p><p class="dn-check"><b>How you check it</b>Every tool we release lists each connection it opens. <a href="https://github.com/denyfirst/porch/blob/main/docs/checks.md">Porch&rsquo;s list</a>.</p></div>
+        <div class="bt-gets"><h3>A clear scope.</h3><p>Each tool does one job, and stops there.</p><p class="dn-check"><b>How you check it</b>Porch lists every connection it opens: <a href="https://github.com/denyfirst/porch/blob/main/docs/checks.md">read the list</a>.</p></div>
       </div>
     </div>
   </fieldset>
