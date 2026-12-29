@@ -133,6 +133,34 @@ jobs:
             | tee "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestTheRootwellPagesFactsAboutRootwellHold' "${RUNNER_TEMP}/facts.log"
 
+  # Keybash's page says what Keybash's own files say, sentence by sentence,
+  # and its repository is public, so it is read as Porch's is above.
+  keybash-facts:
+    name: The Keybash page's facts about Keybash hold
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the commit under test
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Check out Keybash's main branch beside it
+        run: |
+          git init -q "${RUNNER_TEMP}/keybash"
+          git -C "${RUNNER_TEMP}/keybash" remote add origin https://github.com/denyfirst/keybash.git
+          git -C "${RUNNER_TEMP}/keybash" fetch -q --depth 1 origin main
+          git -C "${RUNNER_TEMP}/keybash" checkout -q FETCH_HEAD
+
+      - name: Hold Keybash's page to them
+        run: |
+          KEYBASH_CHECKOUT="${RUNNER_TEMP}/keybash" go test -run FactsAboutKeybash -v ./internal/site/ \
+            | tee "${RUNNER_TEMP}/facts.log"
+          grep -q -- '--- PASS: TestTheKeybashPagesFactsAboutKeybashHold' "${RUNNER_TEMP}/facts.log"
+
   # The map in CONTRIBUTING.md names every package, and no package it does
   # not have. A map with a hole is worse than no map: a reader who trusts it
   # concludes the surface is smaller than it is.

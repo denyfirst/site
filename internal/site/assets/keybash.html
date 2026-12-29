@@ -1,0 +1,898 @@
+<!--
+  Keybash's page, before its release. It opens with three steps, from Connect
+  through Keybash to the server; then Keybash itself in a browser window, who
+  may look for a key and what they find, an hour that is asked for and ends, a
+  passkey or a code, what is written down, what stays on one's own server, and
+  six habits with what stands in their place.
+  What it says about Keybash is in Keybash's own files first, and
+  TestTheKeybashPagesFactsAboutKeybashHold reads it against a checkout of it.
+  Everything that can be pressed is a radio button or a checkbox under its own
+  words, so nothing jumps, and nothing is scripted, asked or sent.
+-->
+<svg class="rw-sprite" aria-hidden="true"><symbol id="kb-rack" viewBox="0 0 38 64"><path class="kb-t" d="M19 1L37 10L19 19L1 10Z"/><path class="kb-l" d="M1 10L19 19V63L1 54Z"/><path class="kb-r" d="M37 10L19 19V63L37 54Z"/><path class="kb-s" d="M4 18.5L16 24.5M4 24.5L16 30.5M4 30.5L16 36.5M4 36.5L16 42.5M4 42.5L16 48.5"/></symbol><symbol id="i-ask" viewBox="0 0 24 24"><path class="rw-f" d="M4 5h16v11.5h-8.5L7.5 20v-3.5H4z"/><path d="M10.2 9.1a1.9 1.9 0 1 1 2.6 1.9c-.5.2-.8.5-.8 1.1M12 14v.01"/></symbol><symbol id="i-audit" viewBox="0 0 24 24"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3.5 6 1 1 2-2"/><path d="m3.5 12 1 1 2-2"/><path d="m3.5 18 1 1 2-2"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path class="rw-f" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cookie" viewBox="0 0 24 24"><path class="rw-f" d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5 3.2 3.2 0 0 1-3.6-3.2A3.4 3.4 0 0 1 12 3.5z"/><path d="M9 10v.01M13 14v.01M9 15v.01"/></symbol><symbol id="i-desktop" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="7" width="18" height="10" rx="2.5"/><path d="M8 12v.01M12 12v.01M16 12v.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path class="rw-f" d="M2.5 12c2.2-4.3 5.4-6.5 9.5-6.5s7.3 2.2 9.5 6.5c-2.2 4.3-5.4 6.5-9.5 6.5S4.7 16.3 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3h-.8M9 15c1.8 1.4 4.2 1.4 6 0"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle class="rw-f" cx="8" cy="15.5" r="4"/><path d="M11 12.5L19 4.5M16 7.5l2.2 2.2M13.8 9.7l1.8 1.8"/></symbol><symbol id="i-live" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M6.5 11h3l1.5-3 2 5.5 1.5-2.5h3M9 20h6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8 4 4-4 4"/><path d="M14 12H4"/></symbol><symbol id="i-passkey" viewBox="0 0 24 24"><circle class="rw-f" cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 10-5.5"/><circle cx="18" cy="11.5" r="2.5"/><path d="M18 14v7"/><path d="M18 18.5h2"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle class="rw-f" cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.2c1.3-1.9 3.1-2.9 5.3-2.9s4 1 5.3 2.9"/></symbol><symbol id="i-places" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6v12l9.5-6z" fill="currentColor"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v7.5M7.3 6.9a7 7 0 1 0 9.4 0"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path class="rw-f" d="M5 4.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/><path d="M5 13.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM7.5 7.5h1M7.5 16.5h1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m9 8-4 4 4 4"/><path d="M5 12h10"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V6.5a4 4 0 0 1 7.75-1.4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path class="rw-f" d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect class="rw-f" x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01"/></symbol></svg>
+
+<section class="hero rw-hero">
+  <!--
+    What Keybash is, said to a search engine with what the page already
+    shows and the release card states. No version and no price, and nothing
+    to fetch, until there is a release to have;
+    TestTheKeybashPageSaysWhatItIsAndNoMore holds that.
+  -->
+  <div itemscope itemtype="https://schema.org/SoftwareApplication">
+    <p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>
+    <p class="rw-name">keybash<span class="bt-stop">.</span></p>
+    <h1>Open the server.<br><span class="hero-soft">Never hold the key.</span></h1>
+    <p class="rw-what" itemprop="description">Keybash opens your Linux and Windows servers in a browser. Their keys and passwords stay on your own server, and nobody is ever shown one.</p>
+    <meta itemprop="name" content="Keybash">
+    <link itemprop="url" href="https://denyfirst.dev/keybash">
+    <meta itemprop="applicationCategory" content="SecurityApplication">
+    <meta itemprop="operatingSystem" content="Linux">
+    <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
+  </div>
+  <!--
+    Three things of one width and one height. A press on either server
+    changes all three: which one is open, what signs in for you, and what
+    you see.
+  -->
+  <div class="kb-scene">
+    <p class="bt-step bt-step-1"><b>1</b>You press Connect</p>
+    <div class="kb-one">
+      <p class="bt-web-bar"><span class="rw-dots" aria-hidden="true"></span><span>Your servers</span></p>
+      <ul>
+        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>web-01</strong><small>Terminal (SSH)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-ssh" value="ssh" aria-label="Connect to web-01" checked><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="rw-pill rw-pill-good kb-in">You are in</span></span></li>
+        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>Reception desk</strong><small>Desktop (RDP)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-rdp" value="rdp" aria-label="Connect to Reception desk"><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="rw-pill rw-pill-good kb-in">You are in</span></span></li>
+      </ul>
+      <p class="kb-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg><span>No program to install on them.</span></p>
+    </div>
+    <i class="kb-road kb-road-1" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+    <p class="bt-step bt-step-2"><b>2</b>Keybash signs in for you</p>
+    <div class="kb-two">
+      <div class="kb-vault">
+        <svg class="kb-big" viewBox="0 0 130 116" aria-hidden="true"><path class="kb-floor" d="M65 34L125 64L65 94L5 64Z"/><use class="kb-lit" href="#kb-rack" x="40" y="8" width="50" height="84"/></svg><span class="rw-mark"><svg class="rw-i kb-ssh" aria-hidden="true"><use href="#i-key"/></svg><svg class="rw-i kb-rdp" aria-hidden="true"><use href="#i-dots"/></svg></span>
+      </div>
+      <strong class="kb-ssh">deploy&rsquo;s key</strong><span class="kb-ssh">signs here, and stays here</span><strong class="kb-rdp">reception&rsquo;s password</strong><span class="kb-rdp">goes to the server, and never to you</span><span class="rw-pill rw-pill-plain">On your own server</span>
+    </div>
+    <i class="kb-road kb-road-2" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i>
+    <p class="bt-step bt-step-3"><b>3</b>You are on the server</p>
+    <div class="kb-three" aria-live="polite">
+      <div class="kb-screen kb-ssh">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">SSH</span><span class="kb-at">deploy@web-01</span><span class="kb-chip kb-rec">REC</span></p>
+        <pre class="kb-term"><span><b>deploy@web-01:~$ </b>uptime -p</span>
+<span class="kb-out">up 5 weeks, 6 days</span>
+<span><b>deploy@web-01:~$ </b>df -h /srv</span>
+<span class="kb-out">/dev/sdb1  200G  61G  33%</span>
+<span><b>deploy@web-01:~$ </b>tail -1 deploy.log</span>
+<span class="kb-out">release 4.2 is live</span>
+<span><b>deploy@web-01:~$ </b><i class="kb-caret"></i></span></pre>
+      </div>
+      <div class="kb-screen kb-rdp">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">RDP</span><span class="kb-at">Reception desk</span><span class="kb-chip kb-rec">REC</span></p>
+        <div class="kb-desk " aria-hidden="true">
+          <div class="kb-win">
+            <p>Bookings<i></i></p>
+            <ul>
+              <li><b>09:30</b>Room 2</li>
+              <li><b>11:00</b>Room 1</li>
+              <li><b>14:15</b>Room 4</li>
+            </ul>
+          </div>
+          <div class="kb-task">
+            <i></i><i></i><i></i><span>10:24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="hero-index" aria-label="On this page">
+    <span class="hero-index-label">On this page</span><a href="#workspace"><span>01</span> The workspace</a><a href="#key"><span>02</span> The key</a><a href="#access"><span>03</span> Access</a><a href="#signing-in"><span>04</span> Signing in</a><a href="#record"><span>05</span> The record</a><a href="#stays"><span>06</span> What stays</a><a href="#why"><span>07</span> Why Keybash</a><a href="#release"><span>08</span> Release</a>
+  </nav>
+</section>
+
+<section class="band rw-band band-tint" id="workspace">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">01 / The workspace</p>
+      <h2 class="band-title">Press Connect. You are in.</h2>
+    </div>
+    <p class="band-note rw-comment">This is how Keybash looks. Its servers are made up, and its buttons work: connect, disconnect, look around.</p>
+  </div>
+  <!--
+    Keybash in a browser: its pages in the order of its own menu, a way to
+    Files from a server's card as well, and a session over all of it until
+    it is left.
+  -->
+  <div class="rw-win kb-window">
+    <div class="rw-tabs">
+      <span class="rw-dots" aria-hidden="true"></span><span class="rw-tab"><img src="/icon-keybash.svg" alt="" width="18" height="18">Keybash</span>
+    </div>
+    <p class="rw-bar"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>keybash.office.example</span><span class="bt-inside">On your own network</span></p>
+    <div class="rw-app bt-app kb-app">
+      <div class="rw-rail">
+        <p class="rw-word-mark">keybash<span class="bt-stop">.</span></p>
+        <fieldset class="rw-menu">
+          <legend>Keybash&rsquo;s pages</legend>
+          <span class="rw-item"><input type="radio" name="kb-page" id="kb-page-servers" value="servers" checked>
+          <label for="kb-page-servers"><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg>Your servers</label>
+          </span><span class="rw-item"><input type="radio" name="kb-page" id="kb-page-files" value="files">
+          <label for="kb-page-files"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>Files</label>
+          </span><span class="rw-item"><input type="radio" name="kb-page" id="kb-page-accounts" value="accounts">
+          <label for="kb-page-accounts"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>Accounts</label>
+          </span><span class="rw-item"><input type="radio" name="kb-page" id="kb-page-people" value="people">
+          <label for="kb-page-people"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg>People</label>
+          </span><span class="rw-item"><input type="radio" name="kb-page" id="kb-page-sessions" value="sessions">
+          <label for="kb-page-sessions"><svg class="rw-i" aria-hidden="true"><use href="#i-live"/></svg>Sessions</label>
+          </span><span class="rw-item"><input type="radio" name="kb-page" id="kb-page-activity" value="activity">
+          <label for="kb-page-activity"><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg>Activity</label>
+          </span>
+        </fieldset>
+        <p class="rw-by kb-signed"><span class="bt-face">A</span><span>Signed in as<b>anna</b></span></p>
+      </div>
+      <div class="rw-pages kb-pages">
+        <svg class="kb-racks" viewBox="0 0 560 260" aria-hidden="true"><use href="#kb-rack" x="280" y="-39" width="38" height="64"/><use href="#kb-rack" x="204" y="-31" width="38" height="64"/><use href="#kb-rack" x="310" y="-24" width="38" height="64"/><use href="#kb-rack" x="340" y="-9" width="38" height="64"/><use href="#kb-rack" x="158" y="-8" width="38" height="64"/><use href="#kb-rack" x="264" y="-1" width="38" height="64"/><use href="#kb-rack" x="370" y="6" width="38" height="64"/><use href="#kb-rack" x="188" y="7" width="38" height="64"/><use href="#kb-rack" x="294" y="14" width="38" height="64"/><use href="#kb-rack" x="112" y="15" width="38" height="64"/><use class="kb-lit" href="#kb-rack" x="324" y="29" width="38" height="64"/><use href="#kb-rack" x="142" y="30" width="38" height="64"/><use href="#kb-rack" x="430" y="36" width="38" height="64"/><use href="#kb-rack" x="66" y="38" width="38" height="64"/><use href="#kb-rack" x="172" y="45" width="38" height="64"/><use href="#kb-rack" x="460" y="51" width="38" height="64"/><use href="#kb-rack" x="96" y="53" width="38" height="64"/><use href="#kb-rack" x="490" y="66" width="38" height="64"/><use href="#kb-rack" x="126" y="68" width="38" height="64"/><use href="#kb-rack" x="414" y="74" width="38" height="64"/><use href="#kb-rack" x="520" y="81" width="38" height="64"/><use href="#kb-rack" x="338" y="82" width="38" height="64"/><use href="#kb-rack" x="156" y="83" width="38" height="64"/><use href="#kb-rack" x="444" y="89" width="38" height="64"/><use href="#kb-rack" x="474" y="104" width="38" height="64"/><use href="#kb-rack" x="292" y="105" width="38" height="64"/><use href="#kb-rack" x="398" y="112" width="38" height="64"/><use href="#kb-rack" x="216" y="113" width="38" height="64"/><use href="#kb-rack" x="322" y="120" width="38" height="64"/><use href="#kb-rack" x="428" y="127" width="38" height="64"/><use href="#kb-rack" x="246" y="128" width="38" height="64"/><use href="#kb-rack" x="276" y="143" width="38" height="64"/><use href="#kb-rack" x="382" y="150" width="38" height="64"/><use href="#kb-rack" x="306" y="158" width="38" height="64"/><path class="kb-way" d="M2 102L116 159L286 74L332 97"/><circle class="kb-way-end" cx="332" cy="97" r="5"/></svg>
+        <div class="rw-page kb-page-servers">
+          <div class="rw-top">
+            <div>
+              <h2>Your servers</h2>
+              <p>Open one, and Keybash signs you in. Sessions and typed commands are recorded.</p>
+            </div>
+          </div>
+          <h3 class="kb-folder"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg></span>Production<small>2 servers</small></h3>
+          <ul class="kb-srvs">
+            <li class="rw-card kb-srv"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>web-01</strong><small>Terminal (SSH)</small></div><span class="rw-pill rw-pill-good">Ready</span><p class="kb-line"><b>deploy</b>@web-01 ~ $ <i class="kb-caret"></i></p><p class="kb-acts"><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-web" value="web" aria-label="Connect to web-01"><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span></span><span class="rw-press-in"><input type="radio" name="kb-page" id="kb-page-files-card" value="files" aria-label="Files on web-01"><span class="rw-b rw-b-two rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>Files</span></span></p></li>
+            <li class="rw-card kb-srv"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>db-01</strong><small>Terminal (SSH)</small></div><span class="rw-pill rw-pill-good">Ready</span><p class="kb-line"><b>postgres</b>@db-01 ~ $ <i class="kb-caret"></i></p><p class="kb-acts"><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-db" value="db" aria-label="Connect to db-01"><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span></span></p></li>
+          </ul>
+          <h3 class="kb-folder"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg></span>Office<small>2 servers</small></h3>
+          <ul class="kb-srvs">
+            <li class="rw-card kb-srv"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>Reception desk</strong><small>Desktop (RDP)</small></div><span class="rw-pill rw-pill-good">Ready</span><p class="kb-line"><b>reception</b>@Reception desk &middot; desktop</p><p class="kb-acts"><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-desk" value="desk" aria-label="Connect to Reception desk"><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span></span></p></li>
+            <li class="rw-card kb-srv"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>nas-01</strong><small>Terminal (SSH)</small></div><span class="rw-pill rw-pill-good">Ready</span><p class="kb-line"><b>deploy</b>@nas-01 ~ $ <i class="kb-caret"></i></p><p class="kb-acts"><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-nas" value="nas" aria-label="Connect to nas-01"><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span></span></p></li>
+          </ul>
+        </div>
+        <div class="rw-page kb-page-files">
+          <div class="rw-top">
+            <div>
+              <h2>Files on web-01</h2>
+              <p>As deploy. Each file moved or changed here is recorded, with your name and the time.</p>
+            </div>
+          </div>
+          <section class="rw-card">
+            <div class="rw-card-top">
+              <h3><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>Home</h3>
+              <span class="rw-press-in"><input type="checkbox" id="kb-up" aria-label="Upload release.tar.gz"><span class="rw-b rw-b-s"><svg class="rw-i" aria-hidden="true"><use href="#i-upload"/></svg>Upload</span></span>
+            </div>
+            <ul class="kb-files">
+              <li class="kb-new"><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>release.tar.gz</strong><span>18 MB</span><small>just now</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><strong>backups</strong><span>&ndash;</span><small>Yesterday, 09:00</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><strong>site</strong><span>&ndash;</span><small>Yesterday, 09:00</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>nginx.conf</strong><span>1.8 KB</span><small>Yesterday, 09:00</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>release-notes.txt</strong><span>4.0 KB</span><small>Yesterday, 09:00</small></li>
+            </ul>
+            <p class="bt-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>A server allows no files until an administrator turns them on: download only, or both ways.</span></p>
+          </section>
+        </div>
+        <div class="rw-page kb-page-accounts">
+          <div class="rw-top">
+            <div>
+              <h2>Accounts</h2>
+              <p>The names people sign in to servers as, each with the key or password Keybash keeps for it.</p>
+            </div>
+          </div>
+          <div class="kb-accs">
+            <section class="rw-card">
+              <ul class="kb-list">
+                <li><input type="radio" name="kb-acc" id="kb-acc-deploy" value="deploy" aria-label="deploy" checked><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><strong class="rw-mono">deploy</strong><small>Key kept by Keybash</small></div><small>2 servers</small></li>
+                <li><input type="radio" name="kb-acc" id="kb-acc-postgres" value="postgres" aria-label="postgres"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><strong class="rw-mono">postgres</strong><small>Key kept by Keybash</small></div><small>1 server</small></li>
+                <li><input type="radio" name="kb-acc" id="kb-acc-reception" value="reception" aria-label="reception"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-dots"/></svg></span><div><strong class="rw-mono">reception</strong><small>Password kept by Keybash</small></div><small>1 server</small></li>
+              </ul>
+            </section>
+            <section class="rw-card kb-acc-deploy">
+              <div class="rw-card-top">
+                <h3>deploy</h3>
+              </div>
+              <div class="kb-accd">
+                <p class="rw-label">Key</p>
+                <p>Made and kept by Keybash. Nobody ever sees it, so nobody can take it along.</p>
+                <p class="kb-line kb-fp">SHA256:9fK2&hellip;xQ7w</p>
+                <p class="rw-label">Opens</p>
+                <p class="bt-chips"><span class="bt-chip">web-01</span><span class="bt-chip">nas-01</span></p>
+                <p class="rw-label">Who may use it</p>
+                <p class="bt-chips"><span class="bt-chip">anna</span><span class="bt-chip">ben</span><span class="bt-chip">carol</span></p>
+              </div>
+            </section>
+            <section class="rw-card kb-acc-postgres">
+              <div class="rw-card-top">
+                <h3>postgres</h3>
+              </div>
+              <div class="kb-accd">
+                <p class="rw-label">Key</p>
+                <p>Made and kept by Keybash. carol needs an approver&rsquo;s yes each time, for up to 4 hours.</p>
+                <p class="kb-line kb-fp">SHA256:c71Z&hellip;m0Ue</p>
+                <p class="rw-label">Opens</p>
+                <p class="bt-chips"><span class="bt-chip">db-01</span></p>
+                <p class="rw-label">Who may use it</p>
+                <p class="bt-chips"><span class="bt-chip">anna</span><span class="bt-chip">carol</span></p>
+              </div>
+            </section>
+            <section class="rw-card kb-acc-reception">
+              <div class="rw-card-top">
+                <h3>reception</h3>
+              </div>
+              <div class="kb-accd">
+                <p class="rw-label">Password</p>
+                <p>Typed once by an administrator. It is never shown again, to anybody.</p>
+                <p class="rw-label">Opens</p>
+                <p class="bt-chips"><span class="bt-chip">Reception desk</span></p>
+                <p class="rw-label">Who may use it</p>
+                <p class="bt-chips"><span class="bt-chip">anna</span><span class="bt-chip">carol</span></p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="rw-page kb-page-people">
+          <div class="rw-top">
+            <div>
+              <h2>People</h2>
+              <p>Who signs in to Keybash, and where.</p>
+            </div>
+          </div>
+          <section class="rw-card">
+            <ul class="kb-list kb-people">
+              <li><span class="bt-face">A</span><div><strong>anna</strong><small>Administrator</small></div><p>Signs in to all four servers, and sets who else may</p><span class="rw-pill rw-pill-good">Active</span></li>
+              <li><span class="bt-face">B</span><div><strong>ben</strong><small>User</small></div><p>Signs in to web-01 and nas-01 as deploy</p><span class="rw-pill rw-pill-good">Active</span></li>
+              <li><span class="bt-face">C</span><div><strong>carol</strong><small>User</small></div><p>Signs in to web-01, Reception desk, and db-01 when approved</p><span class="rw-pill rw-pill-good">Active</span></li>
+              <li><span class="bt-face">M</span><div><strong>maya</strong><small>Approver</small></div><p>Answers requests for access. Signs in to no server</p><span class="rw-pill rw-pill-good">Active</span></li>
+              <li><span class="bt-face">V</span><div><strong>victor</strong><small>Auditor</small></div><p>Reads who did what. Reaches no server</p><span class="rw-pill rw-pill-good">Active</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="rw-page kb-page-sessions">
+          <div class="rw-top">
+            <div>
+              <h2>Sessions</h2>
+              <p>Who is connected now, and to what.</p>
+            </div>
+          </div>
+          <section class="rw-card">
+            <div class="rw-card-top">
+              <h3>Open now</h3>
+            </div>
+            <ul class="kb-list kb-ses">
+              <li><span class="bt-face">C</span><div><strong>carol</strong><small>Terminal on web-01 as deploy</small></div><small>since 10:21</small><span class="rw-press-in"><input type="checkbox" id="kb-end-a" aria-label="End carol&rsquo;s session"><span class="rw-b rw-b-two rw-b-s kb-end"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>End</span><span class="rw-pill rw-pill-bad kb-ended">Ended by you</span></span></li>
+              <li><span class="bt-face">B</span><div><strong>ben</strong><small>Files on nas-01 as deploy</small></div><small>since 10:05</small><span class="rw-press-in"><input type="checkbox" id="kb-end-b" aria-label="End ben&rsquo;s session"><span class="rw-b rw-b-two rw-b-s kb-end"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>End</span><span class="rw-pill rw-pill-bad kb-ended">Ended by you</span></span></li>
+              <li><span class="bt-face">C</span><div><strong>carol</strong><small>Desktop on Reception desk as reception</small></div><small>since 09:48</small><span class="rw-press-in"><input type="checkbox" id="kb-end-c" aria-label="End carol&rsquo;s session"><span class="rw-b rw-b-two rw-b-s kb-end"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>End</span><span class="rw-pill rw-pill-bad kb-ended">Ended by you</span></span></li>
+            </ul>
+          </section>
+          <section class="rw-card kb-means">
+            <div>
+              <svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg>
+              <p><strong>The ending is written down first.</strong><small>Then the session closes, and the person&rsquo;s page says that an administrator ended it.</small></p>
+            </div>
+            <div>
+              <svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg>
+              <p><strong>End and block</strong><small>Ends it and keeps them out of that account, until somebody unblocks them.</small></p>
+            </div>
+          </section>
+        </div>
+        <div class="rw-page kb-page-activity">
+          <div class="rw-top">
+            <div>
+              <h2>Activity</h2>
+              <p>Who did what, where and when. Nobody can change or remove it here.</p>
+            </div>
+          </div>
+          <div class="kb-tabs">
+            <span class="rw-key"><input type="radio" name="kb-tab" id="kb-tab-all" value="all" checked>
+            <label for="kb-tab-all">Everything</label>
+            </span><span class="rw-key"><input type="radio" name="kb-tab" id="kb-tab-sign" value="sign">
+            <label for="kb-tab-sign">Sign-ins</label>
+            </span><span class="rw-key"><input type="radio" name="kb-tab" id="kb-tab-con" value="con">
+            <label for="kb-tab-con">Connections</label>
+            </span><span class="rw-key"><input type="radio" name="kb-tab" id="kb-tab-req" value="req">
+            <label for="kb-tab-req">Requests</label>
+            </span>
+          </div>
+          <section class="rw-card">
+            <p class="bt-cap kb-day">Today</p>
+            <ul class="kb-acty">
+              <li class="kb-a-con"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg><div><p><b>carol</b> typed <code>deploy@web-01:~$ df -h /srv</code> on <b>deploy</b> on <b>web-01</b></p><small>10:26</small></div></li>
+              <li class="kb-a-con"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg><div><p><b>carol</b> opened a terminal on <b>deploy</b> on <b>web-01</b></p><small>10:24</small></div></li>
+              <li class="kb-a-sign"><svg class="rw-i" aria-hidden="true"><use href="#i-login"/></svg><div><p><b>carol</b> signed in with the passkey <b>Work laptop</b></p><small>10:23</small></div></li>
+              <li class="kb-a-con"><svg class="rw-i" aria-hidden="true"><use href="#i-upload"/></svg><div><p><b>ben</b> uploaded <code>photos.zip</code> (240 MB) to <b>deploy</b> on <b>nas-01</b></p><small>10:12</small></div></li>
+              <li class="kb-a-req"><svg class="rw-i" aria-hidden="true"><use href="#i-ask"/></svg><div><p><b>maya</b> approved <b>carol</b> for <b>postgres</b> on <b>db-01</b>, for 1 hour</p><small>10:02</small></div></li>
+              <li class="kb-a-sign"><svg class="rw-i" aria-hidden="true"><use href="#i-login"/></svg><div><p>A wrong authenticator code for <b>ben</b> (once)</p><small>09:58</small></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="kb-screen kb-session kb-open-web">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">SSH</span><span class="kb-at">deploy@web-01</span><span class="kb-chip kb-rec">REC</span><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-none" value="none" aria-label="Disconnect" checked><span class="kb-off"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>Disconnect</span></span></p>
+        <pre class="kb-term"><span class="kb-out">Debian GNU/Linux 13 web-01</span>
+<span><b>deploy@web-01:~$ </b>uptime</span>
+<span class="kb-out">10:24:08 up 41 days,  3:12,  1 user,  load average: 0.08, 0.11, 0.09</span>
+<span><b>deploy@web-01:~$ </b>df -h /srv</span>
+<span class="kb-out">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="kb-out">/dev/sdb1       200G   61G  129G  33% /srv</span>
+<span><b>deploy@web-01:~$ </b>systemctl is-active nginx</span>
+<span class="kb-out">active</span>
+<span><b>deploy@web-01:~$ </b><i class="kb-caret"></i></span></pre>
+      </div>
+      <div class="kb-screen kb-session kb-open-db">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">SSH</span><span class="kb-at">postgres@db-01</span><span class="kb-chip kb-rec">REC</span><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-none-db" value="none" aria-label="Disconnect"><span class="kb-off"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>Disconnect</span></span></p>
+        <pre class="kb-term"><span class="kb-out">Debian GNU/Linux 13 db-01</span>
+<span><b>postgres@db-01:~$ </b>psql -c "select count(*) from orders"</span>
+<span class="kb-out"> count</span>
+<span class="kb-out">-------</span>
+<span class="kb-out"> 48210</span>
+<span class="kb-out">(1 row)</span>
+<span><b>postgres@db-01:~$ </b><i class="kb-caret"></i></span></pre>
+      </div>
+      <div class="kb-screen kb-session kb-open-nas">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">SSH</span><span class="kb-at">deploy@nas-01</span><span class="kb-chip kb-rec">REC</span><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-none-nas" value="none" aria-label="Disconnect"><span class="kb-off"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>Disconnect</span></span></p>
+        <pre class="kb-term"><span class="kb-out">Ubuntu 24.04 nas-01</span>
+<span><b>deploy@nas-01:~$ </b>ls -lh /tank/nightly | tail -2</span>
+<span class="kb-out">-rw-r----- 1 backup backup 3.1G Mon 02:14 mail.tar.zst</span>
+<span class="kb-out">-rw-r----- 1 backup backup 8.4G Mon 02:31 files.tar.zst</span>
+<span><b>deploy@nas-01:~$ </b><i class="kb-caret"></i></span></pre>
+      </div>
+      <div class="kb-screen kb-session kb-open-desk">
+        <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">RDP</span><span class="kb-at">reception@Reception desk</span><span class="kb-chip kb-rec">REC</span><span class="rw-press-in"><input type="radio" name="kb-open" id="kb-open-none-desk" value="none" aria-label="Disconnect"><span class="kb-off"><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg>Disconnect</span></span></p>
+        <div class="kb-desk kb-desk-big" aria-hidden="true">
+          <div class="kb-win">
+            <p>Bookings<i></i></p>
+            <ul>
+              <li><b>09:30</b>Room 2</li>
+              <li><b>11:00</b>Room 1</li>
+              <li><b>14:15</b>Room 4</li>
+            </ul>
+          </div>
+          <div class="kb-task">
+            <i></i><i></i><i></i><span>10:24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rw-band" id="key">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">02 / The key</p>
+      <h2 class="band-title">The key nobody sees.</h2>
+    </div>
+    <p class="band-note rw-comment">Keybash makes a key for each account, or takes its password once, and keeps it sealed.</p>
+  </div>
+  <fieldset class="bt-knock kb-look">
+    <legend>Choose</legend>
+    <div class="rw-keys"><span class="rw-it">Who looks</span><span class="rw-key"><input type="radio" name="kb-look" id="kb-look-browser" value="browser" checked>
+      <label for="kb-look-browser">Your browser</label>
+      </span><span class="rw-key"><input type="radio" name="kb-look" id="kb-look-admin" value="admin">
+      <label for="kb-look-admin">An administrator</label>
+      </span><span class="rw-key"><input type="radio" name="kb-look" id="kb-look-left" value="left">
+      <label for="kb-look-left">Somebody who leaves</label>
+      </span><span class="rw-key"><input type="radio" name="kb-look" id="kb-look-backup" value="backup">
+      <label for="kb-look-backup">A stolen backup</label>
+      </span>
+    </div>
+    <div class="bt-knocks" aria-live="polite">
+      <div class="bt-knock-one kb-look-is-browser">
+        <div class="bt-sees">
+          <div class="kb-lanes">
+            <div>
+              <h4><svg class="rw-i" aria-hidden="true"><use href="#i-window"/></svg>Your browser</h4>
+            </div>
+            <ul>
+              <li class="kb-back"><strong>The screen</strong><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg><small>comes to you</small></li>
+              <li class="kb-forth"><strong>What you type</strong><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg><small>goes to the server</small></li>
+              <li class="kb-stay"><strong>The key, the password</strong><i class="bt-road bt-road-no" aria-hidden="true"><svg class="bt-cross" aria-hidden="true"><line x1="50%" x2="0" y1="8" y2="8"/><line x1="50%" x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i><small>stay in Keybash</small></li>
+            </ul>
+            <div>
+              <h4><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg>Keybash</h4>
+              <span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span>
+          <h3>Only the screen.</h3>
+          <p>Your browser draws the terminal or the desktop. The key and the password never come to it, so nothing in it can give them away.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-look-is-admin">
+        <div class="bt-sees">
+          <div class="kb-card">
+            <div class="rw-card-top">
+              <h4><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg>deploy</h4>
+              <span class="rw-pill rw-pill-plain">Key</span>
+            </div>
+            <dl>
+              <div><dt>Fingerprint</dt><dd class="rw-mono">SHA256:9fK2&hellip;xQ7w</dd></div>
+              <div><dt>Line for the server</dt><dd class="rw-mono">restrict,pty ssh-ed25519 AAAA&hellip;</dd></div>
+              <div><dt>Private half</dt><dd><span class="kb-black" aria-hidden="true"></span><small>Never shown, to anybody</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-eye"/></svg></span>
+          <h3>A fingerprint.</h3>
+          <p>Keybash makes the key itself and shows only its public half. A password is typed in once, and never shown again, to administrators either.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-look-is-left">
+        <div class="bt-sees">
+          <div class="kb-card">
+            <div class="rw-card-top">
+              <h4><span class="bt-face">B</span>ben</h4>
+              <span class="rw-pill rw-pill-bad">Taken off</span>
+            </div>
+            <ul class="kb-lost">
+              <li><s>deploy on web-01</s><small>The open terminal ended at once</small></li>
+              <li><s>deploy on nas-01</s><small>Opens nothing any more</small></li>
+            </ul>
+            <p class="bt-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg><span>Keys to change on your servers: <b>none</b></span></p>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-signout"/></svg></span>
+          <h3>Nothing to take along.</h3>
+          <p>They never had the key. Taking them off the account ends what they have open, and no server has to be touched.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-look-is-backup">
+        <div class="bt-sees">
+          <div class="kb-card">
+            <div class="rw-card-top">
+              <h4><svg class="rw-i" aria-hidden="true"><use href="#i-backup"/></svg>A backup, opened in an editor</h4>
+            </div>
+            <pre class="kb-noise" aria-hidden="true">8f1c 03ae d97b 5512 e0c4 6a2f 91bd 7e38
+c25d 40f7 1b9e a863 0dd1 f47a 5c86 22eb
+7a90 e6b3 384f cd05 b21a 9fe8 046d 73c1
+15d8 a7fc 6e29 804b f3c5 1d72 ba0e 59f6
+e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
+            <p class="bt-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg><span>It opens only with the recovery code, which you keep somewhere else.</span></p>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg></span>
+          <h3>Sealed records.</h3>
+          <p>Every key and password is encrypted, and the key that opens them is never in the backup.</p>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</section>
+
+<section class="band rw-band band-tint" id="access">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">03 / Access</p>
+      <h2 class="band-title">For an hour, not forever.</h2>
+    </div>
+    <p class="band-note rw-comment">What is needed once a month need not stand open all year. Press Send request.</p>
+  </div>
+  <fieldset class="rw-take kb-access">
+    <legend>Ask for access</legend>
+    <ol class="rw-stops">
+      <li class="rw-stop-ask"><h3><b>1</b>Carol asks</h3><div class="rw-stage"><div class="bt-sheet"><strong>Ask for postgres</strong><p class="kb-sub">On db-01. An approver or an administrator answers it.</p><p class="rw-label">How long you need it</p><p class="kb-pick"><span>15 minutes</span><span class="kb-picked">1 hour</span><span>4 hours</span></p><p class="rw-label">Why</p><p class="kb-quote">Move the orders table to the new disk</p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-code" value="code"><label class="rw-btn" for="kb-ask-code">Send request</label></span></li>
+      <li class="rw-stop-code"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b>Maya answers</h3><div class="rw-stage"><div class="rw-empty kb-not">Nobody has asked yet</div><div class="bt-sheet kb-then"><strong>carol asks for postgres</strong><p class="kb-sub">On db-01, for 1 hour, from the moment it is approved.</p><p class="rw-label">Their reason</p><p class="kb-quote">Move the orders table to the new disk</p><p class="kb-sub kb-given"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Approved by maya</p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-out" value="out"><label class="rw-btn" for="kb-ask-out">Approve</label></span></li>
+      <li class="rw-stop-out"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>3</b>It ends by itself</h3><div class="rw-stage"><div class="rw-empty kb-not">Shut until somebody says yes</div><div class="bt-sheet kb-then"><strong>carol on postgres</strong><p class="kb-sub">On db-01. Nobody has to remember to take it back.</p><pre class="kb-term kb-small"><span><b>postgres@db-01:~$ </b>psql orders</span>
+<span><b>orders=# </b><i class="kb-caret"></i></span></pre><p class="kb-left"><i class="kb-run" aria-hidden="true"></i><span><b>1 hour left</b><span>ends 11:24</span></span></p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-ask" value="ask" checked><label class="rw-again" for="kb-ask-ask">Once more</label></span></li>
+    </ol>
+  </fieldset>
+  <ul class="rw-facts">
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg><strong>Never your own</strong>Nobody answers their own request. An account can name who may.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg><strong>A day to answer</strong>A request that nobody answers is closed after 24 hours.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-power"/></svg><strong>At that moment</strong>The end closes what is open through it, even when nothing can be written.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-ban"/></svg><strong>Sooner, if need be</strong>End now, or End and block, closes it with one press.</li>
+  </ul>
+</section>
+
+<section class="band rw-band" id="signing-in">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">04 / Signing in</p>
+      <h2 class="band-title">A stolen password is not enough.</h2>
+    </div>
+    <p class="band-note rw-comment">Everybody signs in with a passkey, or with a password and a code from their phone. The second step cannot be turned off.</p>
+  </div>
+  <fieldset class="rw-take bt-unlock">
+    <legend>Sign in</legend>
+    <div class="rw-keys"><span class="rw-it">Sign in with</span><span class="rw-key"><input type="radio" name="kb-with" id="kb-with-passkey" value="passkey" checked>
+      <label for="kb-with-passkey">A passkey</label>
+      </span><span class="rw-key"><input type="radio" name="kb-with" id="kb-with-digits" value="digits">
+      <label for="kb-with-digits">A password and a code</label>
+      </span>
+    </div>
+    <ol class="rw-stops">
+      <li class="rw-stop-ask"><h3><b>1</b>You sign in</h3><div class="rw-stage"><div class="rw-safe"><svg class="rw-i" aria-hidden="true"><use href="#i-person"/></svg><strong>carol</strong><span><span class="rw-by-key">with a passkey</span><span class="rw-by-code">with a password, then a code</span></span></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-code" value="code"><label class="rw-btn" for="kb-code-code">Sign in</label></span></li>
+      <li class="rw-stop-code"><i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b><span class="rw-by-key">Your face or fingerprint</span><span class="rw-by-code">Your app shows a code</span></h3><div class="rw-stage"><div class="rw-phone"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 51 12" aria-hidden="true"><rect y="7.6" width="2.7" height="4.4" rx="0.8"/><rect x="4" y="5.2" width="2.7" height="6.8" rx="0.8"/><rect x="8" y="2.6" width="2.7" height="9.4" rx="0.8"/><rect x="12" width="2.7" height="12" rx="0.8"/><path d="M19.4 4.6a7 7 0 0 1 9.6 0M21.4 7.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="24.2" cy="10.4" r="1.2"/><path d="M35.6 1.1h10.2a2.4 2.4 0 0 1 2.4 2.4v5a2.4 2.4 0 0 1-2.4 2.4H35.6a2.4 2.4 0 0 1-2.4-2.4v-5a2.4 2.4 0 0 1 2.4-2.4z"/><rect x="35" y="2.9" width="9.6" height="6.2" rx="1.2"/><rect x="49.6" y="4.2" width="1.4" height="3.6" rx="0.7"/></svg></i><p><span class="rw-by-key">Your phone</span><span class="rw-by-code">Authenticator app</span></p><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="rw-awake rw-by-code"><small>Keybash</small><strong class="rw-digits" aria-hidden="true"><b><i>9
+8
+0
+1
+6
+4
+5
+3
+9
+8
+0
+1
+6
+4
+5
+3</i></b><b><i>1
+7
+6
+5
+3
+2
+0
+8
+1
+7
+6
+5
+3
+2
+0
+8</i></b><b><i>3
+2
+4
+9
+7
+8
+1
+6
+3
+2
+4
+9
+7
+8
+1
+6</i></b><b><i>4
+3
+1
+2
+9
+0
+3
+5
+4
+3
+1
+2
+9
+0
+3
+5</i></b><b><i>0
+5
+8
+0
+4
+6
+7
+9
+0
+5
+8
+0
+4
+6
+7
+9</i></b><b><i>6
+9
+7
+8
+5
+1
+2
+4
+6
+9
+7
+8
+5
+1
+2
+4</i></b></strong><i class="rw-tick" aria-hidden="true"></i></div><div class="rw-awake rw-face rw-by-key"><span><svg class="rw-i" aria-hidden="true"><use href="#i-face"/></svg></span><strong><span class="rw-face-ask">Use your passkey?</span><span class="rw-face-yes">It is you</span></strong><small>keybash.office.example</small></div></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-out" value="out"><label class="rw-btn" for="kb-code-out"><span class="rw-by-key">Look at the phone</span><span class="rw-by-code">Type the code</span></label></span></li>
+      <li class="rw-stop-out"><i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>3</b>Your servers</h3><div class="rw-stage"><p class="rw-digits rw-boxes rw-by-code" aria-hidden="true"><b><i>9
+8
+0
+1
+6
+4
+5
+3
+9
+8
+0
+1
+6
+4
+5
+3</i></b><b><i>1
+7
+6
+5
+3
+2
+0
+8
+1
+7
+6
+5
+3
+2
+0
+8</i></b><b><i>3
+2
+4
+9
+7
+8
+1
+6
+3
+2
+4
+9
+7
+8
+1
+6</i></b><b><i>4
+3
+1
+2
+9
+0
+3
+5
+4
+3
+1
+2
+9
+0
+3
+5</i></b><b><i>0
+5
+8
+0
+4
+6
+7
+9
+0
+5
+8
+0
+4
+6
+7
+9</i></b><b><i>6
+9
+7
+8
+5
+1
+2
+4
+6
+9
+7
+8
+5
+1
+2
+4</i></b></p><div class="rw-empty">Nothing opens until it is you</div><div class="rw-safe rw-given bt-open-until"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg><strong>You are in</strong><span>Signed out after 15 minutes without use, and after 8 hours at most.</span><i class="bt-hours" aria-hidden="true"></i><span class="bt-hours-say">8 hours</span></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-ask" value="ask" checked><label class="rw-again" for="kb-code-ask">Once more</label></span></li>
+    </ol>
+  </fieldset>
+  <ul class="rw-facts">
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg><strong>Passkeys only</strong>With two of them you can turn the password off for yourself. Then nothing that can be typed into a fake page signs you in.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg><strong>Guessing gets slow</strong>After the fifth wrong code each next one waits twice as long, up to a day.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-cookie"/></svg><strong>A cookie is not enough</strong>A second secret, kept by your browser for this address alone, has to come with it.</li>
+    <li><svg class="rw-i" aria-hidden="true"><use href="#i-shield"/></svg><strong>Asked again</strong>Every change to people, servers and accounts needs a code or a passkey from the last ten minutes.</li>
+  </ul>
+</section>
+
+<section class="band rw-band band-tint" id="record">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">05 / The record</p>
+      <h2 class="band-title">Who did what, and nothing more.</h2>
+    </div>
+    <p class="band-note rw-comment">You can see what was done on your servers, and still nobody&rsquo;s password ends up in a log.</p>
+  </div>
+  <fieldset class="bt-knock kb-record">
+    <legend>Choose</legend>
+    <div class="rw-keys"><span class="rw-it">What is written down</span><span class="rw-key"><input type="radio" name="kb-rec" id="kb-rec-terminal" value="terminal" checked>
+      <label for="kb-rec-terminal">In a terminal</label>
+      </span><span class="rw-key"><input type="radio" name="kb-rec" id="kb-rec-desktop" value="desktop">
+      <label for="kb-rec-desktop">On a desktop</label>
+      </span><span class="rw-key"><input type="radio" name="kb-rec" id="kb-rec-files" value="files">
+      <label for="kb-rec-files">In Files</label>
+      </span><span class="rw-key"><input type="radio" name="kb-rec" id="kb-rec-alert" value="alert">
+      <label for="kb-rec-alert">In an alert</label>
+      </span>
+    </div>
+    <div class="bt-knocks" aria-live="polite">
+      <div class="bt-knock-one kb-rec-is-terminal">
+        <div class="bt-sees">
+          <div class="kb-screen">
+            <p class="kb-sbar"><span class="kb-chip kb-on">SSH</span><span class="kb-at">deploy@web-01</span></p>
+            <ul class="kb-rec-lines">
+              <li class="kb-kept"><span><b>deploy@web-01:~$</b> sudo systemctl restart nginx</span><em>Kept</em></li>
+              <li class="kb-gone"><span>[sudo] password for deploy:</span><em>Not kept</em></li>
+              <li class="kb-kept"><span><b>deploy@web-01:~$</b> df -h /srv</span><em>Kept</em></li>
+              <li class="kb-gone"><span>/dev/sdb1  200G  61G  129G  33%</span><em>Not kept</em></li>
+              <li class="kb-kept"><span><b>deploy@web-01:~$</b> exit</span><em>Kept</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+          <h3>The line, not the secret.</h3>
+          <p>A command is written down as the screen showed it, before it runs. What the screen hides is not, and neither is what the server answers. A line that cannot be written does not run.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-rec-is-desktop">
+        <div class="bt-sees">
+          <div class="kb-screen kb-rec-desk">
+            <div class="kb-desk " aria-hidden="true">
+              <div class="kb-win">
+                <p>Bookings<i></i></p>
+                <ul>
+                  <li><b>09:30</b>Room 2</li>
+                  <li><b>11:00</b>Room 1</li>
+                  <li><b>14:15</b>Room 4</li>
+                </ul>
+              </div>
+              <div class="kb-task">
+                <i></i><i></i><i></i><span>10:24</span>
+              </div>
+            </div>
+            <ul class="kb-rec-lines">
+              <li class="kb-kept"><span>Who opened it, where and how long</span><em>Kept</em></li>
+              <li class="kb-gone"><span>The screen, the keys, the pointer</span><em>Not kept</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span>
+          <h3>No filming.</h3>
+          <p>Who was on it, when and for how long. Keybash keeps no picture of the screen and no keys.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-rec-is-files">
+        <div class="bt-sees">
+          <div class="kb-card">
+            <div class="rw-card-top">
+              <h4><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>Files on web-01</h4>
+            </div>
+            <ul class="kb-rec-lines">
+              <li class="kb-kept"><span>carol uploaded <code>release.tar.gz</code> (18 MB)</span><em>Kept</em></li>
+              <li class="kb-kept"><span>carol renamed <code>site</code> to <code>site-old</code></span><em>Kept</em></li>
+              <li class="kb-kept"><span>carol downloaded <code>nginx.conf</code> (1.8 KB)</span><em>Kept</em></li>
+              <li class="kb-gone"><span>What is inside the files</span><em>Not kept</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg></span>
+          <h3>Each file, by name.</h3>
+          <p>What was moved or changed, by whom and when. The files themselves are never copied into the record.</p>
+        </div>
+      </div>
+      <div class="bt-knock-one kb-rec-is-alert">
+        <div class="bt-sees">
+          <div class="kb-msg">
+            <p class="kb-msg-top"><svg class="rw-i" aria-hidden="true"><use href="#i-bell"/></svg><span><strong>An alert</strong><small>by e-mail or Telegram, if you turn it on</small></span></p>
+            <p class="kb-bubble">Keybash: ten sign-ins or more were refused within ten minutes. At 10:24.<br><span>Open: keybash.office.example/activity</span></p>
+            <p class="kb-sub">No person, no server, no address and no command is in it.</p>
+          </div>
+        </div>
+        <div class="bt-gets">
+          <span class="bt-gets-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <h3>No names in it.</h3>
+          <p>A message says what kind of thing, how many and since when. Who and where are only in Keybash.</p>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</section>
+
+<section class="band rw-band" id="stays">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">06 / What stays with you</p>
+      <h2 class="band-title">All of it.</h2>
+    </div>
+    <p class="band-note rw-comment">Keybash is a program on your own Linux server. We run nothing for you, so nothing can leak from us.</p>
+  </div>
+  <div class="st-scene">
+    <div class="st-yours">
+      <div class="st-box">
+        <h3><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg>Your own server</h3>
+        <ul>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-key"/></svg></span><div><strong>Keys and passwords</strong><small>Each sealed on its own</small></div></li>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>The key that opens them</strong><small>In a folder of its own, and never in a backup</small></div></li>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><strong>Who did what</strong><small>Each entry holds the one before it, so a change shows</small></div></li>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-backup"/></svg></span><div><strong>Backups</strong><small>Made every day, and opened again before they count</small></div></li>
+        </ul>
+      </div>
+      <div class="st-box">
+        <h3><svg class="rw-i" aria-hidden="true"><use href="#i-window"/></svg>Your browser</h3>
+        <ul>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg></span><div><strong>Your passkeys</strong><small>Keybash keeps only their public halves</small></div></li>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>What you see</strong><small>The fonts and the pages come from your server alone</small></div></li>
+        </ul>
+      </div>
+    </div>
+    <i class="bt-road bt-road-no" aria-hidden="true"><svg class="bt-cross" aria-hidden="true"><line x1="50%" x2="0" y1="8" y2="8"/><line x1="50%" x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i>
+    <div class="st-ours">
+      <b><span>deny</span>first<span>.</span></b><strong>Nothing</strong>
+      <p>No telemetry, accounts or licence checks.</p>
+    </div>
+  </div>
+  <p class="rw-comment st-out">Out goes only what you turn on: alerts by e-mail or Telegram, and a look for a new release, once a day or when you press it.</p>
+</section>
+
+<section class="band rw-band band-tint" id="why">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">07 / Why Keybash</p>
+      <h2 class="band-title">Six worries fewer.</h2>
+    </div>
+    <p class="band-note rw-comment">Each row names the tests in Keybash&rsquo;s source that fail if it stops being true.</p>
+  </div>
+  <ol class="rules rw-promises kb-why">
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">01</span><div><p class="kb-usual"><s>A key file on every laptop</s></p><h3>One key, and nobody holds it.</h3><p>Keybash makes the key, keeps it sealed and only signs with it. Whoever works with it cannot copy it, lose it or take it to the next job.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> No page and no answer ever shows an account&rsquo;s secret, to an administrator either. <code>Test<wbr>Server<wbr>Accounts<wbr>Are<wbr>An<wbr>Administrators<wbr>And<wbr>Never<wbr>Shown</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">02</span><div><p class="kb-usual"><s>Access somebody forgot to take back</s></p><h3>It ends by itself.</h3><p>For an hour, or until a day you set. What is open through it closes at that moment.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> An end holds even when the disk is full and nothing can be written. <code>Test<wbr>Access<wbr>Ends<wbr>At<wbr>The<wbr>Moment<wbr>Set</code> <code>Test<wbr>An<wbr>End<wbr>That<wbr>Cannot<wbr>Be<wbr>Written<wbr>Still<wbr>Ends<wbr>Access</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">03</span><div><p class="kb-usual"><s>A warning people click away</s></p><h3>A swapped server gets nothing.</h3><p>Each server&rsquo;s identity is approved once. If another answers in its place, Keybash stops before it sends a password or a signature.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A changed key or certificate ends the attempt before anybody signs in. <code>Test<wbr>SSH<wbr>Changed<wbr>Host<wbr>Key<wbr>Stops<wbr>Before<wbr>Authentication</code> <code>Test<wbr>A<wbr>Desktop<wbr>Stops<wbr>Before<wbr>The<wbr>Server<wbr>When<wbr>Its<wbr>Certificate<wbr>Changed</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">04</span><div><p class="kb-usual"><s>A shared login, and a log that says &ldquo;deploy&rdquo;</s></p><h3>One record, by person.</h3><p>Who opened what, and which command they typed. A line that cannot be written down does not run, and a changed record shows where.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A command goes to the server only after its entry is written. <code>Test<wbr>Commands<wbr>Unrecorded<wbr>Never<wbr>Run</code> <code>Test<wbr>Activity<wbr>Shows<wbr>Where<wbr>It<wbr>Was<wbr>Changed</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">05</span><div><p class="kb-usual"><s>One program that can reach everything</s></p><h3>It cannot wander off.</h3><p>The part that opens your servers reaches them and your own network. The kernel refuses it every other address, even if somebody breaks into it.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> An address outside is tried, and the kernel refuses it. <code>Test<wbr>Keybash<wbr>Systemd<wbr>Service<wbr>Boundary</code> <code>Test<wbr>Service<wbr>Plan<wbr>Denies<wbr>Every<wbr>Address<wbr>Outside<wbr>The<wbr>Target<wbr>Networks</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">06</span><div><p class="kb-usual"><s>A stolen session cookie</s></p><h3>It opens nothing.</h3><p>A session needs a second secret, which the browser keeps for Keybash&rsquo;s address alone and never sends anywhere else.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A request with the right cookie alone gets the answer of a stranger. <code>Test<wbr>The<wbr>Cookie<wbr>Alone<wbr>Opens<wbr>Nothing</code></p></li>
+  </ol>
+</section>
+
+<section class="band" id="release">
+  <div class="rw-release">
+    <div>
+      <p class="eyebrow">08 / Release</p>
+      <h2 class="band-title">Not released yet.</h2>
+      <p class="band-prose">Keybash works today, in its own tests and on test servers. Before its first signed release comes an independent audit of that exact version, with what it finds put right, and a trial on real Linux and Windows servers with Chrome, Edge, Firefox and Safari. Until then, keep only test data in it. No date is promised.</p>
+      <p class="rw-source"><a class="text-link arrow-ne" href="https://github.com/denyfirst/keybash">Read the source</a></p>
+      <p class="rw-own rw-comment">The people, servers and names on this page are made up. What Keybash says about them is in its own words.</p>
+      <h3 class="rw-later-title">What the first release does not do</h3>
+      <ul class="rw-later">
+        <li><strong>Face the internet.</strong> Keybash answers on your own network or through your VPN.</li>
+        <li><strong>Film the screen.</strong> The record shows the line that was typed, and not what a script then did.</li>
+        <li><strong>Hide from the server it runs on.</strong> Whoever controls that machine as root controls Keybash too.</li>
+      </ul>
+    </div>
+    <article class="team-card" aria-labelledby="kb-card-name">
+      <div class="team-card-top">
+        <p class="team-card-mark" id="kb-card-name">keybash<span class="bt-stop">.</span></p>
+        <span class="team-card-tag">Not released yet</span>
+      </div>
+      <dl class="team-card-rows">
+        <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
+        <div><dt>Opens</dt><dd>SSH terminals, RDP desktops, files</dd></div>
+        <div><dt>On your servers</dt><dd>Nothing to install</dd></div>
+        <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
+        <div><dt>Reports to us</dt><dd>Nothing</dd></div>
+      </dl>
+    </article>
+  </div>
+  <h3 class="st-gone-title">For whom</h3>
+  <!--
+    One free edition, for one person and for a team, and what may come later
+    beside it. Keybash's ADR 0020 decides it.
+  -->
+  <ul class="kb-eds">
+    <li><p class="kb-ed-top"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-person"/></svg></span><span class="rw-pill rw-pill-plain">Free, for good</span></p><h3>Just you</h3><p>Your own servers from any browser, with nothing to approve.</p><ul><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Terminals, desktops and files</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>A passkey, or a password and a code</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Backups, updates and alerts</li></ul></li>
+    <li><p class="kb-ed-top"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-people"/></svg></span><span class="rw-pill rw-pill-plain">Free, for good</span></p><h3>A team</h3><p>The same install. The team&rsquo;s pages come with the second person.</p><ul><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Users, approvers, administrators, auditors</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Access on request, and for a time</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Sessions, and who did what</li></ul></li>
+    <li class="kb-later"><p class="kb-ed-top"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-places"/></svg></span><span class="rw-pill rw-pill-plain">May come later</span></p><h3>A company</h3><p>For signing in through your own directory. Nothing of it is built yet.</p><ul><li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>OpenID Connect, SAML, Active Directory</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Sending the record to your own system</li><li><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg>Nothing free today moves into it</li></ul></li>
+  </ul>
+</section>
