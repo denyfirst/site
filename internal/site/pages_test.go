@@ -328,7 +328,7 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		t.Fatal("the front page does not say what is coming")
 	}
 	if !strings.Contains(soon, `<h3>Coming soon</h3>`) ||
-		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-comment">None of these is available yet, and no date is promised.</p>`) {
+		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-comment">Only Porch is available today. No date is promised for the others.</p>`) {
 		t.Error("the front page does not say its coming products are not available, and that no date is promised")
 	}
 	at, lines := 0, 0
@@ -499,29 +499,23 @@ func TestTheMailPolicyInTheZoneIsTheOneWeQuote(t *testing.T) {
 	}
 }
 
-// Mohur and Keybash have no page here, and what the front page says each does
-// and never does is in their own READMEs. Mohur's repository is not public, so
-// they are read where a checkout of each is named, and held as they stand here
-// everywhere else.
-func TestWhatTheNamedProductsDoIsTheirs(t *testing.T) {
-	for _, p := range []struct{ name, does, never, checkout, quote string }{
-		{"Mohur", "Carries messages that arrive already sealed", "Lets a server read one", "MOHUR_CHECKOUT", "Servers carry only ciphertext"},
-		{"Keybash", "Opens your servers in a browser", "Shows a saved password again", "KEYBASH_CHECKOUT", "The keys and passwords of those servers stay in one place, and nobody can read them back."},
-	} {
-		if does, never := frontScope(t, p.name); does != p.does || never != p.never {
-			t.Errorf("the front page says %s %q and never %q; hold what replaced it", p.name, does, never)
-		}
-		root := os.Getenv(p.checkout)
-		if root == "" {
-			continue
-		}
-		readme, err := os.ReadFile(filepath.Join(root, "README.md"))
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !strings.Contains(flat(string(readme)), p.quote) {
-			t.Errorf("%s's README.md no longer says %q, which the front page rests on", p.name, p.quote)
-		}
+// Mohur has no page here, and what the front page says it does and never does
+// is in its own README. Its repository is not public, so that is read where a
+// checkout of it is named, and held as it stands here everywhere else.
+func TestWhatMohurDoesIsMohursOwn(t *testing.T) {
+	if does, never := frontScope(t, "Mohur"); does != "Carries messages that arrive already sealed" || never != "Lets a server read one" {
+		t.Errorf("the front page says Mohur %q and never %q; hold what replaced it", does, never)
+	}
+	root := os.Getenv("MOHUR_CHECKOUT")
+	if root == "" {
+		return
+	}
+	readme, err := os.ReadFile(filepath.Join(root, "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if quote := "Servers carry only ciphertext"; !strings.Contains(flat(string(readme)), quote) {
+		t.Errorf("Mohur's README.md no longer says %q, which the front page rests on", quote)
 	}
 }
 
@@ -533,14 +527,14 @@ func TestTheWindowShowsTheProductsOwnScreens(t *testing.T) {
 	shapes := func(s string) string {
 		return strings.Join(regexp.MustCompile(`<(?:rect|path|circle)[^>]*>`).FindAllString(s, -1), "")
 	}
-	for _, name := range []string{"rootwell", "borte"} {
+	for _, name := range []string{"rootwell", "borte", "keybash"} {
 		mark, ok := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
 		icon := shapes(asset(t, "assets/"+name+"-icon.svg"))
 		if !ok || icon == "" || shapes(mark) != icon {
 			t.Errorf("the mark of %s in the front page is not its icon", name)
 		}
 	}
-	for _, name := range []string{"porch", "mohur", "keybash"} {
+	for _, name := range []string{"porch", "mohur"} {
 		mark, _ := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
 		if !strings.HasPrefix(mark, `<rect width="32" height="32" rx="7" fill="#16181d"/><path fill="#f0f0f2" d="`) || shapes(mark) != mark || strings.Count(mark, "<") != 3 {
 			t.Errorf("the mark of %s is not a letter and a stop on the ground the others have", name)
@@ -562,6 +556,15 @@ func TestTheWindowShowsTheProductsOwnScreens(t *testing.T) {
 		[2]string{`<p class="bt-tally">`, "</p>"}, [2]string{`<fieldset class="bt-whos">`, "</fieldset>"}, [2]string{`<div class="bt-door">`, "</div>"},
 		[2]string{`<ul class="bt-where">`, "</ul>"}, [2]string{`<p class="bt-says"`, "</p>"})
 	same("rootwell", strings.NewReplacer(".example.com", ".example"), [2]string{`<div class="rw-tiles">`, "</div>\n"}, [2]string{`<p class="rw-row rw-row-top"`, "</p>"})
+	// There web-01 opens its files too, on a page the front page's screen has not.
+	files, ok := between(pageBody(t, "/keybash"), `<span class="rw-press-in"><input type="radio" name="kb-page" id="kb-page-files-card"`, "Files</span></span>")
+	if !ok {
+		t.Fatal("Keybash's page no longer opens a server's files from its card")
+	}
+	same("keybash", strings.NewReplacer(`<span class="rw-press-in"><input type="radio" name="kb-page" id="kb-page-files-card"`+files+"Files</span></span>", ""),
+		[2]string{`</span>Production<small>`, "</ul>"}, [2]string{`</span>Office<small>`, "</ul>"},
+		[2]string{`<div class="kb-screen kb-session kb-open-web">`, "</pre>"}, [2]string{`<div class="kb-screen kb-session kb-open-db">`, "</pre>"},
+		[2]string{`<div class="kb-screen kb-session kb-open-nas">`, "</pre>"}, [2]string{`<div class="kb-screen kb-session kb-open-desk">`, `<div class="kb-task">`})
 	listed := func(s string) string {
 		list, _ := between(s, `<ul class="rw-rows">`, "</ul>")
 		// There a row opens, and has an arrow that says so.
@@ -594,9 +597,9 @@ func TestTheFrontPageIsTheStylesheetAlone(t *testing.T) {
 	}
 	// Its one script draws the lens, and is held on its own.
 	main = strings.Replace(main, `<script src="/hero.js" defer></script>`, "", 1)
-	ids := pressed(t, main, "dn|rw|bt", map[string]choice{
-		"dn-tab": {3, "porch"}, "dn-rule": {3, "evidence"}, "dn-ask": {4, "page"}, "dn-byte": {2, "same"},
-		"rw-show": {4, "all"}, "bt-who": {5, "ada"},
+	ids := pressed(t, main, "dn|rw|bt|kb", map[string]choice{
+		"dn-tab": {4, "porch"}, "dn-rule": {3, "evidence"}, "dn-ask": {4, "page"}, "dn-byte": {2, "same"},
+		"rw-show": {4, "all"}, "bt-who": {5, "ada"}, "kb-open": {8, "none"},
 	})
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
 	pressing := ""
@@ -608,7 +611,7 @@ func TestTheFrontPageIsTheStylesheetAlone(t *testing.T) {
 		var rules []string
 		switch {
 		case !strings.HasPrefix(id, "dn-"):
-			continue // Rootwell's and Borte's own, held on their pages.
+			continue // Rootwell's, Borte's and Keybash's own, held on their pages.
 		case group == "tab":
 			rules = []string{".dn-win:not(:has(#" + id + ":checked)) .dn-at-" + value, ".dn-win:not(:has(#" + id + ":checked)) .dn-app-" + value}
 		case group == "rule":

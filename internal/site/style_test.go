@@ -95,12 +95,13 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 
 	// Each owner's pages override four tokens with its own colours
 	// (body[data-owner="organisation"], body[data-owner="borte"],
-	// body[data-owner="rootwell"]); text is set in those there, so each
-	// owner's are held as well.
+	// body[data-owner="rootwell"], body[data-owner="keybash"]); text is set in
+	// those there, so each owner's are held as well.
 	owners := map[string]map[string]string{
 		"organisation": {"link": "brand-link", "tool": "brand", "accent": "brand-accent"},
 		"borte":        {"link": "borte-link", "tool": "borte-tool", "accent": "borte-accent"},
 		"rootwell":     {"link": "rootwell-link", "tool": "rootwell-tool", "accent": "rootwell-accent"},
+		"keybash":      {"link": "keybash-link", "tool": "keybash-tool", "accent": "keybash-accent"},
 	}
 
 	for owner, overrides := range owners {
@@ -221,7 +222,7 @@ func TestTheTypefaceIsServedFromHereAndIsTheOneChosen(t *testing.T) {
 	}
 	// Beside it the sheet asks for the mark at a comment, which is the mark of
 	// whose page it is: the picture that page already has in its tab.
-	want := []string{`"` + FontPath + `"`, `"/icon-denyfirst.svg"`, `"/icon-borte.svg"`, `"/icon-rootwell.svg"`}
+	want := []string{`"` + FontPath + `"`, `"/icon-denyfirst.svg"`, `"/icon-borte.svg"`, `"/icon-rootwell.svg"`, `"/icon-keybash.svg"`}
 	got := []string{}
 	for _, m := range regexp.MustCompile(`url\(([^)]*)\)`).FindAllStringSubmatch(sheet, -1) {
 		got = append(got, m[1])
@@ -229,7 +230,7 @@ func TestTheTypefaceIsServedFromHereAndIsTheOneChosen(t *testing.T) {
 	if !slices.Equal(got, want) {
 		t.Errorf("the stylesheet loads %v, and not %v", got, want)
 	}
-	for owner, icon := range map[string]string{"organisation": "/icon-denyfirst.svg", "borte": "/icon-borte.svg", "rootwell": "/icon-rootwell.svg"} {
+	for owner, icon := range map[string]string{"organisation": "/icon-denyfirst.svg", "borte": "/icon-borte.svg", "rootwell": "/icon-rootwell.svg", "keybash": "/icon-keybash.svg"} {
 		if !regexp.MustCompile(`body\[data-owner="` + owner + `"\] \{\n  --mark: +url\("` + regexp.QuoteMeta(icon) + `"\);`).MatchString(sheet) {
 			t.Errorf("a comment on a page of %s does not stand beside %s", owner, icon)
 		}
@@ -325,11 +326,11 @@ func TestTheStylesheetDrawsOnlyWhatIsHere(t *testing.T) {
 }
 
 // The organisation's pages keep the brand's red for their links and buttons;
-// Porch's violet is only Porch's card, and Borte's blue and Rootwell's graphite
-// only their own pages and cards.
+// Porch's violet is only Porch's card, and Borte's blue, Rootwell's graphite
+// and Keybash's cyan only their own pages and cards.
 func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	sheet := stylesheet(t)
-	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte", "rootwell": "rootwell"} {
+	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte", "rootwell": "rootwell", "keybash": "keybash"} {
 		tool := prefix + "-tool"
 		if owner == "organisation" {
 			tool = prefix
@@ -344,7 +345,7 @@ func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	}
 	for path := range pages {
 		want := "organisation"
-		if path == "/borte" || path == "/rootwell" {
+		if path == "/borte" || path == "/rootwell" || path == "/keybash" {
 			want = path[1:]
 		}
 		if !strings.Contains(pageBody(t, path), `<body data-owner="`+want+`">`) {
@@ -515,12 +516,15 @@ func TestThePagesPrint(t *testing.T) {
 	// Every rule that sets white words on a colour has one here that sets them
 	// in ink, by a selector that weighs as much: until v0.7.0 the pressed keys
 	// and the buttons of Borte's page were printed white on white.
+	const key = ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)"
 	inked := map[string]string{
-		`[data-owner="borte"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`: ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
-		`:is([data-of="porch"], [data-of="borte"]) :is(.rw-btn, .rw-b)`:                                     ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
-		`[data-owner="organisation"] .rw-key input:checked + label`:                                         ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
-		".bt-tap > .bt-off": ".bt-tap > .bt-off",
-		".farewell-go":      ".farewell-go",
+		`[data-owner="borte"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`:   key,
+		`[data-owner="keybash"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`: key,
+		`:is([data-of="porch"], [data-of="borte"], [data-of="keybash"]) :is(.rw-btn, .rw-b)`:                  key,
+		`[data-owner="organisation"] .rw-key input:checked + label`:                                           key,
+		".bt-tap > .bt-off":  ".bt-tap > .bt-off",
+		".kb-vault .rw-mark": ".kb-vault .rw-mark",
+		".farewell-go":       ".farewell-go",
 	}
 	whites := 0
 	for _, m := range regexp.MustCompile(`(?m)^([^{}@]+)\{[^}]*[\s{]color: #ffffff;`).FindAllStringSubmatch(sheet, -1) {
@@ -547,11 +551,11 @@ func TestThePagesPrint(t *testing.T) {
 	}
 }
 
-// Borte's and Rootwell's pages and the front page are laid out by one rule. Three columns with
-// one gap between them; what is written beside a heading stands over the
-// third, ends where the heading ends and is four lines at the most; the
-// heading of a step stands in the middle, over what it names; and what a row
-// of keys chooses is said over them, never beside them.
+// Borte's, Rootwell's and Keybash's pages and the front page are laid out by
+// one rule. Three columns with one gap between them; what is written beside a
+// heading stands over the third, ends where the heading ends and is four lines
+// at the most; the heading of a step stands in the middle, over what it names;
+// and what a row of keys chooses is said over them, never beside them.
 func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 	sheet := stylesheet(t)
 	for selector, want := range map[string]string{
@@ -594,7 +598,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 	number := regexp.MustCompile(`(?:<p class="bt-step bt-step-\d">|<h3>)<b>(\d)</b>`)
-	for path, least := range map[string]int{"/": 4, "/borte": 6, "/rootwell": 6} {
+	for path, least := range map[string]int{"/": 4, "/borte": 6, "/rootwell": 6, "/keybash": 7} {
 		body := pageBody(t, path)
 		heads := strings.Split(body, `<div class="band-head">`)[1:]
 		for _, head := range heads {
@@ -639,7 +643,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 // compares is set to be seen.
 func TestWhatWeSayIsAComment(t *testing.T) {
 	sheet := stylesheet(t)
-	for path, least := range map[string]int{"/": 7, "/borte": 13, "/rootwell": 13} {
+	for path, least := range map[string]int{"/": 7, "/borte": 13, "/rootwell": 13, "/keybash": 8} {
 		body := pageBody(t, path)
 		// One is never said straight under another: two are one, in two parts.
 		if two := regexp.MustCompile(`(?s)<(?:p|div) class="[^"]*\brw-comment\b[^"]*"[^>]*>(?:[^<]|<(?:/?(?:strong|em|span|a|code|small|b)\b)[^>]*>)*</p>\s*<(?:p|div) class="[^"]*\brw-comment\b`).FindString(body); two != "" {
@@ -682,7 +686,7 @@ func TestThePhoneIsTheSameOneEverywhere(t *testing.T) {
 			t.Errorf("%s gives the phone a size of its own: %s", m[1], m[2])
 		}
 	}
-	for path, want := range map[string]int{"/borte": 3, "/rootwell": 1} {
+	for path, want := range map[string]int{"/borte": 3, "/rootwell": 1, "/keybash": 1} {
 		body := pageBody(t, path)
 		phones, lines := strings.Count(body, `class="rw-phone"`), strings.Count(body, `<div class="rw-phone"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg`)
 		if phones != want || lines != want {
