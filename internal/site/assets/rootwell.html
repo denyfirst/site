@@ -1,16 +1,18 @@
 <!--
-  Rootwell's page, before its release: Rootwell itself in a browser window,
-  its nine pages to open, and under it what it does, each as what it is about: a
-  certificate, a phone, a file. What it says of Rootwell
-  is held by a test that reads Rootwell's source. Everything that can be pressed
-  is a radio button or a checkbox under its own words, so nothing jumps, and
-  nothing is scripted, asked or sent.
+  Rootwell's page: Rootwell itself in a browser window, its nine pages to open,
+  under it what it does, each as what it is about: a certificate, a phone, a
+  file, and then the lines that install it. What it says of Rootwell is held by
+  a test that reads Rootwell's source, and the lines are those of Rootwell's own
+  docs/install.md at the release the page names, to the letter. Everything that
+  can be pressed is a radio button or a checkbox under its own words, so nothing
+  jumps, and nothing is asked or sent. One script is loaded, copy.js: it puts the
+  lines on the screen on the clipboard when Copy is pressed.
 -->
 <svg class="rw-sprite" aria-hidden="true"><symbol id="i-lock" viewBox="0 0 24 24"><rect class="rw-f" x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-cert" viewBox="0 0 24 24"><path class="rw-f" d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8.5 11h7M8.5 14.5h4.5"/></symbol><symbol id="i-root" viewBox="0 0 24 24"><path class="rw-f" d="M12 3.5l7 3v5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5v-5z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle class="rw-f" cx="8" cy="15.5" r="4"/><path d="M11 12.5L19 4.5M16 7.5l2.2 2.2M13.8 9.7l1.8 1.8"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.8-5"/></symbol><symbol id="i-bad" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5.4 5 11.6 0 17M12 3.5c-5 5.4-5 11.6 0 17"/></symbol><symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8.5h15M15.5 5L19 8.5M20 15.5H5M8.5 12L5 15.5 8.5 19"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-renew" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4.5V9h-4.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path class="rw-f" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-look" viewBox="0 0 24 24"><circle class="rw-f" cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path class="rw-f" d="M2.5 12c2.2-4.3 5.4-6.5 9.5-6.5s7.3 2.2 9.5 6.5c-2.2 4.3-5.4 6.5-9.5 6.5S4.7 16.3 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-csr" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M12 11v6M9 14h6"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.2c1.3-1.9 3.1-2.9 5.3-2.9s4 1 5.3 2.9"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><path class="rw-f" d="M5 4.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/><path d="M5 13.5h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM7.5 7.5h1M7.5 16.5h1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path class="rw-f" d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect class="rw-f" x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect class="rw-f" x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M7 6.8h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol><symbol id="i-der" viewBox="0 0 24 24"><path class="rw-f" d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9.5 11.5v5M13 11.5h1.5v5H13z"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path class="rw-f" d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.2v.2"/></symbol><symbol id="i-backup" viewBox="0 0 24 24"><rect class="rw-f" x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle class="rw-f" cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3h-.8M9 15c1.8 1.4 4.2 1.4 6 0"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect class="rw-f" x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol><symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8 4 4-4 4"/><path d="M14 12H4"/></symbol><symbol id="i-passkey" viewBox="0 0 24 24"><circle class="rw-f" cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 10-5.5"/><circle cx="18" cy="11.5" r="2.5"/><path d="M18 14v7"/><path d="M18 18.5h2"/></symbol></svg>
 
 <section class="hero rw-hero">
   <div itemscope itemtype="https://schema.org/SoftwareApplication">
-    <p class="rw-status"><span class="badge rw-badge">Not released yet</span> <span class="rw-status-note">No date is promised.</span></p>
+    <p class="rw-status"><span class="badge badge-live">Free and open source</span> <a class="rw-status-note" href="https://github.com/denyfirst/rootwell/releases/tag/{{.Release}}">Release {{.Release}}</a> <a class="rw-status-note" href="#start">Run it on your server</a></p>
     <p class="rw-name">rootwell<span class="rw-stop">.</span></p>
     <h1>Look behind the padlock.</h1>
     <p class="rw-what" itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys. It keeps them encrypted, and checks what a website really serves.</p>
@@ -18,6 +20,10 @@
     <link itemprop="url" href="https://denyfirst.dev/rootwell">
     <meta itemprop="applicationCategory" content="SecurityApplication">
     <meta itemprop="operatingSystem" content="Linux">
+    <meta itemprop="softwareVersion" content="{{.Release}}">
+    <link itemprop="license" href="https://github.com/denyfirst/rootwell/blob/main/LICENSE">
+    <link itemprop="downloadUrl" href="https://github.com/denyfirst/rootwell/releases">
+    <div hidden itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
     <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="https://denyfirst.dev/"></div>
   </div>
   <!-- Rootwell in a browser window: its own nine pages, copied from its source,
@@ -826,25 +832,81 @@ f8 fc 2d 7d 72 52 0d 29 2c</pre></div></div>
   </ol>
 </section>
 
-<section class="band" id="release">
+<section class="band rw-band" id="start">
+  <div class="band-head">
+    <div>
+      <p class="eyebrow">07 / Run it yourself</p>
+      <h2 class="band-title">Three steps.</h2>
+    </div>
+    <p class="band-note rw-comment">No person has audited Rootwell yet. Until a specialist has, give it only certificates and keys you can replace.</p>
+  </div>
+  <fieldset class="bt-knock rw-start">
+    <legend>Three steps</legend>
+    <div class="rw-keys"><span class="rw-it">Step by step</span><span class="rw-key"><input type="radio" name="rw-start" id="rw-start-install" value="install" checked><label for="rw-start-install"><b>1</b>Install it</label></span><span class="rw-key"><input type="radio" name="rw-start" id="rw-start-connect" value="connect"><label for="rw-start-connect"><b>2</b>Connect</label></span><span class="rw-key"><input type="radio" name="rw-start" id="rw-start-account" value="account"><label for="rw-start-account"><b>3</b>Make your account</label></span><span class="rw-key"><input type="radio" name="rw-start" id="rw-start-later" value="later"><label for="rw-start-later">Update, or go back</label></span></div>
+    <div class="bt-knocks" aria-live="polite">
+      <div class="bt-knock-one rw-start-install">
+        <div class="bt-sees">
+          <div class="rw-term"><p class="rw-term-bar"><span class="rw-dots" aria-hidden="true"></span><span>on your server</span><button class="rw-copy" type="button" data-copy="rw-lines-install" aria-label="Copy the lines that install Rootwell" hidden>Copy</button></p><pre><code id="rw-lines-install"><span class="rw-ln">V=<b>{{.Release}}</b></span>
+<span class="rw-ln">cd &amp;&amp; mkdir -p "rootwell-${V}" &amp;&amp; cd "rootwell-${V}"</span>
+<span class="rw-ln">for f in install.sh docker-compose.yml SHA256SUMS SHA256SUMS.sig; do for try in 1 2 3; do curl -fsSLO "https://github.com/denyfirst/rootwell/releases/download/${V}/${f}" &amp;&amp; break; sleep 2; done; done</span>
+<span class="rw-ln">echo 'releases@denyfirst.dev ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDD7Ie9zRf76RynH052/Abkv5k2nzosQd2DihyQMixVR' &gt; allowed_signers</span>
+<span class="rw-ln">ssh-keygen -Y verify -f allowed_signers -I releases@denyfirst.dev -n rootwell-release@denyfirst.dev -s SHA256SUMS.sig &lt; SHA256SUMS &amp;&amp; awk -v v="${V}" 'BEGIN { w["install.sh"]; w["docker-compose.yml"]; w["rootwell-image_" v ".tar"] } length($1) == 64 &amp;&amp; $1 !~ /[^0-9a-f]/ &amp;&amp; $0 == $1 "  " $2 { n[$2]++ } END { for (f in w) if (n[f] != 1) exit 1 }' SHA256SUMS &amp;&amp; sha256sum --ignore-missing -c SHA256SUMS &amp;&amp; test -f install.sh &amp;&amp; test -f docker-compose.yml || { rm -f install.sh docker-compose.yml; echo 'STOP: the download did not verify and was removed'; }</span>
+<span class="rw-ln">rm -f allowed_signers SHA256SUMS SHA256SUMS.sig</span>
+<span class="rw-ln">sudo sh install.sh --version="${V}"</span></code></pre></div>
+        </div>
+        <div class="bt-gets"><h3>Paste it, all of it.</h3><p>On a server only you administer. Ubuntu 24.04, Debian 13 and later get Docker with it; elsewhere, install Docker 25 or later first.</p><p>It has to print <code>Good "rootwell-release@denyfirst.dev" signature</code> with this key, then <code>OK</code> after each of two files. If not, it prints <code>STOP</code> and removes what it downloaded.</p><code class="rw-print">SHA256:ut6bginhZ4lZINMSXNDv3vJ6fyvmDHhtnoBJH0/Nr9Y</code><p>Then it shows a <strong>recovery code</strong>, once. Write it down, keep it away from the server and type <code>SAVED</code>. If the key file and the code are both lost, so is every saved key.</p><details class="rw-why"><summary>Why these lines</summary><p>Run it in a terminal, as it is: sent through a pipe or into a file, it refuses, so the code never lands in one. The first line names the release, so no older one can be handed over in its place. The key is written here and not fetched, and the signature counts for Rootwell&rsquo;s releases alone. A dropped download is tried again, up to three times. <a href="https://github.com/denyfirst/rootwell/blob/{{.Release}}/docs/verify.md">More on checking a release</a>.</p></details></div>
+      </div>
+      <div class="bt-knock-one rw-start-connect">
+        <div class="bt-sees">
+          <div class="rw-term"><p class="rw-term-bar"><span class="rw-dots" aria-hidden="true"></span><span>on your own computer</span><button class="rw-copy" type="button" data-copy="rw-lines-connect" aria-label="Copy the line that connects" hidden>Copy</button></p><pre><code id="rw-lines-connect"><span class="rw-ln">ssh -L 4180:127.0.0.1:4180 you@your-server</span></code></pre></div>
+          <div class="rw-way">
+            <div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><strong>Your computer</strong><small>https://localhost:4180</small></div></div><i class="rw-way-road"><span>SSH</span><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg></span><div><strong>Your server</strong><small>127.0.0.1:4180</small></div></div>
+            <div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><strong>Anybody else</strong><small>your server&rsquo;s address</small></div></div><i class="rw-way-road rw-way-no"><svg class="bt-cross" aria-hidden="true"><line x1="50%" x2="0" y1="8" y2="8"/><line x1="50%" x2="100%" y1="8" y2="8"/><svg x="50%" y="8" overflow="visible" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16"/><path d="M-6-6L6 6M6-6L-6 6"/></svg></svg></i><p>No port of Rootwell&rsquo;s faces the internet.</p>
+          </div>
+        </div>
+        <div class="bt-gets"><h3>Run the line it printed.</h3><p>The install ends with this line, filled in: your name, your server&rsquo;s address and the port of its SSH. Keep that window open while you use Rootwell.</p><p>Rootwell answers on the server itself and nowhere else. SSH is the way to it.</p></div>
+      </div>
+      <div class="bt-knock-one rw-start-account">
+        <div class="bt-sees">
+          <div class="bt-web rw-first"><p class="bt-web-bar" aria-hidden="true"><span class="rw-dots"></span></p><p class="rw-bar"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>https://localhost:4180/setup</span></p><ol><li><small>Step 1 of 3</small><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-person"/></svg></span><strong>Create your account</strong><span>A name, and a password of at least 15 characters.</span></li><li><small>Step 2 of 3</small><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-phone"/></svg></span><strong>Add Rootwell to your phone</strong><span>An authenticator app scans a picture, and you type the code it shows.</span></li><li><small>Step 3 of 3</small><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-text"/></svg></span><strong>Save your recovery codes</strong><span>Ten of them. Each signs you in once without the phone.</span></li></ol></div>
+        </div>
+        <div class="bt-gets"><h3>Open the link it printed last.</h3><p>Before it, run the one line it gives for Windows or for macOS. It ends the browser&rsquo;s warning, which only says that your computer does not know Rootwell&rsquo;s certificate yet.</p><p>Then open the setup link. It works once, for 24 hours, and a new one can always be made.</p></div>
+      </div>
+      <div class="bt-knock-one rw-start-later">
+        <div class="bt-sees">
+          <div class="rw-term"><p class="rw-term-bar"><span class="rw-dots" aria-hidden="true"></span><span>on your server, to go back</span><button class="rw-copy" type="button" data-copy="rw-lines-back" aria-label="Copy the lines that go back a release" hidden>Copy</button></p><pre><code id="rw-lines-back"><span class="rw-ln">cd ~ &amp;&amp; cd "rootwell-$(cat /etc/rootwell/release)"</span>
+<span class="rw-ln">sudo sh install.sh --back</span></code></pre></div>
+          <div class="rw-way">
+            <div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg></span><div><strong>The release you run</strong><small>download a backup first</small></div></div><i class="rw-way-road"><span>Update</span><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg></span><div><strong>The newer one</strong><small>after it copied the vault</small></div></div>
+            <div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg></span><div><strong>The newer one</strong><small>if something is wrong with it</small></div></div><i class="rw-way-road"><span>Go back</span><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><div class="rw-end"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-backup"/></svg></span><div><strong>The release before</strong><small>on that copy of the vault</small></div></div>
+          </div>
+        </div>
+        <div class="bt-gets"><h3>When a newer one is out.</h3><p>Download a backup on the Installation page, then paste the lines of step 1 for the newer release. They copy the vault before they change it.</p><p>These two go back to the release before, on that copy.</p><p>To remove Rootwell, <a href="https://github.com/denyfirst/rootwell/blob/{{.Release}}/docs/install.md#removing-it">the full guide</a> has the lines. They delete every certificate and key it holds.</p></div>
+      </div>
+    </div>
+  </fieldset>
+</section>
+
+<section class="band band-tint" id="release">
   <div class="rw-release">
     <div>
-      <p class="eyebrow">07 / Release</p>
-      <h2 class="band-title">Not released yet.</h2>
-      <p class="band-prose">When Rootwell is released, its signed files are published with the way to check them. A workflow builds them in public and cannot sign; the maintainer builds them again and signs only if every byte matches. No date is promised.</p>
-      <p class="rw-source"><a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell">Read the source</a></p>
+      <p class="eyebrow">08 / Release</p>
+      <h2 class="band-title">Signed, and yours to rebuild.</h2>
+      <p class="band-prose">A workflow builds each release in public and cannot sign it. The maintainer builds it again and signs only if every byte matches. You can do the same, and get the same bytes. AI reviewers read Rootwell before its first release, and what they found is public.</p>
+      <p class="rw-source"><a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell">Read the source</a> <a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell/blob/{{.Release}}/docs/verify.md">Verify it</a> <a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell/blob/{{.Release}}/docs/install.md">Full guide</a> <a class="text-link arrow-ne" href="https://github.com/denyfirst/rootwell/blob/{{.Release}}/docs/AUDIT-2026-12-16.md">What reviewers found</a></p>
       <p class="rw-own rw-comment">The websites and names on this page are made up. What Rootwell says about them is in its own words.</p>
-      <h3 class="rw-later-title">What the first release does not do</h3>
+      <h3 class="rw-later-title">What it does not do yet</h3>
       <ul class="rw-later">
         <li><strong>Renew by itself.</strong> You renew by hand: Rootwell makes the request and keeps its new key, and the certificate that comes back takes the old one&rsquo;s place.</li>
         <li><strong>Write files on your servers.</strong> You download them ready for nginx and Apache, or for Windows and IIS.</li>
         <li><strong>Ask about revocation.</strong> Website check reads the chain, and not whether an issuer has taken a certificate back.</li>
+        <li><strong>Have more than one account.</strong> One person signs in.</li>
       </ul>
     </div>
     <article class="team-card" aria-labelledby="rw-card-name">
       <div class="team-card-top">
         <p class="team-card-mark" id="rw-card-name">rootwell<span class="rw-stop">.</span></p>
-        <span class="team-card-tag">Not released yet</span>
+        <span class="team-card-tag">{{.Release}}</span>
       </div>
       <dl class="team-card-rows">
         <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
@@ -856,3 +918,5 @@ f8 fc 2d 7d 72 52 0d 29 2c</pre></div></div>
     </article>
   </div>
 </section>
+
+<script src="/copy.js" defer></script>

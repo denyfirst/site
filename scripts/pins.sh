@@ -1,5 +1,6 @@
 #!/bin/sh
-# Says which of the tools the workflows pin have fallen behind.
+# Says which of the tools the workflows pin have fallen behind, and whether the
+# Rootwell this site installs has.
 #
 # A workflow runs a tool at one written version, so that what checks this
 # repository changes when somebody changes it. Then nobody hears of the next
@@ -16,9 +17,12 @@
 # others. One its author has withdrawn is not offered by the go command, and a
 # pin on one is behind at once. A new major version has another module path, and
 # is not seen here.
+#
+# Rootwell's release is not one CI runs: its page gives the lines that install
+# it, and a reader who pastes them should not get an old one. A newer one counts
+# at once.
 set -eu
 cd "$(dirname "$0")/.."
-wait=14
 tmp=$(mktemp -d)
 trap 'rm -rf "${tmp}"' EXIT
 
@@ -32,15 +36,19 @@ unreadable() {
 cat .github/workflows/*.yml | tr -d '\r' | sed '/^[[:space:]]*#/d' >"${tmp}/text"
 grep -E '(^|[^a-z])go (install|get|run) .*@' "${tmp}/text" | tr ' ' '\n' | grep '@' >"${tmp}/named" || true
 sed -n 's#^ *porch-version: *#github.com/denyfirst/porch@#p' "${tmp}/text" >>"${tmp}/named"
+[ ! -f internal/site/site.go ] ||
+	tr -d '\r' <internal/site/site.go | sed -n 's#^const RootwellRelease = "\(.*\)"$#github.com/denyfirst/rootwell@\1#p' >>"${tmp}/named"
 sed 's#/cmd/[^@]*@#@#' "${tmp}/named" | sort -u >"${tmp}/pins"
 if grep -vE '^[a-z0-9.-]+(/[A-Za-z0-9._-]+)+@v[0-9]+\.[0-9]+\.[0-9]+$' "${tmp}/pins" >"${tmp}/odd"; then
-	unreadable "A workflow names a tool without a version this reads: $(head -n 1 "${tmp}/odd")"
+	unreadable "Something is named without a version this reads: $(head -n 1 "${tmp}/odd")"
 fi
 [ -s "${tmp}/pins" ] || unreadable 'The workflows pin no tool this can see, so nothing was compared.'
 
 now=$(date -u +%s)
 status=0
 while IFS=@ read -r module pinned; do
+	wait=14
+	[ "${module}" != github.com/denyfirst/rootwell ] || wait=0
 	GOFLAGS='' GOWORK=off go list -m -versions -f '{{range .Versions}}{{println .}}{{end}}' "${module}" </dev/null >"${tmp}/versions" ||
 		unreadable "The versions of ${module} could not be read."
 	grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' "${tmp}/versions" >"${tmp}/released" ||

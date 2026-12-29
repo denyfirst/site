@@ -26,6 +26,7 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 		"/style.css":            "text/css; charset=utf-8",
 		"/theme.js":             "text/javascript; charset=utf-8",
 		"/hero.js":              "text/javascript; charset=utf-8",
+		"/copy.js":              "text/javascript; charset=utf-8",
 		"/icon-denyfirst.svg":   "image/svg+xml",
 		"/favicon.svg":          "image/svg+xml",
 		"/favicon.ico":          "image/x-icon",
@@ -236,7 +237,7 @@ func TestNoInlineStyleOrScript(t *testing.T) {
 // The scripts build nothing from a string, which is what the policy's
 // trusted-types directives promise a browser.
 func TestTheScriptsFeedNoMarkupParser(t *testing.T) {
-	for _, name := range []string{"assets/theme.js", "assets/hero.js"} {
+	for _, name := range []string{"assets/theme.js", "assets/hero.js", "assets/copy.js"} {
 		src := asset(t, name)
 		for _, sink := range []string{"innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function", "setTimeout(\"", "createContextualFragment", "DOMParser"} {
 			if strings.Contains(src, sink) {
@@ -417,7 +418,7 @@ func TestEveryLinkHereAnswers(t *testing.T) {
 
 // The links that leave this site go to its two names, GitHub, or mail.
 func TestEveryLinkElsewhereIsOneWeExpect(t *testing.T) {
-	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/(Organization|SoftwareApplication)$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
+	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/(Organization|SoftwareApplication|Offer)$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
 	var seen []string
 	for path := range pages {
 		for _, m := range regexp.MustCompile(`(?:href|src|itemtype)="((?:https?:|mailto:)[^"]*)"`).FindAllStringSubmatch(pageBody(t, path), -1) {

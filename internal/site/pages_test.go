@@ -85,7 +85,12 @@ func TestWhatLLMsTxtStatesIsSo(t *testing.T) {
 		}
 	}
 	for _, p := range promises.Products {
-		if line := "- [" + p.Name + "](" + p.Home + "): " + p.What + " ([llms.txt](" + p.Home + "llms.txt))"; !strings.Contains(body, line) {
+		// One whose page is here has no llms.txt but this one.
+		line := "- [" + p.Name + "](" + p.Home + "): " + p.What
+		if p.Page == "" {
+			line += " ([llms.txt](" + p.Home + "llms.txt))"
+		}
+		if !strings.Contains(body, line+"\n") {
 			t.Errorf("llms.txt does not carry %s", line)
 		}
 	}
@@ -263,6 +268,9 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	for _, p := range promises.Products {
 		all, shown = append(all, p.Name), append(shown, p.Name)
 		badge[p.Name], address[p.Name], status[p.Name] = `<span class="badge badge-live">Available</span>`, p.Home, "available"
+		if p.Page != "" {
+			address[p.Name] = p.Page
+		}
 	}
 	for _, p := range promises.Coming {
 		all, status[p.Name] = append(all, p.Name), "coming soon"
@@ -328,7 +336,7 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		t.Fatal("the front page does not say what is coming")
 	}
 	if !strings.Contains(soon, `<h3>Coming soon</h3>`) ||
-		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-comment">Only Porch is available today. No date is promised for the others.</p>`) {
+		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-comment">Porch and Rootwell are available today. No date is promised for the others.</p>`) {
 		t.Error("the front page does not say its coming products are not available, and that no date is promised")
 	}
 	at, lines := 0, 0
@@ -792,7 +800,7 @@ func TestTheReceiptIsTrue(t *testing.T) {
 
 	// Kept in your cache: nothing, by the header; and nothing in storage but
 	// the one word the switch remembers.
-	for _, name := range []string{"assets/theme.js", "assets/hero.js"} {
+	for _, name := range []string{"assets/theme.js", "assets/hero.js", "assets/copy.js"} {
 		src := asset(t, name)
 		for _, banned := range []string{"document.cookie", "sessionStorage", "indexedDB", "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "navigator.serviceWorker"} {
 			if strings.Contains(src, banned) {
@@ -800,8 +808,10 @@ func TestTheReceiptIsTrue(t *testing.T) {
 			}
 		}
 	}
-	if strings.Contains(asset(t, "assets/hero.js"), "localStorage") {
-		t.Error("hero.js stores something, and the receipt says the page keeps nothing")
+	for _, name := range []string{"assets/hero.js", "assets/copy.js"} {
+		if strings.Contains(asset(t, name), "localStorage") {
+			t.Errorf("%s stores something, and the receipt says the page keeps nothing", name)
+		}
 	}
 
 	if got := w.Header().Get("Referrer-Policy"); got != "no-referrer" {
