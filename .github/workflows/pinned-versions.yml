@@ -1,7 +1,8 @@
 name: Pinned versions
 
 # Says once a week which of the tools these workflows pin have been behind for
-# two weeks, and whether the Porch that checks this site has (scripts/pins.sh).
+# two weeks, whether the Porch that checks this site has, and whether a newer
+# Rootwell is out than the one its page installs (scripts/pins.sh).
 # Red is all it says: Main checks opens the issue and closes it. No release
 # waits for this one (scripts/main-checks.sh): an old linter is no fault of what
 # is released.

@@ -1,6 +1,8 @@
 package site
 
 import (
+	"crypto/sha256"
+	"encoding/base64"
 	"html"
 	"io/fs"
 	"os"
@@ -11,42 +13,73 @@ import (
 	"testing"
 )
 
-// The first thing Rootwell's page says is that Rootwell is not released, and
-// it promises no date and offers nothing to download. On the day Rootwell is
-// released this test changes with the page, in the same change.
-func TestTheRootwellPageSaysItIsNotReleased(t *testing.T) {
+// The page names one release, everywhere the same: in its first line, on its
+// release card, in the lines that install it and in every link to a file that
+// can change with a release. What Rootwell is not yet stands beside the lines,
+// before anybody runs them, and in a list of its own.
+func TestTheRootwellPageNamesOneRelease(t *testing.T) {
+	if !regexp.MustCompile(`^v[0-9]+\.[0-9]+\.[0-9]+$`).MatchString(RootwellRelease) {
+		t.Fatalf("%q is not a release: nobody is sent to a dry run", RootwellRelease)
+	}
+	const repo = "https://github.com/denyfirst/rootwell"
 	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
 	if !ok {
 		t.Fatal("the Rootwell page has no main")
 	}
-	status := `<p class="rw-status"><span class="badge rw-badge">Not released yet</span> <span class="rw-status-note">No date is promised.</span></p>`
-	at := strings.Index(main, status)
-	if at < 0 {
-		t.Fatal("the Rootwell page does not say that Rootwell is not released, and that no date is promised")
+	status := `<p class="rw-status"><span class="badge badge-live">Free and open source</span> <a class="rw-status-note" href="` + repo + `/releases/tag/` + RootwellRelease + `">Release ` + RootwellRelease + `</a> <a class="rw-status-note" href="#start">Run it on your server</a></p>`
+	if at, h1 := strings.Index(main, status), strings.Index(main, "<h1>"); at < 0 || h1 < at {
+		t.Error("the Rootwell page does not begin with the release it is about")
 	}
-	if h1 := strings.Index(main, "<h1>"); h1 < at {
-		t.Error("the Rootwell page says something before it says that Rootwell is not released")
+	if n := strings.Count(main, `<span class="team-card-tag">`+RootwellRelease+`</span>`); n != 1 {
+		t.Errorf("the release card names the release %d times, not once", n)
 	}
-	if !strings.Contains(main, `<h2 class="band-title">Not released yet.</h2>`) {
-		t.Error("the Rootwell page's release section does not say Rootwell is not released")
+	for _, m := range regexp.MustCompile(`v[0-9]+\.[0-9]+\.[0-9]+(?:-rc[0-9]+)?`).FindAllString(main, -1) {
+		if m != RootwellRelease {
+			t.Errorf("the Rootwell page names %s beside %s", m, RootwellRelease)
+		}
+	}
+	for _, stale := range []string{"Not released", "not released", "No date is promised", "coming soon"} {
+		if strings.Contains(main, stale) {
+			t.Errorf("the Rootwell page still says %q", stale)
+		}
 	}
 	// 2048 is the size of a key.
-	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(strings.ReplaceAll(html.UnescapeString(main), "RSA 2048", "")) {
-		t.Error("the Rootwell page names a year, and no date is promised")
+	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(strings.ReplaceAll(pageText(main), "RSA 2048", "")) {
+		t.Error("the Rootwell page names a year")
 	}
-	// The source is public, and is the only thing of Rootwell's to go to.
-	if n := strings.Count(main, "github.com/denyfirst/rootwell"); n != 1 || !strings.Contains(main, `href="https://github.com/denyfirst/rootwell">Read the source</a>`) {
-		t.Errorf("the Rootwell page links Rootwell's repository %d times, not its source once", n)
+
+	// The source, its licence and the list of releases are where they are
+	// whatever comes out; every other file is read at the release.
+	fixed := []string{"", "/releases", "/blob/main/LICENSE", "/releases/tag/" + RootwellRelease}
+	links := regexp.MustCompile(`href="`+regexp.QuoteMeta(repo)+`([^"]*)"`).FindAllStringSubmatch(main, -1)
+	if len(links) < 8 {
+		t.Errorf("the Rootwell page links its repository %d times, and leads to its source, guide, checks and reviews", len(links))
 	}
-	for _, offer := range []string{"/releases", "ghcr.io", "install.sh", "docker ", "v0."} {
-		if strings.Contains(main, offer) {
-			t.Errorf("the Rootwell page offers %q before there is a release", offer)
+	for _, m := range links {
+		if !slices.Contains(fixed, m[1]) && !strings.HasPrefix(m[1], "/blob/"+RootwellRelease+"/docs/") {
+			t.Errorf("the Rootwell page links %s%s, which is not at %s", repo, m[1], RootwellRelease)
+		}
+	}
+
+	start, ok := between(main, `<section class="band rw-band" id="start">`, "</section>")
+	if !ok {
+		t.Fatal("the Rootwell page does not say how to run it")
+	}
+	warned := strings.Index(start, `<p class="band-note rw-comment">No person has audited Rootwell yet. Until a specialist has, give it only certificates and keys you can replace.</p>`)
+	if lines := strings.Index(start, "<pre>"); warned < 0 || lines < warned {
+		t.Error("the lines that install Rootwell stand without what they are not fit for yet")
+	}
+	later, _ := between(main, `<h3 class="rw-later-title">What it does not do yet</h3>`, "</ul>")
+	for _, want := range []string{"Renew by itself.", "Write files on your servers.", "Ask about revocation.", "Have more than one account."} {
+		if !strings.Contains(later, "<li><strong>"+want+"</strong>") {
+			t.Errorf("the Rootwell page no longer says that Rootwell does not yet: %s", want)
 		}
 	}
 }
 
 // The page tells a search engine what Rootwell is with what it shows a
-// reader, and names no version, price or download until there is one.
+// reader: the release it names, its price and its licence, and no rating,
+// because nobody has given one.
 func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 	body := pageBody(t, "/rootwell")
 	if n := strings.Count(body, `itemtype="https://schema.org/SoftwareApplication"`); n != 1 {
@@ -61,6 +94,10 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 		`<link itemprop="url" href="` + SiteURL + `/rootwell">`,
 		`<meta itemprop="applicationCategory" content="SecurityApplication">`,
 		`<meta itemprop="operatingSystem" content="Linux">`,
+		`<meta itemprop="softwareVersion" content="` + RootwellRelease + `">`,
+		`<link itemprop="license" href="https://github.com/denyfirst/rootwell/blob/main/LICENSE">`,
+		`<link itemprop="downloadUrl" href="https://github.com/denyfirst/rootwell/releases">`,
+		`<div hidden itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>`,
 		`<div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="denyfirst"><link itemprop="url" href="` + SiteURL + `/"></div>`,
 		`<p class="rw-what" itemprop="description">Rootwell is a self-hosted place for TLS certificates and their private keys.`,
 	} {
@@ -68,12 +105,156 @@ func TestTheRootwellPageSaysWhatItIsAndNoMore(t *testing.T) {
 			t.Errorf("the Rootwell page does not tell a search engine %s", want)
 		}
 	}
-	if !strings.Contains(body, "<div><dt>Runs on</dt><dd>Your own Linux server</dd></div>") {
-		t.Error("the release card no longer says Rootwell runs on Linux, which the page tells a search engine")
+	for _, shown := range []string{"<div><dt>Runs on</dt><dd>Your own Linux server</dd></div>", "<div><dt>Licence</dt><dd>AGPL-3.0</dd></div>"} {
+		if !strings.Contains(body, shown) {
+			t.Errorf("the release card no longer carries %s, which the page tells a search engine", shown)
+		}
 	}
-	for _, never := range []string{"softwareVersion", "offers", "price", "downloadUrl", "installUrl", "license"} {
+	for _, never := range []string{"aggregateRating", "review", "installUrl"} {
 		if strings.Contains(body, `itemprop="`+never+`"`) {
-			t.Errorf("the Rootwell page names a %s, and Rootwell is not released", never)
+			t.Errorf("the Rootwell page names a %s, and there is none", never)
+		}
+	}
+}
+
+// installLines is what Copy copies from one of the page's terminals: the text
+// of the element the button names.
+func installLines(t *testing.T, id string) string {
+	t.Helper()
+	code, ok := between(pageBody(t, "/rootwell"), `<pre><code id="`+id+`">`, "</code></pre>")
+	if !ok {
+		t.Fatalf("the Rootwell page has no lines %s", id)
+	}
+	return html.UnescapeString(regexp.MustCompile(`<[^>]*>`).ReplaceAllString(code, ""))
+}
+
+// The lines are pasted by people who will not read them, so what can be held
+// here is: they name the page's release, the key they carry is the one whose
+// fingerprint stands beside them, only the last asks for root, and Copy copies
+// what is on the screen.
+func TestRootwellsLinesAreOfOneReleaseAndOneKey(t *testing.T) {
+	lines := strings.Split(installLines(t, "rw-lines-install"), "\n")
+	if len(lines) != 7 || lines[0] != "V="+RootwellRelease || lines[6] != `sudo sh install.sh --version="${V}"` {
+		t.Fatalf("the lines are not seven that name %s first and install last: %q", RootwellRelease, lines)
+	}
+	for _, line := range lines[:6] {
+		if strings.Contains(line, "sudo") || strings.Contains(line, "| sh") {
+			t.Errorf("a line asks for root before the download is checked: %s", line)
+		}
+	}
+	if !strings.HasPrefix(lines[4], "ssh-keygen -Y verify -f allowed_signers -I releases@denyfirst.dev -n rootwell-release@denyfirst.dev -s SHA256SUMS.sig < SHA256SUMS && ") {
+		t.Errorf("the signature is not checked for Rootwell's releases alone: %s", lines[4])
+	}
+	key, ok := between(lines[3], "echo 'releases@denyfirst.dev ssh-ed25519 ", "' > allowed_signers")
+	raw, err := base64.StdEncoding.DecodeString(key)
+	if !ok || err != nil {
+		t.Fatalf("the lines carry no key: %s", lines[3])
+	}
+	sum := sha256.Sum256(raw)
+	print := "SHA256:" + base64.RawStdEncoding.EncodeToString(sum[:])
+	if n := strings.Count(pageBody(t, "/rootwell"), `<code class="rw-print">`+print+`</code>`); n != 1 {
+		t.Errorf("the fingerprint beside the lines is not their key's, %s", print)
+	}
+	if verify := strings.Join(releaseFile(t, "docs/verify.md"), "\n"); !strings.Contains(verify, print) {
+		t.Errorf("the lines carry another key than the one denyfirst signs with: %s", print)
+	}
+
+	// The prompt is drawn by the stylesheet, so it is not in what is copied.
+	for _, id := range []string{"rw-lines-install", "rw-lines-connect"} {
+		for _, line := range strings.Split(installLines(t, id), "\n") {
+			if strings.HasPrefix(line, "$") || line != strings.TrimSpace(line) || line == "" {
+				t.Errorf("%s carries a line nobody can run: %q", id, line)
+			}
+		}
+	}
+	if !strings.Contains(stylesheet(t), `.rw-ln::before { content: "$ ";`) {
+		t.Error("the prompt before a line is not the stylesheet's")
+	}
+}
+
+// An older release lacks every fix made since. The page says that the install
+// refuses one, and does not show a way back to one: that is in Rootwell's own
+// guide, for a server the newer release does not start on.
+func TestTheRootwellPageShowsNoWayBackToAnOlderRelease(t *testing.T) {
+	body := pageBody(t, "/rootwell")
+	text := strings.Join(strings.Fields(pageText(body)), " ")
+	if !strings.Contains(text, "An older release") || !strings.Contains(text, "The install refuses it.") {
+		t.Error("the page no longer says that the install refuses an older release")
+	}
+	if at := regexp.MustCompile(`(?i)go(es|ing)?[ -]back|--back|release before`).FindString(body); at != "" {
+		t.Errorf("the page shows the way back to an older release: %q", at)
+	}
+}
+
+// Copy puts what is on the screen on the clipboard, and does nothing else:
+// it reads no clipboard, keeps nothing, asks for nothing, and is loaded where
+// there is something to copy.
+func TestCopyCopiesWhatIsOnTheScreen(t *testing.T) {
+	js := asset(t, "assets/copy.js")
+	for _, want := range []string{
+		"document.getElementById(button.dataset.copy)",
+		"await window.navigator.clipboard.writeText(source.textContent);",
+		"range.selectNodeContents(source);",
+		"button.hidden = false;",
+	} {
+		if !strings.Contains(js, want) {
+			t.Errorf("copy.js no longer contains %q", want)
+		}
+	}
+	if n := strings.Count(js, "navigator"); n != 1 {
+		t.Errorf("copy.js asks the browser %d things, not the one", n)
+	}
+	for _, never := range []string{"readText", ".read(", "fetch(", "XMLHttpRequest", "localStorage", "location", "setAttribute", "addEventListener(\"copy\""} {
+		if strings.Contains(js, never) {
+			t.Errorf("copy.js contains %q, and has no business doing so", never)
+		}
+	}
+	for path := range pages {
+		body := pageBody(t, path)
+		buttons := regexp.MustCompile(`<button[^>]* data-copy="([a-z-]+)"[^>]*>`).FindAllStringSubmatch(body, -1)
+		if loads := strings.Contains(body, `<script src="/copy.js" defer></script>`); loads != (len(buttons) > 0) {
+			t.Errorf("%s: loads copy.js %v and has %d things to copy", path, loads, len(buttons))
+		}
+		for _, m := range buttons {
+			if n := strings.Count(body, `<code id="`+m[1]+`">`); n != 1 {
+				t.Errorf("%s: Copy copies %s, which is on the page %d times", path, m[1], n)
+			}
+			if !strings.HasSuffix(m[0], " hidden>") {
+				t.Errorf("%s: a button to copy %s stands there before it does anything", path, m[1])
+			}
+		}
+	}
+}
+
+// The lines are Rootwell's own, to the letter, as its guide has them at the
+// release the page names: its CI runs that block against good and bad
+// downloads, and a copy that differs in one character is a block nobody ran.
+func TestRootwellsInstallLinesAreItsOwn(t *testing.T) {
+	root := os.Getenv("ROOTWELL_RELEASE_CHECKOUT")
+	if root == "" {
+		t.Skip("ROOTWELL_RELEASE_CHECKOUT names no checkout of denyfirst/rootwell at " + RootwellRelease)
+	}
+	body, err := os.ReadFile(filepath.Join(root, "docs", "install.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	guide := string(body)
+	theirs, ok := between(guide, "<!-- scripts/install-lines-test.sh runs these lines as they are here. -->\n```sh\n", "\n```\n")
+	if ours := installLines(t, "rw-lines-install"); !ok || ours != theirs {
+		t.Errorf("the page's lines are not those of docs/install.md at %s:\n%s\n\n%s", RootwellRelease, ours, theirs)
+	}
+	if line := installLines(t, "rw-lines-connect"); !strings.Contains(guide, "```sh\n"+line+"\n```\n") {
+		t.Errorf("Rootwell's guide does not connect with %q", line)
+	}
+	// What the page links at that release is there.
+	for _, m := range regexp.MustCompile(`href="https://github\.com/denyfirst/rootwell/blob/`+regexp.QuoteMeta(RootwellRelease)+`/([^"#]+)(?:#([^"]+))?"`).FindAllStringSubmatch(pageBody(t, "/rootwell"), -1) {
+		page, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(m[1])))
+		if err != nil {
+			t.Errorf("the page links %s at %s: %v", m[1], RootwellRelease, err)
+			continue
+		}
+		if m[2] != "" && !strings.Contains(strings.ToLower(strings.ReplaceAll(string(page), " ", "-")), "\n##-"+m[2]+"\n") {
+			t.Errorf("the page links %s#%s, and there is no such heading", m[1], m[2])
 		}
 	}
 }
@@ -150,16 +331,23 @@ func pressed(t *testing.T, main, prefix string, want map[string]choice) map[stri
 // What can be pressed on the page is radio buttons, two checkboxes and the
 // stylesheet. Each has words of its own and lies over them, each group opens
 // on one choice, and what a press opens is shown by that press alone. Nothing
-// is asked, sent or scripted, and a button that leads on leads to a part of
-// this page.
+// is asked or sent, and a button that leads on leads to a part of this page.
+// The Copy beside each of the two terminals, and the script behind it, are
+// held on their own.
 func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
 	if !ok {
 		t.Fatal("the Rootwell page has no main")
 	}
-	ids := pressed(t, main, "rw", map[string]choice{
+	main = strings.Replace(main, `<script src="/copy.js" defer></script>`, "", 1)
+	copies := regexp.MustCompile(`<button class="rw-copy" type="button" data-copy="rw-lines-[a-z]+" aria-label="Copy the lines? that [a-z ]+(?:Rootwell)?" hidden>Copy</button>`)
+	if n := len(copies.FindAllString(main, -1)); n != 2 {
+		t.Errorf("the page has %d buttons to copy with, and two terminals", n)
+	}
+	ids := pressed(t, copies.ReplaceAllString(main, ""), "rw", map[string]choice{
 		"rw-page": {9, "certificates"}, "rw-row": {6, "none"}, "rw-show": {4, "all"}, "rw-look": {4, "shop"}, "rw-kind": {3, "ec"},
 		"rw-renew": {3, "ask"}, "rw-site": {4, "shop"}, "rw-take": {3, "ask"}, "rw-with": {2, "digits"}, "rw-file": {4, "pfx"}, "rw-who": {2, "you"},
+		"rw-start": {4, "install"},
 	})
 
 	// In the window each press shows its own page, certificate or answer, and
@@ -188,8 +376,16 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 			t.Errorf("%s is shown whatever is pressed", shown)
 		}
 	}
-	if n := strings.Count(main, `aria-live="polite"`); n != 3 {
-		t.Errorf("%d parts of the page say that they changed, not the two checks and who is looking", n)
+	if n := strings.Count(main, `aria-live="polite"`); n != 4 {
+		t.Errorf("%d parts of the page say that they changed, not the two checks, who is looking and the steps", n)
+	}
+	for _, step := range []string{"install", "connect", "account", "later"} {
+		if n := strings.Count(main, `<div class="bt-knock-one rw-start-`+step+`">`); n != 1 {
+			t.Errorf("the page carries the step %s %d times, not once", step, n)
+		}
+		if n := strings.Count(sheet, `.rw-start:not(:has(input[value="`+step+`"]:checked)) .rw-start-`+step); n != 2 {
+			t.Errorf("the step %s is shown whatever is pressed, on a wide screen or on a narrow one", step)
+		}
 	}
 }
 
@@ -201,12 +397,12 @@ func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
 		roads int
 		which string
 	}{
-		"/rootwell": {12, "two for a renewal, two for the key and two for each of four websites"},
+		"/rootwell": {15, "two for a renewal, two for the key, two for each of four websites, one to connect, and an update and the way back"},
 		"/":         {2, "a release is built, built again and built once more"},
 		"/borte":    {7, "two in the opening, one from the pass to its door, two for a new device and two for the code"},
 	} {
 		main, _ := between(pageBody(t, path), "<main>", "</main>")
-		roads := regexp.MustCompile(`(?s)<i class="(?:rw-road|bt-road(?: bt-road-[12])?)"(?: aria-hidden="true")?>(.*?)</i>`).FindAllStringSubmatch(main, -1)
+		roads := regexp.MustCompile(`(?s)<i class="(?:rw-road|rw-way-road|bt-road(?: bt-road-[12])?)"(?: aria-hidden="true")?>(.*?)</i>`).FindAllStringSubmatch(main, -1)
 		if len(roads) != want.roads {
 			t.Fatalf("%s has %d roads with an arrow, not %d: %s", path, len(roads), want.roads, want.which)
 		}
@@ -218,7 +414,7 @@ func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
 		}
 	}
 	sheet := stylesheet(t)
-	for _, beside := range []string{".rw-road::before", ".bt-road::before", ".bt-road::after"} {
+	for _, beside := range []string{".rw-road::before", ".rw-way-road::before", ".rw-way-road::after", ".bt-road::before", ".bt-road::after"} {
 		if strings.Contains(sheet, beside) {
 			t.Errorf("the stylesheet draws a road beside its drawing: %s", beside)
 		}
@@ -370,12 +566,16 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		return string(body)
 	}
 	prose := func(name string) string {
-		return flat(strings.NewReplacer("**", "", "`", "").Replace(raw(name)))
+		// A link in it is its words.
+		linked := regexp.MustCompile(`\[([^\]]+)\]\([^)]+\)`).ReplaceAllString(raw(name), "$1")
+		return flat(strings.NewReplacer("**", "", "`", "").Replace(linked))
 	}
 	const (
 		readme     = "README.md"
 		status     = "docs/STATUS.md"
 		invariants = "docs/SECURITY-INVARIANTS.md"
+		guide      = "docs/install.md"
+		verify     = "docs/verify.md"
 		findings   = "internal/websitechain/report.go"
 		days       = "internal/alerts/due.go"
 		letters    = "internal/alerts/service.go"
@@ -398,14 +598,15 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		account      = "cmd/rootwelld/auth/account.html"
 		signIn       = "cmd/rootwelld/auth/auth.js"
 		installation = "cmd/rootwelld/auth/installation.html"
+		setup        = "cmd/rootwelld/auth/setup.html"
 	)
 	files := map[string]string{}
-	for _, name := range []string{readme, status, invariants} {
+	for _, name := range []string{readme, status, invariants, guide, verify} {
 		files[name] = prose(name)
 	}
 	for _, name := range []string{
 		findings, letters, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
-		convert, converted, request, requested, alerts, alerted, account, signIn, installation,
+		convert, converted, request, requested, alerts, alerted, account, signIn, installation, setup,
 	} {
 		files[name] = flat(raw(name))
 	}
@@ -420,7 +621,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 	for _, c := range []struct{ page, where, quote string }{
 		// The opening.
 		{"Rootwell is a self-hosted place for TLS certificates and their private keys.", readme, "Rootwell is a self-hosted place for TLS certificates and their private keys."},
-		{"It keeps them encrypted, and checks what a website really serves.", readme, "It keeps them encrypted, will renew them without anyone signing in, and checks what a website really serves."},
+		{"It keeps them encrypted, and checks what a website really serves.", readme, "It keeps them encrypted, says when one is about to end, and checks what a website really serves."},
 
 		// The window: Certificates, and one of them opened.
 		{"The certificates you keep here, with their keys. Rootwell tells you before one ends.", certificates, "The certificates you keep here, with their keys. Rootwell tells you before one ends."},
@@ -576,13 +777,46 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"A P7B", status, "P7B bundles"},
 
 		// The release, and what it does not do.
-		{"A workflow builds them in public and cannot sign; the maintainer builds them again and signs only if every byte matches.", status, "a workflow builds from the signed tag and cannot sign; the maintainer rebuilds, compares and signs"},
-		{"Renew by itself.", status, "Renewal through ACME and delivery to servers come after the first one."},
+		{"A workflow builds each release in public and cannot sign it. The maintainer builds it again and signs only if every byte matches.", status, "a workflow builds from the signed tag and cannot sign; the maintainer rebuilds, compares and signs"},
+		{"Renew by itself.", status, "Renewal through ACME, and delivery to servers: after the first release."},
 		{"Rootwell makes the request and keeps its new key, and the certificate that comes back takes the old one's place.", status, "the certificate that comes back finds its key and takes the old one's place"},
 		{"Ask about revocation.", status, "Does not check revocation."},
 		{"Up to 500 certificates", status, "The list holds up to 500 certificates"},
 		{"Up to 50 websites", status, "Up to 50 sites"},
 		{"Your own Linux server", status, "rootwelld runs only on Linux"},
+		{"One person signs in.", status, "One account, kept in the vault."},
+		{"You can do the same, and get the same bytes.", verify, "Builds are reproducible."},
+		{"AI reviewers read Rootwell before its first release, and what they found is public.", readme, "No person has audited Rootwell: AI reviewers read it before the release (what they found)."},
+
+		// Running it.
+		{"No person has audited Rootwell yet. Until a specialist has, give it only certificates and keys you can replace.", guide, "No person has audited it (what AI reviewers found): until a specialist has read how it keeps keys, give it only certificates and keys you can replace."},
+		{"On a server only you administer.", guide, "Run it on a machine only you administer, and do not expose it to the internet."},
+		{"Ubuntu 24.04, Debian 13 and later get Docker with it; elsewhere, install Docker 25 or later first.", guide, "On Ubuntu 24.04 or later and Debian 13 or later, install.sh installs Docker from the system's own packages. Anywhere else, install Docker 25 or later with docker compose first"},
+		{`It has to print Good "rootwell-release@denyfirst.dev" signature with this key, then OK after each of two files.`, guide, `The check has to print Good "rootwell-release@denyfirst.dev" signature for releases@denyfirst.dev with ED25519 key SHA256:ut6bginhZ4lZINMSXNDv3vJ6fyvmDHhtnoBJH0/Nr9Y, then docker-compose.yml: OK and install.sh: OK.`},
+		{"If not, it prints STOP and removes what it downloaded.", guide, "Otherwise it prints STOP and removes what it downloaded"},
+		{"Then it shows a recovery code , once. Write it down, keep it away from the server and type SAVED.", guide, "Write it down, keep it offline and away from this server, then type SAVED"},
+		{"If the key file and the code are both lost, so is every saved key.", guide, "losing both the key file and the code loses every saved certificate and key"},
+		{"Run it in a terminal, as it is: sent through a pipe or into a file, it refuses, so the code never lands in one.", guide, "install.sh refuses a first install whose input or output is not the terminal"},
+		{"The key is written here and not fetched", guide, "The key is written out, not fetched"},
+		{"the signature counts for Rootwell's releases alone.", guide, "The signature is checked for Rootwell releases alone"},
+		{"A dropped download is tried again, up to three times.", guide, "Each file is tried three times"},
+		{"The install ends with this line, filled in: your name, your server's address and the port of its SSH. Keep that window open while you use Rootwell.", guide, "install.sh prints this line with your name and the server's address. Keep that window open while you use Rootwell."},
+		{"Rootwell answers on the server itself and nowhere else.", guide, "Rootwell answers over HTTPS on port 4180 of the server's own loopback only."},
+		{"Before it, run the one line it gives for Windows or for macOS.", guide, "install.sh printed one line for Windows and one for macOS that end it."},
+		{"which only says that your computer does not know Rootwell's certificate yet.", guide, "the browser warns because Rootwell made its certificate itself and your computer does not know it yet"},
+		{"It works once, for 24 hours, and a new one can always be made.", guide, "once, for 24 hours; a new one can always be made"},
+		{"Create your account", setup, "Create your account</h1>"},
+		{"Add Rootwell to your phone", setup, "<h1>Add Rootwell to your phone</h1>"},
+		{"Save your recovery codes", setup, "<h1>Save your recovery codes</h1>"},
+		{"Step 3 of 3", setup, "Step 3 of 3"},
+		{"A name, and a password of at least 15 characters.", guide, "Choose a name and a password of at least 15 characters."},
+		{"Ten of them. Each signs you in once without the phone.", guide, "save the ten recovery codes, which are shown only once: each stands in for the phone once"},
+		{"Download a backup on the Installation page, then paste the lines of step 1 for the newer release.", guide, "Download a backup from the Installation page first. Then paste the install lines again"},
+		{"They copy the vault before they change it.", guide, "it stops Rootwell and copies the vault"},
+		{"The install refuses it.", guide, "install.sh refuses a release older than the one running"},
+		{"you sign in again", guide, "Sessions live in memory, so everyone signs in again."},
+		{"Vault, key and account", guide, "The data, the key, the account and docker-compose.override.yml stay."},
+		{"They delete every certificate and key it holds.", guide, "This deletes every certificate and private key Rootwell holds."},
 	} {
 		if !strings.Contains(text, c.page) {
 			t.Errorf("the Rootwell page no longer says %q; hold what replaced it", c.page)
@@ -698,9 +932,8 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		t.Error("Rootwell's licence is not the AGPL-3.0 the page names")
 	}
 
-	// Not released, on both sides: the day Rootwell's README stops saying so,
-	// this page changes with it.
-	if !strings.Contains(files[readme], "in development, not released.") {
-		t.Error("Rootwell's README no longer says it is not released, and this page still does")
+	// The first release, on both sides.
+	if !strings.Contains(files[readme], "Status: the first release is v0.1.0.") {
+		t.Error("Rootwell's README no longer says what its first release is; the page may be about something else")
 	}
 }

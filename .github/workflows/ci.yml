@@ -133,6 +133,30 @@ jobs:
             | tee "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestTheRootwellPagesFactsAboutRootwellHold' "${RUNNER_TEMP}/facts.log"
 
+      # The page names a release and gives the lines that install it. They are
+      # read in Rootwell's guide at that release, so a page that names one that
+      # is not out does not reach main.
+      - name: Check out the release the page installs
+        run: |
+          release=$(sed -n 's/^const RootwellRelease = "\(v[0-9][0-9.]*\)"$/\1/p' internal/site/site.go)
+          test -n "${release}"
+          echo "RELEASE=${release}" >>"${GITHUB_ENV}"
+          git init -q "${RUNNER_TEMP}/release"
+          git -C "${RUNNER_TEMP}/release" remote add origin https://github.com/denyfirst/rootwell.git
+          git -C "${RUNNER_TEMP}/release" fetch -q --depth 1 origin "refs/tags/${release}"
+          git -C "${RUNNER_TEMP}/release" checkout -q FETCH_HEAD
+
+      - name: Hold the page's lines to that release's guide
+        run: |
+          ROOTWELL_RELEASE_CHECKOUT="${RUNNER_TEMP}/release" go test -run RootwellsInstallLines -v ./internal/site/ \
+            | tee "${RUNNER_TEMP}/lines.log"
+          grep -q -- '--- PASS: TestRootwellsInstallLinesAreItsOwn' "${RUNNER_TEMP}/lines.log"
+
+      # As a reader pastes them, against what is published. The last line hands
+      # what the others checked to root, and is not run.
+      - name: Run the page's lines, all but the one that installs
+        run: sh scripts/try-rootwell-lines.sh "${RUNNER_TEMP}/release/docs/install.md" "${RELEASE}"
+
   # Keybash's page says what Keybash's own files say, sentence by sentence,
   # and its repository is public, so it is read as Porch's is above.
   keybash-facts:

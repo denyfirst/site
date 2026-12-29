@@ -8,7 +8,7 @@
 
 ## Products
 {{range .Products}}
-- [{{.Name}}]({{.Home}}): {{.What}} ([llms.txt]({{.Home}}llms.txt))
+- [{{.Name}}]({{.Home}}): {{.What}}{{if not .Page}} ([llms.txt]({{.Home}}llms.txt)){{end}}
 {{- end}}
 
 ## Coming soon
