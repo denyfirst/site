@@ -164,9 +164,10 @@ func TestTheKeyIsAPublicKeyAndNothingMore(t *testing.T) {
 	}
 }
 
-// The fingerprint is in three places, and two of them are behind different
-// credentials: this site's file, and SECURITY.md on GitHub. A reporter
-// compares them; taking one is not taking both.
+// The fingerprint is in four places, and they are behind different
+// credentials: this site's file and its front page, and SECURITY.md on GitHub,
+// here and in Porch's repository. A reporter compares them; taking one is not
+// taking both. The front page says so, beside the key it links to.
 func TestFingerprintAgreesAcrossSources(t *testing.T) {
 	compact := strings.NewReplacer(" ", "", "\t", "").Replace
 	if len(PGPFingerprint) != 40 || strings.Trim(PGPFingerprint, "0123456789ABCDEF") != "" {
@@ -174,6 +175,16 @@ func TestFingerprintAgreesAcrossSources(t *testing.T) {
 	}
 	if !strings.Contains(compact(denyfirstFile(t, SecurityTxtPath)), PGPFingerprint) {
 		t.Errorf("security.txt does not carry the fingerprint %s", PGPFingerprint)
+	}
+	report, _ := between(pageBody(t, "/"), `<div class="dn-pgp">`, "\n      </div>")
+	shown, _ := between(report, "<code>", "</code>")
+	if compact(strings.ReplaceAll(shown, "<br>", "")) != PGPFingerprint {
+		t.Errorf("the front page shows the fingerprint %q, and it is %s", shown, PGPFingerprint)
+	}
+	for _, want := range []string{`<b>security@denyfirst.dev</b>`, `<a href="` + PGPKeyPath + `">PGP key</a>`, `<a href="https://github.com/denyfirst/site/blob/main/SECURITY.md">SECURITY.md on GitHub</a>`} {
+		if !strings.Contains(report, want) {
+			t.Errorf("the front page gives a fingerprint without %s", want)
+		}
 	}
 	policy, err := os.ReadFile("../../SECURITY.md")
 	if err != nil {

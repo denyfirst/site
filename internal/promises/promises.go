@@ -99,10 +99,19 @@ var Products = []Product{
 	},
 }
 
-// Coming is what denyfirst is building and has not released, in the order of
-// their names. Each is named with what it is for, and no date, because none is
-// promised. The menu, the front page and llms.txt are all drawn from this
-// list, so a product announced in one is announced in all three.
+// Coming is what denyfirst is building and has not released. Each is named
+// with what it is for, and no date, because none is promised. The menu, the
+// front page and llms.txt are all drawn from this list, so a product announced
+// in one is announced in all three, and they stand in one order everywhere.
+//
+// That order is Porch, Rootwell, Borte, Mohur, Keybash: what is released
+// first, then what has a page here, then what is only named. Within that,
+// neither names nor colours that are easily taken for each other stand side by
+// side. Porch and Borte are both: their violet and their blue are the closest
+// two of the five colours, and one colour to a reader who does not tell red
+// from green. So Rootwell's graphite stands between them, and Mohur's gold
+// between Borte's blue and Keybash's cyan. Keybash is the largest of the five
+// and moves to the front on the day it is released.
 //
 // A product being built has no address until this site has a page about it,
 // and that page says on its first line that it is not released. Until then a
@@ -113,21 +122,21 @@ var Products = []Product{
 // A product moves to Products on the day it is released.
 var Coming = []Product{
 	{
+		Name: "Rootwell",
+		What: "Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
+		Page: "/rootwell",
+	},
+	{
 		Name: "Borte",
 		What: "Hides an organisation's internal services from the internet, behind one WireGuard port.",
 		Page: "/borte",
-	},
-	{
-		Name: "Keybash",
-		What: "A self-hosted workspace for SSH and RDP: your own credentials, and your servers from a browser.",
 	},
 	{
 		Name: "Mohur",
 		What: "Private messages between organisations that each run their own server, end-to-end encrypted, with no central service.",
 	},
 	{
-		Name: "Rootwell",
-		What: "Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
-		Page: "/rootwell",
+		Name: "Keybash",
+		What: "A self-hosted workspace for SSH and RDP: your own credentials, and your servers from a browser.",
 	},
 }

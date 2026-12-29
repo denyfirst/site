@@ -2,8 +2,9 @@
   denyfirst.dev
   -------------
   A dark, quiet surface with one accent, and the same page in light for
-  whoever prefers it. The accent is denyfirst's red, the wordmark's; Porch's
-  violet appears only on Porch's own card. The colour scheme follows the system
+  whoever prefers it. The accent is denyfirst's red, the wordmark's; a
+  product's colour is on its own page, and on the front page where that
+  product stands. The colour scheme follows the system
   until the reader picks one with the switch in the header; theme.js remembers
   that choice and nothing else.
 
@@ -57,7 +58,7 @@
   --accent:       #6b3fc4;
   --accent-hover: #5a32a8;
 
-  /* Porch's violet, for Porch's card on the front page. The organisation's
+  /* Porch's violet, where Porch stands on the front page. The organisation's
      override does not touch these. */
   --porch-accent:       #6b3fc4;
   --porch-accent-hover: #5a32a8;
@@ -309,9 +310,6 @@ a:hover { text-decoration-thickness: 2px; }
 */
 .wordmark-deny, .wordmark-stop { color: var(--brand); }
 
-/* Porch's mark, on its card: the name, and a stop in its violet. */
-.wordmark-porch-stop { color: var(--tool); }
-
 /* The organisation's pages keep the brand red for their links and buttons.
    Set on the body by the layout. */
 body[data-owner="organisation"] {
@@ -546,38 +544,9 @@ h1 {
 
 .hero-soft { color: var(--ink-faint); }
 
-.hero-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-}
-
-.hero-bottom p {
-  max-width: var(--measure);
-  margin: 0;
-  font-size: 1.1rem;
-  color: var(--ink-soft);
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.7rem 1.3rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-}
-
 /* What changes colour under the pointer does it over a moment, not at once:
-   the buttons, which on a product's card answer to the whole card, the
-   address beside the one in the last band, and the links and the switch in
-   the masthead and the footer. */
-.button,
+   the address in the last band and its button, and the links and the switch
+   in the masthead and the footer. */
 .farewell-go { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
 
 .farewell-address { transition: border-color 200ms ease-out; }
@@ -587,7 +556,6 @@ h1 {
 .theme-toggle { transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .button,
   .farewell-go,
   .farewell-address,
   .masthead-nav a,
@@ -625,10 +593,7 @@ h1 {
 .band:has(+ .band-tint) { border-bottom: 0; }
 
 .band-head .eyebrow::before,
-.rw-release .eyebrow::before,
-.team-text > .eyebrow::before,
-.release-text > .eyebrow::before,
-.receipt-text > .eyebrow::before {
+.rw-release .eyebrow::before {
   content: "";
   display: inline-block;
   width: 1.5rem;
@@ -688,13 +653,6 @@ h1 {
   every release, and the files that back each other line. The fine diagonal
   ground is the pattern printed on documents meant to be hard to copy.
 */
-.team {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-  gap: 2.5rem 4rem;
-  align-items: center;
-}
-
 .team-card {
   position: relative;
   padding: 2.4rem 1.6rem 1.3rem;
@@ -794,7 +752,6 @@ h1 {
 }
 
 @media (max-width: 52rem) {
-  .team { grid-template-columns: 1fr; }
 
   .team-card { transform: none; }
 }
@@ -816,31 +773,16 @@ h1 {
 /*
   The front page's receipt for the visit. Every line is a fact a reader can
   see in their own browser, and pages_test.go holds each to the response
-  that makes it true. It sits and tilts the other way from the team's card.
+  that makes it true. It tilts the other way from the team's card.
 */
-.receipt {
-  display: grid;
-  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
-  grid-template-areas: "slip text";
-  gap: 2.5rem 4rem;
-  align-items: center;
-}
-
-/* The team's card above is on the right, so the receipt is on the left: the
-   two do not stack down one side. The text still comes first in the page,
-   and first on a phone. */
-.receipt-text { grid-area: text; }
 
 /* The slip's torn foot is a mask, and a mask cuts the slip's own shadow
    away with the teeth; the shadow is drawn by the wrapper instead, so it
    follows the torn edge and the slip stands off a page as pale as it is. */
 .slip-shade {
-  grid-area: slip;
   min-width: 0;
   filter: drop-shadow(0 0 0.6px rgb(0 0 0 / 0.4)) drop-shadow(0 14px 16px rgb(0 0 0 / 0.16));
 }
-
-.receipt-text .band-prose + .band-prose { margin-top: -0.6rem; }
 
 .slip {
   --tooth: 9px;
@@ -936,7 +878,6 @@ h1 {
 }
 
 @media (max-width: 52rem) {
-  .receipt { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "slip"; }
 
   .slip { transform: none; }
 }
@@ -969,12 +910,7 @@ h1 {
 }
 
 /*
-  The front page's three rules, each beside how a reader checks it.
-
-  A row has the product card's columns, its gap and its inset, so the red edge
-  of each check here falls on the same line as the violet edges of the card's
-  list above it, at every width. Changing one without the other breaks that
-  line.
+  A product's promises, on its own page, each beside how a reader checks it.
 */
 .rules {
   margin: 0;
@@ -1040,27 +976,12 @@ h1 {
 }
 
 /*
-  The front page's opening, beside the policy it is served under. The policy
-  is written as a firewall's rules are, deny first and then allow, and each
+  The policy the front page is served under, beside the receipt for the visit.
+  It is written as a firewall's rules are, deny first and then allow, and each
   comment is a fact about this response that pages_test.go reads against
   the server. The lines are typed in once; for a reader who asked for less
   motion they are simply there.
 */
-.hero-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2.5rem 3.5rem;
-}
-
-.hero-main h1 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); }
-
-.hero-main .hero-bottom {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
 .policy {
   container: policy / inline-size;
   min-width: 0;
@@ -1161,11 +1082,7 @@ h1 {
   50% { background: transparent; }
 }
 
-@media (max-width: 52rem) {
-  .hero-main { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Narrower than its longest line, on a phone or beside the opening on a
+/* Narrower than its longest line, on a phone or beside the receipt on a
    middling screen, a rule puts its comment under it rather than cutting it
    short. By the card's own width, because the window's does not say which. */
 @container policy (width < 31rem) {
@@ -1182,7 +1099,7 @@ h1 {
 }
 
 /*
-  The three rules answer a pointer: the number fills in, a stroke of the
+  The promises answer a pointer: the number fills in, a stroke of the
   accent runs down the edge, and the proof steps forward. Only where there is
   a pointer that hovers, and never for a reader who asked for less motion.
 */
@@ -1223,206 +1140,9 @@ h1 {
   }
 }
 
-/*
-  How a release reaches you, as the record every release carries: each step,
-  who took it, and the public file that shows it was taken. It is an object
-  beside its text, as the team's card and the receipt are, and on the left,
-  so the objects alternate down the page. They mirror each other as well:
-  the two on the left lean one way and the two on the right the other, so
-  each pair reads as a reflection rather than as two cards tipped alike. The
-  last line is the reader's, and is left open.
-*/
-.release {
-  display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-  grid-template-areas: "record text";
-  gap: 2.5rem 4rem;
-  align-items: center;
-}
-
-.release-text { grid-area: text; }
-
-.record { grid-area: record; }
-
-.record {
-  position: relative;
-  padding: 1.6rem 1.5rem 0.6rem;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  box-shadow: 0 22px 44px -28px rgb(0 0 0 / 0.6);
-  transform: rotate(1.2deg);
-  transition: transform 220ms ease-out;
-}
-
-.record:hover { transform: rotate(0deg); }
-
-/* A perforated edge along the top, in the accent. */
-.record::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  border-radius: 14px 14px 0 0;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 20px);
-}
-
-.record-title {
-  margin: 0;
-  padding-bottom: 0.9rem;
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  border-bottom: 1px solid var(--rule);
-}
-
-.record-rows { margin: 0; padding: 0; list-style: none; }
-
-.record-rows li {
-  display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr);
-  gap: 0.1rem 0.7rem;
-  align-items: baseline;
-  padding: 0.7rem 0;
-  border-bottom: 1px dashed var(--rule);
-}
-
-.record-rows li:last-child { border-bottom: 0; }
-
-.record-rows strong { font-size: 0.98rem; font-weight: 650; }
-
-.record-tick {
-  display: grid;
-  grid-row: 1 / span 2;
-  place-items: center;
-  align-self: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  color: #ffffff;
-  background: var(--accent);
-  border-radius: 4px;
-}
-
-.record-tick svg {
-  width: 0.85rem;
-  height: 0.85rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.record-proof {
-  grid-column: 2;
-  max-width: 16rem;
-  font-size: 0.78rem;
-  color: var(--ink-faint);
-}
-
-.record-proof code { font-family: var(--mono); font-size: 0.74rem; }
-
-.record-who {
-  margin-right: 0.35rem;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.record-you strong { color: var(--link); }
-
-.record-you .record-proof a { font-size: 0.82rem; font-weight: 600; }
-
-.record-you .record-tick {
-  background: transparent;
-  border: 2px dashed var(--accent);
-  animation: record-waits 1.6s ease-in-out infinite;
-}
-
-@keyframes record-waits {
-  50% { border-color: transparent; }
-}
-
-/* The ticks land one after another as the card comes into view, and all
-   four have landed by the time the whole card is on the screen. Only where
-   the browser can tie an animation to scrolling, and only for a reader who
-   did not ask for less motion; everywhere else they are simply there. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .record-rows li:not(.record-you) .record-tick {
-      animation: record-stamp linear both;
-      animation-timeline: view();
-      animation-range: entry 20% entry 55%;
-    }
-
-    .record-rows li:nth-child(2) .record-tick { animation-range: entry 35% entry 70%; }
-
-    .record-rows li:nth-child(3) .record-tick { animation-range: entry 50% entry 85%; }
-
-    .record-rows li:nth-child(4) .record-tick { animation-range: entry 65% entry 100%; }
-
-    @keyframes record-stamp {
-      0%, 40% { transform: scale(0.4); background: var(--rule); }
-      75% { transform: scale(1.18); }
-      100% { transform: scale(1); background: var(--accent); }
-    }
-  }
-}
-
-/* The stamp on the corner: what the second workflow found. Its word is wider
-   than its ring, so it is set as a rubber stamp's is, on a band across the
-   middle that breaks the ring as far on one side as on the other. */
-.record-seal {
-  position: absolute;
-  top: -1.6rem;
-  right: -1.3rem;
-  display: grid;
-  place-content: center;
-  width: 6.2rem;
-  height: 6.2rem;
-  margin: 0;
-  font-size: 0.6rem;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: 0.14em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--link);
-  background: var(--paper);
-  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px color-mix(in srgb, var(--accent) 45%, transparent);
-  transform: rotate(-14deg);
-  pointer-events: none;
-}
-
-.record-seal b { display: block; padding-inline: 0.35rem; font-size: 0.9rem; letter-spacing: 0.06em; background: var(--paper); }
-
-@media (max-width: 52rem) {
-  .release { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "record"; }
-
-  .record { transform: none; }
-
-  .record-proof { max-width: none; }
-
-  /* The record is as wide as the column here, so the seal sits on its
-     corner rather than past it, where it would push the page sideways. */
-  .record-seal { right: 0.9rem; }
-}
-
-@media (max-width: 40rem) {
-  .record-seal { top: -1.4rem; width: 4.8rem; height: 4.8rem; font-size: 0.6rem; line-height: 1.25; letter-spacing: 0.08em; }
-
-  .record-seal b { font-size: 0.68rem; letter-spacing: 0.02em; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .policy-rules li,
-  .policy-rules li:last-child .policy-why::after,
-  .record-rows .record-tick { animation: none; }
-
-  .record, .record:hover { transition: none; transform: none; }
+  .policy-rules li:last-child .policy-why::after { animation: none; }
 
   .rule-no, .rule-proof, .rules > li, .rules > li::before { transition: none; }
 }
@@ -1433,8 +1153,6 @@ h1 {
     --term-ink: #16181d; --term-faint: #5c6270; --term-prompt: #16181d; --term-str: #16181d;
     box-shadow: none;
   }
-
-  .record { transform: none; box-shadow: none; }
 }
 
 /*
@@ -1543,19 +1261,20 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
   text-decoration-color: var(--accent);
 }
 
-/* The stamp, the same kind the release record carries, saying the other
-   thing. It is set on the address field it refuses, so it lands there
-   however the lines above it wrap. It lands as the card comes into view,
-   where the browser can tie that to scrolling and the reader did not ask
-   for less motion. The card is the last thing on the page, so the stamp has
+/* The stamp refuses the whole card, so it stands in the middle of it, however
+   the lines wrap; and the word stands in the middle of the stamp, whose
+   padding gives back the space the last letter is followed by. It lands as the
+   card comes into view, where the browser can tie that to scrolling and the
+   reader did not ask for less motion. The card is the last thing on the page, so the stamp has
    to land within the scrolling that is left: by the time it stands 9rem
    above the window's foot, where the page keeps more than that beneath it on
    every width. */
 .sign-up .sign-up-stamp {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
-  padding: 0.45rem 1.1rem;
+  padding: 0.45rem calc(1.1rem - 0.16em) 0.45rem 1.1rem;
   font-size: 1.7rem;
   font-weight: 850;
   letter-spacing: 0.16em;
@@ -1597,8 +1316,8 @@ a.farewell-field:hover .farewell-go { background: var(--accent-hover); }
   .sign-up .sign-up-stamp { font-size: 1.35rem; }
 }
 
-/* On the narrowest phones the address takes the card's width, the button
-   goes under it, and the stamp still fits on the address. */
+/* On the narrowest phones the address takes the card's width and the button
+   goes under it. */
 @media (max-width: 26rem) {
   .sign-up-field { flex-direction: column; }
 
@@ -1725,161 +1444,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   .hero-index-label { flex-basis: 100%; }
 }
 
-/* The front page's products: Porch, the one available, as a wide card in its
-   own violet; Borte and Rootwell, which have their pages before their
-   release, as the same card in Borte's blue and Rootwell's graphite; what else
-   is coming in a quiet row beneath them. */
-.product-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem 2.5rem;
-  align-items: center;
-  padding: 2rem;
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--paper-sunk);
-  border: 1px solid var(--porch-accent);
-  border-radius: calc(var(--radius) + 2px);
-  transition: transform 180ms ease-out;
-}
-
-.product-feature:hover { transform: translateY(-3px); }
-
-.product-feature .badge-live {
-  color: var(--porch-link);
-  border-color: var(--porch-accent);
-}
-
-/* The card's name is Porch's mark, as its own header draws it. Its stop is
-   Porch's violet here too, where the page's own accent is the brand red. */
-.product-feature-name {
-  margin: 1rem 0 0;
-  font-size: 2.6rem;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-}
-
-.product-feature-name .wordmark-porch-stop { color: var(--porch-link); }
-
-.product-feature p {
-  margin: 0.6rem 0 1.4rem;
-  max-width: 34rem;
-  font-size: 1.02rem;
-  color: var(--ink-soft);
-}
-
-.product-feature .button {
-  background: var(--porch-accent);
-  border-color: var(--porch-accent);
-  color: #ffffff;
-}
-
-.product-feature:hover .button {
-  background: var(--porch-accent-hover);
-  border-color: var(--porch-accent-hover);
-}
-
-.product-checks {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.product-checks li {
-  padding: 0.55rem 0.8rem;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--porch-accent);
-  border-radius: 4px;
-}
-
-.product-feature + .product-feature { margin-top: 1rem; }
-
-/* Borte's card: Porch's, in Borte's blue, its badge saying it is not
-   released rather than available. */
-.product-feature-borte { border-color: var(--borte-accent); }
-
-.product-feature-borte .badge-soon {
-  color: var(--borte-link);
-  border-color: var(--borte-accent);
-}
-
-.product-feature-name .wordmark-borte-stop { color: var(--borte-link); }
-
-.product-feature-borte .button {
-  background: var(--borte-accent);
-  border-color: var(--borte-accent);
-}
-
-.product-feature-borte:hover .button {
-  background: var(--borte-accent-hover);
-  border-color: var(--borte-accent-hover);
-}
-
-.product-feature-borte .product-checks li { border-left-color: var(--borte-accent); }
-
-/* Rootwell's, in its graphite. Its button is dark by day and pale at night,
-   so its label is the page's ground, as on its own page. */
-.product-feature-rootwell { border-color: var(--rootwell-tool); }
-
-.product-feature-rootwell .badge-soon {
-  color: var(--rootwell-link);
-  border-color: var(--rootwell-tool);
-}
-
-.product-feature-name .wordmark-rootwell-stop { color: var(--ink-faint); }
-
-.product-feature-rootwell .button {
-  color: var(--paper);
-  background: var(--rootwell-accent);
-  border-color: var(--rootwell-accent);
-}
-
-.product-feature-rootwell:hover .button {
-  background: var(--rootwell-accent-hover);
-  border-color: var(--rootwell-accent-hover);
-}
-
-.product-feature-rootwell .product-checks li { border-left-color: var(--rootwell-tool); }
-
-.product-soon {
-  margin-top: 1rem;
-  padding: 1.2rem 1.4rem;
-  border: 1px dashed var(--rule);
-  border-radius: calc(var(--radius) + 2px);
-}
-
-/* As many columns as there are products on a wide screen, one under another on
-   a phone. Each says
-   what it is for and nothing else: none of them is a link, because there is
-   no page yet to send a reader to. */
-.product-soon-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1rem 1.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.product-soon-list h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 600; }
-
-.product-soon-list p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
-
-.product-soon-note { margin: 1rem 0 0; font-size: 0.85rem; color: var(--ink-faint); }
-
 @media (max-width: 52rem) {
-  .product-feature { grid-template-columns: 1fr; padding: 1.5rem; }
-
-  .product-feature-name { font-size: 2.2rem; }
-
-  .product-soon-list { grid-template-columns: 1fr; }
-
   .rules > li { grid-template-columns: 1fr; padding: 1.4rem calc(1.5rem + 1px); }
 
   .rule-main { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
@@ -2040,8 +1605,9 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   over the opening. The radius is a registered property so that it can ease
   open and shut; a browser without @property opens it at once.
 
-  A second mask fades the whole layer out towards every edge of the opening,
-  so the circle dissolves as it nears one instead of being cut by it. The
+  It lies over the heading, down to where the window with the tools begins. A
+  second mask fades the whole layer out towards every edge, so the circle
+  dissolves as it nears one instead of being cut by it. The
   first version was bright enough to catch the eye and stopped at the edge in
   a hard line.
 */
@@ -2060,7 +1626,8 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   --lens-x: 70%;
   --lens-y: 40%;
   position: absolute;
-  inset: 0 0 3rem;
+  inset: 0 0 auto;
+  height: 24rem;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -2101,15 +1668,15 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
   color: color-mix(in srgb, var(--ink-faint) 28%, transparent);
 }
 
-/* Around the policy beside the opening, which would hide them: above it,
-   below it, and in the gap between it and the text. */
-.lens-1 { top: 52%; left: 45%; }
+/* Beside the heading and over what is written at the right, where nothing else
+   stands. */
+.lens-1 { top: 27%; left: 44%; }
 
-.lens-2 { top: 89%; left: 62%; }
+.lens-2 { top: 60%; left: 47%; }
 
-.lens-3 { top: 30%; left: 46%; }
+.lens-3 { top: 24%; left: 82%; }
 
-.lens-4 { top: 1%; left: 56%; }
+.lens-4 { top: 17%; left: 56%; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-lens { transition: none; }
@@ -4666,6 +4233,439 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .bt-who label { transition: none; }
 }
 
+/* ── denyfirst's front page ────────────────────────────────────────────── */
+
+/*
+  The tools in one browser window, a tab for each, and under it what each
+  makes, does and never does. The window, the cards, the stops and the keys are
+  the ones Rootwell's and Borte's pages are drawn with, above; what is here is
+  what only this page has. Each product stands in its own colour, wherever on
+  the page it stands.
+*/
+[data-of="porch"] { --tool: var(--porch-link); --link: var(--porch-link); --accent: var(--porch-accent); --accent-hover: var(--porch-accent-hover); }
+
+[data-of="rootwell"] { --tool: var(--rootwell-tool); --link: var(--rootwell-link); --accent: var(--rootwell-accent); --accent-hover: var(--rootwell-accent-hover); }
+
+[data-of="borte"] { --tool: var(--borte-tool); --link: var(--borte-link); --accent: var(--borte-accent); --accent-hover: var(--borte-accent-hover); }
+
+/* On violet, blue and red the words are white; on Rootwell's graphite, which is
+   pale at night, they are the page's ground. */
+:is([data-of="porch"], [data-of="borte"]) :is(.rw-btn, .rw-b),
+[data-owner="organisation"] .rw-key input:checked + label { color: #ffffff; }
+
+.dn-mark { flex: none; width: 2rem; height: 2rem; }
+
+.dn-stop { color: var(--link); }
+
+.dn-stop-soft { color: var(--ink-faint); }
+
+/* The window's tabs are the tools. */
+.dn-tabs { gap: 0.3rem; min-width: 0; margin: 0; border: 0; }
+
+.dn-tabs legend,
+.dn-says legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.dn-tabs .rw-dots { flex: none; margin-right: 3.1rem; }
+
+.dn-tab { position: relative; min-width: 0; }
+
+.dn-tab input { position: absolute; z-index: 1; inset: 0; appearance: none; width: 100%; height: 100%; margin: 0; border-radius: 9px 9px 0 0; cursor: pointer; }
+
+.dn-tab input:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.dn-tab label { display: flex; align-items: center; gap: 0.6rem; height: 2.2rem; padding: 0 2.6rem 0 0.9rem; font-size: 0.88rem; font-weight: 550; white-space: nowrap; color: var(--ink-soft); border-radius: 9px 9px 0 0; transition: background-color 150ms ease, color 150ms ease; }
+
+.dn-tab:hover label { color: var(--ink); background: color-mix(in srgb, var(--rootwell-card) 45%, transparent); }
+
+.dn-tab input:checked + label { color: var(--ink); background: var(--rootwell-card); }
+
+.dn-tab .dn-mark { width: 1.15rem; height: 1.15rem; }
+
+.dn-win .rw-bar .rw-i { flex: none; }
+
+.dn-at { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; }
+
+.dn-at b { font-size: 0.8rem; font-weight: 600; color: var(--borte-link); }
+
+.rw-win .dn-in { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; }
+
+.dn-app { gap: 1.1rem; padding: 1.8rem 2rem; }
+
+.dn-app .rw-top { align-items: center; }
+
+.dn-app h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; font-size: 2rem; font-weight: 750; letter-spacing: -0.04em; }
+
+.dn-app h2 .dn-stop { margin-left: -0.9rem; }
+
+.dn-app h2 .badge { align-self: center; margin-top: 0.3rem; font-size: 0.7rem; letter-spacing: 0.06em; }
+
+.dn-app .rw-top .rw-b { flex: none; }
+
+/* Porch's: what to fix first, five questions, and what is only reported. */
+.dn-stamp { justify-self: start; padding: 0.18rem 0.6rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1.5px solid; border-radius: 3px; }
+
+.dn-is-strong { color: var(--rootwell-good); }
+
+.dn-is-weak { color: var(--rootwell-soon); }
+
+.dn-is-insecure { color: var(--rootwell-ended); }
+
+.dn-fix li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0.5rem 1rem; min-height: 3.9rem; padding: 0.8rem 1.2rem; border-top: 1px solid var(--rule); }
+
+.dn-fix li:first-child { border-top: 0; }
+
+.dn-fix p { font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+
+.dn-fix p b { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+
+.dn-fix div { display: grid; line-height: 1.4; }
+
+.dn-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+
+.dn-five li { display: grid; align-content: space-between; gap: 0.5rem; min-height: 7.4rem; box-sizing: border-box; padding: 0.9rem 1rem; line-height: 1.35; background: var(--rootwell-card); border: 1px solid var(--rule); border-top: 3px solid currentColor; border-radius: 10px; }
+
+.dn-five span { color: var(--ink); }
+
+.dn-five b { font-size: 1.2rem; }
+
+.dn-pq { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.4rem 1.6rem; padding: 0.9rem 1.2rem; }
+
+.dn-pq > .rw-i { width: 1.6rem; height: 1.6rem; color: var(--tool); }
+
+.dn-pq > div { display: grid; line-height: 1.4; }
+
+.dn-pq p { display: grid; justify-items: end; line-height: 1.35; }
+
+.dn-pq b { color: var(--link); }
+
+/* 01. What each does, line beside line. */
+.dn-make { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap); margin: 0; padding: 0; list-style: none; }
+
+.dn-make > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: start; align-items: start; gap: 0.9rem; padding-top: 1.4rem; border-top: 3px solid var(--accent); }
+
+.dn-make-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+.dn-make .dn-mark { width: 2.5rem; height: 2.5rem; }
+
+.dn-make h3 { margin: 0; font-size: 2rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.04em; }
+
+.dn-make p { margin: 0; color: var(--ink-soft); }
+
+.dn-make ul { width: 100%; margin: 0; padding: 0; list-style: none; }
+
+.dn-make ul li { display: flex; align-items: center; gap: 0.7rem; min-height: 2.7rem; box-sizing: border-box; padding-block: 0.4rem; font-size: 0.95rem; line-height: 1.35; border-top: 1px solid var(--rule); }
+
+.dn-make ul .rw-i { color: var(--tool); }
+
+.dn-make .rw-btn { margin-top: 0.6rem; }
+
+.dn-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap); margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+
+.dn-soon ul { grid-column: span 2; display: grid; grid-template-columns: subgrid; gap: inherit; margin: 0; padding: 0; list-style: none; }
+
+.dn-soon h3 { margin: 0; font-size: 1.1rem; font-weight: 650; }
+
+.dn-soon p { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* 02. Three rules, one height whichever is read. */
+.dn-rules .bt-sees > * { min-height: 26rem; box-sizing: border-box; overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
+
+.dn-check { padding: 0.8rem 1rem; font-size: 0.95rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 4px; }
+
+.bt-gets .dn-check { margin-top: 1.2rem; }
+
+.dn-check b { display: block; margin-bottom: 0.2rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+
+/* What we say on the left; on the right what anybody can ask, and the answer. */
+.dn-ask { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+
+.dn-says { display: grid; grid-auto-rows: 1fr; min-width: 0; margin: 0; padding: 0; background: var(--paper-sunk); border: 0; border-right: 1px solid var(--rule); }
+
+.dn-say { position: relative; display: grid; border-top: 1px solid var(--rule); }
+
+.dn-say:first-of-type { border-top: 0; }
+
+.dn-say input { position: absolute; z-index: 1; inset: 0; appearance: none; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+
+.dn-say input:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
+
+.dn-say label { display: flex; align-items: center; padding: 0.8rem 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ink-soft); border-left: 3px solid transparent; transition: background-color 150ms ease, color 150ms ease; }
+
+.dn-say:hover label { color: var(--ink); }
+
+.dn-say input:checked + label { color: var(--ink); background: var(--rootwell-card); border-left-color: var(--accent); box-shadow: 1px 0 0 var(--rootwell-card); }
+
+.dn-hears { display: grid; align-items: center; min-width: 0; padding: 1.4rem 1.6rem; }
+
+.dn-hear { display: grid; gap: 0.45rem; min-width: 0; }
+
+.dn-hear h4 { margin: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+
+.dn-cmd,
+.dn-ans { margin: 0 0 0.7rem; padding: 0.8rem 1rem; font-family: var(--mono); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 8px; }
+
+.dn-cmd { background: var(--paper-sunk); }
+
+.dn-ans { white-space: normal; border: 1px solid var(--rule); }
+
+.dn-ans mark { padding: 0.1rem 0.25rem; font-weight: 700; color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 14%, transparent); border-radius: 4px; }
+
+.bt-sees .dn-so { margin: 0; line-height: 1.5; }
+
+.dn-so small { display: block; margin-top: 0.3rem; font-size: 0.84rem; color: var(--ink-faint); }
+
+.dn-too { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.8rem; margin: 0; padding: 0.85rem 1.2rem; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); background: var(--paper-sunk); border-top: 1px solid var(--rule); }
+
+.dn-too b { color: var(--ink); }
+
+.dn-too .rw-i { color: var(--link); }
+
+/* What the page loads, as a browser's network panel lists it. */
+.dn-net { display: grid; grid-template-rows: auto 1fr auto; }
+
+.dn-net p { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.8rem 1.4rem; font-size: 0.88rem; color: var(--ink-faint); background: var(--paper-sunk); }
+
+.dn-net ul { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+
+.dn-net li { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 8.5rem; align-items: center; gap: 1rem; padding: 0.42rem 1.4rem; font-family: var(--mono); font-size: 0.84rem; border-top: 1px solid var(--rule); }
+
+.dn-net li strong { font-weight: 600; overflow-wrap: anywhere; }
+
+.dn-net li span { color: var(--ink-faint); }
+
+.dn-net li em { font-style: normal; color: var(--rootwell-good); }
+
+.dn-net .dn-net-foot { flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem 2rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+
+.dn-net-foot b { color: var(--ink); }
+
+/* Five tools, and where each one stops. */
+.dn-edge { display: grid; grid-template-rows: auto 1fr; }
+
+.dn-edge-top,
+.dn-edge li { display: grid; grid-template-columns: 9.6rem minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0.3rem 1.2rem; padding: 0.7rem 1.4rem; }
+
+.dn-edge .dn-edge-top { margin: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); background: var(--paper-sunk); }
+
+.dn-edge ul { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+
+.dn-edge li { line-height: 1.4; border-top: 1px solid var(--rule); }
+
+.dn-edge .dn-edge-who { display: flex; align-items: center; gap: 0.7rem; margin: 0; }
+
+.dn-edge-who span { display: grid; line-height: 1.3; }
+
+.dn-edge-who small { font-size: 0.78rem; color: var(--ink-faint); }
+
+.dn-does { display: flex; align-items: center; gap: 0.6rem; }
+
+.dn-does .rw-i { color: var(--rootwell-good); }
+
+.dn-never s { font-weight: 600; text-decoration: line-through; text-decoration-color: var(--rootwell-ended); text-decoration-thickness: 2px; color: var(--ink-faint); }
+
+/* 03. Built, built again and compared, built once more. */
+.dn-build .rw-stage { grid-template-columns: minmax(0, 1fr); min-height: 17rem; }
+
+.dn-build .rw-safe,
+.dn-build .rw-empty { align-content: center; min-height: 17rem; }
+
+.dn-build .rw-safe > .rw-i { width: 2.6rem; height: 2.6rem; color: var(--ink-soft); }
+
+.dn-build .rw-safe strong { font-size: 1.1rem; }
+
+.dn-build .rw-stops h3 b { background: var(--rootwell-card); }
+
+.dn-build .rw-road { width: var(--rw-gap); --rw-lit: var(--rootwell-good); }
+
+.dn-hash { margin-top: 0.8rem; padding: 0.35rem 0.8rem; font-family: var(--mono); font-size: 0.95rem; background: var(--paper-sunk); border-radius: 6px; }
+
+.dn-hash b { font-weight: 700; color: var(--rootwell-ended); }
+
+.rw-facts code { font-family: var(--mono); font-size: 0.86em; }
+
+/* 04. The policy, and the receipt for the same visit. */
+.dn-visit { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); align-items: center; gap: var(--rw-gap); }
+
+.dn-visit .policy-rules { padding: 1.4rem 1.6rem; font-size: 0.95rem; line-height: 2.5; }
+
+/* 05. Where a fault is reported, and the key to seal it with. */
+#about .rw-release { align-items: center; }
+
+#about .rw-release > div { align-self: center; }
+
+.dn-pgp { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; max-width: 34rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+
+.dn-pgp > .rw-i { width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; color: var(--link); }
+
+.dn-pgp h3 { margin: 0; font-size: 1.1rem; font-weight: 650; }
+
+.dn-pgp p { margin: 0.25rem 0 0; line-height: 1.5; color: var(--ink-soft); }
+
+.dn-pgp code { display: inline-block; margin: 0.7rem 0 0.4rem; padding: 0.55rem 0.9rem; font-family: var(--mono); font-size: 0.88rem; line-height: 1.6; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 8px; }
+
+.dn-pgp small { font-size: 0.86rem; color: var(--ink-faint); }
+
+/* What is pressed is shown, where a browser can tell which; one that cannot
+   shows it all. */
+@supports selector(:has(*)) {
+  .dn-win:not(:has(#dn-tab-porch:checked)) .dn-at-porch,
+  .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-at-rootwell,
+  .dn-win:not(:has(#dn-tab-borte:checked)) .dn-at-borte,
+  .dn-rules:not(:has(#dn-rule-evidence:checked)) .dn-rule-evidence,
+  .dn-rules:not(:has(#dn-rule-yours:checked)) .dn-rule-yours,
+  .dn-rules:not(:has(#dn-rule-scope:checked)) .dn-rule-scope,
+  .dn-build:has(#dn-byte-odd:checked) .dn-same,
+  .dn-build:not(:has(#dn-byte-odd:checked)) .dn-odd { display: none; }
+
+  /* The four answers lie one on the other, so the card keeps its height. */
+  .dn-hear { grid-area: 1 / 1; }
+
+  .dn-ask:not(:has(#dn-ask-page:checked)) .dn-hear-page,
+  .dn-ask:not(:has(#dn-ask-lock:checked)) .dn-hear-lock,
+  .dn-ask:not(:has(#dn-ask-mail:checked)) .dn-hear-mail,
+  .dn-ask:not(:has(#dn-ask-find:checked)) .dn-hear-find { visibility: hidden; }
+
+  .dn-build:has(#dn-byte-odd:checked) .dn-b2 .rw-road { --rw-lit: var(--rootwell-ended); }
+
+  .dn-build:has(#dn-byte-odd:checked) .dn-b3 .rw-road { --rw-lit: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
+
+  /* So do the three screens, where there is room, and a press on a tab moves
+     nothing under the window. */
+  @media (min-width: 62.01rem) {
+    .dn-app { grid-area: 1 / 1; }
+
+    .dn-win:not(:has(#dn-tab-porch:checked)) .dn-app-porch,
+    .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-app-rootwell,
+    .dn-win:not(:has(#dn-tab-borte:checked)) .dn-app-borte { visibility: hidden; }
+  }
+
+  @media (max-width: 62rem) {
+    .dn-win:not(:has(#dn-tab-porch:checked)) .dn-app-porch,
+    .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-app-rootwell,
+    .dn-win:not(:has(#dn-tab-borte:checked)) .dn-app-borte { display: none; }
+  }
+}
+
+/* The shorter screens fill the window the longest one asks for. */
+@media (min-width: 62.01rem) {
+  .dn-app-porch { grid-template-rows: auto 1fr auto auto; }
+
+  .dn-app-porch > .rw-card:nth-child(2) { display: grid; grid-template-rows: auto 1fr; }
+
+  .dn-fix { display: grid; grid-auto-rows: 1fr; }
+
+  .dn-app-rootwell .rw-rows .rw-row { min-height: 4.1rem; }
+
+  .dn-app-rootwell .rw-lines li { min-height: 4rem; }
+}
+
+@media (max-width: 68rem) {
+  .dn-visit { grid-template-columns: minmax(0, 1fr) 19.5rem; }
+}
+
+@media (max-width: 62rem) {
+  .dn-fix li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+
+  .dn-fix p { grid-column: 2; }
+
+  .dn-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  .dn-five li { grid-column: span 2; }
+
+  .dn-five li:nth-child(n + 4) { grid-column: span 3; }
+}
+
+@media (min-width: 40.01rem) and (max-width: 62rem) {
+  .dn-app-rootwell .rw-row { grid-template-columns: 2.25rem minmax(0, 1.6fr) minmax(0, 1fr) 9.6rem 0.2rem; }
+}
+
+@media (max-width: 52rem) {
+  .dn-make,
+  .dn-soon,
+  .dn-soon ul,
+  .dn-visit { grid-template-columns: minmax(0, 1fr); }
+
+  .dn-soon ul { grid-column: auto; }
+
+  .dn-make > li { grid-row: auto; grid-template-rows: none; margin-bottom: 2.4rem; }
+
+  .dn-build .rw-road { width: auto; }
+
+  .dn-tabs { padding: 0 0.6rem; }
+
+  .dn-tabs .rw-dots { display: none; }
+
+  .dn-tab { flex: 1; }
+
+  .dn-tab label { justify-content: center; padding: 0 0.6rem; }
+
+  #about .rw-release { row-gap: 2.8rem; }
+}
+
+@media (max-width: 40rem) {
+  .rw-hero .eyebrow { letter-spacing: 0.05em; }
+
+  .dn-app { padding: 1.3rem 1rem; }
+
+  .dn-app .rw-card-top { flex-wrap: wrap; gap: 0 1rem; }
+
+  .dn-app .rw-card-top h3 { white-space: nowrap; }
+
+  .dn-app .rw-top .rw-b { width: 100%; }
+
+  .dn-at b { display: none; }
+
+  .dn-five li,
+  .dn-five li:nth-child(n + 4) { grid-column: span 3; }
+
+  .dn-five li:nth-child(5) { grid-column: 1 / -1; min-height: 0; }
+
+  .dn-pq { grid-template-columns: 1.6rem auto auto minmax(0, 1fr); }
+
+  .dn-pq > div { grid-column: 2 / -1; }
+
+  .dn-pq > p { grid-row: 2; grid-column: 2; justify-items: start; }
+
+  .dn-pq > p:last-child { grid-column: 3; }
+
+  .dn-fix li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.9rem 1rem; }
+
+  .dn-fix p { grid-column: 1; }
+
+  .dn-rules .bt-sees > * { min-height: 0; }
+
+  .dn-ask { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+
+  .dn-says { border-right: 0; border-bottom: 1px solid var(--rule); }
+
+  .dn-say label { min-height: 2rem; padding-block: 0.6rem; }
+
+  .dn-hears { padding: 1.2rem; }
+
+  .dn-net li { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .dn-net li span { display: none; }
+
+  .dn-edge { grid-template-rows: none; }
+
+  .dn-edge-top { display: none; }
+
+  .dn-edge ul { grid-auto-rows: auto; }
+
+  .dn-edge li { grid-template-columns: minmax(0, 1fr); padding: 1rem 1.2rem; }
+
+  .dn-edge li:first-child { border-top: 0; }
+
+  .dn-never { padding-left: 1.85rem; }
+
+  .dn-visit .policy-rules { padding: 1rem; font-size: 0.8rem; line-height: 2.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-tab label,
+  .dn-say label { transition: none; }
+}
+
 /*
   What was drawn for a screen, on paper. A printer is not given a page's
   grounds, so what is told apart by one is told apart by its ink instead: a
@@ -4679,11 +4679,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .band-tint { background: none; box-shadow: none; clip-path: none; }
 
-  .button,
-  .product-feature .button,
   .farewell-go { color: #16181d; }
-
-  .record-tick { color: #16181d; background: none; }
 
   .slip-shade { filter: none; }
 
@@ -4695,9 +4691,25 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-b,
   .rw-key input:checked + label { color: #16181d; background: none; border: 1px solid #16181d; }
 
-  .rw-win, .rw-card, .rw-paper, .rw-safe, .rw-phone, .bt-pass, .bt-sheet { box-shadow: none; }
+  /* The same for a label an owner's colour sets in white. */
+  :is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label),
+  .bt-tap > .bt-off { color: #16181d; }
+
+  .rw-win, .rw-card, .rw-paper, .rw-safe, .rw-phone, .bt-pass, .bt-sheet, .dn-rules .bt-sees > * { box-shadow: none; }
 
   .eyebrow { break-after: avoid; }
 
-  .policy, .product-feature, .product-soon, .rules > li, .record, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three { break-inside: avoid; }
+  .policy, .rules > li, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three, .bt-knock-one, .dn-make > li, .dn-pgp { break-inside: avoid; }
+
+  /* The front page's window, its rules and its three stops are longer than what
+     a sheet has left under their heading, so they part between their cards. */
+  .dn-win,
+  .dn-rules .bt-knock-one,
+  .dn-build .rw-stops { break-inside: auto; }
+
+  .dn-check,
+  .dn-win .rw-card,
+  .dn-rules .bt-sees > *,
+  .dn-five,
+  .dn-build .rw-stops li { break-inside: avoid; }
 }

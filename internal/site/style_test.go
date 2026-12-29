@@ -355,7 +355,7 @@ var comments = regexp.MustCompile(`(?s)/\*.*?\*/`)
 // come in, which is less than the page keeps beneath it at any width.
 func TestTheLastStampLandsBeforeThePageEnds(t *testing.T) {
 	home := pageBody(t, "/")
-	if strings.LastIndex(home, "<section ") != strings.Index(home, `<section class="band band-tint" id="no-sign-up">`) {
+	if strings.LastIndex(home, "<section ") != strings.Index(home, `<section class="band" id="no-sign-up">`) {
 		t.Fatal("the sign-up is no longer the last section, so measure again where its stamp may land")
 	}
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
@@ -367,7 +367,7 @@ func TestTheLastStampLandsBeforeThePageEnds(t *testing.T) {
 	if m == nil {
 		t.Fatalf("the stamp's landing is not measured from its coming in, and may never end:%s", moving)
 	}
-	// 204 pixels is the least there is beneath the stamp, at 820 wide.
+	// 209 pixels is the least there is beneath the stamp, at 820 wide.
 	if rem, err := strconv.Atoi(m[1]); err != nil || rem*16 > 180 {
 		t.Errorf("the stamp lands %s rem after it has come in, and the page may end before that", m[1])
 	}
@@ -384,7 +384,7 @@ func TestWhatChangesColourUnderThePointerFades(t *testing.T) {
 	colour := regexp.MustCompile(`(?:^|[;\s])(color|background|background-color|border-color|border-bottom-color):`)
 
 	// Something hovered that is the same element as another selector's.
-	same := map[string]string{".bt-button": ".button", ".rw-button": ".button", ".nav-menu-list a": ".masthead-nav a"}
+	same := map[string]string{".nav-menu-list a": ".masthead-nav a"}
 
 	fades := map[string]string{}
 	for _, m := range rule.FindAllStringSubmatch(sheet, -1) {
@@ -429,7 +429,7 @@ func TestWhatChangesColourUnderThePointerFades(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media \(prefers-reduced-motion: reduce\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		still += b[1]
 	}
-	if !strings.Contains(still, "  .button,\n  .farewell-go,\n  .farewell-address,\n  .masthead-nav a,\n  .colophon-links a,\n  .theme-toggle { transition: none; }") {
+	if !strings.Contains(still, "  .farewell-go,\n  .farewell-address,\n  .masthead-nav a,\n  .colophon-links a,\n  .theme-toggle { transition: none; }") {
 		t.Error("the buttons and the bars' links still fade for a reader who asked for less motion")
 	}
 }
@@ -464,15 +464,26 @@ func TestTheBarsLinksAreTallEnoughToPress(t *testing.T) {
 	}
 }
 
-// The seal's word is wider than its ring, and crosses it as far on one side
-// as on the other.
-func TestTheSealsWordIsInTheMiddle(t *testing.T) {
-	sheet := stylesheet(t)
-	if !strings.Contains(cssRule(t, sheet, ".record-seal"), "place-content: center;") {
-		t.Error("the seal's word starts at its ring's edge and runs out past the other")
+// The stamp refuses the card, so it stands in the card's middle, and its word
+// in the stamp's: the space that follows the last letter is given back on the
+// side it falls.
+func TestTheStampStandsInTheMiddle(t *testing.T) {
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	rule, ok := between(sheet, "\n.sign-up .sign-up-stamp {", "}")
+	if !ok {
+		t.Fatal("the stylesheet does not draw the stamp")
 	}
-	if !strings.Contains(cssRule(t, sheet, ".record-seal b"), "background: var(--paper);") {
-		t.Error("the seal's ring runs through its word")
+	for _, want := range []string{"position: absolute;", "top: 50%;", "left: 50%;", "letter-spacing: 0.16em;", "padding: 0.45rem calc(1.1rem - 0.16em) 0.45rem 1.1rem;", "translate(-50%, -50%)"} {
+		if !strings.Contains(rule, want) {
+			t.Errorf("the stamp, or its word, is not in the middle: no %q", want)
+		}
+	}
+	// It is the card's own child, so the card is what it is in the middle of.
+	if !strings.Contains(pageBody(t, "/"), `<div class="sign-up" aria-hidden="true">`+"\n"+`      <span class="sign-up-stamp">Denied</span>`) {
+		t.Error("the stamp stands on a part of the card, not on the card")
+	}
+	if !strings.Contains(cssRule(t, sheet, ".sign-up"), "position: relative;") {
+		t.Error("the stamp's middle is not the card's")
 	}
 }
 
@@ -489,11 +500,33 @@ func TestThePagesPrint(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media print \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		paper += b[1]
 	}
+	// Every rule that sets white words on a colour has one here that sets them
+	// in ink, by a selector that weighs as much: until v0.7.0 the pressed keys
+	// and the buttons of Borte's page were printed white on white.
+	inked := map[string]string{
+		`[data-owner="borte"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`: ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
+		`:is([data-of="porch"], [data-of="borte"]) :is(.rw-btn, .rw-b)`:                                     ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
+		`[data-owner="organisation"] .rw-key input:checked + label`:                                         ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)",
+		".bt-tap > .bt-off": ".bt-tap > .bt-off",
+		".farewell-go":      ".farewell-go",
+	}
+	whites := 0
+	for _, m := range regexp.MustCompile(`(?m)^([^{}@]+)\{[^}]*[\s{]color: #ffffff;`).FindAllStringSubmatch(sheet, -1) {
+		for _, one := range strings.Split(strings.TrimSpace(m[1]), ",\n") {
+			whites++
+			if ink, ok := inked[one]; !ok || !strings.Contains(paper, "  "+ink) {
+				t.Errorf("%s is white, and printed white on white", one)
+			}
+		}
+	}
+	if whites != len(inked) {
+		t.Errorf("found %d rules for white words, and this test knows %d", whites, len(inked))
+	}
 	for _, want := range []string{
 		"  .hero-lens,\n  .arrow-ne::after { display: none; }",
 		".band-tint { background: none; box-shadow: none; clip-path: none; }",
-		"  .button,\n  .product-feature .button,\n  .farewell-go { color: #16181d; }",
-		".record-tick { color: #16181d; background: none; }",
+		"  .farewell-go { color: #16181d; }",
+		"  .rw-btn,\n  .rw-b,\n  .rw-key input:checked + label { color: #16181d; background: none; border: 1px solid #16181d; }",
 		".slip-shade { filter: none; }",
 	} {
 		if !strings.Contains(paper, want) {
@@ -502,7 +535,7 @@ func TestThePagesPrint(t *testing.T) {
 	}
 }
 
-// Borte's and Rootwell's pages are laid out by one rule. Three columns with
+// Borte's and Rootwell's pages and the front page are laid out by one rule. Three columns with
 // one gap between them; what is written beside a heading stands over the
 // third, ends on the heading's own line and is three lines at the most; the
 // heading of a step stands in the middle, over what it names; and what a row
@@ -526,6 +559,10 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		".rw-promises > li":          "padding-inline: 0;",
 		".rw-release > div":          "align-self: start;",
 		".bt-app":                    "grid-template-columns: 13.3rem",
+		".dn-make":                   "repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap);",
+		".dn-make > li":              "grid-row: span 5; grid-template-rows: subgrid;",
+		".dn-soon":                   "repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap);",
+		".dn-visit":                  "minmax(0, 1fr) var(--rw-third); align-items: center; gap: var(--rw-gap);",
 	} {
 		held := false
 		for _, m := range regexp.MustCompile(`(?m)^\s*`+regexp.QuoteMeta(selector)+`\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
@@ -542,7 +579,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 	number := regexp.MustCompile(`(?:<p class="bt-step bt-step-\d">|<h3>)<b>(\d)</b>`)
-	for _, path := range []string{"/borte", "/rootwell"} {
+	for path, least := range map[string]int{"/": 4, "/borte": 6, "/rootwell": 6} {
 		body := pageBody(t, path)
 		heads := strings.Split(body, `<div class="band-head">`)[1:]
 		for _, head := range heads {
@@ -556,8 +593,8 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 				t.Errorf("%s: what is written beside %q has %d letters, and stands over it in more than three lines", path, name, n)
 			}
 		}
-		if len(heads) < 6 {
-			t.Errorf("%s has %d headings with something beside them, and this test holds at least six", path, len(heads))
+		if len(heads) < least {
+			t.Errorf("%s has %d headings with something beside them, and this test holds at least %d", path, len(heads), least)
 		}
 		// The steps are numbered from one, in order, wherever there are any.
 		steps := number.FindAllStringSubmatch(body, -1)

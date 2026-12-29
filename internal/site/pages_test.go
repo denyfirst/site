@@ -2,10 +2,12 @@ package site
 
 import (
 	"encoding/xml"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -200,7 +202,7 @@ func TestTheFrontPagesIndexHolds(t *testing.T) {
 	at := 0
 	for i, section := range []struct{ id, name string }{
 		{"products", "Products"}, {"principles", "How we work"}, {"releases", "Releases"},
-		{"about", "The team"}, {"this-visit", "This visit"},
+		{"this-visit", "This visit"}, {"about", "The team"},
 	} {
 		n := "0" + strconv.Itoa(i+1)
 		if link := `<a href="#` + section.id + `"><span>` + n + `</span> ` + section.name + `</a>`; !strings.Contains(index, link) {
@@ -218,85 +220,139 @@ func TestTheFrontPagesIndexHolds(t *testing.T) {
 	}
 }
 
-// The catalogue on the front page and the menu in the header name the same
-// products, and say the same about each: Porch, available and linked; a
-// product still being built that has a page here, with a card that says it is
-// not released; and each other one, named as coming soon and linked nowhere.
+// frontCard is what the front page's card for a product lists, a line each.
+func frontCard(t *testing.T, mark string) []string {
+	t.Helper()
+	card, ok := between(pageBody(t, "/"), "    <li data-of=\""+mark+"\">\n", "\n    </li>")
+	if !ok {
+		t.Fatalf("the front page has no card for %s", mark)
+	}
+	const tick = `<li><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>`
+	var lines []string
+	for _, m := range regexp.MustCompile(regexp.QuoteMeta(tick)+`([^<]+)</li>`).FindAllStringSubmatch(card, -1) {
+		lines = append(lines, m[1])
+	}
+	if n := strings.Count(card, "<li>"); n != len(lines) {
+		t.Errorf("the front page's card for %s has %d lines, and this test reads %d of them", mark, n, len(lines))
+	}
+	return lines
+}
+
+// frontScope is what the front page says a product does and never does.
+func frontScope(t *testing.T, name string) (does, never string) {
+	t.Helper()
+	row := regexp.MustCompile(`<strong>`+name+`</strong><small>[a-z ]+</small></span></p><span class="dn-does"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>([^<]+)</span>`+
+		`<span class="dn-never"><span class="visually-hidden">Never: </span><s>([^<]+)</s></span></li>`).FindAllStringSubmatch(pageBody(t, "/"), -1)
+	if len(row) != 1 {
+		t.Fatalf("the front page says %d times where %s stops, not once", len(row), name)
+	}
+	return row[0][1], row[0][2]
+}
+
+// The front page and the menu in the header name the same products, in one
+// order, and say the same about each: Porch, available and linked; a product
+// still being built that has a page here, with a screen and a card that say it
+// is not released; and each other one, named as coming soon and linked nowhere.
 func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	front := pageBody(t, "/")
-	if !strings.Contains(front, `<h3 class="product-feature-name">porch<span class="wordmark-porch-stop">.</span></h3>`) {
-		t.Error("the front page's card does not name Porch by its mark")
-	}
-	if strings.Count(front, `class="badge badge-live"`) != 1 {
-		t.Error("more or fewer than one product is marked available")
-	}
-	for _, p := range promises.Products {
-		if !strings.Contains(front, `href="`+p.Home+`"`) {
-			t.Errorf("the front page does not lead to %s", p.Name)
-		}
-	}
-
 	if len(promises.Coming) < 3 {
 		t.Fatalf("%d products are coming; this test would pass over fewer than it says", len(promises.Coming))
 	}
-	soon, ok := between(front, `<div class="product-soon">`, "</div>")
+	var all, shown []string
+	badge, address, status := map[string]string{}, map[string]string{}, map[string]string{}
+	for _, p := range promises.Products {
+		all, shown = append(all, p.Name), append(shown, p.Name)
+		badge[p.Name], address[p.Name], status[p.Name] = `<span class="badge badge-live">Available</span>`, p.Home, "available"
+	}
+	for _, p := range promises.Coming {
+		all, status[p.Name] = append(all, p.Name), "coming soon"
+		if p.Page != "" {
+			shown = append(shown, p.Name)
+			badge[p.Name], address[p.Name], status[p.Name] = `<span class="badge">Not released yet</span>`, p.Page, "not released yet"
+		}
+	}
+	named := func(where, pattern string, want []string) {
+		t.Helper()
+		var got []string
+		for _, m := range regexp.MustCompile(pattern).FindAllStringSubmatch(front, -1) {
+			got = append(got, m[1])
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("%s names %v, not %v", where, got, want)
+		}
+	}
+	marks := make([]string, len(shown))
+	for i, name := range shown {
+		marks[i] = strings.ToLower(name)
+	}
+	named("the window", `<label for="dn-tab-[a-z]+"><svg class="dn-mark" aria-hidden="true"><use href="#m-[a-z]+"/></svg>([^<]+)</label>`, shown)
+	named("the row of screens", `<div class="rw-page dn-app dn-app-([a-z]+)[ a-z-]*" data-of="[a-z]+">`, marks)
+	named("the row of cards", `<li data-of="([a-z]+)">`, marks)
+	named("the list of where each tool stops", `<p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-[a-z]+"/></svg><span><strong>([^<]+)</strong>`, all)
+
+	// Each has a screen in the window and a card under it, which carry its own
+	// mark, say what state it is in, and lead to its page.
+	if n := strings.Count(front, "badge-live"); n != 2*len(promises.Products) {
+		t.Errorf("%d places say that a product is available, and %d is, in a screen and a card", n, len(promises.Products))
+	}
+	for _, name := range shown {
+		mark := strings.ToLower(name)
+		screen, _ := between(front, `<div class="rw-page dn-app dn-app-`+mark, "</a></div>")
+		card, _ := between(front, "    <li data-of=\""+mark+"\">\n", "\n    </li>")
+		if !strings.Contains(screen, badge[name]) || !strings.Contains(card, badge[name]) {
+			t.Errorf("a screen or a card for %s does not say %s", name, pageText(badge[name]))
+		}
+		if !strings.Contains(screen, `<a class="rw-b" href="`+address[name]+`">See `+name) || !strings.Contains(card, `<a class="rw-btn" href="`+address[name]+`">`) {
+			t.Errorf("a screen or a card for %s does not lead to %s", name, address[name])
+		}
+		wordmark := regexp.MustCompile(`<h[23]>` + mark + `<span class="dn-stop(?: dn-stop-soft)?">\.</span>`)
+		if !wordmark.MatchString(screen) || !wordmark.MatchString(card) || !strings.Contains(card, `<use href="#m-`+mark+`"/>`) {
+			t.Errorf("a screen or a card does not name %s by its mark", name)
+		}
+	}
+	for _, name := range all {
+		if !strings.Contains(front, `<use href="#m-`+strings.ToLower(name)+`"/></svg><span><strong>`+name+`</strong><small>`+status[name]+`</small></span></p>`) {
+			t.Errorf("where %s stops is said without its mark, or without that it is %s", name, status[name])
+		}
+	}
+	for _, p := range promises.Coming {
+		if card, _ := between(front, "    <li data-of=\""+strings.ToLower(p.Name)+"\">\n", "\n    </li>"); p.Page != "" && !strings.Contains(pageText(card), p.What) {
+			t.Errorf("the front page's card for %s does not say what the catalogue says it is for", p.Name)
+		}
+	}
+
+	// The others are a line each in the list under the cards, in its order, and
+	// none of them is a link.
+	soon, ok := between(front, `<div class="dn-soon">`, "</div>")
 	if !ok {
 		t.Fatal("the front page does not say what is coming")
 	}
-	if !strings.Contains(soon, `<p class="eyebrow">Coming soon</p>`) ||
-		!strings.Contains(soon, `<p class="product-soon-note">None of these is available yet, and no date is promised.</p>`) {
+	if !strings.Contains(soon, `<h3>Coming soon</h3>`) ||
+		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-more">None of these is available yet, and no date is promised.</p>`) {
 		t.Error("the front page does not say its coming products are not available, and that no date is promised")
 	}
-	// A coming product with a page has a card of its own beside Porch's,
-	// which leads to that page and says the product is not released; the
-	// others are a line each in the list, and none of them is a link.
-	named := 0
-	for _, p := range promises.Coming {
-		if p.Page == "" {
-			named++
-			continue
-		}
-		mark := strings.ToLower(p.Name)
-		card, ok := between(front, `<a class="product-feature product-feature-`+mark+`" href="`+p.Page+`">`, "</a>")
-		if !ok {
-			t.Errorf("the front page has no card leading to %s's page", p.Name)
-			continue
-		}
-		if !strings.Contains(card, `<span class="badge badge-soon">Not released yet</span>`) {
-			t.Errorf("the front page's card for %s does not say it is not released", p.Name)
-		}
-		if !strings.Contains(card, `<h3 class="product-feature-name">`+mark+`<span class="wordmark-`+mark+`-stop">.</span></h3>`) {
-			t.Errorf("the front page's card does not name %s by its mark", p.Name)
-		}
-		if !strings.Contains(pageText(card), p.What) {
-			t.Errorf("the front page's card for %s does not say what the catalogue says it is for", p.Name)
-		}
-		if strings.Contains(soon, ">"+p.Name+"<") {
-			t.Errorf("the front page names %s both in a card and among what is coming", p.Name)
-		}
-	}
-	// And no card for one the catalogue gives no page: it would be named twice.
-	if n := strings.Count(front, `<a class="product-feature product-feature-`); n != len(promises.Coming)-named {
-		t.Errorf("the front page has %d cards for coming products, and %d have a page", n, len(promises.Coming)-named)
-	}
-	if n := strings.Count(soon, "<li>"); n != named {
-		t.Errorf("the front page names %d coming products, and %d have no page of their own", n, named)
-	}
-	if strings.Contains(soon, "<a ") {
-		t.Error("the front page links a coming product that has no page yet")
-	}
-	at := 0
+	at, lines := 0, 0
 	for _, p := range promises.Coming {
 		if p.Page != "" {
+			if strings.Contains(soon, ">"+p.Name+"<") {
+				t.Errorf("the front page names %s both in a card and among what is coming", p.Name)
+			}
 			continue
 		}
-		item := `<li><h3>` + p.Name + `</h3><p>` + escape(p.What) + `</p></li>`
+		lines++
+		item := `<li><strong>` + p.Name + `</strong><p>` + escape(p.What) + `</p></li>`
 		where := strings.Index(soon, item)
 		if where < at {
 			t.Errorf("the front page does not carry %s, or not in the list's order", item)
 			continue
 		}
 		at = where
+	}
+	if n := strings.Count(soon, "<li>"); n != lines {
+		t.Errorf("the front page names %d coming products, and %d have no page of their own", n, lines)
+	}
+	if strings.Contains(soon, "<a ") {
+		t.Error("the front page links a coming product that has no page yet")
 	}
 
 	for path := range pages {
@@ -310,6 +366,13 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		}
 		if n := strings.Count(menu, "<li>"); n != len(promises.Products)+len(promises.Coming) {
 			t.Errorf("%s: the products menu has %d entries, and there are %d products", path, n, len(promises.Products)+len(promises.Coming))
+		}
+		var listed []string
+		for _, m := range regexp.MustCompile(`<span class="nav-menu-name">([^<]+)</span>`).FindAllStringSubmatch(menu, -1) {
+			listed = append(listed, m[1])
+		}
+		if !slices.Equal(listed, all) {
+			t.Errorf("%s: the products menu names %v, not %v", path, listed, all)
 		}
 		for _, p := range promises.Coming {
 			entry := `<li><span class="nav-menu-soon"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></span></li>`
@@ -333,28 +396,262 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 
 // Each rule on the front page says how to check it.
 func TestEachRuleOnTheFrontPageSaysHowToCheckIt(t *testing.T) {
-	rules, ok := between(pageBody(t, "/"), `<ol class="rules">`, "</ol>")
+	rules, ok := between(pageBody(t, "/"), `<fieldset class="bt-knock dn-rules">`, "\n  </fieldset>")
 	if !ok {
-		t.Fatal("the front page has no list of rules")
+		t.Fatal("the front page has no rules")
 	}
-	if n := strings.Count(rules, "<li>"); n != 3 {
-		t.Errorf("the front page lists %d rules, and says it has three", n)
+	parts := strings.Split(rules, `<div class="bt-knock-one dn-rule-`)[1:]
+	if len(parts) != 3 {
+		t.Errorf("the front page shows %d rules, and says it has three", len(parts))
 	}
-	if n := strings.Count(rules, `<span class="rule-proof-label">How you check it</span>`); n != 3 {
-		t.Errorf("%d of the rules say how to check them, not all three", n)
+	for i, want := range []struct{ id, says string }{{"evidence", "Evidence first."}, {"yours", "Your data stays with you."}, {"scope", "A clear scope."}} {
+		if i >= len(parts) {
+			break
+		}
+		if !strings.HasPrefix(parts[i], want.id+`">`) || !strings.Contains(parts[i], "<h3>"+want.says+"</h3>") {
+			t.Errorf("rule %d is not %q", i+1, want.says)
+		}
+		if n := strings.Count(parts[i], `<p class="dn-check"><b>How you check it</b>`); n != 1 {
+			t.Errorf("the rule %q says %d times how to check it, not once", want.says, n)
+		}
 	}
 	if !strings.Contains(rules, `href="https://github.com/denyfirst/porch/blob/main/docs/checks.md"`) {
 		t.Error("the rule about scope does not link the document that lists every connection")
 	}
 }
 
-// The policy beside the opening is the one the page is served under.
+// What the front page says anybody is answered is what this server answers.
+// The page quotes it, with an ellipsis where it leaves something out, so each
+// quoted part is read against the response, in its order.
+func TestTheAnswersOnTheFrontPageAreOurs(t *testing.T) {
+	body := pageBody(t, "/")
+	shown := map[string][2]string{}
+	for _, m := range regexp.MustCompile(`<div class="dn-hear dn-hear-([a-z]+)"><h4>You ask</h4><pre class="dn-cmd">([^<]+)</pre><h4>The answer</h4><p class="dn-ans">(.*?)</p>`).FindAllStringSubmatch(body, -1) {
+		shown[m[1]] = [2]string{m[2], pageText(strings.ReplaceAll(m[3], "<br>", "\u2026"))}
+	}
+	if len(shown) != 4 {
+		t.Fatalf("the front page shows %d questions with their answers, not four: %v", len(shown), shown)
+	}
+	header := func(target, name string) string { return name + ": " + get(t, target).Header().Get(name) }
+	for id, want := range map[string]struct{ ask, answer string }{
+		"page": {"curl -I https://denyfirst.dev", header("/", "Content-Security-Policy")},
+		"lock": {"curl -I https://denyfirst.dev", header("/", "Strict-Transport-Security")},
+		"mail": {"nslookup -type=TXT _dmarc.denyfirst.dev", dmarcRecord},
+		"find": {"curl https://denyfirst.dev" + SecurityTxtPath, get(t, SecurityTxtPath).Body.String()},
+	} {
+		if shown[id][0] != want.ask {
+			t.Errorf("the question %s is asked with %q, not %q", id, shown[id][0], want.ask)
+		}
+		rest, parts := want.answer, 0
+		for _, part := range strings.Split(shown[id][1], "\u2026") {
+			if part = strings.TrimSpace(part); part == "" {
+				continue
+			}
+			parts++
+			_, after, ok := strings.Cut(rest, part)
+			if !ok {
+				t.Errorf("the front page says the answer to %q has %q, and it is %q", want.ask, part, want.answer)
+			}
+			rest = after
+		}
+		if parts == 0 {
+			t.Errorf("the front page shows no answer to %q", want.ask)
+		}
+	}
+	// And the policy it calls a refusal of everything is one.
+	if !strings.Contains(body, `<mark>default-src &#39;none&#39;</mark>`) || !strings.Contains(body, `<mark>p=reject</mark>`) {
+		t.Error("the front page no longer marks what each answer rests on")
+	}
+}
+
+// dmarcRecord is the policy published at _dmarc.denyfirst.dev, but for the
+// address its reports go to. No response of this server carries it, so the
+// front page is held to this line, and this line to the zone once a week.
+const dmarcRecord = "v=DMARC1; p=reject; adkim=s; aspf=s"
+
+// The mail policy the front page quotes is the one in the zone. It asks the
+// network, so it runs only where LIVE_DNS says to: .github/workflows/porch.yml,
+// every Monday and after a deploy.
+func TestTheMailPolicyInTheZoneIsTheOneWeQuote(t *testing.T) {
+	// Wherever this runs, the run that asks the zone is there, and is red
+	// when this test did not pass, as well as when it was not run.
+	weekly := strings.Join(releaseFile(t, ".github/workflows/porch.yml"), "\n")
+	for _, want := range []string{"LIVE_DNS=1 go test -count=1 -run TheMailPolicyInTheZone -v ./internal/site/", "'--- PASS: " + t.Name() + "'"} {
+		if !strings.Contains(weekly, want) {
+			t.Errorf("porch.yml no longer asks the zone for the policy the front page quotes: no %q", want)
+		}
+	}
+	if os.Getenv("LIVE_DNS") == "" {
+		t.Skip("LIVE_DNS is not set; the weekly run sets it")
+	}
+	records, err := net.LookupTXT("_dmarc.denyfirst.dev")
+	if err != nil || len(records) != 1 {
+		t.Fatalf("_dmarc.denyfirst.dev answers %q, %v; one record is wanted", records, err)
+	}
+	published := map[string]bool{}
+	for _, tag := range strings.Split(records[0], ";") {
+		published[strings.ReplaceAll(strings.TrimSpace(tag), " ", "")] = true
+	}
+	for _, tag := range strings.Split(dmarcRecord, "; ") {
+		if !published[tag] {
+			t.Errorf("the zone's policy has no %s, and the front page rests on it: %s", tag, records[0])
+		}
+	}
+}
+
+// Mohur and Keybash have no page here, and what the front page says each does
+// and never does is in their own READMEs. Mohur's repository is not public, so
+// they are read where a checkout of each is named, and held as they stand here
+// everywhere else.
+func TestWhatTheNamedProductsDoIsTheirs(t *testing.T) {
+	for _, p := range []struct{ name, does, never, checkout, quote string }{
+		{"Mohur", "Carries messages that arrive already sealed", "Lets a server read one", "MOHUR_CHECKOUT", "Servers carry only ciphertext"},
+		{"Keybash", "Opens your servers in a browser", "Shows a saved password again", "KEYBASH_CHECKOUT", "The keys and passwords of those servers stay in one place, and nobody can read them back."},
+	} {
+		if does, never := frontScope(t, p.name); does != p.does || never != p.never {
+			t.Errorf("the front page says %s %q and never %q; hold what replaced it", p.name, does, never)
+		}
+		root := os.Getenv(p.checkout)
+		if root == "" {
+			continue
+		}
+		readme, err := os.ReadFile(filepath.Join(root, "README.md"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(flat(string(readme)), p.quote) {
+			t.Errorf("%s's README.md no longer says %q, which the front page rests on", p.name, p.quote)
+		}
+	}
+}
+
+// The marks in the front page are the products' own icons, not drawings of
+// them; and the screens in its window are the ones on their own pages, with
+// names nobody can own.
+func TestTheWindowShowsTheProductsOwnScreens(t *testing.T) {
+	front := pageBody(t, "/")
+	shapes := func(s string) string {
+		return strings.Join(regexp.MustCompile(`<(?:rect|path|circle)[^>]*>`).FindAllString(s, -1), "")
+	}
+	for _, name := range []string{"rootwell", "borte"} {
+		mark, ok := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
+		icon := shapes(asset(t, "assets/"+name+"-icon.svg"))
+		if !ok || icon == "" || shapes(mark) != icon {
+			t.Errorf("the mark of %s in the front page is not its icon", name)
+		}
+	}
+	for _, name := range []string{"porch", "mohur", "keybash"} {
+		mark, _ := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
+		if !strings.HasPrefix(mark, `<rect width="32" height="32" rx="7" fill="#16181d"/><path fill="#f0f0f2" d="`) || shapes(mark) != mark || strings.Count(mark, "<") != 3 {
+			t.Errorf("the mark of %s is not a letter and a stop on the ground the others have", name)
+		}
+	}
+
+	same := func(name string, change *strings.Replacer, parts ...[2]string) {
+		t.Helper()
+		page := change.Replace(pageBody(t, "/"+name))
+		for _, p := range parts {
+			ours, ok := between(front, p[0], p[1])
+			theirs, ok2 := between(page, p[0], p[1])
+			if !ok || !ok2 || flat(ours) != flat(theirs) {
+				t.Errorf("the front page's screen of %s is not the one on its own page, from %s", name, p[0])
+			}
+		}
+	}
+	same("borte", strings.NewReplacer("gate.<wbr>example.<wbr>org", "office.<wbr>example"),
+		[2]string{`<p class="bt-tally">`, "</p>"}, [2]string{`<fieldset class="bt-whos">`, "</fieldset>"}, [2]string{`<div class="bt-door">`, "</div>"},
+		[2]string{`<ul class="bt-where">`, "</ul>"}, [2]string{`<p class="bt-says"`, "</p>"})
+	same("rootwell", strings.NewReplacer(".example.com", ".example"), [2]string{`<div class="rw-tiles">`, "</div>\n"}, [2]string{`<p class="rw-row rw-row-top"`, "</p>"})
+	listed := func(s string) string {
+		list, _ := between(s, `<ul class="rw-rows">`, "</ul>")
+		// There a row opens, and has an arrow that says so.
+		return flat(regexp.MustCompile(`<input [^>]*>|\.com|<svg class="rw-i" aria-hidden="true"><use href="#i-chev"/></svg>`).ReplaceAllString(list, ""))
+	}
+	if got, want := listed(front), listed(pageBody(t, "/rootwell")); got == "" || got != want {
+		t.Errorf("the front page's certificates are not the ones on Rootwell's page:\n%s\n%s", got, want)
+	}
+
+	// The names in it are made up, the page says so, and none can be bought:
+	// .example is kept for this (RFC 2606).
+	window, _ := between(front, `<div class="rw-win dn-win">`, `<p class="rw-how">Press the tabs. The names in them are made up;`)
+	if window == "" {
+		t.Fatal("the front page no longer says that the names in its window are made up")
+	}
+	for _, m := range regexp.MustCompile(`\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|dev|io|local)\b`).FindAllString(strings.ReplaceAll(window, "<wbr>", ""), -1) {
+		if m != "porch.denyfirst.dev" {
+			t.Errorf("the window shows %s, a name somebody can own", m)
+		}
+	}
+}
+
+// What can be pressed on the front page is radio buttons and the stylesheet.
+// Each group opens on one choice, and what a press opens is shown by that
+// press alone; a browser that cannot tell which is pressed is shown it all.
+func TestTheFrontPageIsTheStylesheetAlone(t *testing.T) {
+	main, ok := between(pageBody(t, "/"), "<main>", "</main>")
+	if !ok {
+		t.Fatal("the front page has no main")
+	}
+	// Its one script draws the lens, and is held on its own.
+	main = strings.Replace(main, `<script src="/hero.js" defer></script>`, "", 1)
+	ids := pressed(t, main, "dn|rw|bt", map[string]choice{
+		"dn-tab": {3, "porch"}, "dn-rule": {3, "evidence"}, "dn-ask": {4, "page"}, "dn-byte": {2, "same"},
+		"rw-show": {4, "all"}, "bt-who": {5, "ada"},
+	})
+	sheet := comments.ReplaceAllString(stylesheet(t), "")
+	pressing := ""
+	for _, b := range regexp.MustCompile(`(?s)@supports selector\(:has\(\*\)\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
+		pressing += b[1]
+	}
+	for id := range ids {
+		group, value, _ := strings.Cut(strings.TrimPrefix(id, "dn-"), "-")
+		var rules []string
+		switch {
+		case !strings.HasPrefix(id, "dn-"):
+			continue // Rootwell's and Borte's own, held on their pages.
+		case group == "tab":
+			rules = []string{".dn-win:not(:has(#" + id + ":checked)) .dn-at-" + value, ".dn-win:not(:has(#" + id + ":checked)) .dn-app-" + value}
+		case group == "rule":
+			rules = []string{".dn-rules:not(:has(#" + id + ":checked)) .dn-rule-" + value}
+		case group == "ask":
+			rules = []string{".dn-ask:not(:has(#" + id + ":checked)) .dn-hear-" + value}
+		case value == "odd":
+			rules = []string{".dn-build:not(:has(#" + id + ":checked)) .dn-odd", ".dn-build:has(#" + id + ":checked) .dn-same"}
+		default:
+			continue // Nothing changed is what is not one byte changed.
+		}
+		for _, rule := range rules {
+			if !strings.Contains(pressing, rule+",\n") && !strings.Contains(pressing, rule+" {") {
+				t.Errorf("what %s shows is shown whatever is pressed: no %q", id, rule)
+			}
+			if shown := rule[strings.LastIndex(rule, ".")+1:]; !strings.Contains(main, " "+shown+`"`) && !strings.Contains(main, " "+shown+" ") && !strings.Contains(main, `"`+shown+`"`) {
+				t.Errorf("%s shows %s, which is not on the page", id, shown)
+			}
+		}
+	}
+	if n := strings.Count(sheet, ".dn-") - strings.Count(pressing, ".dn-"); n < 100 {
+		t.Errorf("the front page's part of the stylesheet has %d rules outside what follows a press; the check reads too little", n)
+	}
+	// A radio button here lies unseen over its words, so where the keyboard
+	// stands is drawn on it, for every group.
+	for _, ring := range []string{".rw-key input:focus-visible", ".rw-app input:focus-visible", ".dn-tab input:focus-visible", ".dn-say input:focus-visible"} {
+		rule := regexp.MustCompile(regexp.QuoteMeta(ring) + `(?:,\n[^{}]*)? \{([^}]*)\}`).FindStringSubmatch(sheet)
+		if rule == nil || !strings.Contains(rule[1], "outline: 2px solid var(--link);") {
+			t.Errorf("%s does not show where the keyboard stands", ring)
+		}
+	}
+	if n := strings.Count(main, `aria-live="polite"`); n != 3 {
+		t.Errorf("%d parts of the page say that they changed, not the rules, the release and who reaches what", n)
+	}
+}
+
+// The policy beside the receipt is the one the page is served under.
 func TestTheFrontPagesPolicyHolds(t *testing.T) {
 	res := get(t, "/")
 	body := res.Body.String()
 	policy, ok := between(body, `<ol class="policy-rules" aria-label="The policy this page is served under">`, "</ol>")
 	if !ok {
-		t.Fatal("the front page has no policy beside its opening")
+		t.Fatal("the front page has no policy beside its receipt")
 	}
 	line := func(verb, what, why string) string {
 		return `<li><span class="policy-` + verb + `">` + verb + `</span> <span class="policy-what">` + what +
@@ -366,7 +663,7 @@ func TestTheFrontPagesPolicyHolds(t *testing.T) {
 		line("deny", "other servers", "CSP default-src &#39;none&#39;"),
 		line("deny", "fingerprinting", "no canvas, no font probing"),
 		line("deny", "accounts, telemetry", "nothing to sign up for"),
-		line("allow", "what you can check", "all our code is public"),
+		line("allow", "what you can check", "released code is public"),
 	}
 	if got := strings.Count(policy, "<li>"); got != len(want) {
 		t.Errorf("the policy has %d lines, want %d", got, len(want))
@@ -379,8 +676,13 @@ func TestTheFrontPagesPolicyHolds(t *testing.T) {
 	if strings.Index(policy, `policy-allow`) < strings.LastIndex(policy, `policy-deny`) {
 		t.Error("the policy allows before it has finished denying")
 	}
-	if !strings.Contains(body, `<figcaption>Deny first, then allow only what is needed. <a href="#this-visit">What this visit took</a></figcaption>`) {
-		t.Error("the policy does not lead to the receipt that shows what the visit took")
+	if !strings.Contains(body, `<figcaption>Deny first, then allow only what is needed. That is where our name is from.</figcaption>`) {
+		t.Error("the policy does not say what it has to do with our name")
+	}
+	// It stands beside the receipt that shows what the visit took.
+	visit, _ := between(body, `<div class="dn-visit">`, "\n</section>")
+	if !strings.Contains(visit, policy) || !strings.Contains(visit, `<article class="slip"`) {
+		t.Error("the policy and the receipt for the visit do not stand side by side")
 	}
 
 	// Each line, against the response.
@@ -446,6 +748,25 @@ func TestTheReceiptIsTrue(t *testing.T) {
 	if got := strconv.Itoa(1 + len(loads) + 1); got != rows["Files loaded"] {
 		t.Errorf("the page loads %s files, and the receipt says %s: %v", got, rows["Files loaded"], loads)
 	}
+	// The rule about your data lists the same files by name, as a browser's
+	// network panel does, and counts them as the receipt does.
+	panel, _ := between(body, `<div class="dn-net">`, "\n          </div>")
+	var listed []string
+	for _, m := range regexp.MustCompile(`<li><strong>([^<]+)</strong><span>[a-z]+</span><em>denyfirst\.dev</em></li>`).FindAllStringSubmatch(panel, -1) {
+		listed = append(listed, m[1])
+	}
+	taken := []string{"denyfirst.dev", strings.TrimPrefix(icons[0][1], "/")}
+	for _, path := range loads {
+		taken = append(taken, strings.TrimPrefix(path, "/"))
+	}
+	slices.Sort(listed)
+	slices.Sort(taken)
+	if !slices.Equal(listed, taken) {
+		t.Errorf("the front page lists the files %v, and it takes %v", listed, taken)
+	}
+	if foot := `<span><b>` + rows["Files loaded"] + `</b> files from us</span><span><b>0</b> from anybody else</span><span><b>0</b> cookies</span>`; !strings.Contains(panel, foot) {
+		t.Error("the list of files is not counted as the receipt counts it")
+	}
 	for _, m := range icons {
 		loads = append(loads, m[1])
 	}
@@ -493,7 +814,7 @@ func TestTheReceiptIsTrue(t *testing.T) {
 // The page ends on the sign-up it declines, and asks for nothing.
 func TestTheFrontPageAsksForNothing(t *testing.T) {
 	body := pageBody(t, "/")
-	end, ok := between(body, `<section class="band band-tint" id="no-sign-up">`, "</section>")
+	end, ok := between(body, `<section class="band" id="no-sign-up">`, "</section>")
 	if !ok {
 		t.Fatal("the front page does not end on the sign-up it declines")
 	}
@@ -510,10 +831,17 @@ func TestTheFrontPageAsksForNothing(t *testing.T) {
 	if !strings.Contains(text, `<a class="farewell-field" href="mailto:hello@denyfirst.dev">`) {
 		t.Error("the text beside the drawing does not give our address")
 	}
-	if !strings.Contains(drawing, `<span class="sign-up-address">you@example.com<span class="sign-up-stamp">Denied</span></span>`) {
-		t.Error("the drawn sign-up's address is not stamped")
+	if !strings.Contains(drawing, `<span class="sign-up-stamp">Denied</span>`) || !strings.Contains(drawing, `<span class="sign-up-address">you@example.com</span>`) {
+		t.Error("the drawn sign-up is not stamped")
 	}
-	for _, control := range []string{"<form", "<input", "<textarea", "<select", "contenteditable", "tabindex"} {
+	if strings.Contains(end, "<input") {
+		t.Error("the ending carries something to press")
+	}
+	// What the page does have to press is radio buttons, which send nothing.
+	if n := strings.Count(body, "<input"); n == 0 || n != strings.Count(body, `<input type="radio" name="`) {
+		t.Errorf("the front page carries %d inputs, and not all of them are radio buttons", n)
+	}
+	for _, control := range []string{"<form", "<textarea", "<select", "contenteditable", "tabindex"} {
 		if strings.Contains(body, control) {
 			t.Errorf("the front page carries %s, and says it needs nothing about the reader", control)
 		}
@@ -560,9 +888,9 @@ func TestTheFrontPageSaysWhoItIs(t *testing.T) {
 	}
 }
 
-// The team's card and the release record state facts about Porch's
-// repository: its key, its licence, its dependencies, and how a release is
-// made. Those files are in Porch's repository, not this one, so they are read
+// The front page states facts about Porch and its repository: its key, its
+// licence, its dependencies, how a release is made, what it checks, and what
+// its report says. Those files are in Porch's repository, not this one, so they are read
 // from a checkout of it named by PORCH_CHECKOUT; CI makes one and this test
 // must then run, which the workflow checks.
 func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
@@ -624,21 +952,18 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	}
 
 	guide := strings.Join(strings.Fields(read("docs/releasing.md")), " ")
-	record, ok := between(body, `<ol class="record-rows">`, "</ol>")
+	made, ok := between(body, `<section class="band rw-band band-tint" id="releases">`, "</section>")
 	if !ok {
 		t.Fatal("the front page does not say how a release reaches a reader")
 	}
-	tick := `<span class="record-tick" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span>`
-	for _, step := range []struct{ title, who, proof, file, guide string }{
-		{"Tag signed", "Maintainer", "<code>git tag -s</code>", "", "| Signed tag | Which commit is being released, and by whom |"},
-		{"Built in public", "A workflow", "<code>build-release.yml</code>, which cannot sign", ".github/workflows/build-release.yml", "in a public log, and cannot sign"},
-		{"Rebuilt, every byte matched, signed", "Maintainer", "<code>release.ps1</code>, <code>SHA256SUMS.sig</code>", "scripts/release.ps1", "Any difference refuses the signature"},
-		{"Rebuilt again, after publishing", "Another workflow", "<code>reproduce.yml</code>", ".github/workflows/reproduce.yml", "A machine that is not the maintainer's rebuilds the same bytes"},
+	for _, step := range []struct{ title, says, file, guide string }{
+		{"Tag signed", "By the maintainer: <code>git tag -s</code>", "", "| Signed tag | Which commit is being released, and by whom |"},
+		{"Built in public", "By <code>build-release.yml</code>, which cannot sign", ".github/workflows/build-release.yml", "in a public log, and cannot sign"},
+		{"Compared, then signed", "By <code>release.ps1</code>, into <code>SHA256SUMS.sig</code>", "scripts/release.ps1", "Any difference refuses the signature"},
+		{"Repeated, then yours", `By <code>reproduce.yml</code>, and by you: <a href="` + repo + `docs/verify.md">verify a release</a>`, ".github/workflows/reproduce.yml", "A machine that is not the maintainer's rebuilds the same bytes"},
 	} {
-		row := "<li>" + tick + `<strong><span class="visually-hidden">Done: </span>` + step.title + `</strong><span class="record-proof"><span class="record-who">` +
-			step.who + "</span> " + step.proof + "</span></li>"
-		if !strings.Contains(record, row) {
-			t.Errorf("the release record does not carry %s", row)
+		if row := "</svg><strong>" + step.title + "</strong>" + step.says + "</li>"; !strings.Contains(made, row) {
+			t.Errorf("the front page does not say of a release %s", row)
 		}
 		if !strings.Contains(guide, step.guide) {
 			t.Errorf("Porch's docs/releasing.md no longer says %q, which the line %q stands on", step.guide, step.title)
@@ -647,22 +972,21 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 			read(step.file)
 		}
 	}
-	if !strings.Contains(record, `<li class="record-you"><span class="record-tick" aria-hidden="true"></span><strong><span class="visually-hidden">Yours to do: </span>Checked by you</strong>`+
-		`<span class="record-proof"><span class="record-who">You</span> <a href="`+repo+`docs/verify.md">Your turn: verify a release</a></span></li>`) {
-		t.Error("the release record's last line is not left open for the reader, with the guide that fills it")
-	}
-	if strings.Count(record, "<li") != 5 {
-		t.Error("the release record does not have the five lines it draws")
-	}
-	// What the band says in a sentence. It said that no one of us can ship
-	// alone until 2026-12-22, and Porch's guide says what is true instead:
-	// whoever controls the maintainer's machine can.
+	// The three stops, with one byte changed and without. It said that no one
+	// of us can ship alone until 2026-12-22, and Porch's guide says what is
+	// true instead: whoever controls the maintainer's machine can.
 	for _, line := range []struct{ page, guide string }{
-		{"A workflow builds it in public and cannot sign.", "a workflow builds from the tagged source on a machine the maintainer does not control, in a public log, and cannot sign"},
-		{"The maintainer builds it again and signs only if every byte matches.", "it rebuilds every artifact from the tag and compares"},
-		{"Another workflow builds it once more.", "rebuilds on a runner and compares"},
+		{"A release is signed only if two builds, made apart, are the same to the byte.", "Any difference refuses the signature"},
+		{"<h3><b>1</b>Built in public</h3>", "in a public log, and cannot sign"},
+		{"<strong>A workflow builds it</strong><span>and holds no key to sign with</span>", "a workflow builds from the tagged source on a machine the maintainer does not control, in a public log, and cannot sign"},
+		{"<h3><b>2</b>Built again, and compared</h3>", "it rebuilds every artifact from the tag and compares"},
+		{`<strong>The maintainer builds it too</strong><span class="dn-same">every byte the same</span><span class="dn-odd">not the same bytes</span>`, "it rebuilds every artifact from the tag and compares"},
+		{`<span class="rw-pill rw-pill-good dn-same">Signed</span><span class="rw-pill rw-pill-bad dn-odd">Not signed</span>`, "Any difference refuses the signature"},
+		{"<h3><b>3</b>Built once more</h3>", "rebuilds on a runner and compares"},
+		{`<div class="rw-empty dn-odd">Nothing is published</div>`, "Any difference refuses the signature"},
+		{"<strong>Another workflow repeats it</strong><span>after it is published</span>", "rebuilds on a runner and compares"},
 	} {
-		if !strings.Contains(strings.Join(strings.Fields(body), " "), line.page) {
+		if !strings.Contains(made, line.page) {
 			t.Errorf("the front page does not say %q", line.page)
 		}
 		if !strings.Contains(guide, line.guide) {
@@ -672,7 +996,59 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	if strings.Contains(body, "ship alone") {
 		t.Error("the front page promises that no one can make a release alone, which nothing enforces")
 	}
-	read("docs/checks.md")
+
+	// What Porch checks, does and never does.
+	card, readme, checks := frontCard(t, "porch"), strings.Join(strings.Fields(read("README.md")), " "), strings.Join(strings.Fields(read("docs/checks.md")), " ")
+	for _, c := range []struct{ card, quote string }{
+		{"TLS and certificates", "| TLS |"},
+		{"Website: HTTPS, HSTS, headers", "HSTS"},
+		{"Mail: SPF, DKIM, DMARC, MTA-STS", "| Mail | SPF, DKIM, DMARC, MTA-STS"},
+		{"DNS: name servers and DNSSEC", "| DNS | name servers, delegation, DNSSEC"},
+		{"SSH, before any login", "SSHFP, before any login |"},
+		{"Names under your domain", "| Names |"},
+	} {
+		if !slices.Contains(card, c.card) {
+			t.Errorf("the front page's card for Porch no longer says %q; hold what replaced it", c.card)
+		}
+		if !strings.Contains(readme, c.quote) {
+			t.Errorf("Porch's README.md no longer says %q, which the front page's card rests on", c.quote)
+		}
+	}
+	if len(card) != 6 {
+		t.Errorf("the front page's card for Porch lists %d things, and this test holds six", len(card))
+	}
+	does, never := frontScope(t, "Porch")
+	if does != "Reads what a server shows any visitor" || never != "Tries an exploit or a password" {
+		t.Errorf("the front page says Porch %q and never %q; hold what replaced it", does, never)
+	}
+	if !strings.Contains(checks, "no exploit is sent, no password is tried") {
+		t.Error("Porch's docs/checks.md no longer says it sends no exploit and tries no password")
+	}
+
+	// The findings and the questions in its window are the ones it gives.
+	screen, _ := between(body, `<div class="rw-page dn-app dn-app-porch" data-of="porch">`, `<div class="rw-page dn-app dn-app-rootwell`)
+	advice, front := read("internal/policy/advice.go"), read("internal/web/assets/porch.html")
+	for _, finding := range []struct{ title, fix, file, source string }{
+		{"TLS 1.0 and TLS 1.1 are deprecated", "Accept TLS 1.2 and TLS 1.3 and nothing older.", "internal/policy/policy.go", `"TLS 1.0 and TLS 1.1 are deprecated"`},
+		{"MySQL (3306) answers to anybody on the internet", "Close the port to the internet: bind the service to localhost or a private network", "internal/policy/exposure.go", `" to anybody on the internet"`},
+		{"The DMARC policy asks receivers to do nothing", "Publish a DMARC policy that asks receivers to act on mail that fails it.", "internal/policy/mail.go", `"The DMARC policy asks receivers to do nothing"`},
+	} {
+		if !strings.Contains(screen, "<strong>"+finding.title+"</strong>") || !strings.Contains(screen, "<b>How to fix</b>"+finding.fix) {
+			t.Errorf("the window does not show %q and how to fix it", finding.title)
+		}
+		if !strings.Contains(advice, finding.fix) || !strings.Contains(read(finding.file), finding.source) {
+			t.Errorf("Porch no longer says %q, or how to fix it, as the window does", finding.title)
+		}
+	}
+	asked := regexp.MustCompile(`<li class="dn-is-[a-z]+"><span>([^<]+)</span><b>(?:Yes|No|Partly)</b></li>`).FindAllStringSubmatch(screen, -1)
+	if len(asked) != 5 {
+		t.Errorf("the window shows %d questions with their answers, and Porch answers five", len(asked))
+	}
+	for _, q := range asked {
+		if !strings.Contains(front, q[1]) {
+			t.Errorf("Porch's own front page no longer asks %q", q[1])
+		}
+	}
 }
 
 // The lens over the opening is decoration: it reads where the pointer is,

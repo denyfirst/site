@@ -77,8 +77,9 @@ gofmt -l .                              # nothing
 go test -race -shuffle=on ./...
 ```
 
-The front page states facts about Porch's repository — its key, its licence,
-its release steps — and one test reads them there:
+The front page states facts about Porch and its repository — its key, its
+licence, its release steps, what it checks and what its report says — and one
+test reads them there:
 
 ```sh
 git clone --depth 1 https://github.com/denyfirst/porch ../porch
