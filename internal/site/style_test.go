@@ -641,13 +641,17 @@ func TestWhatWeSayIsAComment(t *testing.T) {
 	sheet := stylesheet(t)
 	for path, least := range map[string]int{"/": 7, "/borte": 13, "/rootwell": 13} {
 		body := pageBody(t, path)
-		said := regexp.MustCompile(`<p class="([^"]*\b(?:band-note|rw-more|rw-own|rw-how|rw-who|bt-line|bt-name|st-out)\b[^"]*)"`).FindAllStringSubmatch(body, -1)
+		// One is never said straight under another: two are one, in two parts.
+		if two := regexp.MustCompile(`(?s)<(?:p|div) class="[^"]*\brw-comment\b[^"]*"[^>]*>(?:[^<]|<(?:/?(?:strong|em|span|a|code|small|b)\b)[^>]*>)*</p>\s*<(?:p|div) class="[^"]*\brw-comment\b`).FindString(body); two != "" {
+			t.Errorf("%s: a comment stands straight under another: %.200q", path, two)
+		}
+		said := regexp.MustCompile(`<p class="([^"]*\b(?:band-note|rw-more|rw-own|rw-how|rw-who|st-out)\b[^"]*)"`).FindAllStringSubmatch(body, -1)
 		for _, m := range said {
 			if !strings.Contains(m[1], "rw-comment") {
 				t.Errorf("%s: %q is not set as a comment", path, m[1])
 			}
 		}
-		if n := len(regexp.MustCompile(`<p class="[^"]*\brw-comment\b`).FindAllString(body, -1)); n < least {
+		if n := len(regexp.MustCompile(`<(?:p|div) class="[^"]*\brw-comment\b`).FindAllString(body, -1)); n < least {
 			t.Errorf("%s has %d comments, and this test holds at least %d", path, n, least)
 		}
 	}
@@ -656,6 +660,9 @@ func TestWhatWeSayIsAComment(t *testing.T) {
 	}
 	if rule := cssRule(t, sheet, ".rw-comment::before"); !strings.Contains(rule, "background: var(--mark) center / contain no-repeat;") {
 		t.Errorf("a comment does not stand beside the mark of the page: %s", rule)
+	}
+	if said, ok := between(pageBody(t, "/borte"), `<div class="rw-comment bt-said">`, "</div>"); !ok || strings.Count(said, "<p>") != 2 || !strings.Contains(said, "<p>People reach them") || !strings.Contains(said, "<p><strong>Why") {
+		t.Errorf("how Borte is reached and why it is called so are not one comment: %q", said)
 	}
 	if rule := cssRule(t, sheet, ".dn-pgp code"); !strings.Contains(rule, "font-size: 1.1rem; font-weight: 700;") {
 		t.Errorf("the PGP key is not set to be seen: %s", rule)

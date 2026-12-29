@@ -3246,9 +3246,14 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-road-2 { grid-area: 2 / 4; }
 
-.bt-line { grid-column: 1 / -1; margin-top: 1.6rem; }
+/* How they are reached and why it is called so: one comment, side by side. */
+.bt-said { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6rem; max-width: none; margin-top: 1.6rem; padding: 1.2rem 1.5rem 1.3rem; }
 
-.bt-line span { color: var(--ink-faint); }
+.bt-said p { margin: 0; }
+
+.bt-said p + p { padding-left: 2.6rem; border-left: 1px solid var(--rule); }
+
+.bt-said span { color: var(--ink-faint); }
 
 .bt-hides { grid-area: 2 / 5; padding: 1.2rem 1.1rem 1rem; background: var(--rootwell-card); border: 2px solid var(--ink); border-radius: 16px; }
 
@@ -3314,8 +3319,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-tap > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-weight: 600; color: var(--rootwell-good); }
 
 .bt-tap > .bt-off { color: #ffffff; background: var(--accent); border-radius: 9px; }
-
-.bt-name { margin-top: 1.1rem; }
 
 /* Borte's own pages. */
 .bt-inside { margin-left: auto; font-size: 0.82rem; font-weight: 600; white-space: nowrap; color: var(--link); }
@@ -4053,9 +4056,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .bt-hidden li { gap: 0.45rem; padding: 0 0.5rem; font-size: 0.88rem; }
 }
 
-/* Its menu on a phone is the row Rootwell's is, also where a page was opened
-   from a page. */
+/* On a phone what is said under the opening goes down, and the window's menu is
+   the row Rootwell's is, also where a page was opened from a page. */
 @media (max-width: 52rem) {
+  .bt-said { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.2rem 1.1rem; }
+
+  .bt-said p + p { padding: 1.1rem 0 0; border-top: 1px solid var(--rule); border-left: 0; }
+
   .bt-app .rw-rail { padding-inline: 0; }
 
   .bt-app .rw-item small { margin-left: 0; }
@@ -4088,8 +4095,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .bt-scene .bt-road { width: 5rem; margin: 1.4rem 0; transform: rotate(90deg); }
 
   .bt-hides { box-sizing: border-box; width: min(100%, 36rem); }
-
-  .bt-line { justify-self: start; }
 
   .bt-knock-one { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 
