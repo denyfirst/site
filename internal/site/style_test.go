@@ -6,6 +6,7 @@ import (
 	"html"
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -218,9 +219,20 @@ func TestTheTypefaceIsServedFromHereAndIsTheOneChosen(t *testing.T) {
 	if n := strings.Count(sheet, "@font-face"); n != 1 {
 		t.Errorf("the stylesheet declares %d faces, not one", n)
 	}
-	urls := regexp.MustCompile(`url\(([^)]*)\)`).FindAllStringSubmatch(sheet, -1)
-	if len(urls) != 1 || urls[0][1] != `"`+FontPath+`"` {
-		t.Errorf("the stylesheet loads %v, not the typeface from this server alone", urls)
+	// Beside it the sheet asks for the mark at a comment, which is the mark of
+	// whose page it is: the picture that page already has in its tab.
+	want := []string{`"` + FontPath + `"`, `"/icon-denyfirst.svg"`, `"/icon-borte.svg"`, `"/icon-rootwell.svg"`}
+	got := []string{}
+	for _, m := range regexp.MustCompile(`url\(([^)]*)\)`).FindAllStringSubmatch(sheet, -1) {
+		got = append(got, m[1])
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the stylesheet loads %v, and not %v", got, want)
+	}
+	for owner, icon := range map[string]string{"organisation": "/icon-denyfirst.svg", "borte": "/icon-borte.svg", "rootwell": "/icon-rootwell.svg"} {
+		if !regexp.MustCompile(`body\[data-owner="` + owner + `"\] \{\n  --mark: +url\("` + regexp.QuoteMeta(icon) + `"\);`).MatchString(sheet) {
+			t.Errorf("a comment on a page of %s does not stand beside %s", owner, icon)
+		}
 	}
 }
 
@@ -537,26 +549,29 @@ func TestThePagesPrint(t *testing.T) {
 
 // Borte's and Rootwell's pages and the front page are laid out by one rule. Three columns with
 // one gap between them; what is written beside a heading stands over the
-// third, ends on the heading's own line and is three lines at the most; the
+// third, ends where the heading ends and is four lines at the most; the
 // heading of a step stands in the middle, over what it names; and what a row
 // of keys chooses is said over them, never beside them.
 func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 	sheet := stylesheet(t)
 	for selector, want := range map[string]string{
-		".rw-band .band-head":        "align-items: last baseline;",
+		".rw-band .band-head":        "align-items: end;",
 		".rw-hero > div:first-child": "align-items: last baseline;",
-		".rw-band .band-note":        "width: var(--rw-third);",
+		".rw-band .band-note":        "width: calc(var(--rw-third) - 2.7rem);",
 		".rw-stops li":               "justify-items: center;",
 		".bt-step":                   "justify-self: center;",
 		".rw-it":                     "flex: 1 0 100%;",
 		".rw-stops":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
 		".rw-three":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
-		".st-gone":                   "repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap);",
+		".st-gone":                   "repeat(3, minmax(0, 1fr)); gap: 1px;",
 		".bt-scene":                  "3.6rem 9.6rem 3.6rem var(--rw-third);",
 		".bt-knock-one":              "minmax(0, 1fr) var(--rw-third); align-items: center; gap: 2rem var(--rw-gap);",
 		".bt-gate":                   "var(--rw-third) var(--rw-gap) minmax(0, 1fr);",
 		".st-scene":                  "minmax(0, 1fr) var(--rw-gap) var(--rw-third);",
-		".rw-promises > li":          "padding-inline: 0;",
+		".rw-facts":                  "repeat(4, minmax(0, 1fr)); gap: 1px;",
+		".rw-promises":               "border-radius: 18px;",
+		".rw-take .rw-stage":         "grid-area: 2 / 1; align-content: stretch;",
+		".rw-take .rw-press":         "grid-area: 2 / 1; z-index: 1; align-self: end;",
 		".rw-release > div":          "align-self: start;",
 		".bt-app":                    "grid-template-columns: 13.3rem",
 		".dn-make":                   "repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap);",
@@ -585,12 +600,12 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		for _, head := range heads {
 			head, _, _ = strings.Cut(head, "\n  </div>")
 			name, _ := between(head, `<h2 class="band-title">`, "</h2>")
-			note, ok := between(head, `<p class="band-note">`, "</p>")
+			note, ok := between(head, `<p class="band-note rw-comment">`, "</p>")
 			if !ok {
 				t.Errorf("%s: nothing is written beside %q", path, name)
 			}
 			if n := len([]rune(html.UnescapeString(note))); n > 130 {
-				t.Errorf("%s: what is written beside %q has %d letters, and stands over it in more than three lines", path, name, n)
+				t.Errorf("%s: what is written beside %q has %d letters, and stands over it in more than four lines", path, name, n)
 			}
 		}
 		if len(heads) < least {
@@ -616,6 +631,34 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 				t.Errorf("%s: row %d of keys does not say what it chooses", path, i+1)
 			}
 		}
+	}
+}
+
+// What we say about a part is a comment on it: a card with a corner towards the
+// mark of whose page it is. None is left as a loose line, and the key a reader
+// compares is set to be seen.
+func TestWhatWeSayIsAComment(t *testing.T) {
+	sheet := stylesheet(t)
+	for path, least := range map[string]int{"/": 7, "/borte": 13, "/rootwell": 13} {
+		body := pageBody(t, path)
+		said := regexp.MustCompile(`<p class="([^"]*\b(?:band-note|rw-more|rw-own|rw-how|rw-who|bt-line|bt-name|st-out)\b[^"]*)"`).FindAllStringSubmatch(body, -1)
+		for _, m := range said {
+			if !strings.Contains(m[1], "rw-comment") {
+				t.Errorf("%s: %q is not set as a comment", path, m[1])
+			}
+		}
+		if n := len(regexp.MustCompile(`<p class="[^"]*\brw-comment\b`).FindAllString(body, -1)); n < least {
+			t.Errorf("%s has %d comments, and this test holds at least %d", path, n, least)
+		}
+	}
+	if rule := cssRule(t, sheet, ".rw-comment"); !strings.Contains(rule, "background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px;") {
+		t.Errorf("a comment is not a card: %s", rule)
+	}
+	if rule := cssRule(t, sheet, ".rw-comment::before"); !strings.Contains(rule, "background: var(--mark) center / contain no-repeat;") {
+		t.Errorf("a comment does not stand beside the mark of the page: %s", rule)
+	}
+	if rule := cssRule(t, sheet, ".dn-pgp code"); !strings.Contains(rule, "font-size: 1.1rem; font-weight: 700;") {
+		t.Errorf("the PGP key is not set to be seen: %s", rule)
 	}
 }
 

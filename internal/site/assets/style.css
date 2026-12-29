@@ -96,6 +96,9 @@
   /* The edge of the phone that is drawn on the products' pages. */
   --phone-metal: #a3a5ad;
 
+  /* A card on a tinted band. By night the band is the colour of a card. */
+  --card-on-tint: #ffffff;
+
   --term-bg:     #0e1013;
   --term-bar:    #1a1d22;
   --term-rule:   #2b2f36;
@@ -168,6 +171,7 @@
     --rootwell-card:         #17191d;
 
     --phone-metal: #70737c;
+    --card-on-tint: #1e2028;
     --qr-paper:           #d4d7de;
     color-scheme: dark;
   }
@@ -208,6 +212,7 @@
     --rootwell-card:         #17191d;
 
     --phone-metal: #70737c;
+    --card-on-tint: #1e2028;
     --qr-paper:           #d4d7de;
     color-scheme: dark;
   }
@@ -313,6 +318,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* The organisation's pages keep the brand red for their links and buttons.
    Set on the body by the layout. */
 body[data-owner="organisation"] {
+  --mark:         url("/icon-denyfirst.svg");
   --tool:         var(--brand);
   --link:         var(--brand-link);
   --accent:       var(--brand-accent);
@@ -322,6 +328,7 @@ body[data-owner="organisation"] {
 /* Borte's page takes Borte's blue for its links and buttons. The masthead's
    mark stays the brand's red: the page is Borte's, the site denyfirst's. */
 body[data-owner="borte"] {
+  --mark:         url("/icon-borte.svg");
   --tool:         var(--borte-tool);
   --link:         var(--borte-link);
   --accent:       var(--borte-accent);
@@ -331,6 +338,7 @@ body[data-owner="borte"] {
 /* Rootwell's page takes Rootwell's graphite, and the masthead's mark stays
    the brand's red, as on Borte's. */
 body[data-owner="rootwell"] {
+  --mark:         url("/icon-rootwell.svg");
   --tool:         var(--rootwell-tool);
   --link:         var(--rootwell-link);
   --accent:       var(--rootwell-accent);
@@ -523,7 +531,7 @@ h1 {
 /* ── The front page ─────────────────────────────────────────────────── */
 
 .eyebrow {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.1rem;
   font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -532,7 +540,7 @@ h1 {
 }
 
 .hero {
-  padding: 4.5rem 0 1rem;
+  padding: 4.5rem 0 2rem;
 }
 
 .hero h1 {
@@ -571,7 +579,7 @@ h1 {
 }
 
 .band {
-  padding: 3.6rem 0;
+  padding: clamp(4.25rem, 7.4vw, 6.25rem) 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -584,6 +592,7 @@ h1 {
   clip widen the ground without widening the content or the page.
 */
 .band-tint {
+  --rootwell-card: var(--card-on-tint);
   background: var(--paper-sunk);
   box-shadow: 0 0 0 100vmax var(--paper-sunk);
   clip-path: inset(0 -100vmax);
@@ -1793,7 +1802,7 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-f { fill: color-mix(in srgb, currentColor 14%, transparent); }
 
-.rw-hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); gap: 0 var(--rw-gap); align-items: end; align-items: last baseline; margin-bottom: 2.4rem; }
+.rw-hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) var(--rw-third); gap: 0 var(--rw-gap); align-items: end; align-items: last baseline; margin-bottom: 3.2rem; }
 
 .rw-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 1.4rem; }
 
@@ -1833,13 +1842,30 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 .rw-hero,
 .rw-band { --rw-phone: 12.8rem; --rw-gap: clamp(2.6rem, 6vw, 4.5rem); --rw-third: calc((100% - 2 * var(--rw-gap)) / 3); }
 
-/* What is written beside a heading ends on the line the heading ends on,
-   however many lines it has. */
-.rw-band .band-head { align-items: end; align-items: last baseline; gap: 1rem var(--rw-gap); }
+/* What is written beside a heading ends where the heading ends, however many
+   lines it has. */
+.rw-band .band-head { align-items: end; gap: 1rem var(--rw-gap); margin-bottom: clamp(2.3rem, 4vw, 3.4rem); }
 
 .rw-band .band-head > div { flex: 1; }
 
-.rw-band .band-note { flex: none; width: var(--rw-third); max-width: none; text-wrap: pretty; }
+/* What we say about a part is a comment on it: the mark of whose page it is,
+   and the words in a card with a corner towards the mark. The same on every
+   page of the family. */
+.rw-comment { position: relative; box-sizing: border-box; max-width: 38rem; margin: 2.6rem 0 0 2.7rem; padding: 0.95rem 1.2rem 1rem; font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; color: var(--ink-soft); background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
+
+.rw-comment::before { content: ""; position: absolute; top: 0.55rem; left: -2.7rem; width: 2rem; height: 2rem; background: var(--mark) center / contain no-repeat; }
+
+.rw-comment::after { content: ""; position: absolute; top: 1.15rem; left: -0.4rem; width: 0.7rem; height: 0.7rem; background: inherit; border: solid var(--rule); border-width: 0 0 1px 1px; transform: rotate(45deg); }
+
+.rw-comment strong { color: var(--ink); }
+
+.rw-band .band-note { flex: none; width: calc(var(--rw-third) - 2.7rem); max-width: none; margin: 0 0 0 2.7rem; }
+
+.rw-how { width: fit-content; max-width: none; margin-top: 2rem; }
+
+.rw-own { margin: 0 0 1.8rem 2.7rem; }
+
+.rw-who { width: fit-content; margin-top: 2rem; }
 
 /* The window: Rootwell in a browser. Its pages, sizes and colours are the ones
    in its own source; only what does not fit is left out. */
@@ -1866,8 +1892,6 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
   .rw-hero .hero-index-label { flex-basis: 100%; }
 }
-
-.rw-how { margin: 1.1rem 0 1.4rem; font-size: 0.92rem; text-align: center; color: var(--ink-faint); }
 
 /* Rootwell: its menu, and the page that is open. */
 .rw-app { position: relative; display: grid; grid-template-columns: 13.6rem minmax(0, 1fr); height: 43.5rem; overflow: hidden; font-size: 0.92rem; line-height: 1.5; background: var(--paper); border-top: 1px solid var(--rule); }
@@ -2222,10 +2246,10 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* Keys to press, in a row. */
 .rw-keys { min-width: 0; margin: 0; padding: 0; border: 0; }
 
-.rw-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.6rem; }
+.rw-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 2.2rem; }
 
 /* What the keys choose is said over them, on every part in the same way. */
-.rw-it { flex: 1 0 100%; margin-bottom: 0.2rem; font-size: 0.95rem; color: var(--ink-faint); }
+.rw-it { flex: 1 0 100%; margin-bottom: 0.35rem; font-size: 0.95rem; color: var(--ink-faint); }
 
 .rw-key { position: relative; display: inline-flex; }
 
@@ -2281,10 +2305,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-release > div { align-self: start; }
 
 .rw-release .band-prose { margin-top: 1.1rem; }
-
-.rw-own { max-width: var(--measure); margin: 0 0 1.8rem; font-size: 0.92rem; color: var(--ink-faint); }
-
-.rw-more { max-width: 40rem; margin: 1.6rem 0 0; text-wrap: pretty; color: var(--ink-soft); }
 
 /* A certificate as paper, in small. */
 .rw-paper { display: grid; justify-items: center; align-content: center; gap: 0.15rem; min-height: 11.5rem; padding: 1.5rem 1.3rem 1.4rem; text-align: center; background: repeating-radial-gradient(circle at 50% 150%, transparent 0 6px, color-mix(in srgb, var(--ink) 5%, transparent) 6px 7px), var(--rootwell-card); border-radius: 6px; outline: 3px double color-mix(in srgb, var(--ink) 26%, var(--rootwell-card)); outline-offset: -10px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.55), 0 0 0 1px var(--rule); }
@@ -2401,9 +2421,18 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-renew .rw-road { top: 7.25rem; bottom: auto; }
 
-/* Beside a phone what stands there is taller, as it is. */
-.rw-take .rw-safe,
-.rw-take .rw-empty { min-height: 19rem; }
+/* What stands beside a phone is as tall as the phone, so the three begin under
+   their headings and end together, and what is pressed is in them. */
+.rw-take .rw-stops li { grid-template-rows: auto 1fr; }
+
+.rw-take .rw-stage { grid-area: 2 / 1; align-content: stretch; }
+
+.rw-take :is(.rw-safe, .rw-empty, .bt-sheet) { min-height: 19rem; height: 100%; padding-block: 5rem; }
+
+.rw-take .rw-press { grid-area: 2 / 1; z-index: 1; align-self: end; margin-bottom: 1.6rem; }
+
+/* On the phone it stays clear of the line the phone is swiped by. */
+.rw-take .rw-stage:has(.rw-phone) + .rw-press { margin-bottom: 2.2rem; }
 
 /* The phone is narrower than its place, so the roads beside it are longer. */
 .rw-take .rw-road { width: calc(var(--rw-gap) + max(0rem, 100% - var(--rw-phone)) / 2); }
@@ -2465,6 +2494,14 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-given { box-sizing: border-box; grid-template-rows: 1fr auto auto; justify-items: center; width: 100%; min-height: 12.5rem; }
 
 .rw-given b { justify-self: start; }
+
+/* It ends where the phone beside it ends, and its words stand over what is
+   pressed on it. */
+.rw-take .rw-given { min-height: 15.4rem; padding-bottom: 4.6rem; }
+
+.rw-take .rw-stage:has(.rw-given) { display: flex; flex-direction: column; }
+
+.rw-take .rw-stage:has(.rw-given) .rw-given { flex: 1; }
 
 .rw-given > .rw-i { position: absolute; top: 4.2rem; left: calc(50% - 1.5rem); width: 3rem; height: 3rem; color: var(--rootwell-good); }
 
@@ -2530,8 +2567,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-noise { margin: 0; padding: 0; overflow: hidden; font-family: var(--mono); font-size: 0.92rem; line-height: 1.75; color: var(--ink-soft); background: none; border: 0; }
 
-.rw-who { margin: 1.6rem 0 0; font-size: 1.05rem; }
-
 .rw-who span { display: block; }
 
 .rw-key input:focus-visible,
@@ -2541,13 +2576,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 /* The rows of the promises begin and end where everything else does. Under a
    pointer their ground reaches past both ends, and the line runs down there. */
-.rw-promises > li { padding-inline: 0; }
+.rw-promises { overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; }
 
-@media (hover: hover) {
-  .rw-promises > li::before { left: -1rem; }
+.rw-promises > li:first-child { border-top: 0; }
 
-  .rw-promises > li:hover { box-shadow: -1rem 0 0 color-mix(in srgb, var(--accent) 4%, transparent), 1rem 0 0 color-mix(in srgb, var(--accent) 4%, transparent); }
-}
+.rw-promises > li:last-child { border-bottom: 0; }
 
 /* Each promise names the test that holds it, which can be long. */
 .rw-promises code {
@@ -2828,6 +2861,10 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-stops { grid-template-rows: auto 1fr auto; gap: 1.5rem var(--rw-gap); }
 
   .rw-stops li { grid-row: span 3; grid-template-rows: subgrid; gap: 1.5rem; }
+
+  .rw-take .rw-stops { grid-template-rows: auto 1fr; }
+
+  .rw-take .rw-stops li { grid-row: span 2; grid-template-rows: subgrid; }
 }
 
 /* Where the pages are narrower they are longer, and the window with them. */
@@ -2862,9 +2899,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 @media (max-width: 52rem) {
   .rw-hero > div:first-child { grid-template-columns: minmax(0, 1fr); }
 
-  .rw-hero > div:first-child { gap: 1rem; margin-bottom: 1.8rem; }
+  .rw-hero > div:first-child { gap: 1rem; margin-bottom: 2.4rem; }
 
   .rw-hero .rw-what { grid-column: 1; grid-row: auto; }
+
+  .rw-band .band-head { row-gap: 1.5rem; }
 
   .rw-band .band-head > div { flex: 1 1 100%; }
 
@@ -2877,16 +2916,23 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
      what is on it, and a certificate comes up from below. */
   .rw-app { --rw-tall: 42.5rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
 
-  .rw-rail { padding: 1.1rem 0 0.7rem; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .rw-app .rw-rail { padding: 0.4rem 0 0; border-right: 0; border-bottom: 1px solid var(--rule); }
 
-  .rw-app .rw-word-mark { margin: 0 1.2rem 0.8rem; }
+  .rw-app :is(.rw-word-mark, .rw-by) { display: none; }
 
-  .rw-app .rw-by { display: none; }
+  .rw-menu { display: flex; gap: 0; padding: 0 0.6rem; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000000 calc(100% - 3rem), transparent); mask: linear-gradient(90deg, #000000 calc(100% - 3rem), transparent); }
 
-  .rw-menu { display: flex; padding: 0 0.7rem 0.4rem; overflow-x: auto; scrollbar-width: none; }
+  /* The last of them slides out from under the shade. */
+  .rw-menu::after { content: ""; flex: none; width: 2.6rem; }
 
   .rw-item,
   .rw-item:nth-of-type(7) { flex: none; margin: 0; padding: 0; border: 0; }
+
+  .rw-item .rw-i { display: none; }
+
+  .rw-app .rw-item label { gap: 0.4rem; min-height: 2.8rem; padding: 0 0.6rem; font-size: 0.9rem; border-bottom: 2px solid transparent; border-radius: 0; }
+
+  .rw-app .rw-item input:checked + label { font-weight: 650; color: var(--ink); background: none; border-bottom-color: var(--accent); box-shadow: none; }
 
   .rw-item:nth-of-type(7) input { top: 0; }
 
@@ -2941,9 +2987,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-link-gone .rw-road::after,
   .rw-link-gone + li .rw-road::after { bottom: calc(50% - 0.85rem); left: -0.85rem; }
 
-  .rw-stops li { gap: 0.9rem; }
+  .rw-stops li { gap: 1.2rem; }
 
   .rw-press { width: 100%; }
+
+  .rw-take .rw-press { width: calc(100% - 2.6rem); margin-bottom: 1.3rem; }
+
+  .rw-take .rw-stage:has(.rw-phone) + .rw-press { width: calc(var(--rw-phone) - 3.6rem); margin-bottom: 2rem; }
 
   .rw-press label { justify-content: center; text-align: center; }
 
@@ -2957,9 +3007,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-stage { min-height: 0; }
 
   .rw-empty,
-  .rw-take .rw-empty { min-height: 6rem; }
+  .rw-take .rw-empty { min-height: 12rem; padding-block: 1rem; }
 
-  .rw-take .rw-safe { min-height: 15.5rem; }
+  /* What a stop shows later has no place kept for it until it is there. */
+  .rw-renew:has(input[value="ask"]:checked) .rw-stop-asked :is(.rw-made, .rw-press),
+  .rw-renew:not(:has(input[value="done"]:checked)) .rw-stop-new :is(.rw-made, .rw-press) { display: none; }
 
   .rw-verdict { grid-template-columns: auto minmax(0, 1fr); }
 
@@ -3114,7 +3166,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 }
 
 /* The opening, in three steps: a device, the door, the services. */
-.bt-scene { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 9.6rem 3.6rem var(--rw-third); grid-template-rows: auto auto; align-items: center; gap: 1.4rem 0; }
+.bt-scene { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 9.6rem 3.6rem var(--rw-third); grid-template-rows: auto auto; align-items: center; gap: 1.7rem 0; }
 
 .bt-step { grid-row: 1; justify-self: center; display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
 
@@ -3176,11 +3228,25 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-gateway .bt-frame { width: 7.4rem; height: 11rem; }
 
+/* The door and what is behind it are as tall as what is before it. */
+@media (min-width: 62.01rem) {
+  .bt-gateway,
+  .bt-hides { align-self: stretch; }
+
+  .bt-gateway { grid-template-rows: 1fr auto; }
+
+  .bt-gateway .bt-frame { height: auto; }
+
+  .bt-hides { display: grid; grid-template-rows: 1fr auto; }
+
+  .bt-hidden { grid-auto-rows: 1fr; }
+}
+
 .bt-road-1 { grid-area: 2 / 2; }
 
 .bt-road-2 { grid-area: 2 / 4; }
 
-.bt-line { grid-column: 1 / -1; max-width: calc(100% - var(--rw-third) - var(--rw-gap)); margin: 1.2rem 0 0; font-size: 1.05rem; }
+.bt-line { grid-column: 1 / -1; margin-top: 1.6rem; }
 
 .bt-line span { color: var(--ink-faint); }
 
@@ -3249,9 +3315,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-tap > .bt-off { color: #ffffff; background: var(--accent); border-radius: 9px; }
 
-.bt-name { margin: 2.6rem 0 0; padding: 1.4rem calc(var(--rw-third) + var(--rw-gap)) 0 0; font-size: 0.95rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
-
-.bt-name strong { color: var(--ink); }
+.bt-name { margin-top: 1.1rem; }
 
 /* Borte's own pages. */
 .bt-inside { margin-left: auto; font-size: 0.82rem; font-weight: 600; white-space: nowrap; color: var(--link); }
@@ -3706,11 +3770,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-face small { font-family: var(--mono); font-size: 0.78rem; }
 
-.rw-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 2rem; margin: 2.8rem 0 0; padding: 1.8rem 0 0; font-size: 0.93rem; line-height: 1.55; list-style: none; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+.rw-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 3.2rem 0 0; padding: 0; overflow: hidden; font-size: 0.93rem; line-height: 1.55; list-style: none; color: var(--ink-soft); background: var(--rule); border: 1px solid var(--rule); border-radius: 18px; }
 
-.rw-facts .rw-i { display: block; margin-bottom: 0.7rem; color: var(--tool); }
+.rw-facts li { padding: 1.5rem 1.5rem 1.6rem; background: var(--rootwell-card); }
 
-.rw-facts strong { display: block; margin-bottom: 0.2rem; font-size: 1rem; font-weight: 650; color: var(--ink); }
+.rw-facts .rw-i { display: block; box-sizing: border-box; width: 2.7rem; height: 2.7rem; margin-bottom: 1.1rem; padding: 0.65rem; color: var(--tool); background: color-mix(in srgb, var(--accent) 10%, var(--rootwell-card)); border-radius: 12px; }
+
+.rw-facts strong { display: block; margin-bottom: 0.3rem; font-size: 1rem; font-weight: 650; color: var(--ink); }
 
 .bt-unlock .rw-safe .rw-i { width: 2.8rem; height: 2.8rem; color: var(--tool); }
 
@@ -3759,11 +3825,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .st-ours p { margin: 0; font-size: 0.9rem; color: var(--ink-faint); }
 
-.st-gone-title { margin: 2.8rem 0 0.4rem; font-size: 1.1rem; font-weight: 650; }
+.st-gone-title { margin: 3.4rem 0 1.2rem; font-size: 1.1rem; font-weight: 650; }
 
-.st-gone { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap); margin: 0; padding: 0; list-style: none; }
+.st-gone { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; overflow: hidden; list-style: none; background: var(--rule); border: 1px solid var(--rule); border-radius: 18px; }
 
-.st-gone li { display: grid; justify-items: start; gap: 0.1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.st-gone li { display: grid; align-content: start; justify-items: start; gap: 0.35rem; padding: 1.3rem 1.5rem 1.4rem; background: var(--rootwell-card); }
 
 .st-gone s { font-size: 1.12rem; font-weight: 600; text-decoration: none; color: var(--ink-faint); background: linear-gradient(var(--rootwell-ended), var(--rootwell-ended)) 0 55% / 100% 2px no-repeat; }
 
@@ -3987,6 +4053,19 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .bt-hidden li { gap: 0.45rem; padding: 0 0.5rem; font-size: 0.88rem; }
 }
 
+/* Its menu on a phone is the row Rootwell's is, also where a page was opened
+   from a page. */
+@media (max-width: 52rem) {
+  .bt-app .rw-rail { padding-inline: 0; }
+
+  .bt-app .rw-item small { margin-left: 0; }
+
+  .bt-app .rw-item input:checked + label { color: var(--ink); }
+
+  .bt-app:has(input[name="bt-page"][value="people"]:checked) #bt-page-people + label,
+  .bt-app:has(input[name="bt-page"][value="places"]:checked) #bt-page-places + label { font-weight: 650; color: var(--ink); background: none; border-bottom-color: var(--accent); box-shadow: none; }
+}
+
 /* Its longest page is named in the menu, and not past the end of it. */
 @media (min-width: 52.01rem) and (max-width: 62rem) {
   .bt-app { grid-template-columns: 13.3rem minmax(0, 1fr); }
@@ -4042,10 +4121,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 @media (max-width: 52rem) {
   .bt-status { margin-bottom: 0; }
-
-  .bt-line { max-width: none; }
-
-  .bt-name { padding-right: 0; }
 
   .bt-gate,
   .bt-map { grid-template-columns: minmax(0, 1fr); }
@@ -4132,6 +4207,15 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .st-gone,
   .rw-facts { grid-template-columns: minmax(0, 1fr); }
+
+  /* A fact is a row: its mark at the left, its words at the right. */
+  .rw-facts li { position: relative; padding: 1.15rem 1.2rem 1.2rem 4.9rem; }
+
+  .rw-facts .rw-i { position: absolute; top: 1.2rem; left: 1.2rem; width: 2.6rem; height: 2.6rem; margin: 0; }
+
+  .st-gone li { padding: 1.05rem 1.2rem 1.1rem; }
+
+  .rw-promises > li { padding: 1.4rem 1.2rem; }
 
   .bt-note .bt-four { grid-template-columns: minmax(0, 1fr); }
 
@@ -4359,7 +4443,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .dn-make .rw-btn { margin-top: 0.6rem; }
 
-.dn-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap); margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.dn-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap); margin-top: 3.4rem; padding: 1.6rem 1.8rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; }
 
 .dn-soon ul { grid-column: span 2; display: grid; grid-template-columns: subgrid; gap: inherit; margin: 0; padding: 0; list-style: none; }
 
@@ -4493,7 +4577,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 #about .rw-release > div { align-self: center; }
 
-.dn-pgp { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; max-width: 34rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.dn-pgp { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1rem; margin-top: 2.4rem; padding: 1.6rem 1.8rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; }
 
 .dn-pgp > .rw-i { width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; color: var(--link); }
 
@@ -4501,7 +4585,8 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .dn-pgp p { margin: 0.25rem 0 0; line-height: 1.5; color: var(--ink-soft); }
 
-.dn-pgp code { display: inline-block; margin: 0.7rem 0 0.4rem; padding: 0.55rem 0.9rem; font-family: var(--mono); font-size: 0.88rem; line-height: 1.6; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 8px; }
+/* The key is what a reader compares, digit by digit, so it is what is seen. */
+.dn-pgp code { display: inline-block; margin: 0.8rem 0 0.6rem; padding: 0.85rem 1.2rem; font-family: var(--mono); font-size: 1.1rem; font-weight: 700; line-height: 1.7; background: var(--paper-sunk); border: 1px solid var(--rule); border-radius: 11px; }
 
 .dn-pgp small { font-size: 0.86rem; color: var(--ink-faint); }
 
@@ -4607,6 +4692,10 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .dn-app { padding: 1.3rem 1rem; }
 
+  .dn-pgp { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.3rem; }
+
+  .dn-pgp code { padding: 0.8rem 1rem; font-size: 1rem; }
+
   .dn-app .rw-card-top { flex-wrap: wrap; gap: 0 1rem; }
 
   .dn-app .rw-card-top h3 { white-space: nowrap; }
@@ -4615,10 +4704,13 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .dn-at b { display: none; }
 
-  .dn-five li,
-  .dn-five li:nth-child(n + 4) { grid-column: span 3; }
+  .dn-five { display: block; overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
 
-  .dn-five li:nth-child(5) { grid-column: 1 / -1; min-height: 0; }
+  .dn-five li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.3rem; padding: 0.6rem 1rem; font-size: 0.92rem; border: 0; border-radius: 0; }
+
+  .dn-five li + li { border-top: 1px solid var(--rule); }
+
+  .dn-five b { flex: none; font-size: 1rem; }
 
   .dn-pq { grid-template-columns: 1.6rem auto auto minmax(0, 1fr); }
 
