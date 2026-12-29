@@ -2660,8 +2660,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* What a line does stands under it, and takes the rest of the height. */
 .rw-start .bt-sees { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
 
-.rw-start-connect .bt-sees,
-.rw-start-later .bt-sees { grid-template-rows: auto 1fr; }
+.rw-start-connect .bt-sees { grid-template-rows: auto 1fr; }
 
 .rw-start .bt-knock-one { align-items: stretch; }
 
@@ -2702,7 +2701,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .rw-ln b { font-weight: 600; color: var(--term-str); }
 
 /* The way in, and the one there is not. */
-.rw-way { display: grid; grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr); align-content: center; align-items: center; gap: 1.6rem 1.2rem; padding: 1.7rem 1.6rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
+.rw-way { display: grid; grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr); align-content: space-evenly; align-items: center; gap: 1.6rem 1.2rem; padding: 1.7rem 1.6rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
 
 .rw-end { display: flex; align-items: center; gap: 0.8rem; min-width: 0; padding: 0.95rem 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
 
@@ -2771,7 +2770,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .rw-end { grid-column: 1 / -1; }
 
-  .rw-way-road + .rw-end + .rw-end { margin-top: 1.1rem; }
+  .rw-way-road + :is(.rw-end, p) + .rw-end { margin-top: 1.1rem; }
 
   .rw-way-road { grid-column: 1; width: 3.4rem; height: 3.4rem; }
 

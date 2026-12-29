@@ -160,7 +160,7 @@ func TestRootwellsLinesAreOfOneReleaseAndOneKey(t *testing.T) {
 	}
 
 	// The prompt is drawn by the stylesheet, so it is not in what is copied.
-	for _, id := range []string{"rw-lines-install", "rw-lines-connect", "rw-lines-back"} {
+	for _, id := range []string{"rw-lines-install", "rw-lines-connect"} {
 		for _, line := range strings.Split(installLines(t, id), "\n") {
 			if strings.HasPrefix(line, "$") || line != strings.TrimSpace(line) || line == "" {
 				t.Errorf("%s carries a line nobody can run: %q", id, line)
@@ -231,12 +231,6 @@ func TestRootwellsInstallLinesAreItsOwn(t *testing.T) {
 	}
 	if line := installLines(t, "rw-lines-connect"); !strings.Contains(guide, "```sh\n"+line+"\n```\n") {
 		t.Errorf("Rootwell's guide does not connect with %q", line)
-	}
-	_, back, _ := strings.Cut(guide, "\n## Going back\n")
-	for _, line := range strings.Split(installLines(t, "rw-lines-back"), "\n") {
-		if !strings.Contains(back, "```sh\n"+line+"\n```\n") {
-			t.Errorf("Rootwell's guide does not go back with %q", line)
-		}
 	}
 	// What the page links at that release is there.
 	for _, m := range regexp.MustCompile(`href="https://github\.com/denyfirst/rootwell/blob/`+regexp.QuoteMeta(RootwellRelease)+`/([^"#]+)(?:#([^"]+))?"`).FindAllStringSubmatch(pageBody(t, "/rootwell"), -1) {
@@ -324,7 +318,7 @@ func pressed(t *testing.T, main, prefix string, want map[string]choice) map[stri
 // stylesheet. Each has words of its own and lies over them, each group opens
 // on one choice, and what a press opens is shown by that press alone. Nothing
 // is asked or sent, and a button that leads on leads to a part of this page.
-// The Copy beside each of the three terminals, and the script behind it, are
+// The Copy beside each of the two terminals, and the script behind it, are
 // held on their own.
 func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	main, ok := between(pageBody(t, "/rootwell"), "<main>", "</main>")
@@ -333,8 +327,8 @@ func TestRootwellsWindowIsTheStylesheetAlone(t *testing.T) {
 	}
 	main = strings.Replace(main, `<script src="/copy.js" defer></script>`, "", 1)
 	copies := regexp.MustCompile(`<button class="rw-copy" type="button" data-copy="rw-lines-[a-z]+" aria-label="Copy the lines? that [a-z ]+(?:Rootwell)?" hidden>Copy</button>`)
-	if n := len(copies.FindAllString(main, -1)); n != 3 {
-		t.Errorf("the page has %d buttons to copy with, and three terminals", n)
+	if n := len(copies.FindAllString(main, -1)); n != 2 {
+		t.Errorf("the page has %d buttons to copy with, and two terminals", n)
 	}
 	ids := pressed(t, copies.ReplaceAllString(main, ""), "rw", map[string]choice{
 		"rw-page": {9, "certificates"}, "rw-row": {6, "none"}, "rw-show": {4, "all"}, "rw-look": {4, "shop"}, "rw-kind": {3, "ec"},
@@ -805,7 +799,10 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"Ten of them. Each signs you in once without the phone.", guide, "save the ten recovery codes, which are shown only once: each stands in for the phone once"},
 		{"Download a backup on the Installation page, then paste the lines of step 1 for the newer release.", guide, "Download a backup from the Installation page first. Then paste the install lines again"},
 		{"They copy the vault before they change it.", guide, "it stops Rootwell and copies the vault"},
-		{"These two go back to the release before, on that copy.", guide, "install.sh goes back to the release the last upgrade left, on the copy of the vault that upgrade made."},
+		{"goes back to the one before, until a fix is out.", guide, "install.sh goes back to the release the last upgrade left, on the copy of the vault that upgrade made."},
+		{"The install refuses it.", guide, "install.sh refuses a release older than the one running"},
+		{"you sign in again", guide, "Sessions live in memory, so everyone signs in again."},
+		{"Vault, key and account", guide, "The data, the key, the account and docker-compose.override.yml stay."},
 		{"They delete every certificate and key it holds.", guide, "This deletes every certificate and private key Rootwell holds."},
 	} {
 		if !strings.Contains(text, c.page) {
