@@ -172,6 +172,20 @@ func TestRootwellsLinesAreOfOneReleaseAndOneKey(t *testing.T) {
 	}
 }
 
+// An older release lacks every fix made since. The page says that the install
+// refuses one, and does not show a way back to one: that is in Rootwell's own
+// guide, for a server the newer release does not start on.
+func TestTheRootwellPageShowsNoWayBackToAnOlderRelease(t *testing.T) {
+	body := pageBody(t, "/rootwell")
+	text := strings.Join(strings.Fields(pageText(body)), " ")
+	if !strings.Contains(text, "An older release") || !strings.Contains(text, "The install refuses it.") {
+		t.Error("the page no longer says that the install refuses an older release")
+	}
+	if at := regexp.MustCompile(`(?i)go(es|ing)?[ -]back|--back|release before`).FindString(body); at != "" {
+		t.Errorf("the page shows the way back to an older release: %q", at)
+	}
+}
+
 // Copy puts what is on the screen on the clipboard, and does nothing else:
 // it reads no clipboard, keeps nothing, asks for nothing, and is loaded where
 // there is something to copy.
@@ -799,7 +813,6 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"Ten of them. Each signs you in once without the phone.", guide, "save the ten recovery codes, which are shown only once: each stands in for the phone once"},
 		{"Download a backup on the Installation page, then paste the lines of step 1 for the newer release.", guide, "Download a backup from the Installation page first. Then paste the install lines again"},
 		{"They copy the vault before they change it.", guide, "it stops Rootwell and copies the vault"},
-		{"goes back to the one before, until a fix is out.", guide, "install.sh goes back to the release the last upgrade left, on the copy of the vault that upgrade made."},
 		{"The install refuses it.", guide, "install.sh refuses a release older than the one running"},
 		{"you sign in again", guide, "Sessions live in memory, so everyone signs in again."},
 		{"Vault, key and account", guide, "The data, the key, the account and docker-compose.override.yml stay."},
