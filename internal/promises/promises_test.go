@@ -3,6 +3,7 @@ package promises
 import (
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -76,26 +77,21 @@ func TestEveryComingProductIsNamedAndUnlinked(t *testing.T) {
 }
 
 // The products stand in one order everywhere, and it is this one: what is
-// released, then what has a page here, then what is only named; and never side
-// by side two that are easily taken for each other. Porch and Borte are, by
-// their names and by their colours; so are Borte's blue and Keybash's cyan to
-// a reader who does not tell red from green.
+// released first, and never side by side two that are easily taken for each
+// other. Porch and Borte are, by their names and by their colours; so are
+// Borte's blue and Keybash's cyan to a reader who does not tell red from green.
+// Having a page moves none of them: on the day Keybash is released it goes to
+// the front, and this order with it.
 func TestProductsThatLookAlikeStandApart(t *testing.T) {
 	var order []string
 	for _, p := range Products {
 		order = append(order, p.Name)
 	}
-	named := ""
 	for _, p := range Coming {
 		order = append(order, p.Name)
-		if p.Page == "" {
-			named = p.Name
-		} else if named != "" {
-			t.Errorf("%s has a page and stands after %s, which is only named", p.Name, named)
-		}
 	}
-	if len(order) != 5 {
-		t.Fatalf("there are %d products, and which of them look alike was settled for five: %v", len(order), order)
+	if want := []string{"Porch", "Rootwell", "Borte", "Mohur", "Keybash"}; !slices.Equal(order, want) {
+		t.Errorf("the products stand as %v, and their order was settled as %v", order, want)
 	}
 	for i := 1; i < len(order); i++ {
 		for _, alike := range [][2]string{{"Porch", "Borte"}, {"Borte", "Keybash"}, {"Porch", "Keybash"}} {

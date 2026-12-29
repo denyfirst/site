@@ -35,6 +35,9 @@ func pngShape(t *testing.T, name string, raw []byte) (width, height, colour int)
 	return width, height, colour
 }
 
+// ownIcon is the icon of each page that is a product's, in place of the mark.
+var ownIcon = map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg", "/keybash": "/icon-keybash.svg"}
+
 // The tab icons are marks and only shapes: nothing in them can run, load or
 // link anything. The organisation's pages show its mark, and a product's page
 // that product's, each once.
@@ -43,6 +46,7 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552"},
 		"/icon-borte.svg":     {"assets/borte-icon.svg", "borte", "#8fb0ff"},
 		"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "rootwell", "#959ba5"},
+		"/icon-keybash.svg":   {"assets/keybash-icon.svg", "keybash", "#22d3ee"},
 	}
 	for address, m := range marks {
 		svg := strings.ToLower(asset(t, m.file))
@@ -66,15 +70,14 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 			t.Errorf("%s does not serve %s", address, m.file)
 		}
 	}
-	want := map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg"}
 	for path := range pages {
-		icon := want[path]
+		icon := ownIcon[path]
 		if icon == "" {
 			icon = "/icon-denyfirst.svg"
 		}
 		body := pageBody(t, path)
 		links := `<link rel="icon" href="` + icon + `" type="image/svg+xml">`
-		if want[path] != "" {
+		if ownIcon[path] != "" {
 			// A browser that draws no SVG in a tab asks for /favicon.ico, the
 			// organisation's mark, unless the page names an .ico of its own.
 			links = `<link rel="icon" href="` + path + `.ico" sizes="32x32">` + "\n" + links
@@ -85,8 +88,8 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 	}
 	// The browser drawn on a product's page shows in its tab what the product
 	// shows in a real one: the same file.
-	for path, name := range map[string]string{"/rootwell": "Rootwell", "/borte": "Borte"} {
-		if n := strings.Count(pageBody(t, path), `<span class="rw-tab"><img src="`+want[path]+`" alt="" width="18" height="18">`+name+`</span>`); n != 1 {
+	for path, name := range map[string]string{"/rootwell": "Rootwell", "/borte": "Borte", "/keybash": "Keybash"} {
+		if n := strings.Count(pageBody(t, path), `<span class="rw-tab"><img src="`+ownIcon[path]+`" alt="" width="18" height="18">`+name+`</span>`); n != 1 {
 			t.Errorf("the browser drawn on %s shows the product's own icon %d times, not once", path, n)
 		}
 	}
@@ -95,7 +98,7 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 // For what reads no SVG: each mark at 16, 32 and 48 pixels in an .ico, and
 // an opaque square of it at 180 for a phone's home screen.
 func TestTheFallbackIconsAreTheMarks(t *testing.T) {
-	for _, name := range []string{"denyfirst.ico", "borte.ico", "rootwell.ico"} {
+	for _, name := range []string{"denyfirst.ico", "borte.ico", "rootwell.ico", "keybash.ico"} {
 		raw := []byte(asset(t, "assets/"+name))
 		if len(raw) < 6 || binary.LittleEndian.Uint16(raw[0:]) != 0 || binary.LittleEndian.Uint16(raw[2:]) != 1 {
 			t.Fatalf("%s is not an icon file", name)
@@ -121,11 +124,15 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 			t.Errorf("/%s does not serve assets/%s", name, name)
 		}
 	}
-	// The three are three marks, and none stands in for another.
-	if a, b, c := asset(t, "assets/denyfirst.ico"), asset(t, "assets/borte.ico"), asset(t, "assets/rootwell.ico"); a == b || b == c || a == c {
+	// The four are four marks, and none stands in for another.
+	marks := map[string]bool{}
+	for _, name := range []string{"denyfirst", "borte", "rootwell", "keybash"} {
+		marks[asset(t, "assets/"+name+".ico")] = true
+	}
+	if len(marks) != 4 {
 		t.Error("two of the .ico files are the same mark")
 	}
-	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png"} {
+	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png", "keybash-touch.png"} {
 		if w, h, c := pngShape(t, name, []byte(asset(t, "assets/"+name))); w != 180 || h != 180 || c != 2 {
 			t.Errorf("%s is %dx%d with colour type %d, want an opaque 180x180", name, w, h, c)
 		}
@@ -133,7 +140,7 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 	// Each page offers a phone the square of its own mark.
 	for path := range pages {
 		touch := "/denyfirst-touch.png"
-		if path == "/borte" || path == "/rootwell" {
+		if ownIcon[path] != "" {
 			touch = path + "-touch.png"
 		}
 		body := pageBody(t, path)
@@ -171,7 +178,7 @@ func TestTheSocialCardIsTheSizeThePagesState(t *testing.T) {
 		}
 		cards[m[1]] = true
 	}
-	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png", "/og-rootwell.png"} {
+	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png", "/og-rootwell.png", "/og-keybash.png"} {
 		if !cards[want] {
 			t.Errorf("no page shows %s", want)
 		}

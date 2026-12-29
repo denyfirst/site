@@ -105,9 +105,8 @@ var Products = []Product{
 // in one is announced in all three, and they stand in one order everywhere.
 //
 // That order is Porch, Rootwell, Borte, Mohur, Keybash: what is released
-// first, then what has a page here, then what is only named. Within that,
-// neither names nor colours that are easily taken for each other stand side by
-// side. Porch and Borte are both: their violet and their blue are the closest
+// first, and then so that neither names nor colours that are easily taken for
+// each other stand side by side. Porch and Borte are both: their violet and their blue are the closest
 // two of the five colours, and one colour to a reader who does not tell red
 // from green. So Rootwell's graphite stands between them, and Mohur's gold
 // between Borte's blue and Keybash's cyan. Keybash is the largest of the five
@@ -115,9 +114,9 @@ var Products = []Product{
 //
 // A product being built has no address until this site has a page about it,
 // and that page says on its first line that it is not released. Until then a
-// link would send a reader to a promise nobody has made. Borte and Rootwell
-// have theirs because their design and their undertakings were settled in their
-// source before their release; the others are named only.
+// link would send a reader to a promise nobody has made. Rootwell, Borte and
+// Keybash have theirs because their design and their undertakings were settled
+// in their source before their release; Mohur is named only.
 //
 // A product moves to Products on the day it is released.
 var Coming = []Product{
@@ -137,6 +136,7 @@ var Coming = []Product{
 	},
 	{
 		Name: "Keybash",
-		What: "A self-hosted workspace for SSH and RDP: your own credentials, and your servers from a browser.",
+		What: "Opens your Linux and Windows servers in a browser, and keeps their keys and passwords on your own server.",
+		Page: "/keybash",
 	},
 }
