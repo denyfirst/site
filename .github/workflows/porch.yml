@@ -17,7 +17,9 @@ name: Porch
 #
 # Mail is not checked from here. GitHub's runners do not reach port 25, and
 # Porch does not grade what it could not measure, so the mail check came
-# back ungraded every time, even with nothing wrong.
+# back ungraded every time, even with nothing wrong. The mail policy is a
+# record in DNS, though, and the front page quotes it to every reader, so the
+# second job reads it from the zone and holds the page to it.
 
 on:
   schedule:
@@ -47,8 +49,31 @@ jobs:
     steps:
       - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
         with:
-          porch-version: v0.51.0
+          porch-version: v0.52.0
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
           checks: ${{ matrix.checks }}
           fail-on: weak
+
+  # The front page says our name is closed to fake mail and shows the line in
+  # DNS that says so. No answer of the site itself carries that line, so it is
+  # read here, where the zone can be asked.
+  mail-policy:
+    name: The mail policy the front page quotes is the one in DNS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out this commit
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Ask the zone
+        run: |
+          LIVE_DNS=1 go test -count=1 -run TheMailPolicyInTheZone -v ./internal/site/ \
+            | tee "${RUNNER_TEMP}/zone.log"
+          grep -q -- '--- PASS: TestTheMailPolicyInTheZoneIsTheOneWeQuote' "${RUNNER_TEMP}/zone.log"

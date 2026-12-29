@@ -84,8 +84,8 @@ type choice struct {
 	opens string
 }
 
-// pressed reads what can be pressed on a product's page and gives back the id
-// of each. The page asks, sends and runs nothing; every input is a radio
+// pressed reads what can be pressed on a page and gives back the id of each.
+// prefix is the pattern of the names that page gives them. The page asks, sends and runs nothing; every input is a radio
 // button or a checkbox named for its page, with words of its own; every group
 // is one the test knows; a button that leads on leads to one part of the page;
 // and a screen reader is given no drawing.
@@ -96,7 +96,7 @@ func pressed(t *testing.T, main, prefix string, want map[string]choice) map[stri
 			t.Errorf("the page carries %s, and needs nothing of the kind", never)
 		}
 	}
-	inputs := regexp.MustCompile(`<input type="(radio" name="(`+prefix+`-[a-z]+)|checkbox)" id="(`+prefix+`-[a-z0-9-]+)"(?: value="([a-z0-9-]+)")?(?: aria-label="([^"]+)")?( checked)?>`).FindAllStringSubmatch(main, -1)
+	inputs := regexp.MustCompile(`<input type="(radio" name="((?:`+prefix+`)-[a-z]+)|checkbox)" id="((?:`+prefix+`)-[a-z0-9-]+)"(?: value="([a-z0-9-]+)")?(?: aria-label="([^"]+)")?( checked)?>`).FindAllStringSubmatch(main, -1)
 	if n := strings.Count(main, "<input"); len(inputs) != n {
 		t.Fatalf("the page carries %d inputs, and %d of them are a radio button or a checkbox of its own", n, len(inputs))
 	}
@@ -202,6 +202,7 @@ func TestARoadAndItsArrowAreOneDrawing(t *testing.T) {
 		which string
 	}{
 		"/rootwell": {12, "two for a renewal, two for the key and two for each of four websites"},
+		"/":         {2, "a release is built, built again and built once more"},
 		"/borte":    {7, "two in the opening, one from the pass to its door, two for a new device and two for the code"},
 	} {
 		main, _ := between(pageBody(t, path), "<main>", "</main>")
@@ -304,7 +305,7 @@ func TestTheCodeThatIsTypedIsTheOneOnThePhone(t *testing.T) {
 	}
 }
 
-// Everything that moves on the two pages moves only for a reader who has not asked
+// Everything that moves on these pages moves only for a reader who has not asked
 // for less motion, and never on paper; what fades when it is pressed is there
 // at once for one who has.
 func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
@@ -313,7 +314,7 @@ func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
 	for _, b := range regexp.MustCompile(`(?s)@media screen and (?:\(min-width: [0-9]+rem\) and )?\(prefers-reduced-motion: no-preference\) \{(.*?)\n\}`).FindAllStringSubmatch(sheet, -1) {
 		moving += b[1]
 	}
-	runs := regexp.MustCompile(`animation(?:-name)?: ((?:rw|bt|st)-[a-z-]+)`)
+	runs := regexp.MustCompile(`animation(?:-name)?: ((?:rw|bt|st|dn)-[a-z-]+)`)
 	all := runs.FindAllStringSubmatch(sheet, -1)
 	if len(all) < 24 {
 		t.Fatalf("found %d animations on the two pages, and there are more: the check reads too little", len(all))
@@ -337,7 +338,7 @@ func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
 	fades := 0
 	for _, r := range regexp.MustCompile(`(?m)^((?:[^{}@\n]+,\n)*[^{}@\n ][^{}@\n]*) \{[^}]*\btransition: `).FindAllStringSubmatch(sheet[i:], -1) {
 		for _, one := range strings.Split(r[1], ",\n") {
-			if !regexp.MustCompile(`\b(rw|bt|st)-`).MatchString(one) {
+			if !regexp.MustCompile(`\b(rw|bt|st|dn)-`).MatchString(one) {
 				continue
 			}
 			fades++
@@ -346,7 +347,7 @@ func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
 			}
 		}
 	}
-	if fades < 13 {
+	if fades < 15 {
 		t.Errorf("found %d things that fade on the two pages, and there are more: the check reads too little", fades)
 	}
 }
@@ -652,27 +653,35 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		}
 	}
 
-	// The front page's card says the same in fewer words.
-	card, ok := between(pageBody(t, "/"), `<a class="product-feature product-feature-rootwell" href="/rootwell">`, "</a>")
-	if !ok {
-		t.Fatal("the front page has no card for Rootwell")
-	}
-	for _, c := range []struct{ card, quote string }{
-		{"A key never leaves unlocked", "A key never leaves unlocked"},
-		{"Alerts 30, 14 and 7 days before the end", "30, 14 and 7 days before a certificate ends"},
-		{"What is wrong with a website&rsquo;s chain", "explains its chain: missing or wrong intermediates"},
-		{"Files converted inside your browser", "Convert a certificate, key or PFX into PEM files"},
-		{"Backups that never carry the key", "It never holds the instance key"},
+	// The front page says the same in fewer words: its card, line by line, and
+	// what it says Rootwell does and never does.
+	card := frontCard(t, "rootwell")
+	for _, c := range []struct{ card, file, quote string }{
+		{"A key never leaves unlocked", status, "A key never leaves unlocked"},
+		{"Alerts 30, 14 and 7 days before the end", status, "30, 14 and 7 days before a certificate ends"},
+		{"What is wrong with a website&rsquo;s chain", status, "explains its chain: missing or wrong intermediates"},
+		{"Files converted inside your browser", status, "Convert a certificate, key or PFX into PEM files"},
+		{"Signing in with a code or a passkey", status, "a passkey added on the Account page signs in"},
+		{"Backups that never carry the key", status, "It never holds the instance key"},
 	} {
-		if !strings.Contains(card, "<li>"+c.card+"</li>") {
+		if !slices.Contains(card, c.card) {
 			t.Errorf("the front page's card for Rootwell no longer says %q; hold what replaced it", c.card)
 		}
-		if !strings.Contains(files[status], c.quote) {
-			t.Errorf("Rootwell's %s no longer says %q, which the front page's card rests on", status, c.quote)
+		if !strings.Contains(files[c.file], c.quote) {
+			t.Errorf("Rootwell's %s no longer says %q, which the front page's card rests on", c.file, c.quote)
 		}
 	}
-	if items := strings.Count(card, "<li>"); items != 5 {
-		t.Errorf("the front page's card for Rootwell lists %d things, and this test holds five", items)
+	if len(card) != 6 {
+		t.Errorf("the front page's card for Rootwell lists %d things, and this test holds six", len(card))
+	}
+	does, never := frontScope(t, "Rootwell")
+	if does != "Looks only at the websites you name or watch" || never != "Lets a key out unlocked" {
+		t.Errorf("the front page says Rootwell %q and never %q; hold what replaced it", does, never)
+	}
+	for _, quote := range []string{"Connects to a website or internal server", "after a check, Website check offers to watch the site; the Watched sites page lists them, adds one by name", "A key never leaves unlocked"} {
+		if !strings.Contains(files[status], quote) {
+			t.Errorf("Rootwell's %s no longer says %q, which the front page rests on", status, quote)
+		}
 	}
 
 	// Its tab icon is the letter and the stop of its wordmark, the stop in the
