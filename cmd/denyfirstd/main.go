@@ -23,6 +23,7 @@ import (
 	"syscall"
 	"time"
 
+	licences "github.com/denyfirst/site"
 	"github.com/denyfirst/site/internal/site"
 )
 
@@ -59,7 +60,8 @@ func run(args []string) int {
 		tlsKey         = flags.String("tls-key", "", "path to the matching private key")
 		maxConnections = flags.Int("max-connections", defaultMaxConnections,
 			"connections allowed to be open at once, before any request exists")
-		showVersion = flags.Bool("version", false, "print the release, then exit")
+		showVersion  = flags.Bool("version", false, "print the release, then exit")
+		showLicences = flags.Bool("licences", false, "print the licences of the site and of what it is built from, then exit")
 	)
 	if err := flags.Parse(args); err != nil {
 		return 2
@@ -67,6 +69,10 @@ func run(args []string) int {
 
 	if *showVersion {
 		fmt.Println("denyfirstd", version)
+		return 0
+	}
+	if *showLicences {
+		fmt.Print(licences.Text(version))
 		return 0
 	}
 	if flags.NArg() != 0 {

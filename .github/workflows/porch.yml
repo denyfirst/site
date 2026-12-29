@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: denyfirst/porch-action@acfeab2aed774ec8329a75f21966dc66d6f291ae
         with:
-          porch-version: v0.52.0
+          porch-version: v0.53.0
           domain: ${{ matrix.domain }}
           secret: ${{ secrets.PORCH_VERIFICATION_SECRET }}
           checks: ${{ matrix.checks }}
