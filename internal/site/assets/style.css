@@ -4369,9 +4369,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 [data-owner="keybash"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label) { color: #ffffff; }
 
 /* A step's number stands out from the band it is on. */
-.band-tint .rw-stops h3 b { background: var(--rootwell-card); }
+[data-owner="keybash"] .band-tint .rw-stops h3 b { background: var(--rootwell-card); }
 
-.bt-unlock .rw-stops h3 b { background: var(--paper-sunk); }
+[data-owner="keybash"] .bt-unlock .rw-stops h3 b { background: var(--paper-sunk); }
 
 /* A server, drawn as Keybash draws one. */
 .kb-t { fill: color-mix(in srgb, var(--ink) var(--kb-t, 3%), var(--rootwell-card)); }
@@ -4914,8 +4914,8 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .kb-record:not(:has([value="alert"]:checked)) .kb-rec-is-alert { display: none; }
 
   /* A step that is done is green, on either ground. */
-  .rw-take:is(.kb-access, .bt-unlock):not(:has([value="ask"]:checked)) .rw-stop-ask h3 b,
-  .rw-take:is(.kb-access, .bt-unlock):has([value="out"]:checked) h3 b { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 18%, var(--rootwell-card)); }
+  [data-owner="keybash"] .rw-take:not(:has([value="ask"]:checked)) .rw-stop-ask h3 b,
+  [data-owner="keybash"] .rw-take:has([value="out"]:checked) h3 b { color: var(--rootwell-good); background: color-mix(in srgb, var(--rootwell-good) 18%, var(--rootwell-card)); }
 
   .kb-ses li:has(input:checked) div { text-decoration: line-through; color: var(--ink-faint); }
 
