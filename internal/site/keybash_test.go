@@ -427,3 +427,32 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		t.Errorf("the front page says Keybash %q and never %q; hold what replaced it", does, never)
 	}
 }
+
+// Keybash's part of the stylesheet is for Keybash's page and its screen on the
+// front page. It borrows what Borte's and Rootwell's pages are drawn with, so
+// a rule that names neither Keybash nor a class of its own changes theirs too:
+// one took the grounds of the step numbers off Borte's page, and no other test
+// saw it.
+func TestKeybashsRulesReachNoOtherPage(t *testing.T) {
+	part, ok := between(stylesheet(t), "/* ── Keybash's page", "/* ── denyfirst's front page")
+	if !ok {
+		t.Fatal("the stylesheet has no part for Keybash's page")
+	}
+	_, part, _ = strings.Cut(part, "*/")
+	rules := 0
+	for _, m := range regexp.MustCompile(`([^{};]+)\{`).FindAllStringSubmatch(comments.ReplaceAllString(part, ""), -1) {
+		for _, one := range strings.Split(strings.TrimSpace(m[1]), ",\n") {
+			one = strings.TrimSpace(one)
+			if strings.HasPrefix(one, "@") || regexp.MustCompile(`^(?:from|to|[\d.]+%)(?:, *[\d.]+%)*$`).MatchString(one) {
+				continue
+			}
+			rules++
+			if !strings.Contains(one, ".kb-") && !strings.Contains(one, "#kb-") && !strings.Contains(one, `"keybash"]`) {
+				t.Errorf("%s reaches every page that has it, not Keybash's alone", one)
+			}
+		}
+	}
+	if rules < 300 {
+		t.Errorf("Keybash's part of the stylesheet has %d rules; the check reads too little", rules)
+	}
+}
