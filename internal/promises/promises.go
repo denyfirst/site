@@ -70,32 +70,49 @@ type Product struct {
 	// organisation's page knows which product a restriction belongs to.
 	What string
 
-	// Home is the product's own address, where its own llms.txt is.
+	// Note is the two or three words the menu says beside the name of a
+	// product that is released.
+	Note string
+
+	// Home is the product's own address: the root of its own name, where its
+	// own llms.txt is, or this site's page about it where it has no other.
 	Home string
 
 	// Promises is the page that says what the product adds to the list
 	// above, at the anchor of that list.
 	Promises string
 
-	// Page is this site's own page about a product that is being built,
-	// where it has one: the address the menu and llms.txt link it by, and
-	// the address of the card the front page gives it beside Porch's, in
-	// place of a line among the others. Empty for a product with no page
-	// yet, which is then named and not linked.
+	// Page is this site's own page about a product, where it has one: the
+	// address the menu and llms.txt link one that is being built by, and the
+	// address of the card the front page gives it, in place of a line among
+	// the others. Empty for Porch, whose page is on its own name, and for a
+	// product being built with no page yet, which is then named and not
+	// linked.
 	Page string
 }
 
-// Products is every product this site links to.
+// Products is every product that is released.
 //
-// A product is listed once it has a page that says what it adds. One that is
+// A product is listed once it can be run, and has a page that says what it
+// adds. Rootwell runs on its owner's server and has no demonstration, so its
+// page is here and not on a name of its own. One that is
 // being built is in Coming instead: a link to a page that does not exist yet
 // would send a reader to a promise nobody has made.
 var Products = []Product{
 	{
 		Name:     "Porch",
 		What:     "Checks TLS, websites, mail and DNS, and grades what it finds.",
+		Note:     "Infrastructure checks",
 		Home:     "https://porch.denyfirst.dev/",
 		Promises: "https://porch.denyfirst.dev/privacy#promises",
+	},
+	{
+		Name:     "Rootwell",
+		What:     "Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
+		Note:     "Certificates and keys",
+		Home:     "https://denyfirst.dev/rootwell",
+		Promises: "https://denyfirst.dev/rootwell#promises",
+		Page:     "/rootwell",
 	},
 }
 
@@ -114,17 +131,12 @@ var Products = []Product{
 //
 // A product being built has no address until this site has a page about it,
 // and that page says on its first line that it is not released. Until then a
-// link would send a reader to a promise nobody has made. Rootwell, Borte and
-// Keybash have theirs because their design and their undertakings were settled
-// in their source before their release; Mohur is named only.
+// link would send a reader to a promise nobody has made. Borte and Keybash have
+// theirs because their design and their undertakings were settled in their
+// source before their release; Mohur is named only.
 //
 // A product moves to Products on the day it is released.
 var Coming = []Product{
-	{
-		Name: "Rootwell",
-		What: "Keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
-		Page: "/rootwell",
-	},
 	{
 		Name: "Borte",
 		What: "Hides an organisation's internal services from the internet, behind one WireGuard port.",

@@ -57,8 +57,8 @@ func Names() []string { return []string{siteName, mailPolicyName} }
 // There is no 'unsafe-inline' anywhere, which is what makes this policy worth
 // having, and why there is no inline style or script in any asset (a test
 // checks). The two trusted-types directives say, where a browser can enforce
-// it, that no script here feeds a markup parser: theme.js and hero.js build
-// nothing from a string. Browsers that do not implement them ignore both.
+// it, that no script here feeds a markup parser: theme.js, hero.js and
+// copy.js build nothing from a string. Browsers that do not implement them ignore both.
 const contentSecurityPolicy = "default-src 'none'; " +
 	"script-src 'self'; " +
 	"style-src 'self'; " +
@@ -107,8 +107,9 @@ type page struct {
 	// SiteURL and PorchURL are what the layout puts in front of a link.
 	SiteURL, PorchURL string
 
-	// Coming is what the products menu names as coming soon.
-	Coming []promises.Product
+	// Products is what the products menu names as released, and Coming what
+	// it names as coming soon.
+	Products, Coming []promises.Product
 
 	// Owner is whose page this is, and so whose colour its links and buttons
 	// take: "organisation", the brand's red, unless a product's page says
@@ -140,7 +141,7 @@ type page struct {
 var pages = map[string]*page{
 	"/": {
 		Title:       "denyfirst — independent security and privacy tools",
-		Description: "denyfirst builds security and privacy tools that keep your data with you. Porch checks TLS, websites, mail and DNS.",
+		Description: "denyfirst builds security and privacy tools that keep your data with you. Porch checks TLS, websites, mail and DNS. Rootwell keeps certificates and their keys.",
 		Fragment:    "assets/home.html",
 		Data:        homePage{Coming: promises.Coming},
 	},
@@ -169,13 +170,15 @@ var pages = map[string]*page{
 		IconFile:    "/borte.ico",
 		TouchIcon:   "/borte-touch.png",
 	},
-	// Rootwell's page, before its release, as Borte's: it says so on its first
-	// line, and what it states about Rootwell is held to Rootwell's source by
-	// TestTheRootwellPagesFactsAboutRootwellHold.
+	// Rootwell's page: what it is, the release that can be run, and the lines
+	// that install it. What it states about Rootwell is held to Rootwell's
+	// source by TestTheRootwellPagesFactsAboutRootwellHold, and the lines to
+	// that release by TestRootwellsInstallLinesAreItsOwn.
 	"/rootwell": {
 		Title:       "Rootwell — your certificates and their keys, on your own server — denyfirst",
-		Description: "Rootwell keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves. Not released yet.",
+		Description: "Rootwell keeps TLS certificates and their private keys encrypted on your own server, and checks what a website really serves.",
 		Fragment:    "assets/rootwell.html",
+		Data:        rootwellPage{Release: RootwellRelease},
 		Owner:       "rootwell",
 		Card:        "/og-rootwell.png",
 		CardAlt:     "rootwell. Look behind the padlock.",
@@ -197,6 +200,18 @@ var pages = map[string]*page{
 		IconFile:    "/keybash.ico",
 		TouchIcon:   "/keybash-touch.png",
 	},
+}
+
+// RootwellRelease is the release Rootwell's page installs. It is named, and not
+// taken as the newest: a signature says who made a release, not that it is the
+// newest, so a page that said "latest" could be handed an older one. Each
+// release of Rootwell moves it, scripts/pins.sh says once a week when one has
+// not, and CI runs the page's lines against what is published under it.
+const RootwellRelease = "v0.1.0"
+
+// rootwellPage is what assets/rootwell.html reads.
+type rootwellPage struct {
+	Release string
 }
 
 // homePage is what assets/home.html reads.
@@ -225,6 +240,7 @@ var files = map[string]servedFile{
 	"/style.css": {"assets/style.css", "text/css; charset=utf-8"},
 	"/theme.js":  {"assets/theme.js", "text/javascript; charset=utf-8"},
 	"/hero.js":   {"assets/hero.js", "text/javascript; charset=utf-8"},
+	"/copy.js":   {"assets/copy.js", "text/javascript; charset=utf-8"},
 
 	// The mark, at the address the pages link, and at the one they linked
 	// before 2026-10-07, for a browser that kept it.
@@ -345,7 +361,7 @@ func canonicalURL(path string) string {
 func render(layout *template.Template, path string, p *page) ([]byte, error) {
 	p.Canonical = canonicalURL(path)
 	p.SiteURL, p.PorchURL = SiteURL, PorchURL
-	p.Coming = promises.Coming
+	p.Products, p.Coming = promises.Products, promises.Coming
 	if p.Owner == "" {
 		p.Owner = "organisation"
 	}
