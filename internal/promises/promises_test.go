@@ -61,7 +61,6 @@ func TestEveryComingProductIsNamedAndUnlinked(t *testing.T) {
 	for _, p := range Products {
 		names[p.Name] = true
 	}
-	previous := ""
 	for _, p := range Coming {
 		if p.Name == "" || !strings.HasSuffix(p.What, ".") {
 			t.Errorf("%q is not named and described in a sentence", p.Name)
@@ -73,10 +72,37 @@ func TestEveryComingProductIsNamedAndUnlinked(t *testing.T) {
 			t.Errorf("%s is both released and coming", p.Name)
 		}
 		names[p.Name] = true
-		if p.Name < previous {
-			t.Errorf("%s is out of the order of names; the order says nothing about which comes first", p.Name)
+	}
+}
+
+// The products stand in one order everywhere, and it is this one: what is
+// released, then what has a page here, then what is only named; and never side
+// by side two that are easily taken for each other. Porch and Borte are, by
+// their names and by their colours; so are Borte's blue and Keybash's cyan to
+// a reader who does not tell red from green.
+func TestProductsThatLookAlikeStandApart(t *testing.T) {
+	var order []string
+	for _, p := range Products {
+		order = append(order, p.Name)
+	}
+	named := ""
+	for _, p := range Coming {
+		order = append(order, p.Name)
+		if p.Page == "" {
+			named = p.Name
+		} else if named != "" {
+			t.Errorf("%s has a page and stands after %s, which is only named", p.Name, named)
 		}
-		previous = p.Name
+	}
+	if len(order) != 5 {
+		t.Fatalf("there are %d products, and which of them look alike was settled for five: %v", len(order), order)
+	}
+	for i := 1; i < len(order); i++ {
+		for _, alike := range [][2]string{{"Porch", "Borte"}, {"Borte", "Keybash"}, {"Porch", "Keybash"}} {
+			if pair := [2]string{order[i-1], order[i]}; pair == alike || pair == [2]string{alike[1], alike[0]} {
+				t.Errorf("%s and %s stand side by side, and are easily taken for each other: %v", order[i-1], order[i], order)
+			}
+		}
 	}
 }
 

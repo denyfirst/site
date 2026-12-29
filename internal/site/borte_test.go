@@ -474,36 +474,42 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		t.Error("the Borte page does not say what Borte runs on")
 	}
 
-	// The front page's card says the same in fewer words, each where Borte
-	// says it.
-	card, ok := between(pageBody(t, "/"), `<a class="product-feature product-feature-borte" href="/borte">`, "</a>")
-	if !ok {
-		t.Fatal("the front page has no card for Borte")
-	}
-	said := pageText(card)
+	// The front page says the same in fewer words, each where Borte says it:
+	// its card, line by line, and what it says Borte does and never does.
+	card := frontCard(t, "borte")
 	for _, c := range []struct{ card, borte, file, where string }{
-		{"<li>One UDP port faces the internet</li>", "**Only one UDP port faces the internet.**", readme, "README.md"},
-		{"<li>The official WireGuard apps</li>", "Borte works with the official WireGuard apps", readme, "README.md"},
-		{"<li>Each device enrolled, for as long as you allow</li>", "from the devices the organisation enrolled, for as long as it allows", readme, "README.md"},
-		{"<li>Private keys never stored</li>", "**Devices' private keys are never stored.**", readme, "README.md"},
-		{"<li>No telemetry, accounts or licence checks</li>", "No telemetry, accounts or licence checks.", readme, "README.md"},
-		{"Runs on your own server; nothing reaches us.", "**Nothing reaches us.**", readme, "README.md"},
-		{"Runs on your own server;", "A Linux server with systemd", install, "docs/INSTALL.md"},
-		{"behind one WireGuard port.", "People reach them through one WireGuard port", readme, "README.md"},
+		{"One UDP port faces the internet", "**Only one UDP port faces the internet.**", readme, "README.md"},
+		{"The official WireGuard apps", "Borte works with the official WireGuard apps", readme, "README.md"},
+		{"Each device enrolled, for as long as you allow", "from the devices the organisation enrolled, for as long as it allows", readme, "README.md"},
+		{"Private keys never stored", "**Devices' private keys are never stored.**", readme, "README.md"},
+		{"A passkey or a code, never a password", "a person may unlock with a passkey", read("docs/STATUS.md"), "docs/STATUS.md"},
+		{"A passkey or a code, never a password", "people who have no password", read("docs/adr/0011-passkeys.md"), "docs/adr/0011-passkeys.md"},
+		{"No telemetry, accounts or licence checks", "No telemetry, accounts or licence checks.", readme, "README.md"},
 	} {
-		in := said
-		if strings.HasPrefix(c.card, "<li>") {
-			in = card
-		}
-		if !strings.Contains(in, c.card) {
+		if !slices.Contains(card, c.card) {
 			t.Errorf("the front page's card for Borte no longer says %q; hold what replaced it", c.card)
 		}
 		if !strings.Contains(c.file, c.borte) {
 			t.Errorf("Borte's %s no longer says %q, which the front page's card rests on", c.where, c.borte)
 		}
 	}
-	if items := strings.Count(card, "<li>"); items != 5 {
-		t.Errorf("the front page's card for Borte lists %d things, and this test holds five", items)
+	if len(card) != 6 {
+		t.Errorf("the front page's card for Borte lists %d things, and this test holds six", len(card))
+	}
+	does, never := frontScope(t, "Borte")
+	if does != "Opens one UDP port, silent without a valid key" || never != "Puts a login page on the internet" {
+		t.Errorf("the front page says Borte %q and never %q; hold what replaced it", does, never)
+	}
+	for _, quote := range []string{
+		"A packet without a valid key gets no answer at all.", "No web page, no login portal",
+		"People reach them through one WireGuard port",
+	} {
+		if !strings.Contains(readme, quote) {
+			t.Errorf("Borte's README.md no longer says %q, which the front page rests on", quote)
+		}
+	}
+	if !strings.Contains(install, "A Linux server with systemd") {
+		t.Error("Borte's INSTALL.md no longer says it runs on a server of one's own, as the front page does")
 	}
 
 	// The licence.
