@@ -183,6 +183,20 @@ var pages = map[string]*page{
 		IconFile:    "/rootwell.ico",
 		TouchIcon:   "/rootwell-touch.png",
 	},
+	// Keybash's page, before its release, in the same way: it says so on its
+	// first line, and what it states about Keybash is held to Keybash's source
+	// by TestTheKeybashPagesFactsAboutKeybashHold.
+	"/keybash": {
+		Title:       "Keybash — open the server, never hold the key — denyfirst",
+		Description: "Keybash opens your Linux and Windows servers in a browser, and keeps their keys and passwords on your own server. Not released yet.",
+		Fragment:    "assets/keybash.html",
+		Owner:       "keybash",
+		Card:        "/og-keybash.png",
+		CardAlt:     "keybash. Open the server. Never hold the key.",
+		Icon:        "/icon-keybash.svg",
+		IconFile:    "/keybash.ico",
+		TouchIcon:   "/keybash-touch.png",
+	},
 }
 
 // homePage is what assets/home.html reads.
@@ -254,6 +268,13 @@ var files = map[string]servedFile{
 	"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "image/svg+xml"},
 	"/rootwell.ico":       {"assets/rootwell.ico", "image/x-icon"},
 	"/rootwell-touch.png": {"assets/rootwell-touch.png", "image/png"},
+
+	// Keybash's, in the same way. Keybash's own pages carry no tab icon yet;
+	// this is the one they are to have.
+	"/og-keybash.png":    {"assets/og-keybash.png", "image/png"},
+	"/icon-keybash.svg":  {"assets/keybash-icon.svg", "image/svg+xml"},
+	"/keybash.ico":       {"assets/keybash.ico", "image/x-icon"},
+	"/keybash-touch.png": {"assets/keybash-touch.png", "image/png"},
 
 	// Where to report a security problem, and the key to encrypt it to.
 	SecurityTxtPath: {"assets/security.txt", "text/plain; charset=utf-8"},

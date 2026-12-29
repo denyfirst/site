@@ -93,6 +93,13 @@ git clone --depth 1 https://github.com/denyfirst/rootwell ../rootwell
 ROOTWELL_CHECKOUT=../rootwell go test -run FactsAboutRootwell -v ./internal/site/
 ```
 
+Keybash's page is held to Keybash's public repository in the same way:
+
+```sh
+git clone --depth 1 https://github.com/denyfirst/keybash ../keybash
+KEYBASH_CHECKOUT=../keybash go test -run FactsAboutKeybash -v ./internal/site/
+```
+
 Borte's page quotes Borte's own files — its promises, the tests that hold
 them, its port and its licence — and one test reads them there. Borte's
 repository opens on the day Borte is released; until then a change to that
