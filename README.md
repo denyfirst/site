@@ -52,4 +52,5 @@ denyfirst release, and it signs this site's lists in a namespace of their own,
 
 ## Licence
 
-AGPL-3.0. See [LICENSE](LICENSE).
+AGPL-3.0. See [LICENSE](LICENSE). What the program is built from, and under
+which licences: [docs/third-party](docs/third-party/README.md).
