@@ -93,6 +93,18 @@ git clone --depth 1 https://github.com/denyfirst/rootwell ../rootwell
 ROOTWELL_CHECKOUT=../rootwell go test -run FactsAboutRootwell -v ./internal/site/
 ```
 
+It also gives the lines that install Rootwell, for the release `RootwellRelease`
+names in `internal/site/site.go`. They are those of Rootwell's own guide at that
+release, to the letter, and CI runs them against what is published, all but the
+last. A new release of Rootwell changes that one name:
+
+```sh
+release=$(sed -n 's/^const RootwellRelease = "\(.*\)"$/\1/p' internal/site/site.go)
+git clone --depth 1 --branch "$release" https://github.com/denyfirst/rootwell ../rootwell-release
+ROOTWELL_RELEASE_CHECKOUT=../rootwell-release go test -run RootwellsInstallLines -v ./internal/site/
+sh scripts/try-rootwell-lines.sh ../rootwell-release/docs/install.md "$release"
+```
+
 Keybash's page is held to Keybash's public repository in the same way:
 
 ```sh

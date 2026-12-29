@@ -102,8 +102,9 @@ func TestProductsThatLookAlikeStandApart(t *testing.T) {
 	}
 }
 
-// A product's addresses are on its own name under denyfirst.dev, over TLS,
-// and its promises are at an anchor.
+// A product's addresses are on its own name under denyfirst.dev or, where this
+// site is its page, there, over TLS; its promises are at an anchor, and the
+// menu says in a few words what it is.
 func TestEveryProductHasItsOwnAddress(t *testing.T) {
 	if len(Products) == 0 {
 		t.Fatal("no product is listed")
@@ -112,9 +113,14 @@ func TestEveryProductHasItsOwnAddress(t *testing.T) {
 		if p.Name == "" || p.What == "" || !strings.HasSuffix(p.What, ".") {
 			t.Errorf("%q is not named and described in a sentence", p.Name)
 		}
+		if n := len(strings.Fields(p.Note)); n < 1 || n > 3 {
+			t.Errorf("the menu says %q beside %s, which is not a few words", p.Note, p.Name)
+		}
 		home, err := url.Parse(p.Home)
-		if err != nil || home.Scheme != "https" || !strings.HasSuffix(home.Host, ".denyfirst.dev") || home.Path != "/" {
-			t.Errorf("%s's home %q is not the root of its own name under denyfirst.dev", p.Name, p.Home)
+		own := err == nil && strings.HasSuffix(home.Host, ".denyfirst.dev") && home.Path == "/" && p.Page == ""
+		here := err == nil && home.Host == "denyfirst.dev" && home.Path == p.Page && p.Page == "/"+strings.ToLower(p.Name)
+		if err != nil || home.Scheme != "https" || !own && !here {
+			t.Errorf("%s's home %q is neither the root of its own name under denyfirst.dev nor its page here", p.Name, p.Home)
 		}
 		promises, err := url.Parse(p.Promises)
 		if err != nil || promises.Scheme != "https" || promises.Host != home.Host || promises.Fragment == "" {
