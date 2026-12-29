@@ -328,7 +328,7 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		t.Fatal("the front page does not say what is coming")
 	}
 	if !strings.Contains(soon, `<h3>Coming soon</h3>`) ||
-		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-more">None of these is available yet, and no date is promised.</p>`) {
+		!strings.Contains(front, soon+"</div>\n"+`  <p class="rw-comment">None of these is available yet, and no date is promised.</p>`) {
 		t.Error("the front page does not say its coming products are not available, and that no date is promised")
 	}
 	at, lines := 0, 0
@@ -573,7 +573,7 @@ func TestTheWindowShowsTheProductsOwnScreens(t *testing.T) {
 
 	// The names in it are made up, the page says so, and none can be bought:
 	// .example is kept for this (RFC 2606).
-	window, _ := between(front, `<div class="rw-win dn-win">`, `<p class="rw-how">Press the tabs. The names in them are made up;`)
+	window, _ := between(front, `<div class="rw-win dn-win">`, `<p class="rw-how rw-comment">Press the tabs. The names in them are made up;`)
 	if window == "" {
 		t.Fatal("the front page no longer says that the names in its window are made up")
 	}

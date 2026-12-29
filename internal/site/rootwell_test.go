@@ -240,7 +240,7 @@ func TestThePagesSayWhatStaysAndWhatGoesOut(t *testing.T) {
 		if n := strings.Count(part, `<div class="st-box">`); n != 2 {
 			t.Errorf("%s shows %d places where things stay, not the server and the owner's own", path, n)
 		}
-		if !strings.Contains(part, `<strong>Nothing</strong>`) || !strings.Contains(part, `<p class="rw-more st-out">`+out) {
+		if !strings.Contains(part, `<strong>Nothing</strong>`) || !strings.Contains(part, `<p class="rw-comment st-out">`+out) {
 			t.Errorf("%s says what stays without saying that we get nothing and what goes out", path)
 		}
 		if gone, with := strings.Count(part, "<s>"), len(regexp.MustCompile(`<li><s>[^<]+</s><span>[^<]+</span></li>`).FindAllString(part, -1)); gone != 6 || with != 6 {
