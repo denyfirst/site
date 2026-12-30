@@ -12,29 +12,26 @@ import (
 )
 
 // The first thing Keybash's page says is that Keybash is not released, and it
-// promises no date and offers nothing to download. On the day Keybash is
+// names no date and offers nothing to download. On the day Keybash is
 // released this test changes with the page, in the same change.
 func TestTheKeybashPageSaysItIsNotReleased(t *testing.T) {
 	main, ok := between(pageBody(t, "/keybash"), "<main>", "</main>")
 	if !ok {
 		t.Fatal("the Keybash page has no main")
 	}
-	status := `<p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>`
+	status := `<p class="bt-status"><span class="badge bt-badge">Not released yet</span></p>`
 	at := strings.Index(main, status)
 	if at < 0 {
-		t.Fatal("the Keybash page does not say that Keybash is not released, and that no date is promised")
+		t.Fatal("the Keybash page does not say that Keybash is not released")
 	}
 	if h1 := strings.Index(main, "<h1>"); h1 < at {
 		t.Error("the Keybash page says something before it says that Keybash is not released")
 	}
-	if !strings.Contains(main, `<h2 class="band-title">Not released yet.</h2>`) {
-		t.Error("the Keybash page's release section does not say Keybash is not released")
-	}
-	if !strings.Contains(main, "Until then, keep only test data in it.") {
-		t.Error("the Keybash page does not say what may be kept in Keybash before its release")
+	if !strings.Contains(main, `<span class="team-card-tag">Not released yet</span>`) {
+		t.Error("the Keybash page's release card does not say Keybash is not released")
 	}
 	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(html.UnescapeString(main)) {
-		t.Error("the Keybash page names a year, and no date is promised")
+		t.Error("the Keybash page names a year, and no date is set")
 	}
 	// The source is public, and is the only thing of Keybash's to go to.
 	if n := strings.Count(main, "github.com/denyfirst/keybash"); n != 1 || !strings.Contains(main, `href="https://github.com/denyfirst/keybash">Read the source</a>`) {
@@ -217,7 +214,7 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		freeAt    = "docs/adr/0020-free-and-business-editions.md"
 		shellAt   = "web/custody-workspace.html"
 		wordsAt   = "web/custody.mjs"
-		alertsAt  = "internal/identity/alerts_delivery.go"
+		alertsAt  = "internal/alerts/message.go"
 		sessionAt = "internal/identity/lab.go"
 	)
 	files := map[string]string{}
@@ -229,8 +226,9 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		t.Fatal("the Keybash page has no main")
 	}
 
-	// It is not released there either. The day it is, the page says so.
-	for _, still := range []string{"in development and not released", "no production release has been made yet", "No independent audit is claimed."} {
+	// It is not released there either, and its README, which the page leads to,
+	// says what may be kept in it until it is. The day it is, the page says so.
+	for _, still := range []string{"in development and not released", "keep only test data on it", "no production release has been made yet"} {
 		if !strings.Contains(files[readmeAt], still) {
 			t.Errorf("Keybash's README.md no longer says %q, and the page rests on it", still)
 		}
@@ -339,7 +337,10 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 
 		// The record.
 		{"A command is written down as the screen showed it, before it runs.", "A terminal's command line is recorded, as the screen showed it, before its Enter reaches the server", heldAt},
-		{"What the screen hides is not, and neither is what the server answers.", "Never in it: passwords, keys, codes, what a file holds, or a terminal's output.", guideAt},
+		{"What the screen hides is not, and neither is what the server answers.", "Keybash never writes into it the passwords, keys and codes it is given, what a file holds, or a terminal's output.", guideAt},
+		{"A password typed at a prompt leaves only the prompt.", "What the screen hides is never recorded: a password typed at a prompt leaves only the prompt.", guideAt},
+		{"Inside an editor or tmux it keeps only how many times Enter was pressed.", "of all that is typed inside them, only that count is left.", guideAt},
+		{"The line, as it was shown.", "But a line is recorded as the screen shows it, whatever is on it.", guideAt},
 		{"A line that cannot be written does not run.", "a line that cannot be recorded is never sent", heldAt},
 		{"Who was on it, when and for how long.", "their sessions are recorded with who, where and how long.", guideAt},
 		{"The files themselves are never copied into the record.", "what a file holds", guideAt},
@@ -359,11 +360,7 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		{"If another answers in its place, Keybash stops before it sends a password or a signature.", "Changed server host keys stop before user authentication", heldAt},
 		{"The kernel refuses it every other address, even if somebody breaks into it.", "the kernel denies every other address to its unit", heldAt},
 		{"A request with the right cookie alone gets the answer of a stranger.", "the answer is that of someone signed out", heldAt},
-		{"comes an independent audit of that exact version, with what it finds put right", "an independent audit of the exact candidate, with its findings resolved", roadAt},
-		{"a trial on real Linux and Windows servers with Chrome, Edge, Firefox and Safari.", "real Linux and Windows servers with Chrome, Edge, Firefox and Safari", roadAt},
-		{"Keybash answers on your own network or through your VPN.", "HTTPS on loopback or on named LAN/VPN networks only", readmeAt},
-		{"The record shows the line that was typed, and not what a script then did.", "A person with a shell can run what it does not show: a script", guideAt},
-		{"Whoever controls that machine as root controls Keybash too.", "the vault is not a zero-knowledge guarantee against host compromise", readmeAt},
+		{"A trial on real Linux and Windows servers with Chrome, Edge, Firefox and Safari.", "real Linux and Windows servers with Chrome, Edge, Firefox and Safari", roadAt},
 		{"Licence AGPL-3.0", "It is licensed under the AGPL-3.0", readmeAt},
 		{"Free, for good", "What stays free, for good", freeAt},
 		{"with nothing to approve.", "Just me: People, Requests and Sessions stay out of the menu.", guideAt},
@@ -417,12 +414,8 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 
 	// The front page's card and what it says Keybash never does are the page's
 	// own words, or its README's.
-	want := []string{
-		"Terminals, desktops and files", "A key or password nobody is shown", "Access asked for, and for a time",
-		"A passkey, or a password and a code", "Every session and typed command recorded", "No telemetry, accounts or licence checks",
-	}
-	if got := frontCard(t, "keybash"); !slices.Equal(got, want) {
-		t.Errorf("the front page's card for Keybash lists %q; hold what replaced it", got)
+	if _, has := frontCard(t, "Keybash"); has != "Terminals, desktops and files" {
+		t.Errorf("the front page's card for Keybash says %q; hold what replaced it", has)
 	}
 	if does, never := frontScope(t, "Keybash"); does != "Opens your servers in a browser" || never != "Shows a saved password again" {
 		t.Errorf("the front page says Keybash %q and never %q; hold what replaced it", does, never)

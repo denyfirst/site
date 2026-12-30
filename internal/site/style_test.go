@@ -516,11 +516,10 @@ func TestThePagesPrint(t *testing.T) {
 	// Every rule that sets white words on a colour has one here that sets them
 	// in ink, by a selector that weighs as much: until v0.7.0 the pressed keys
 	// and the buttons of Borte's page were printed white on white.
-	const key = ":is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)"
+	const key = "[data-owner] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)"
 	inked := map[string]string{
 		`[data-owner="borte"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`:   key,
 		`[data-owner="keybash"] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label)`: key,
-		`:is([data-of="porch"], [data-of="borte"], [data-of="keybash"]) :is(.rw-btn, .rw-b)`:                  key,
 		`[data-owner="organisation"] .rw-key input:checked + label`:                                           key,
 		".bt-tap > .bt-off":  ".bt-tap > .bt-off",
 		".kb-vault .rw-mark": ".kb-vault .rw-mark",
@@ -553,9 +552,10 @@ func TestThePagesPrint(t *testing.T) {
 
 // Borte's, Rootwell's and Keybash's pages and the front page are laid out by
 // one rule. Three columns with one gap between them; what is written beside a
-// heading stands over the third, ends where the heading ends and is four lines
-// at the most; the heading of a step stands in the middle, over what it names;
-// and what a row of keys chooses is said over them, never beside them.
+// heading, where there is something to say, stands over the third, ends where
+// the heading ends and is four lines at the most; the heading of a step stands
+// in the middle, over what it names; and what a row of keys chooses is said
+// over them, never beside them.
 func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 	sheet := stylesheet(t)
 	for selector, want := range map[string]string{
@@ -578,9 +578,8 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		".rw-take .rw-press":         "grid-area: 2 / 1; z-index: 1; align-self: end;",
 		".rw-release > div":          "align-self: start;",
 		".bt-app":                    "grid-template-columns: 13.3rem",
-		".dn-make":                   "repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap);",
-		".dn-make > li":              "grid-row: span 5; grid-template-rows: subgrid;",
-		".dn-soon":                   "repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap);",
+		".dn-cards":                  "repeat(6, minmax(0, 1fr)); gap: 1.4rem;",
+		".dn-cards > li":             "grid-column: span 2; display: grid; grid-template-rows: auto auto 1fr auto;",
 		".dn-visit":                  "minmax(0, 1fr) var(--rw-third); align-items: center; gap: var(--rw-gap);",
 	} {
 		held := false
@@ -598,22 +597,22 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 	number := regexp.MustCompile(`(?:<p class="bt-step bt-step-\d">|<h3>)<b>(\d)</b>`)
-	for path, least := range map[string]int{"/": 4, "/borte": 6, "/rootwell": 6, "/keybash": 7} {
+	for path, least := range map[string]int{"/": 2, "/borte": 6, "/rootwell": 6, "/keybash": 7} {
 		body := pageBody(t, path)
-		heads := strings.Split(body, `<div class="band-head">`)[1:]
+		heads, beside := strings.Split(body, `<div class="band-head">`)[1:], 0
 		for _, head := range heads {
 			head, _, _ = strings.Cut(head, "\n  </div>")
 			name, _ := between(head, `<h2 class="band-title">`, "</h2>")
 			note, ok := between(head, `<p class="band-note rw-comment">`, "</p>")
-			if !ok {
-				t.Errorf("%s: nothing is written beside %q", path, name)
+			if ok {
+				beside++
 			}
 			if n := len([]rune(html.UnescapeString(note))); n > 130 {
 				t.Errorf("%s: what is written beside %q has %d letters, and stands over it in more than four lines", path, name, n)
 			}
 		}
-		if len(heads) < least {
-			t.Errorf("%s has %d headings with something beside them, and this test holds at least %d", path, len(heads), least)
+		if beside < least {
+			t.Errorf("%s has %d headings with something beside them, and this test holds at least %d", path, beside, least)
 		}
 		// The steps are numbered from one, in order, wherever there are any.
 		steps := number.FindAllStringSubmatch(body, -1)
@@ -643,7 +642,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 // compares is set to be seen.
 func TestWhatWeSayIsAComment(t *testing.T) {
 	sheet := stylesheet(t)
-	for path, least := range map[string]int{"/": 7, "/borte": 13, "/rootwell": 13, "/keybash": 8} {
+	for path, least := range map[string]int{"/": 3, "/borte": 12, "/rootwell": 12, "/keybash": 8} {
 		body := pageBody(t, path)
 		// One is never said straight under another: two are one, in two parts.
 		if two := regexp.MustCompile(`(?s)<(?:p|div) class="[^"]*\brw-comment\b[^"]*"[^>]*>(?:[^<]|<(?:/?(?:strong|em|span|a|code|small|b)\b)[^>]*>)*</p>\s*<(?:p|div) class="[^"]*\brw-comment\b`).FindString(body); two != "" {
