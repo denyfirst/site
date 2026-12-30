@@ -2323,7 +2323,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-pill-bad { color: var(--rootwell-ended); background: color-mix(in srgb, var(--rootwell-ended) 9%, var(--rootwell-card)); }
 
-.rw-again { font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
 /* The heading stands clear of its words. */
 .rw-release > div { align-self: start; }
@@ -2583,8 +2582,37 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-stage { position: relative; display: grid; align-content: center; justify-items: center; gap: 1.1rem; width: 100%; min-height: 19rem; }
 
-.rw-stops .rw-btn,
-.rw-stops .rw-again { min-height: 2.6rem; margin: 0; }
+.rw-stops .rw-btn { min-height: 2.6rem; margin: 0; }
+
+/* Starting again is a round arrow at the edge of the last stop, on the line of
+   the other arrows. Where the page has no room beside a card it sits on the
+   card's lower edge; beside a phone there is always room. */
+.rw-over { position: relative; z-index: 2; grid-area: 2 / 1; align-self: end; justify-self: center; width: 2.75rem; height: 2.75rem; margin-bottom: -1.375rem; }
+
+.rw-over input { position: absolute; z-index: 1; inset: 0; appearance: none; margin: 0; border-radius: 50%; cursor: pointer; }
+
+.rw-again { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; color: var(--ink-soft); background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 50%; box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55); transition: color 150ms ease-out, border-color 150ms ease-out; }
+
+.rw-again .rw-i { width: 1.35rem; height: 1.35rem; }
+
+.rw-over input:hover + .rw-again { color: var(--ink); border-color: var(--ink-faint); }
+
+.rw-stage:has(.rw-phone) + .rw-over { left: min(var(--rw-phone) / 2 + 2.1rem, 50% - 0.2rem); align-self: center; margin-bottom: 0; }
+
+.rw-renew .rw-stop-new .rw-stage { grid-area: 2 / 1; }
+
+.rw-renew .rw-over { align-self: start; justify-self: end; margin: 5.875rem -0.9rem 0 0; }
+
+/* Nothing is pressed at the foot of the last card, so what it says fills it. */
+.rw-stop-out .rw-view:not(.rw-empty) { padding-bottom: 2.2rem; }
+
+@media (min-width: 84rem) {
+  .rw-stage:not(:has(.rw-phone)) + .rw-over { align-self: center; justify-self: end; margin: 0 -3.45rem 0 0; }
+
+  .rw-renew .rw-stage + .rw-over { align-self: start; margin-top: 5.875rem; }
+
+  .rw-stop-out .rw-view:not(.rw-empty) { padding-bottom: 1.3rem; }
+}
 
 /* The phone in the middle: locked, it shows the hour and a lock, as any phone
    does; asked for a passkey, a sheet comes up from its foot. */
@@ -2952,9 +2980,12 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   /* One stop can be pressed at a time. The radio button that is on stays where
      the keyboard finds it, and lends its ring to the words that come next. */
-  .rw-press label { visibility: hidden; }
+  :is(.rw-press, .rw-over) label { visibility: hidden; }
 
-  .rw-press input { pointer-events: none; }
+  :is(.rw-press, .rw-over) input { pointer-events: none; }
+
+  /* Its own place is empty by then, and the ring is drawn round those words. */
+  :is(.rw-press, .rw-over) input:focus-visible { outline: none; }
 
   .rw-renew:has(input[value="ask"]:checked) .rw-stop-old label,
   .rw-renew:has(input[value="wait"]:checked) .rw-stop-asked label,
@@ -3060,7 +3091,8 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* A browser that cannot tell what was pressed shows the end of each stop, and
    one way of proving who you are, not both over each other. */
 @supports not selector(:has(*)) {
-  .rw-take :is(.rw-by-code, .rw-asleep, .rw-face-yes, .rw-empty) { display: none; }
+  .rw-take :is(.rw-by-code, .rw-asleep, .rw-face-yes, .rw-empty),
+  .rw-over { display: none; }
 }
 
 /* What is shown comes in, and the padlock asks to be pressed. */
@@ -3088,7 +3120,21 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-renew:has(input[value="wait"]:checked) .rw-stop-old .rw-made { animation: rw-come 500ms ease-out backwards; }
 
   .rw-renew:has(input[value="wait"]:checked) .rw-stop-asked :is(.rw-made, .rw-btn),
-  .rw-renew:has(input[value="done"]:checked) .rw-stop-new :is(.rw-made, .rw-again) { animation: rw-come 400ms 950ms ease-out backwards; }
+  .rw-renew:has(input[value="done"]:checked) .rw-stop-new .rw-made { animation: rw-come 400ms 950ms ease-out backwards; }
+
+  /* Pressed, the round arrow goes round once and is gone, while the row is
+     already at its beginning. */
+  .rw-over .rw-again { transform: scale(0); transition: transform 180ms 520ms ease-in, visibility 0s 700ms; }
+
+  .rw-over .rw-i { transform: rotate(360deg); transition: transform 560ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .rw-take:has(input[value="out"]:checked) .rw-again,
+  .rw-renew:has(input[value="done"]:checked) .rw-again { transform: none; transition: transform 220ms ease-out, color 150ms ease-out, border-color 150ms ease-out; }
+
+  .rw-renew:has(input[value="done"]:checked) .rw-again { transition-delay: 950ms, 0s, 0s; }
+
+  .rw-take:has(input[value="out"]:checked) .rw-again .rw-i,
+  .rw-renew:has(input[value="done"]:checked) .rw-again .rw-i { transform: none; transition: none; }
 
   /* What the paper lands on is seen until it lands. */
   .rw-renew .rw-empty { transition: visibility 0s 950ms; }
@@ -3442,6 +3488,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-rows .rw-row,
   .rw-chip > span,
   .rw-drop,
+  .rw-again,
   .rw-choice { transition: none; }
 }
 
@@ -3604,7 +3651,9 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .bt-wg > small { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
 
-.bt-add .bt-wg { align-self: start; padding-top: 0.6rem; }
+.bt-add .bt-wg { align-self: stretch; grid-template-rows: repeat(4, auto) 1fr; padding-block: 0.6rem 0; }
+
+.bt-add .bt-tap { align-self: end; }
 
 .bt-peer { display: grid; margin: 0; padding: 0 0.9rem; font-size: 0.92rem; font-weight: 550; line-height: 1.35; }
 
@@ -4060,6 +4109,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-modes .bt-mode { color: var(--ink); background: var(--rootwell-card); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
 
 .bt-modes .rw-i { width: 1rem; height: 1rem; }
+
+/* Three cards side by side on a small window leave the two choices their words. */
+@media (min-width: 52.01rem) and (max-width: 66rem) {
+  .bt-modes .rw-i { display: none; }
+}
 
 .bt-shown { display: grid; align-content: space-evenly; justify-items: center; }
 
@@ -5759,6 +5813,8 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .kb-vault .rw-mark { color: #16181d; }
 
   .kb-vault .rw-mark { background: none; }
+
+  .rw-over { display: none; }
 
   .rw-win, .rw-card, .rw-paper, .rw-phone, .bt-pass, .rw-view, .dn-rules .bt-sees > * { box-shadow: none; }
 
