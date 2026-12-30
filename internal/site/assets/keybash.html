@@ -22,7 +22,7 @@
     <p class="bt-status"><span class="badge bt-badge">Not released yet</span></p>
     <p class="rw-name">keybash<span class="bt-stop">.</span></p>
     <h1>Open the server.<br><span class="hero-soft">Never hold the key.</span></h1>
-    <p class="rw-what" itemprop="description">Keybash opens your Linux and Windows servers in a browser. Their keys and passwords stay on your own server, and nobody is ever shown one.</p>
+    <p class="rw-what" itemprop="description">Keybash opens your Linux and Windows servers in a browser. Their keys and passwords stay on your own server, and no page ever shows one.</p>
     <meta itemprop="name" content="Keybash">
     <link itemprop="url" href="https://denyfirst.dev/keybash">
     <meta itemprop="applicationCategory" content="SecurityApplication">
@@ -37,10 +37,10 @@
   <div class="kb-scene">
     <p class="bt-step bt-step-1"><b>1</b>You press Connect</p>
     <div class="kb-one">
-      <p class="bt-web-bar"><span class="rw-dots" aria-hidden="true"></span><span>Your servers</span></p>
+      <p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Your servers</span></p>
       <ul>
-        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>web-01</strong><small>Terminal (SSH)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-ssh" value="ssh" aria-label="Connect to web-01" checked><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="rw-pill rw-pill-good kb-in">You are in</span></span></li>
-        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>Reception desk</strong><small>Desktop (RDP)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-rdp" value="rdp" aria-label="Connect to Reception desk"><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="rw-pill rw-pill-good kb-in">You are in</span></span></li>
+        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>web-01</strong><small>Terminal (SSH)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-ssh" value="ssh" aria-label="Connect to web-01" checked><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="kb-in"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Connected</span></span></li>
+        <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>Reception desk</strong><small>Desktop (RDP)</small></div><span class="rw-press-in"><input type="radio" name="kb-go" id="kb-go-rdp" value="rdp" aria-label="Connect to Reception desk"><span class="rw-b rw-b-s kb-connect"><svg class="rw-i" aria-hidden="true"><use href="#i-play"/></svg>Connect</span><span class="kb-in"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Connected</span></span></li>
       </ul>
       <p class="kb-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg><span>No program to install on them.</span></p>
     </div>
@@ -63,6 +63,8 @@
 <span class="kb-out">/dev/sdb1  200G  61G  33%</span>
 <span><b>deploy@web-01:~$ </b>tail -1 deploy.log</span>
 <span class="kb-out">release 4.2 is live</span>
+<span><b>deploy@web-01:~$ </b>id -un</span>
+<span class="kb-out">deploy</span>
 <span><b>deploy@web-01:~$ </b><i class="kb-caret"></i></span></pre>
       </div>
       <div class="kb-screen kb-rdp">
@@ -165,6 +167,9 @@
               <li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><strong>site</strong><span>&ndash;</span><small>Yesterday, 09:00</small></li>
               <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>nginx.conf</strong><span>1.8 KB</span><small>Yesterday, 09:00</small></li>
               <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>release-notes.txt</strong><span>4.0 KB</span><small>Yesterday, 09:00</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>restore.sh</strong><span>1.2 KB</span><small>Monday, 16:40</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>robots.txt</strong><span>74 B</span><small>Monday, 16:38</small></li>
+              <li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><strong>site-4.1.tar.zst</strong><span>38 MB</span><small>2 December, 11:05</small></li>
             </ul>
             <p class="bt-foot"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>A server allows no files until an administrator turns them on: download only, or both ways.</span></p>
           </section>
@@ -313,6 +318,17 @@
 <span class="kb-out">/dev/sdb1       200G   61G  129G  33% /srv</span>
 <span><b>deploy@web-01:~$ </b>systemctl is-active nginx</span>
 <span class="kb-out">active</span>
+<span><b>deploy@web-01:~$ </b>curl -sI http://127.0.0.1 | head -1</span>
+<span class="kb-out">HTTP/1.1 200 OK</span>
+<span><b>deploy@web-01:~$ </b>tail -3 deploy.log</span>
+<span class="kb-out">10:02 release 4.2 unpacked</span>
+<span class="kb-out">10:03 every check passed</span>
+<span class="kb-out">10:03 release 4.2 is live</span>
+<span><b>deploy@web-01:~$ </b>du -sh /srv/*</span>
+<span class="kb-out">59G   /srv/media</span>
+<span class="kb-out">1.9G  /srv/site</span>
+<span><b>deploy@web-01:~$ </b>ls /srv/site</span>
+<span class="kb-out">css  img  index.html  js  robots.txt</span>
 <span><b>deploy@web-01:~$ </b><i class="kb-caret"></i></span></pre>
       </div>
       <div class="kb-screen kb-session kb-open-db">
@@ -323,6 +339,16 @@
 <span class="kb-out">-------</span>
 <span class="kb-out"> 48210</span>
 <span class="kb-out">(1 row)</span>
+<span><b>postgres@db-01:~$ </b>pg_isready</span>
+<span class="kb-out">/var/run/postgresql:5432 - accepting connections</span>
+<span><b>postgres@db-01:~$ </b>df -h /var/lib/postgresql</span>
+<span class="kb-out">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="kb-out">/dev/sdb1       500G   64G  411G  14% /var/lib/postgresql</span>
+<span><b>postgres@db-01:~$ </b>ls -lh /var/backups/orders | tail -2</span>
+<span class="kb-out">-rw-r----- 1 postgres postgres 5.2G Sun 01:30 orders.dump</span>
+<span class="kb-out">-rw-r----- 1 postgres postgres 5.2G Mon 01:30 orders.dump.new</span>
+<span><b>postgres@db-01:~$ </b>uptime -p</span>
+<span class="kb-out">up 12 weeks, 3 days</span>
 <span><b>postgres@db-01:~$ </b><i class="kb-caret"></i></span></pre>
       </div>
       <div class="kb-screen kb-session kb-open-nas">
@@ -331,6 +357,18 @@
 <span><b>deploy@nas-01:~$ </b>ls -lh /tank/nightly | tail -2</span>
 <span class="kb-out">-rw-r----- 1 backup backup 3.1G Mon 02:14 mail.tar.zst</span>
 <span class="kb-out">-rw-r----- 1 backup backup 8.4G Mon 02:31 files.tar.zst</span>
+<span><b>deploy@nas-01:~$ </b>zpool status -x</span>
+<span class="kb-out">all pools are healthy</span>
+<span><b>deploy@nas-01:~$ </b>df -h /tank</span>
+<span class="kb-out">Filesystem      Size  Used Avail Use% Mounted on</span>
+<span class="kb-out">tank            7.2T  3.9T  3.3T  55% /tank</span>
+<span><b>deploy@nas-01:~$ </b>ls /tank</span>
+<span class="kb-out">media  nightly  scans  shared</span>
+<span><b>deploy@nas-01:~$ </b>cd /tank/nightly &amp;&amp; sha256sum -c nightly.sha256</span>
+<span class="kb-out">mail.tar.zst: OK</span>
+<span class="kb-out">files.tar.zst: OK</span>
+<span><b>deploy@nas-01:~$ </b>uptime -p</span>
+<span class="kb-out">up 20 weeks, 1 day</span>
 <span><b>deploy@nas-01:~$ </b><i class="kb-caret"></i></span></pre>
       </div>
       <div class="kb-screen kb-session kb-open-desk">
@@ -472,10 +510,16 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
   <fieldset class="rw-take kb-access">
     <legend>Ask for access</legend>
     <ol class="rw-stops">
-      <li class="rw-stop-ask"><h3><b>1</b>Carol asks</h3><div class="rw-stage"><div class="bt-sheet"><strong>Ask for postgres</strong><p class="kb-sub">On db-01. An approver or an administrator answers it.</p><p class="rw-label">How long you need it</p><p class="kb-pick"><span>15 minutes</span><span class="kb-picked">1 hour</span><span>4 hours</span></p><p class="rw-label">Why</p><p class="kb-quote">Move the orders table to the new disk</p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-code" value="code"><label class="rw-btn" for="kb-ask-code">Send request</label></span></li>
-      <li class="rw-stop-code"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b>Maya answers</h3><div class="rw-stage"><div class="rw-empty kb-not">Nobody has asked yet</div><div class="bt-sheet kb-then"><strong>carol asks for postgres</strong><p class="kb-sub">On db-01, for 1 hour, from the moment it is approved.</p><p class="rw-label">Their reason</p><p class="kb-quote">Move the orders table to the new disk</p><p class="kb-sub kb-given"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg>Approved by maya</p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-out" value="out"><label class="rw-btn" for="kb-ask-out">Approve</label></span></li>
-      <li class="rw-stop-out"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>3</b>It ends by itself</h3><div class="rw-stage"><div class="rw-empty kb-not">Shut until somebody says yes</div><div class="bt-sheet kb-then"><strong>carol on postgres</strong><p class="kb-sub">On db-01. Nobody has to remember to take it back.</p><pre class="kb-term kb-small"><span><b>postgres@db-01:~$ </b>psql orders</span>
-<span><b>orders=# </b><i class="kb-caret"></i></span></pre><p class="kb-left"><i class="kb-run" aria-hidden="true"></i><span><b>1 hour left</b><span>ends 11:24</span></span></p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-ask" value="ask" checked><label class="rw-again" for="kb-ask-ask">Once more</label></span></li>
+      <li class="rw-stop-ask"><h3><b>1</b>Carol asks</h3><div class="rw-stage"><div class="rw-view"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Your servers</span></p><div class="rw-view-in"><strong>Ask for postgres</strong><p class="kb-sub">On db-01. An approver or an administrator answers it.</p><div class="rw-part"><p class="rw-label">How long you need it</p><p class="kb-pick"><span>15 minutes</span><span class="kb-picked">1 hour</span><span>4 hours</span></p></div><div class="rw-part"><p class="rw-label">Why</p><p class="kb-quote">Move the orders table to the new disk</p></div></div></div></div><p class="rw-done"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg><span>Request sent</span></p><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-code" value="code"><label class="rw-btn" for="kb-ask-code">Send request</label></span></li>
+      <li class="rw-stop-code"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b>Maya answers</h3><div class="rw-stage"><div class="rw-view rw-empty kb-not"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Requests</span></p><div class="rw-bones" aria-hidden="true"><i></i><i></i><i></i></div><p class="rw-waits"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>Nobody has asked yet</span></p></div><div class="rw-view kb-then"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Requests</span></p><div class="rw-view-in"><strong>carol asks for postgres</strong><p class="kb-sub">On db-01, for 1 hour, from the moment it is approved.</p><div class="rw-part"><p class="rw-label">Their reason</p><p class="kb-quote">Move the orders table to the new disk</p></div><p class="kb-after"><svg class="rw-i" aria-hidden="true"><use href="#i-clock"/></svg><span>When the hour is over, their sessions through it end.</span></p></div></div></div><p class="rw-done kb-given"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg><span>Approved by maya</span></p><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-out" value="out"><label class="rw-btn" for="kb-ask-out">Approve</label></span></li>
+      <li class="rw-stop-out"><i class="rw-road" aria-hidden="true"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>3</b>It ends by itself</h3><div class="rw-stage"><div class="rw-view rw-empty kb-not"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Terminal</span></p><div class="rw-bones" aria-hidden="true"><i></i><i></i><i></i></div><p class="rw-waits"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>Shut until somebody says yes</span></p></div><div class="rw-view kb-then"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Terminal</span></p><pre class="kb-term kb-fill"><span><b>postgres@db-01:~$ </b>psql orders</span>
+<span><b>orders=# </b>ALTER TABLE orders</span>
+<span><b>orders-# </b>SET TABLESPACE newdisk;</span>
+<span class="kb-out">ALTER TABLE</span>
+<span><b>orders=# </b>\q</span>
+<span><b>postgres@db-01:~$ </b>df -h /newdisk</span>
+<span class="kb-out">/dev/sdc1  500G  64G  14%</span>
+<span><b>postgres@db-01:~$ </b><i class="kb-caret"></i></span></pre><p class="kb-left"><i class="kb-run" aria-hidden="true"></i><span><b>1 hour left</b><span>ends 11:24</span></span></p></div></div><span class="rw-press"><input type="radio" name="kb-ask" id="kb-ask-ask" value="ask" checked><label class="rw-again" for="kb-ask-ask">Once more</label></span></li>
     </ol>
   </fieldset>
   <ul class="rw-facts">
@@ -503,8 +547,8 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
       </span>
     </div>
     <ol class="rw-stops">
-      <li class="rw-stop-ask"><h3><b>1</b>You sign in</h3><div class="rw-stage"><div class="rw-safe"><svg class="rw-i" aria-hidden="true"><use href="#i-person"/></svg><strong>carol</strong><span><span class="rw-by-key">with a passkey</span><span class="rw-by-code">with a password, then a code</span></span></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-code" value="code"><label class="rw-btn" for="kb-code-code">Sign in</label></span></li>
-      <li class="rw-stop-code"><i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b><span class="rw-by-key">Your face or fingerprint</span><span class="rw-by-code">Your app shows a code</span></h3><div class="rw-stage"><div class="rw-phone"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 51 12" aria-hidden="true"><rect y="7.6" width="2.7" height="4.4" rx="0.8"/><rect x="4" y="5.2" width="2.7" height="6.8" rx="0.8"/><rect x="8" y="2.6" width="2.7" height="9.4" rx="0.8"/><rect x="12" width="2.7" height="12" rx="0.8"/><path d="M19.4 4.6a7 7 0 0 1 9.6 0M21.4 7.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="24.2" cy="10.4" r="1.2"/><path d="M35.6 1.1h10.2a2.4 2.4 0 0 1 2.4 2.4v5a2.4 2.4 0 0 1-2.4 2.4H35.6a2.4 2.4 0 0 1-2.4-2.4v-5a2.4 2.4 0 0 1 2.4-2.4z"/><rect x="35" y="2.9" width="9.6" height="6.2" rx="1.2"/><rect x="49.6" y="4.2" width="1.4" height="3.6" rx="0.7"/></svg></i><p><span class="rw-by-key">Your phone</span><span class="rw-by-code">Authenticator app</span></p><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="rw-awake rw-by-code"><small>Keybash</small><strong class="rw-digits" aria-hidden="true"><b><i>9
+      <li class="rw-stop-ask"><h3><b>1</b>You sign in</h3><div class="rw-stage"><div class="rw-view"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Sign in</span></p><div class="rw-view-in"><strong>Sign in</strong><div class="rw-part"><p class="rw-label">Username</p><div class="rw-in-box"><span class="rw-by-code">carol</span></div></div><div class="rw-part"><p class="rw-label">Password</p><div class="rw-in-box"><span class="rw-by-code">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div></div><p class="kb-or rw-by-key"><span>or</span></p></div></div></div><p class="rw-done"><svg class="rw-i" aria-hidden="true"><use href="#i-check"/></svg><span><span class="rw-by-key">Your passkey is asked for</span><span class="rw-by-code">The code is asked for</span></span></p><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-code" value="code"><label class="rw-btn" for="kb-code-code"><span class="rw-by-key">Sign in with a passkey</span><span class="rw-by-code">Sign in</span></label></span></li>
+      <li class="rw-stop-code"><i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>2</b><span class="rw-by-key">Your face or fingerprint</span><span class="rw-by-code">Your app shows a code</span></h3><div class="rw-stage"><div class="rw-phone"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 51 12" aria-hidden="true"><rect y="7.6" width="2.7" height="4.4" rx="0.8"/><rect x="4" y="5.2" width="2.7" height="6.8" rx="0.8"/><rect x="8" y="2.6" width="2.7" height="9.4" rx="0.8"/><rect x="12" width="2.7" height="12" rx="0.8"/><path d="M19.4 4.6a7 7 0 0 1 9.6 0M21.4 7.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="24.2" cy="10.4" r="1.2"/><path d="M35.6 1.1h10.2a2.4 2.4 0 0 1 2.4 2.4v5a2.4 2.4 0 0 1-2.4 2.4H35.6a2.4 2.4 0 0 1-2.4-2.4v-5a2.4 2.4 0 0 1 2.4-2.4z"/><rect x="35" y="2.9" width="9.6" height="6.2" rx="1.2"/><rect x="49.6" y="4.2" width="1.4" height="3.6" rx="0.7"/></svg></i><p>Your phone</p><b class="rw-clock" aria-hidden="true">10:24</b><span class="rw-asleep"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span><div class="rw-awake rw-by-code"><p>Authenticator app</p><div class="rw-mine"><small>Keybash</small><strong class="rw-digits" aria-hidden="true"><b><i>9
 8
 0
 1
@@ -594,7 +638,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
 5
 1
 2
-4</i></b></strong><i class="rw-tick" aria-hidden="true"></i></div><div class="rw-awake rw-face rw-by-key"><span><svg class="rw-i" aria-hidden="true"><use href="#i-face"/></svg></span><strong><span class="rw-face-ask">Use your passkey?</span><span class="rw-face-yes">It is you</span></strong><small>keybash.office.example</small></div></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-out" value="out"><label class="rw-btn" for="kb-code-out"><span class="rw-by-key">Look at the phone</span><span class="rw-by-code">Type the code</span></label></span></li>
+4</i></b></strong><i class="rw-tick" aria-hidden="true"></i></div><span class="rw-other" aria-hidden="true"><small>Mail</small><b>&bull;&bull;&bull; &bull;&bull;&bull;</b></span><span class="rw-other" aria-hidden="true"><small>Payroll</small><b>&bull;&bull;&bull; &bull;&bull;&bull;</b></span><span class="rw-other" aria-hidden="true"><small>Backups</small><b>&bull;&bull;&bull; &bull;&bull;&bull;</b></span></div><div class="rw-awake rw-face rw-by-key"><span><svg class="rw-i" aria-hidden="true"><use href="#i-face"/></svg></span><strong><span class="rw-face-ask">Use your passkey?</span><span class="rw-face-yes">It is you</span></strong><small>keybash.office.example</small></div></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-out" value="out"><label class="rw-btn" for="kb-code-out"><span class="rw-by-key">Look at the phone</span><span class="rw-by-code">Type the code</span></label></span></li>
       <li class="rw-stop-out"><i class="rw-road"><svg class="rw-arrow" aria-hidden="true"><line x2="100%" y1="8" y2="8"/><svg x="100%" y="8" overflow="visible" aria-hidden="true"><path d="M-9 0H-1M-6.5-5.5L-1 0L-6.5 5.5"/></svg></svg></i><h3><b>3</b>Your servers</h3><div class="rw-stage"><p class="rw-digits rw-boxes rw-by-code" aria-hidden="true"><b><i>9
 8
 0
@@ -685,7 +729,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
 5
 1
 2
-4</i></b></p><div class="rw-empty">Nothing opens until it is you</div><div class="rw-safe rw-given bt-open-until"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg><strong>You are in</strong><span>Signed out after 15 minutes without use, and after 8 hours at most.</span><i class="bt-hours" aria-hidden="true"></i><span class="bt-hours-say">8 hours</span></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-ask" value="ask" checked><label class="rw-again" for="kb-code-ask">Once more</label></span></li>
+4</i></b></p><div class="rw-view rw-empty"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Your servers</span></p><div class="rw-bones" aria-hidden="true"><i></i><i></i><i></i></div><p class="rw-waits"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg><span>Nothing opens until it is you</span></p></div><div class="rw-view rw-given"><p class="rw-view-bar"><b>keybash<span class="bt-stop">.</span></b><span>Your servers</span></p><ul class="rw-list"><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div><strong>web-01</strong><small>Terminal (SSH)</small></div><span class="rw-is-open"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg></span></li><li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>Reception desk</strong><small>Desktop (RDP)</small></div><span class="rw-is-open"><svg class="rw-i" aria-hidden="true"><use href="#i-unlock"/></svg></span></li><li class="rw-by-key"><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-ask"/></svg></span><div><strong>db-01</strong><small>Asks each time</small></div><span class="rw-is-shut"><svg class="rw-i" aria-hidden="true"><use href="#i-lock"/></svg></span></li></ul><div class="rw-until"><i class="bt-hours" aria-hidden="true"></i><p>Signed out after 15 minutes without use, and after 8 hours at most.</p></div></div></div><span class="rw-press"><input type="radio" name="kb-code" id="kb-code-ask" value="ask" checked><label class="rw-again" for="kb-code-ask">Once more</label></span></li>
     </ol>
   </fieldset>
   <ul class="rw-facts">
@@ -826,6 +870,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
         <ul>
           <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-passkey"/></svg></span><div><strong>Your passkeys</strong><small>Keybash keeps only their public halves</small></div></li>
           <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-desktop"/></svg></span><div><strong>What you see</strong><small>The fonts and the pages come from your server alone</small></div></li>
+          <li><span class="rw-mark"><svg class="rw-i" aria-hidden="true"><use href="#i-cookie"/></svg></span><div><strong>Half of your sign-in</strong><small>A second secret, for this address alone</small></div></li>
         </ul>
       </div>
     </div>

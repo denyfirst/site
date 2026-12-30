@@ -562,7 +562,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		".rw-band .band-head":        "align-items: end;",
 		".rw-hero > div:first-child": "align-items: last baseline;",
 		".rw-band .band-note":        "width: calc(var(--rw-third) - 2.7rem);",
-		".rw-stops li":               "justify-items: center;",
+		".rw-stops > li":             "justify-items: center;",
 		".bt-step":                   "justify-self: center;",
 		".rw-it":                     "flex: 1 0 100%;",
 		".rw-stops":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
@@ -591,7 +591,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 	// Nothing puts one heading of a step at the side again, at any width.
-	for _, m := range regexp.MustCompile(`(?m)^\s*(\.rw-stops h3|\.rw-stops li|\.bt-step(?:-\d)?)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
+	for _, m := range regexp.MustCompile(`(?m)^\s*(\.rw-stops h3|\.rw-stops > li|\.bt-step(?:-\d)?)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
 		if regexp.MustCompile(`justify-(self|items): (start|end|left|right)`).MatchString(m[2]) {
 			t.Errorf("%s stands at the side at some width: %s", m[1], m[2])
 		}

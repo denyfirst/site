@@ -215,10 +215,11 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		shellAt   = "web/custody-workspace.html"
 		wordsAt   = "web/custody.mjs"
 		alertsAt  = "internal/alerts/message.go"
+		signInAt  = "web/custody-login.html"
 		sessionAt = "internal/identity/lab.go"
 	)
 	files := map[string]string{}
-	for _, name := range []string{readmeAt, guideAt, heldAt, planAt, roadAt, statusAt, freeAt, shellAt, wordsAt, alertsAt} {
+	for _, name := range []string{readmeAt, guideAt, heldAt, planAt, roadAt, statusAt, freeAt, shellAt, wordsAt, signInAt, alertsAt} {
 		files[name] = read(name)
 	}
 	main, ok := between(pageBody(t, "/keybash"), "<main>", "</main>")
@@ -285,7 +286,7 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 	for _, c := range []struct{ page, quote, file string }{
 		// The opening.
 		{"Keybash opens your Linux and Windows servers in a browser.", "self-hosted SSH and RDP workspace", readmeAt},
-		{"Their keys and passwords stay on your own server, and nobody is ever shown one.", "The keys and passwords of those servers stay in one place, and nobody can read them back.", readmeAt},
+		{"Their keys and passwords stay on your own server, and no page ever shows one.", "The keys and passwords of those servers stay in one place, and no page or role shows them again.", readmeAt},
 		{"No program to install on them.", "no agent on the targets", planAt},
 		{"goes to the server, and never to you", "or a password typed once, sealed under its own data key and never shown", readmeAt},
 
@@ -321,6 +322,8 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		{"How long you need it", "", shellAt},
 		{"Their reason", "", shellAt},
 		{"Send request", "", shellAt},
+		{"Request sent", "", wordsAt},
+		{"When the hour is over, their sessions through it end.", "Then their sessions through it end.", wordsAt},
 		{"Nobody answers their own request.", "Nobody answers their own request", guideAt},
 		{"An account can name who may.", "Only an administrator, or an approver the account names", heldAt},
 		{"A request that nobody answers is closed after 24 hours.", "A request nobody answers expires after 24 hours.", guideAt},
@@ -333,6 +336,8 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		{"With two of them you can turn the password off for yourself.", "with two passkeys or more, Turn on", guideAt},
 		{"After the fifth wrong code each next one waits twice as long, up to a day.", "from the fifth wrong code in a row each next one waits twice as long, up to a day", heldAt},
 		{"A second secret, kept by your browser for this address alone, has to come with it.", "A session needs two secrets of the browser's: its cookie, and a key only Keybash's own pages can read", statusAt},
+		{"Half of your sign-in A second secret, for this address alone", "A session needs two secrets of the browser's: its cookie, and a key only Keybash's own pages can read", statusAt},
+		{"Sign in with a passkey", "", signInAt},
 		{"Every change to people, servers and accounts needs a code or a passkey from the last ten minutes.", "Server, account and people changes and account-security changes require a factor proved within ten minutes", heldAt},
 
 		// The record.
