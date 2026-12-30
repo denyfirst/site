@@ -16,7 +16,7 @@ import (
 )
 
 // The first thing Borte's page says is that Borte is not released, and it
-// promises no date and offers nothing to download. On the day Borte is
+// names no date and offers nothing to download. On the day Borte is
 // released this test changes with the page, in the same change.
 func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
 	body := pageBody(t, "/borte")
@@ -24,19 +24,19 @@ func TestTheBortePageSaysItIsNotReleased(t *testing.T) {
 	if !ok {
 		t.Fatal("the Borte page has no main")
 	}
-	status := `<p class="bt-status"><span class="badge bt-badge">Not released yet</span> <span class="bt-status-note">No date is promised.</span></p>`
+	status := `<p class="bt-status"><span class="badge bt-badge">Not released yet</span></p>`
 	at := strings.Index(main, status)
 	if at < 0 {
-		t.Fatal("the Borte page does not say that Borte is not released, and that no date is promised")
+		t.Fatal("the Borte page does not say that Borte is not released")
 	}
 	if h1 := strings.Index(main, "<h1>"); h1 < at {
 		t.Error("the Borte page says something before it says that Borte is not released")
 	}
-	if !strings.Contains(main, `<h2 class="band-title">Not released yet.</h2>`) {
-		t.Error("the Borte page's release section does not say Borte is not released")
+	if !strings.Contains(main, `<span class="team-card-tag">Not released yet</span>`) {
+		t.Error("the Borte page's release card does not say Borte is not released")
 	}
 	if regexp.MustCompile(`\b20[0-9]{2}\b`).MatchString(html.UnescapeString(main)) {
-		t.Error("the Borte page names a year, and no date is promised")
+		t.Error("the Borte page names a year, and no date is set")
 	}
 	for _, offer := range []string{"github.com/denyfirst/borte", "/releases", ".deb", "download", "Download"} {
 		if strings.Contains(main, offer) {
@@ -318,16 +318,15 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		}
 	}
 
-	// The fifth promise is held only in part: Borte's design promises that a
-	// default install opens no outbound connection, and its test is still to
-	// come. The day Borte's code holds it, the page names that test instead.
+	// The fifth promise is held only in part, and the page says so: Borte's
+	// design promises that a default install opens no outbound connection, and
+	// no test holds it yet. The day one does, the page names that test instead.
 	const outbound = "| A default install opens no outbound connection |"
 	if strings.Contains(held, outbound) || !strings.Contains(promised, outbound) {
 		t.Error("Borte's invariants no longer list \"A default install opens no outbound connection\" as promised by the design; if its code holds it now, name the test on the page")
 	}
-	if !strings.Contains(pageText(promisesList), "That a default install opens no outbound connection is promised by the design; its test is still to come.") ||
-		strings.Count(promisesList, `<span class="rule-proof-label">Held in part by</span>`) != 1 {
-		t.Error("the Borte page no longer says that one promise is held only in part, and which")
+	if strings.Count(promisesList, `<span class="rule-proof-label">Held in part by</span>`) != 1 {
+		t.Error("the Borte page no longer says that one promise is held only in part")
 	}
 
 	// The rest of what the page says, each where Borte says it. The first
@@ -475,26 +474,18 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 	}
 
 	// The front page says the same in fewer words, each where Borte says it:
-	// its card, line by line, and what it says Borte does and never does.
-	card := frontCard(t, "borte")
-	for _, c := range []struct{ card, borte, file, where string }{
-		{"One UDP port faces the internet", "**Only one UDP port faces the internet.**", readme, "README.md"},
-		{"The official WireGuard apps", "Borte works with the official WireGuard apps", readme, "README.md"},
-		{"Each device enrolled, for as long as you allow", "from the devices the organisation enrolled, for as long as it allows", readme, "README.md"},
-		{"Private keys never stored", "**Devices' private keys are never stored.**", readme, "README.md"},
-		{"A passkey or a code, never a password", "a person may unlock with a passkey", read("docs/STATUS.md"), "docs/STATUS.md"},
-		{"A passkey or a code, never a password", "people who have no password", read("docs/adr/0011-passkeys.md"), "docs/adr/0011-passkeys.md"},
-		{"No telemetry, accounts or licence checks", "No telemetry, accounts or licence checks.", readme, "README.md"},
+	// its card, and what it says Borte does and never does.
+	if _, has := frontCard(t, "Borte"); has != "One UDP port, a passkey or a code" {
+		t.Errorf("the front page's card for Borte says %q; hold what replaced it", has)
+	}
+	for _, c := range []struct{ borte, file, where string }{
+		{"**Only one UDP port faces the internet.**", readme, "README.md"},
+		{"a person may unlock with a passkey", read("docs/STATUS.md"), "docs/STATUS.md"},
+		{"people who have no password", read("docs/adr/0011-passkeys.md"), "docs/adr/0011-passkeys.md"},
 	} {
-		if !slices.Contains(card, c.card) {
-			t.Errorf("the front page's card for Borte no longer says %q; hold what replaced it", c.card)
-		}
 		if !strings.Contains(c.file, c.borte) {
 			t.Errorf("Borte's %s no longer says %q, which the front page's card rests on", c.where, c.borte)
 		}
-	}
-	if len(card) != 6 {
-		t.Errorf("the front page's card for Borte lists %d things, and this test holds six", len(card))
 	}
 	does, never := frontScope(t, "Borte")
 	if does != "Opens one UDP port, silent without a valid key" || never != "Puts a login page on the internet" {
