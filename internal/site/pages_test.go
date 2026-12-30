@@ -511,12 +511,12 @@ func TestTheFrontPagesMarksAreTheProductsIcons(t *testing.T) {
 	}
 }
 
-// A page says what a product is and does. What gives a reader nothing, or only
-// makes us small, is on none: that no date is promised, that names in a
-// drawing were made up, that nobody has audited a thing. Where such a thing
-// has to be known it is said in the product's own README and guide, which its
+// A page says what a product is and does, and leaves out what a reader can do
+// nothing with: that no date is set, that a drawing's names stand for nobody,
+// what a later release may add. What somebody has to know before trusting a
+// product with real keys is in its own README and install guide, which its
 // page leads to, and every name drawn is one kept for examples.
-func TestNoPageMakesUsSmall(t *testing.T) {
+func TestAPageSaysWhatAReaderCanUse(t *testing.T) {
 	read := func(where, body string) {
 		t.Helper()
 		if body == "" {
