@@ -60,8 +60,6 @@
 
   /* Porch's violet, where Porch stands on the front page. The organisation's
      override does not touch these. */
-  --porch-accent:       #6b3fc4;
-  --porch-accent-hover: #5a32a8;
   --porch-link:         #5f35b5;
 
   /* The brand red for links and buttons (body[data-owner="organisation"]). */
@@ -164,8 +162,6 @@
     --tool:       #b9a2ff;
     --accent:       #7e57d9;
     --accent-hover: #6c46c8;
-    --porch-accent:       #7e57d9;
-    --porch-accent-hover: #6c46c8;
     --porch-link:         #b9a2ff;
     --brand-link:         #f28b94;
     --brand-accent:       #c72f3d;
@@ -210,8 +206,6 @@
     --tool:       #b9a2ff;
     --accent:       #7e57d9;
     --accent-hover: #6c46c8;
-    --porch-accent:       #7e57d9;
-    --porch-accent-hover: #6c46c8;
     --porch-link:         #b9a2ff;
     --brand-link:         #f28b94;
     --brand-accent:       #c72f3d;
@@ -1895,8 +1889,6 @@ a:hover.arrow-ne::after { transform: translate(2px, -2px); }
 
 .rw-how { width: fit-content; max-width: none; margin-top: 2rem; }
 
-.rw-own { margin: 0 0 1.8rem 2.7rem; }
-
 .rw-who { width: fit-content; margin-top: 2rem; }
 
 /* The window: Rootwell in a browser. Its pages, sizes and colours are the ones
@@ -2636,22 +2628,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
 .rw-source { display: flex; flex-wrap: wrap; gap: 0.55rem 1.7rem; margin: 0 0 1.8rem; }
 
-.rw-later-title { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 650; }
-
-.rw-later {
-  display: grid;
-  gap: 0.6rem;
-  max-width: var(--measure);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-soft);
-}
-
-.rw-later li { padding-left: 1rem; border-left: 2px solid var(--rule); }
-
-.rw-later strong { color: var(--ink); }
-
 /* 07. The lines that install it, where each is run, and what it opens. */
 
 /* A step's number stands before its words. */
@@ -3326,8 +3302,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 .bt-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin: 0 0 1.4rem; }
 
 .bt-badge { color: var(--link); border-color: var(--accent); }
-
-.bt-status-note { font-size: 0.85rem; color: var(--ink-faint); }
 
 .bt-stop { color: var(--tool); }
 
@@ -5278,157 +5252,72 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* ── denyfirst's front page ────────────────────────────────────────────── */
 
 /*
-  The tools in one browser window, a tab for each, and under it what each
-  makes, does and never does. The window, the cards, the stops and the keys are
-  the ones Rootwell's and Borte's pages are drawn with, above; what is here is
-  what only this page has. Each product stands in its own colour, wherever on
-  the page it stands.
+  A card for each tool, and under them what each does and never does. The
+  stops and the keys are the ones Rootwell's and Borte's pages are drawn with,
+  above; what is here is what only this page has. Each product stands in its
+  own colour, wherever on the page it stands.
 */
-[data-of="porch"] { --tool: var(--porch-link); --link: var(--porch-link); --accent: var(--porch-accent); --accent-hover: var(--porch-accent-hover); }
+[data-of="porch"] { --link: var(--porch-link); }
 
-[data-of="rootwell"] { --tool: var(--rootwell-tool); --link: var(--rootwell-link); --accent: var(--rootwell-accent); --accent-hover: var(--rootwell-accent-hover); }
+[data-of="rootwell"] { --link: var(--rootwell-link); }
 
-[data-of="borte"] { --tool: var(--borte-tool); --link: var(--borte-link); --accent: var(--borte-accent); --accent-hover: var(--borte-accent-hover); }
+[data-of="borte"] { --link: var(--borte-link); }
 
-[data-of="keybash"] { --tool: var(--keybash-tool); --link: var(--keybash-link); --accent: var(--keybash-accent); --accent-hover: var(--keybash-accent-hover); }
+[data-of="keybash"] { --link: var(--keybash-link); }
 
-/* On violet, blue, cyan and red the words are white; on Rootwell's graphite,
-   which is pale at night, they are the page's ground. */
-:is([data-of="porch"], [data-of="borte"], [data-of="keybash"]) :is(.rw-btn, .rw-b),
+/* On red the words are white. */
 [data-owner="organisation"] .rw-key input:checked + label { color: #ffffff; }
 
 .dn-mark { flex: none; width: 2rem; height: 2rem; }
 
-.dn-stop { color: var(--link); }
+/* The opening has the index alone under it. */
+.dn-hero > div:first-child { margin-bottom: clamp(3rem, 7vw, 5.5rem); }
 
-.dn-stop-soft { color: var(--ink-faint); }
-
-/* The window's tabs are the tools. */
-.dn-tabs { gap: 0.3rem; min-width: 0; margin: 0; border: 0; }
-
-.dn-tabs legend,
 .dn-says legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.dn-tabs .rw-dots { flex: none; margin-right: 3.1rem; }
+/* 01. A card for each tool, the whole of it one link: two that can be had
+   today in the first row, and three that are being built in the second. */
+.dn-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
 
-.dn-tab { position: relative; min-width: 0; }
+.dn-cards > li { position: relative; grid-column: span 2; display: grid; grid-template-rows: auto auto 1fr auto; padding: 1.7rem 1.8rem 1.4rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; }
 
-.dn-tab input { position: absolute; z-index: 1; inset: 0; appearance: none; width: 100%; height: 100%; margin: 0; border-radius: 9px 9px 0 0; cursor: pointer; }
+.dn-cards > li:nth-child(-n + 2) { grid-column: span 3; }
 
-.dn-tab input:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.dn-cards > li:has(a) { transition: border-color 150ms ease, box-shadow 150ms ease; }
 
-.dn-tab label { display: flex; align-items: center; gap: 0.6rem; height: 2.2rem; padding: 0 2.6rem 0 0.9rem; font-size: 0.88rem; font-weight: 550; white-space: nowrap; color: var(--ink-soft); border-radius: 9px 9px 0 0; transition: background-color 150ms ease, color 150ms ease; }
+.dn-cards > li:has(a):hover { border-color: color-mix(in srgb, var(--link) 55%, var(--rule)); box-shadow: 0 24px 48px -40px rgb(0 0 0 / 0.6); }
 
-.dn-tab:hover label { color: var(--ink); background: color-mix(in srgb, var(--rootwell-card) 45%, transparent); }
+.dn-cards > li:has(a:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
 
-.dn-tab input:checked + label { color: var(--ink); background: var(--rootwell-card); }
+.dn-cards p { margin: 0; color: var(--ink-soft); }
 
-.dn-tab .dn-mark { width: 1.15rem; height: 1.15rem; }
+.dn-cards .dn-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; }
 
-.dn-win .rw-bar .rw-i { flex: none; }
+.dn-cards .dn-mark { width: 2.9rem; height: 2.9rem; }
 
-.dn-at { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; }
+.dn-cards .badge { align-self: center; margin: 0; font-size: 0.7rem; }
 
-.dn-at b { font-size: 0.8rem; font-weight: 600; color: var(--borte-link); }
+.dn-cards .badge-live { color: var(--ink); border-color: var(--ink); }
 
-.dn-at-keybash b { color: var(--keybash-link); }
+.dn-cards h3 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
 
-.rw-win .dn-in { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; }
+.dn-cards > li:nth-child(-n + 2) h3 { font-size: 1.8rem; }
 
-.dn-app { gap: 1.1rem; padding: 1.8rem 2rem; }
+.dn-cards h3 a { color: inherit; text-decoration: none; }
 
-.dn-app .rw-top { align-items: center; }
+.dn-cards h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 
-.dn-app h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; font-size: 2rem; font-weight: 750; letter-spacing: -0.04em; }
+.dn-cards h3 a:focus-visible { outline: 0; }
 
-.dn-app h2 .dn-stop { margin-left: -0.9rem; }
+.dn-cards h3 + p { margin-top: 0.45rem; line-height: 1.55; text-wrap: pretty; }
 
-.dn-app h2 .badge { align-self: center; margin-top: 0.3rem; font-size: 0.7rem; letter-spacing: 0.06em; }
+.dn-cards > li:nth-child(-n + 2) h3 + p { font-size: 1.05rem; }
 
-.dn-app .rw-top .rw-b { flex: none; }
+.dn-cards .dn-has { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 1.6rem; margin-top: 1.5rem; padding-top: 1.1rem; font-size: 0.92rem; color: var(--ink-faint); border-top: 1px solid var(--rule); }
 
-/* Porch's: what to fix first, five questions, and what is only reported. */
-.dn-stamp { justify-self: start; padding: 0.18rem 0.6rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1.5px solid; border-radius: 3px; }
+.dn-go { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--ink-faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 150ms ease, stroke 150ms ease; }
 
-.dn-is-strong { color: var(--rootwell-good); }
-
-.dn-is-weak { color: var(--rootwell-soon); }
-
-.dn-is-insecure { color: var(--rootwell-ended); }
-
-.dn-fix li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0.5rem 1rem; min-height: 3.9rem; padding: 0.8rem 1.2rem; border-top: 1px solid var(--rule); }
-
-.dn-fix li:first-child { border-top: 0; }
-
-.dn-fix p { font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
-
-.dn-fix p b { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
-
-.dn-fix div { display: grid; line-height: 1.4; }
-
-.dn-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
-
-.dn-five li { display: grid; align-content: space-between; gap: 0.5rem; min-height: 7.4rem; box-sizing: border-box; padding: 0.9rem 1rem; line-height: 1.35; background: var(--rootwell-card); border: 1px solid var(--rule); border-top: 3px solid currentColor; border-radius: 10px; }
-
-.dn-five span { color: var(--ink); }
-
-.dn-five b { font-size: 1.2rem; }
-
-.dn-pq { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.4rem 1.6rem; padding: 0.9rem 1.2rem; }
-
-.dn-pq > .rw-i { width: 1.6rem; height: 1.6rem; color: var(--tool); }
-
-.dn-pq > div { display: grid; line-height: 1.4; }
-
-.dn-pq p { display: grid; justify-items: end; line-height: 1.35; }
-
-.dn-pq b { color: var(--link); }
-
-/* Keybash's: its servers, and a session over them all until it is left. */
-.dn-app-keybash { position: relative; }
-
-/* 01. What each does, line beside line. */
-.dn-make { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--rw-gap); margin: 0; padding: 0; list-style: none; }
-
-.dn-make > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: start; align-items: start; gap: 0.9rem; padding-top: 1.4rem; border-top: 3px solid var(--accent); }
-
-.dn-make-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-
-.dn-make .dn-mark { width: 2.5rem; height: 2.5rem; }
-
-.dn-make h3 { margin: 0; font-size: 2rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.04em; }
-
-.dn-make p { margin: 0; color: var(--ink-soft); }
-
-.dn-make ul { width: 100%; margin: 0; padding: 0; list-style: none; }
-
-.dn-make ul li { display: flex; align-items: center; gap: 0.7rem; min-height: 2.7rem; box-sizing: border-box; padding-block: 0.4rem; font-size: 0.95rem; line-height: 1.35; border-top: 1px solid var(--rule); }
-
-.dn-make ul .rw-i { color: var(--tool); }
-
-.dn-make .rw-btn { margin-top: 0.6rem; }
-
-/* The fourth lies along the three, on their columns: what it is in the first,
-   and what it does in the other two. */
-@media (min-width: 52.01rem) {
-  .dn-make > [data-of="keybash"] { grid-column: 1 / -1; grid-row: auto; grid-template-columns: subgrid; grid-template-rows: auto auto 1fr auto; column-gap: var(--rw-gap); margin-top: 3.4rem; }
-
-  .dn-make > [data-of="keybash"] > * { grid-column: 1; }
-
-  .dn-make > [data-of="keybash"] > ul { grid-column: 2 / -1; grid-row: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: repeat(3, minmax(2.7rem, 1fr)); grid-auto-flow: column; align-self: stretch; }
-
-  .dn-make > [data-of="keybash"] li:nth-child(3n + 1) { border-top: 0; }
-}
-
-.dn-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--rw-gap); margin-top: 3.4rem; padding: 1.6rem 1.8rem; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; }
-
-.dn-soon ul { grid-column: span 2; display: grid; grid-template-columns: subgrid; gap: inherit; margin: 0; padding: 0; list-style: none; }
-
-.dn-soon li:only-child { grid-column: 1 / -1; text-wrap: balance; }
-
-.dn-soon h3 { margin: 0; font-size: 1.1rem; font-weight: 650; }
-
-.dn-soon p { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.dn-cards > li:hover .dn-go { stroke: var(--link); transform: translateX(3px); }
 
 /* 02. Three rules, one height whichever is read. */
 .dn-rules .bt-sees > * { min-height: 26rem; box-sizing: border-box; overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -44px rgb(0 0 0 / 0.6); }
@@ -5572,10 +5461,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 /* What is pressed is shown, where a browser can tell which; one that cannot
    shows it all. */
 @supports selector(:has(*)) {
-  .dn-win:not(:has(#dn-tab-porch:checked)) .dn-at-porch,
-  .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-at-rootwell,
-  .dn-win:not(:has(#dn-tab-borte:checked)) .dn-at-borte,
-  .dn-win:not(:has(#dn-tab-keybash:checked)) .dn-at-keybash,
   .dn-rules:not(:has(#dn-rule-evidence:checked)) .dn-rule-evidence,
   .dn-rules:not(:has(#dn-rule-yours:checked)) .dn-rule-yours,
   .dn-rules:not(:has(#dn-rule-scope:checked)) .dn-rule-scope,
@@ -5593,41 +5478,6 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .dn-build:has(#dn-byte-odd:checked) .dn-b2 .rw-road { --rw-lit: var(--rootwell-ended); }
 
   .dn-build:has(#dn-byte-odd:checked) .dn-b3 .rw-road { --rw-lit: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
-
-  /* So do the four screens, where there is room, and a press on a tab moves
-     nothing under the window. */
-  @media (min-width: 62.01rem) {
-    .dn-app { grid-area: 1 / 1; }
-
-    .dn-win:not(:has(#dn-tab-porch:checked)) .dn-app-porch,
-    .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-app-rootwell,
-    .dn-win:not(:has(#dn-tab-borte:checked)) .dn-app-borte,
-    .dn-win:not(:has(#dn-tab-keybash:checked)) .dn-app-keybash { visibility: hidden; }
-  }
-
-  @media (max-width: 62rem) {
-    .dn-win:not(:has(#dn-tab-porch:checked)) .dn-app-porch,
-    .dn-win:not(:has(#dn-tab-rootwell:checked)) .dn-app-rootwell,
-    .dn-win:not(:has(#dn-tab-borte:checked)) .dn-app-borte,
-    .dn-win:not(:has(#dn-tab-keybash:checked)) .dn-app-keybash { display: none; }
-  }
-}
-
-/* The shorter screens fill the window the longest one asks for. */
-@media (min-width: 62.01rem) {
-  .dn-app-porch { grid-template-rows: auto 1fr auto auto; }
-
-  .dn-app-porch > .rw-card:nth-child(2) { display: grid; grid-template-rows: auto 1fr; }
-
-  .dn-fix { display: grid; grid-auto-rows: 1fr; }
-
-  .dn-app-rootwell .rw-rows .rw-row { min-height: 4.1rem; }
-
-  .dn-app-rootwell .rw-lines li { min-height: 4rem; }
-
-  .dn-app-keybash { grid-template-rows: auto auto 1fr auto 1fr; }
-
-  .dn-app-keybash .kb-line { padding-block: 2.15rem; }
 }
 
 @media (max-width: 68rem) {
@@ -5635,87 +5485,37 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 }
 
 @media (max-width: 62rem) {
-  .dn-fix li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .dn-cards > li:nth-child(n + 3) { grid-column: span 3; }
 
-  .dn-fix p { grid-column: 2; }
-
-  .dn-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-
-  .dn-five li { grid-column: span 2; }
-
-  .dn-five li:nth-child(n + 4) { grid-column: span 3; }
-}
-
-@media (min-width: 40.01rem) and (max-width: 62rem) {
-  .dn-app-rootwell .rw-row { grid-template-columns: 2.25rem minmax(0, 1.6fr) minmax(0, 1fr) 9.6rem 0.2rem; }
+  .dn-cards > li:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 52rem) {
-  .dn-make,
-  .dn-soon,
-  .dn-soon ul,
   .dn-visit { grid-template-columns: minmax(0, 1fr); }
 
-  .dn-soon ul { grid-column: auto; }
-
-  .dn-make > li { grid-row: auto; grid-template-rows: none; margin-bottom: 2.4rem; }
-
   .dn-build .rw-road { width: auto; }
-
-  .dn-tabs { padding: 0 0.6rem; }
-
-  .dn-tabs .rw-dots { display: none; }
-
-  .dn-tab { flex: 1; }
-
-  .dn-tab label { justify-content: center; padding: 0 0.6rem; }
 
   #about .rw-release { row-gap: 2.8rem; }
 }
 
 @media (max-width: 40rem) {
-  /* Four tabs side by side: the mark over the name, as a phone sets them. */
-  .dn-tabs { height: 3.9rem; padding: 0 0.4rem; }
+  .dn-cards { gap: 1rem; }
 
-  .dn-tab label { flex-direction: column; justify-content: center; gap: 0.3rem; height: 3.4rem; padding: 0; font-size: 0.78rem; line-height: 1.2; }
+  .dn-cards > li:nth-child(n) { grid-column: 1 / -1; padding: 1.4rem 1.3rem 1.2rem; }
 
-  .dn-tab .dn-mark { width: 1.3rem; height: 1.3rem; }
+  .dn-cards .dn-top { margin-bottom: 1rem; }
+
+  .dn-cards .dn-mark { width: 2.5rem; height: 2.5rem; }
+
+  .dn-cards > li:nth-child(n) h3 { font-size: 1.5rem; }
+
+  .dn-cards > li:nth-child(n) h3 + p { font-size: 1rem; }
 
   .rw-hero .eyebrow { letter-spacing: 0.05em; }
-
-  .dn-app { padding: 1.3rem 1rem; }
 
   .dn-pgp { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.3rem; }
 
   .dn-pgp code { padding: 0.8rem 1rem; font-size: 1rem; }
-
-  .dn-app .rw-card-top { flex-wrap: wrap; gap: 0 1rem; }
-
-  .dn-app .rw-card-top h3 { white-space: nowrap; }
-
-  .dn-app .rw-top .rw-b { width: 100%; }
-
-  .dn-at b { display: none; }
-
-  .dn-five { display: block; overflow: hidden; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 14px; }
-
-  .dn-five li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.3rem; padding: 0.6rem 1rem; font-size: 0.92rem; border: 0; border-radius: 0; }
-
-  .dn-five li + li { border-top: 1px solid var(--rule); }
-
-  .dn-five b { flex: none; font-size: 1rem; }
-
-  .dn-pq { grid-template-columns: 1.6rem auto auto minmax(0, 1fr); }
-
-  .dn-pq > div { grid-column: 2 / -1; }
-
-  .dn-pq > p { grid-row: 2; grid-column: 2; justify-items: start; }
-
-  .dn-pq > p:last-child { grid-column: 3; }
-
-  .dn-fix li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.9rem 1rem; }
-
-  .dn-fix p { grid-column: 1; }
 
   .dn-rules .bt-sees > * { min-height: 0; }
 
@@ -5747,8 +5547,11 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dn-tab label,
+  .dn-cards > li:has(a),
+  .dn-go,
   .dn-say label { transition: none; }
+
+  .dn-cards > li:hover .dn-go { transform: none; }
 }
 
 /*
@@ -5777,7 +5580,7 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
   .rw-key input:checked + label { color: #16181d; background: none; border: 1px solid #16181d; }
 
   /* The same for a label an owner's colour sets in white. */
-  :is([data-of], [data-owner]) :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label),
+  [data-owner] :is(.rw-btn, .rw-b:not(.rw-b-two, .rw-b-off), .rw-key input:checked + label),
   .bt-tap > .bt-off,
   .kb-vault .rw-mark { color: #16181d; }
 
@@ -5787,18 +5590,15 @@ a.rw-b-two:hover { border-color: var(--ink-faint); }
 
   .eyebrow { break-after: avoid; }
 
-  .policy, .rules > li, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three, .bt-knock-one, .dn-make > li, .dn-pgp { break-inside: avoid; }
+  .policy, .rules > li, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three, .bt-knock-one, .dn-cards > li, .dn-pgp { break-inside: avoid; }
 
-  /* The front page's window, its rules and its three stops are longer than what
-     a sheet has left under their heading, so they part between their cards. */
-  .dn-win,
+  /* The front page's rules and its three stops are longer than what a sheet
+     has left under their heading, so they part between their cards. */
   .dn-rules .bt-knock-one,
   .dn-build .rw-stops { break-inside: auto; }
 
   .dn-check,
-  .dn-win .rw-card,
   .dn-rules .bt-sees > *,
-  .dn-five,
   .dn-build .rw-stops li { break-inside: avoid; }
 
   /* Keybash's sessions and Rootwell's lines are light on a dark ground, which

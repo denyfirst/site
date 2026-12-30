@@ -13,7 +13,7 @@
 
 ## Coming soon
 
-Not available yet, and no date is promised.
+Not available yet.
 {{range .Coming}}
 - {{if .Page}}[{{.Name}}]({{$.SiteURL}}{{.Page}}){{else}}{{.Name}}{{end}}: {{.What}}
 {{- end}}
