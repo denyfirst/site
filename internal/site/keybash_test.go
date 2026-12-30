@@ -337,7 +337,10 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 
 		// The record.
 		{"A command is written down as the screen showed it, before it runs.", "A terminal's command line is recorded, as the screen showed it, before its Enter reaches the server", heldAt},
-		{"What the screen hides is not, and neither is what the server answers.", "Never in it: passwords, keys, codes, what a file holds, or a terminal's output.", guideAt},
+		{"What the screen hides is not, and neither is what the server answers.", "Keybash never writes into it the passwords, keys and codes it is given, what a file holds, or a terminal's output.", guideAt},
+		{"A password typed at a prompt leaves only the prompt.", "What the screen hides is never recorded: a password typed at a prompt leaves only the prompt.", guideAt},
+		{"Inside an editor or tmux it keeps only how many times Enter was pressed.", "of all that is typed inside them, only that count is left.", guideAt},
+		{"The line, as it was shown.", "But a line is recorded as the screen shows it, whatever is on it.", guideAt},
 		{"A line that cannot be written does not run.", "a line that cannot be recorded is never sent", heldAt},
 		{"Who was on it, when and for how long.", "their sessions are recorded with who, where and how long.", guideAt},
 		{"The files themselves are never copied into the record.", "what a file holds", guideAt},
