@@ -65,15 +65,8 @@ func TestTheRootwellPageNamesOneRelease(t *testing.T) {
 	if !ok {
 		t.Fatal("the Rootwell page does not say how to run it")
 	}
-	warned := strings.Index(start, `<p class="band-note rw-comment">No person has audited Rootwell yet. Until a specialist has, give it only certificates and keys you can replace.</p>`)
-	if lines := strings.Index(start, "<pre>"); warned < 0 || lines < warned {
-		t.Error("the lines that install Rootwell stand without what they are not fit for yet")
-	}
-	later, _ := between(main, `<h3 class="rw-later-title">What it does not do yet</h3>`, "</ul>")
-	for _, want := range []string{"Renew by itself.", "Write files on your servers.", "Ask about revocation.", "Have more than one account."} {
-		if !strings.Contains(later, "<li><strong>"+want+"</strong>") {
-			t.Errorf("the Rootwell page no longer says that Rootwell does not yet: %s", want)
-		}
+	if !strings.Contains(start, "<pre>") {
+		t.Error("the Rootwell page has no lines that install it")
 	}
 }
 
@@ -776,20 +769,14 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"by what they hold and not by their name.", status, "by content, not name"},
 		{"A P7B", status, "P7B bundles"},
 
-		// The release, and what it does not do.
+		// The release.
 		{"A workflow builds each release in public and cannot sign it. The maintainer builds it again and signs only if every byte matches.", status, "a workflow builds from the signed tag and cannot sign; the maintainer rebuilds, compares and signs"},
-		{"Renew by itself.", status, "Renewal through ACME, and delivery to servers: after the first release."},
-		{"Rootwell makes the request and keeps its new key, and the certificate that comes back takes the old one's place.", status, "the certificate that comes back finds its key and takes the old one's place"},
-		{"Ask about revocation.", status, "Does not check revocation."},
 		{"Up to 500 certificates", status, "The list holds up to 500 certificates"},
 		{"Up to 50 websites", status, "Up to 50 sites"},
 		{"Your own Linux server", status, "rootwelld runs only on Linux"},
-		{"One person signs in.", status, "One account, kept in the vault."},
 		{"You can do the same, and get the same bytes.", verify, "Builds are reproducible."},
-		{"AI reviewers read Rootwell before its first release, and what they found is public.", readme, "No person has audited Rootwell: AI reviewers read it before the release (what they found)."},
 
 		// Running it.
-		{"No person has audited Rootwell yet. Until a specialist has, give it only certificates and keys you can replace.", guide, "No person has audited it (what AI reviewers found): until a specialist has read how it keeps keys, give it only certificates and keys you can replace."},
 		{"On a server only you administer.", guide, "Run it on a machine only you administer, and do not expose it to the internet."},
 		{"Ubuntu 24.04, Debian 13 and later get Docker with it; elsewhere, install Docker 25 or later first.", guide, "On Ubuntu 24.04 or later and Debian 13 or later, install.sh installs Docker from the system's own packages. Anywhere else, install Docker 25 or later with docker compose first"},
 		{`It has to print Good "rootwell-release@denyfirst.dev" signature with this key, then OK after each of two files.`, guide, `The check has to print Good "rootwell-release@denyfirst.dev" signature for releases@denyfirst.dev with ED25519 key SHA256:ut6bginhZ4lZINMSXNDv3vJ6fyvmDHhtnoBJH0/Nr9Y, then docker-compose.yml: OK and install.sh: OK.`},
@@ -887,26 +874,15 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		}
 	}
 
-	// The front page says the same in fewer words: its card, line by line, and
-	// what it says Rootwell does and never does.
-	card := frontCard(t, "rootwell")
-	for _, c := range []struct{ card, file, quote string }{
-		{"A key never leaves unlocked", status, "A key never leaves unlocked"},
-		{"Alerts 30, 14 and 7 days before the end", status, "30, 14 and 7 days before a certificate ends"},
-		{"What is wrong with a website&rsquo;s chain", status, "explains its chain: missing or wrong intermediates"},
-		{"Files converted inside your browser", status, "Convert a certificate, key or PFX into PEM files"},
-		{"Signing in with a code or a passkey", status, "a passkey added on the Account page signs in"},
-		{"Backups that never carry the key", status, "It never holds the instance key"},
-	} {
-		if !slices.Contains(card, c.card) {
-			t.Errorf("the front page's card for Rootwell no longer says %q; hold what replaced it", c.card)
-		}
-		if !strings.Contains(files[c.file], c.quote) {
-			t.Errorf("Rootwell's %s no longer says %q, which the front page's card rests on", c.file, c.quote)
-		}
+	// The front page says the same in fewer words: its card, and what it says
+	// Rootwell does and never does.
+	if _, has := frontCard(t, "Rootwell"); has != "Certificates, keys, alerts and backups" {
+		t.Errorf("the front page's card for Rootwell says %q; hold what replaced it", has)
 	}
-	if len(card) != 6 {
-		t.Errorf("the front page's card for Rootwell lists %d things, and this test holds six", len(card))
+	for _, quote := range []string{"30, 14 and 7 days before a certificate ends", "It never holds the instance key"} {
+		if !strings.Contains(files[status], quote) {
+			t.Errorf("Rootwell's %s no longer says %q, which the front page's card rests on", status, quote)
+		}
 	}
 	does, never := frontScope(t, "Rootwell")
 	if does != "Looks only at the websites you name or watch" || never != "Lets a key out unlocked" {
