@@ -562,7 +562,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		".rw-band .band-head":        "align-items: end;",
 		".rw-hero > div:first-child": "align-items: last baseline;",
 		".rw-band .band-note":        "width: calc(var(--rw-third) - 2.7rem);",
-		".rw-stops li":               "justify-items: center;",
+		".rw-stops > li":             "justify-items: center;",
 		".bt-step":                   "justify-self: center;",
 		".rw-it":                     "flex: 1 0 100%;",
 		".rw-stops":                  "repeat(3, minmax(0, 1fr)); gap: var(--rw-gap);",
@@ -591,7 +591,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 		}
 	}
 	// Nothing puts one heading of a step at the side again, at any width.
-	for _, m := range regexp.MustCompile(`(?m)^\s*(\.rw-stops h3|\.rw-stops li|\.bt-step(?:-\d)?)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
+	for _, m := range regexp.MustCompile(`(?m)^\s*(\.rw-stops h3|\.rw-stops > li|\.bt-step(?:-\d)?)\s*\{([^}]*)\}`).FindAllStringSubmatch(sheet, -1) {
 		if regexp.MustCompile(`justify-(self|items): (start|end|left|right)`).MatchString(m[2]) {
 			t.Errorf("%s stands at the side at some width: %s", m[1], m[2])
 		}
@@ -675,6 +675,23 @@ func TestWhatWeSayIsAComment(t *testing.T) {
 // One phone is drawn on the products' pages, and it is a phone: twice as tall
 // as it is wide, with what a phone has on its glass. A place may say how wide
 // its phone is and nothing else, so none is squat again.
+func TestTheRoundArrowStartsEveryRowAgain(t *testing.T) {
+	// It is a sign without words, so a screen reader is told what it does.
+	again := regexp.MustCompile(`<span class="rw-over"><input type="radio" name="[a-z-]+" id="([a-z-]+)" value="ask" checked><label class="rw-again" for="([a-z-]+)"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>`)
+	for _, path := range []string{"/keybash", "/rootwell", "/borte"} {
+		page := pageBody(t, path)
+		found := again.FindAllStringSubmatch(page, -1)
+		if rows := strings.Count(page, `<ol class="rw-stops">`); len(found) != 2 || rows != 2 || strings.Count(page, "rw-again") != len(found) {
+			t.Errorf("%s: %d of %d rows can be started again", path, len(found), rows)
+		}
+		for _, m := range found {
+			if m[1] != m[2] {
+				t.Errorf("%s: the arrow presses %s, and lies over %s", path, m[2], m[1])
+			}
+		}
+	}
+}
+
 func TestThePhoneIsTheSameOneEverywhere(t *testing.T) {
 	sheet := stylesheet(t)
 	if rule := cssRule(t, sheet, ".rw-phone"); !strings.Contains(rule, "height: calc(var(--w) * 2.06);") || !strings.Contains(rule, "width: var(--w);") {

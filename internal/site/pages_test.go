@@ -929,13 +929,13 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 	for _, line := range []struct{ page, guide string }{
 		{"A release is signed only if two builds, made apart, are the same to the byte.", "Any difference refuses the signature"},
 		{"<h3><b>1</b>Built in public</h3>", "in a public log, and cannot sign"},
-		{"<strong>A workflow builds it</strong><span>and holds no key to sign with</span>", "a workflow builds from the tagged source on a machine the maintainer does not control, in a public log, and cannot sign"},
+		{"<strong>A workflow builds it</strong><small>and holds no key to sign with</small>", "a workflow builds from the tagged source on a machine the maintainer does not control, in a public log, and cannot sign"},
 		{"<h3><b>2</b>Built again, and compared</h3>", "it rebuilds every artifact from the tag and compares"},
-		{`<strong>The maintainer builds it too</strong><span class="dn-same">every byte the same</span><span class="dn-odd">not the same bytes</span>`, "it rebuilds every artifact from the tag and compares"},
+		{`<strong>The maintainer builds it too</strong><small class="dn-same">every byte the same</small><small class="dn-odd">not the same bytes</small>`, "it rebuilds every artifact from the tag and compares"},
 		{`<span class="rw-pill rw-pill-good dn-same">Signed</span><span class="rw-pill rw-pill-bad dn-odd">Not signed</span>`, "Any difference refuses the signature"},
 		{"<h3><b>3</b>Built once more</h3>", "rebuilds on a runner and compares"},
-		{`<div class="rw-empty dn-odd">Nothing is published</div>`, "Any difference refuses the signature"},
-		{"<strong>Another workflow repeats it</strong><span>after it is published</span>", "rebuilds on a runner and compares"},
+		{`<div class="rw-view rw-empty dn-odd"><div class="rw-bones" aria-hidden="true"><i></i><i></i></div><p class="dn-end">Nothing is published</p></div>`, "Any difference refuses the signature"},
+		{"<strong>Another workflow repeats it</strong><small>after it is published</small>", "rebuilds on a runner and compares"},
 	} {
 		if !strings.Contains(made, line.page) {
 			t.Errorf("the front page does not say %q", line.page)

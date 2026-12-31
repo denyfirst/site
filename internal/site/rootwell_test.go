@@ -572,6 +572,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		findings   = "internal/websitechain/report.go"
 		days       = "internal/alerts/due.go"
 		letters    = "internal/alerts/service.go"
+		subjects   = "internal/alerts/automatic.go"
 
 		// Rootwell's own pages, which the window shows.
 		certificates = "web/workbench/certificates.html"
@@ -598,7 +599,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		files[name] = prose(name)
 	}
 	for _, name := range []string{
-		findings, letters, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
+		findings, letters, subjects, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
 		convert, converted, request, requested, alerts, alerted, account, signIn, installation, setup,
 	} {
 		files[name] = flat(raw(name))
@@ -693,7 +694,8 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 
 		// Alerts.
 		{"Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends.", alerts, "Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends."},
-		{"Rootwell: shop.example.com ends in 14 days", letters, `subject := "Rootwell: " + plain(due[0].Certificate.Name) + " " + what(due[0])`},
+		{"Rootwell: shop.example.com ends in 14 days", subjects, `subject = "Rootwell: " + due[0].subject()`},
+		{"Rootwell: shop.example.com ends in 14 days", subjects, `default: return name + " " + what(a)`},
 		{"ends in 14 days", letters, `return fmt.Sprintf("ends in %d days", a.DaysLeft)`},
 		{"14 days", days, "var Steps = []int{30, 14, 7, 0}"},
 		{"Saved. Leave empty to keep it.", alerted, "Saved. Leave empty to keep it."},
@@ -729,6 +731,9 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"Your provider never gets one", request, "the provider never sees it"},
 		{"Rootwell gives a private key out only for a code from your phone, or a passkey, and locks it with a password.", status, "needs a code from the phone, or a passkey, in the last ten minutes"},
 		{"Locked with a password of yours", status, "download the key locked with a password"},
+		{"Key only .key", sheet, `title: "Key only", hint: ".key`},
+		{"Password for the key file", certificates, "Password for the key file"},
+		{"Rootwell does not keep it.", certificates, "Rootwell does not keep it."},
 		{"ready for nginx and Apache, or for Windows and IIS.", status, "for nginx and Apache"},
 		{"Rootwell checks it every six hours", status, "Rootwell checks each watched site every six hours"},
 		{"writes when it serves another certificate or has a new problem.", status, "when it serves another certificate or has a problem it did not have"},
@@ -746,6 +751,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		{"The mail password and the bot's token, sealed and never shown", status, "The mail password and the bot token are sealed apart and never shown"},
 		{"a file you inspect or convert does not leave your browser.", readme, "Inspect, Convert and Request work on files only inside the browser"},
 		{"Rootwell keeps only its public half", invariants, "its private key never leaves the authenticator"},
+		{"A key you bring Used there for a request, then forgotten", status, "a key used on Inspect, Convert or Request stays in the browser and is forgotten"},
 		{"nothing sent to us.", readme, "Private material is never sent to Denyfirst"},
 		{"Alerts 30, 14 and 7 days before", status, "30, 14 and 7 days before a certificate ends"},
 		{"Locked with a password, always", status, "A key never leaves unlocked"},
