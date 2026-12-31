@@ -572,6 +572,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		findings   = "internal/websitechain/report.go"
 		days       = "internal/alerts/due.go"
 		letters    = "internal/alerts/service.go"
+		subjects   = "internal/alerts/automatic.go"
 
 		// Rootwell's own pages, which the window shows.
 		certificates = "web/workbench/certificates.html"
@@ -598,7 +599,7 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		files[name] = prose(name)
 	}
 	for _, name := range []string{
-		findings, letters, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
+		findings, letters, subjects, days, "web/workbench/ui.js", "web/workbench/fresh.js", certificates, sheet, check, answer, watched, watchedList, inspect, inspected,
 		convert, converted, request, requested, alerts, alerted, account, signIn, installation, setup,
 	} {
 		files[name] = flat(raw(name))
@@ -693,7 +694,8 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 
 		// Alerts.
 		{"Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends.", alerts, "Rootwell writes to you 30, 14 and 7 days before a certificate ends, and on the day it ends."},
-		{"Rootwell: shop.example.com ends in 14 days", letters, `subject := "Rootwell: " + plain(due[0].Certificate.Name) + " " + what(due[0])`},
+		{"Rootwell: shop.example.com ends in 14 days", subjects, `subject = "Rootwell: " + due[0].subject()`},
+		{"Rootwell: shop.example.com ends in 14 days", subjects, `default: return name + " " + what(a)`},
 		{"ends in 14 days", letters, `return fmt.Sprintf("ends in %d days", a.DaysLeft)`},
 		{"14 days", days, "var Steps = []int{30, 14, 7, 0}"},
 		{"Saved. Leave empty to keep it.", alerted, "Saved. Leave empty to keep it."},
