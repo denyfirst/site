@@ -101,7 +101,7 @@ type Product struct {
 var Products = []Product{
 	{
 		Name:     "Porch",
-		What:     "Checks TLS, websites, mail and DNS, and grades what it finds.",
+		What:     "Checks TLS, websites, mail, DNS and SSH, from outside or inside your own network, and grades what it finds.",
 		Note:     "Infrastructure checks",
 		Home:     "https://porch.denyfirst.dev/",
 		Promises: "https://porch.denyfirst.dev/privacy#promises",
@@ -144,7 +144,7 @@ var Coming = []Product{
 	},
 	{
 		Name: "Mohur",
-		What: "Private messages between organisations that each run their own server, end-to-end encrypted, with no central service.",
+		What: "Private messages and files between organisations that each run their own server, end-to-end encrypted, with no central service.",
 	},
 	{
 		Name: "Keybash",

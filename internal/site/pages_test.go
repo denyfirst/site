@@ -470,10 +470,10 @@ func TestTheMailPolicyInTheZoneIsTheOneWeQuote(t *testing.T) {
 }
 
 // Mohur has no page here, and what the front page says it does and never does
-// is in its own README. Its repository is not public, so that is read where a
+// is in its own README: it carries files as well as messages. Its repository is not public, so that is read where a
 // checkout of it is named, and held as it stands here everywhere else.
 func TestWhatMohurDoesIsMohursOwn(t *testing.T) {
-	if does, never := frontScope(t, "Mohur"); does != "Carries messages that arrive already sealed" || never != "Lets a server read one" {
+	if does, never := frontScope(t, "Mohur"); does != "Carries messages and files already sealed" || never != "Lets a server read one" {
 		t.Errorf("the front page says Mohur %q and never %q; hold what replaced it", does, never)
 	}
 	root := os.Getenv("MOHUR_CHECKOUT")
@@ -484,8 +484,10 @@ func TestWhatMohurDoesIsMohursOwn(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if quote := "Servers carry only ciphertext"; !strings.Contains(flat(string(readme)), quote) {
-		t.Errorf("Mohur's README.md no longer says %q, which the front page rests on", quote)
+	for _, quote := range []string{"People send end-to-end encrypted one-to-one messages and files.", "Servers carry only ciphertext, and no central service is involved."} {
+		if !strings.Contains(flat(string(readme)), quote) {
+			t.Errorf("Mohur's README.md no longer says %q, which the front page rests on", quote)
+		}
 	}
 }
 
@@ -950,16 +952,16 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 
 	// What Porch checks, does and never does.
 	readme, checks := strings.Join(strings.Fields(read("README.md")), " "), strings.Join(strings.Fields(read("docs/checks.md")), " ")
-	if what, has := frontCard(t, "Porch"); what != "Checks what your servers show the outside world." || has != "TLS, web, mail, DNS, SSH and names" {
+	if what, has := frontCard(t, "Porch"); what != "Checks what your servers show the outside world, and the hosts inside your own network." || has != "TLS, web, mail, DNS, SSH and names" {
 		t.Errorf("the front page's card for Porch says %q and %q; hold what replaced it", what, has)
 	}
-	for _, quote := range []string{"| TLS |", "| Web |", "| Mail | SPF, DKIM, DMARC, MTA-STS", "| DNS | name servers, delegation, DNSSEC", "SSHFP, before any login |", "| Names |"} {
+	for _, quote := range []string{"| TLS |", "| Web |", "| Mail | SPF, DKIM, DMARC, MTA-STS", "| DNS | name servers, delegation, DNSSEC", "SSHFP, before any login |", "| Names |", "Inside your own network, an installation checks one host you name at a time, only within the ranges you list"} {
 		if !strings.Contains(readme, quote) {
 			t.Errorf("Porch's README.md no longer says %q, which the front page's card rests on", quote)
 		}
 	}
 	does, never := frontScope(t, "Porch")
-	if does != "Reads what a server shows any visitor" || never != "Tries an exploit or a password" {
+	if does != "Reads what a server shows, outside or in your network" || never != "Tries an exploit or a password" {
 		t.Errorf("the front page says Porch %q and never %q; hold what replaced it", does, never)
 	}
 	if !strings.Contains(checks, "no exploit is sent, no password is tried") {

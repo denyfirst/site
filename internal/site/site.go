@@ -141,7 +141,7 @@ type page struct {
 var pages = map[string]*page{
 	"/": {
 		Title:       "denyfirst — independent security and privacy tools",
-		Description: "denyfirst builds security and privacy tools that keep your data with you. Porch checks TLS, websites, mail and DNS. Rootwell keeps certificates and their keys.",
+		Description: "denyfirst builds security and privacy tools that keep your data with you. Porch checks TLS, websites, mail, DNS and SSH. Rootwell keeps certificates and their keys.",
 		Fragment:    "assets/home.html",
 		Data:        homePage{Coming: promises.Coming},
 	},
