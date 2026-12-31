@@ -388,6 +388,7 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 
 		// Who knocks.
 		{"A code works once, and only from a device of the person it belongs to, inside the tunnel.", "A person's code is taken only from one of their own devices, and once", held, "docs/SECURITY-INVARIANTS.md"},
+		{"Ada's own devices it works there, once Any other device it opens nothing", "A person's code is taken only from one of their own devices, and once", held, "docs/SECURITY-INVARIANTS.md"},
 
 		// Until when.
 		{"It ends at that minute even if Borte's own pages are down: the server's kernel counts the time.", "Grants and unlock windows end by kernel timeout with nothing else running", held, "docs/SECURITY-INVARIANTS.md"},
@@ -395,12 +396,17 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		// A new device.
 		{"The code is gone", "The code is gone.", devices, "web/templates/devices.html"},
 		{"Two minutes, and it is gone", "2:00 until the code is gone", devices, "web/templates/devices.html"},
+		{"In person", "", devices, "web/templates/devices.html"},
+		{"By public key", "", devices, "web/templates/devices.html"},
+		{"Device name", "", devices, "web/templates/devices.html"},
 		{"Borte never kept its key", "Borte never keeps it", devices, "web/templates/devices.html"},
 
 		// Getting in.
 		{"Nobody gets into Borte with one.", "people who have no password", passkeys, "docs/adr/0011-passkeys.md"},
 		{"Your face or fingerprint", "PIN, fingerprint or face", passkeys, "docs/adr/0011-passkeys.md"},
 		{"It locks by itself at 19:12, even with this phone off.", "It locks by itself at", unlock, "web/templates/unlock.html"},
+		{"Open until 19:12", "Open until", unlock, "web/templates/unlock.html"},
+		{"Always open", "", unlock, "web/templates/unlock.html"},
 		{"An admin signs in the same way, and only from an admin device of their own.", "An admin signs in with a passkey only on their own admin device", held, "docs/SECURITY-INVARIANTS.md"},
 		{"Of a passkey Borte keeps only that.", "Only its public key is kept", held, "docs/SECURITY-INVARIANTS.md"},
 		{"The fifth wrong code closes the way in for 15 minutes, and each one after it for longer.", "the fifth closes sign-in for 15 minutes, and each later one doubles the wait up to a day", held, "docs/SECURITY-INVARIANTS.md"},
@@ -409,6 +415,7 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		// What stays, and what goes out.
 		{"Each record holds the one before it, so a change shows", "each record holds the hash of the one before", held, "docs/SECURITY-INVARIANTS.md"},
 		{"Made there and never sent anywhere", "made on this server and never sent anywhere", gate, "web/templates/gate.html"},
+		{"The official WireGuard one", "Borte works with the official WireGuard apps", readme, "README.md"},
 		{"Every day once root turns them on, on that server alone", "That is on this server alone, and Borte sends none anywhere", gate, "web/templates/gate.html"},
 		{"a certificate asked of Let's Encrypt", "certificate from Let's Encrypt", install, "docs/INSTALL.md"},
 		{"notices by Telegram or mail, which hold no name, no address and no place.", "Never holds A name, an address, a place or a link", gate, "web/templates/gate.html"},
