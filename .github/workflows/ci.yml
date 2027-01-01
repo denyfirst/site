@@ -210,10 +210,11 @@ jobs:
 
       - name: Hold Mohur's page to them
         run: |
-          MOHUR_CHECKOUT="${RUNNER_TEMP}/mohur" go test -run 'FactsAboutMohur|WhatMohurDoes' -v ./internal/site/ \
+          MOHUR_CHECKOUT="${RUNNER_TEMP}/mohur" go test -run 'FactsAboutMohur|WhatMohurDoes|MohursPolicies' -v ./internal/site/ \
             | tee "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestTheMohurPagesFactsAboutMohurHold' "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestWhatMohurDoesIsMohursOwn' "${RUNNER_TEMP}/facts.log"
+          grep -q -- '--- PASS: TestMohursPoliciesAreItsOwnFiles' "${RUNNER_TEMP}/facts.log"
 
   # The map in CONTRIBUTING.md names every package, and no package it does
   # not have. A map with a hole is worse than no map: a reader who trusts it

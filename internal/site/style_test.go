@@ -383,8 +383,8 @@ func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	}
 	for path := range pages {
 		want := "organisation"
-		if path == "/borte" || path == "/rootwell" || path == "/mohur" || path == "/keybash" {
-			want = path[1:]
+		if ownIcon[path] != "" {
+			want = product(path)[1:]
 		}
 		if !strings.Contains(pageBody(t, path), `<body data-owner="`+want+`">`) {
 			t.Errorf("%s is not marked as the %s's", path, want)

@@ -20,6 +20,8 @@ func TestEveryAddressHereAnswers(t *testing.T) {
 		"/rootwell":             "text/html; charset=utf-8",
 		"/keybash":              "text/html; charset=utf-8",
 		"/mohur":                "text/html; charset=utf-8",
+		"/mohur/privacy":        "text/html; charset=utf-8",
+		"/mohur/terms":          "text/html; charset=utf-8",
 		"/robots.txt":           "text/plain; charset=utf-8",
 		"/sitemap.xml":          "application/xml; charset=utf-8",
 		"/llms.txt":             "text/plain; charset=utf-8",
@@ -117,6 +119,9 @@ func TestEveryEmbeddedFileIsUsedAndEveryUsedFileIsThere(t *testing.T) {
 		"assets/llms.txt":    true,
 		// The typeface's licence goes where the typeface goes.
 		"assets/schibsted-grotesk-OFL.txt": true,
+	}
+	for _, p := range mohursPolicies {
+		used[p.here] = true
 	}
 	for _, p := range pages {
 		used[p.Fragment] = true
@@ -421,9 +426,10 @@ func TestEveryLinkHereAnswers(t *testing.T) {
 	}
 }
 
-// The links that leave this site go to its two names, GitHub, or mail.
+// The links that leave this site go to its two names, GitHub, or mail, and
+// from Mohur's privacy page to that of the Store that delivers it.
 func TestEveryLinkElsewhereIsOneWeExpect(t *testing.T) {
-	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/(Organization|SoftwareApplication|Offer)$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
+	allowed := regexp.MustCompile(`^(https://porch\.denyfirst\.dev/|https://github\.com/denyfirst(/|$)|https://schema\.org/(Organization|SoftwareApplication|Offer)$|https://privacy\.microsoft\.com/privacystatement$|mailto:hello@denyfirst\.dev$|https://denyfirst\.dev/)`)
 	var seen []string
 	for path := range pages {
 		for _, m := range regexp.MustCompile(`(?:href|src|itemtype)="((?:https?:|mailto:)[^"]*)"`).FindAllStringSubmatch(pageBody(t, path), -1) {

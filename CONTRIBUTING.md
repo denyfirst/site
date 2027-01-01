@@ -112,11 +112,13 @@ git clone --depth 1 https://github.com/denyfirst/keybash ../keybash
 KEYBASH_CHECKOUT=../keybash go test -run FactsAboutKeybash -v ./internal/site/
 ```
 
-And Mohur's page to Mohur's:
+And Mohur's page to Mohur's. Its privacy page and its terms are Mohur's own two
+files, `internal/site/assets/mohur-privacy.md` and `mohur-terms.md`: when they
+change there, copy them here as they are.
 
 ```sh
 git clone --depth 1 https://github.com/denyfirst/mohur ../mohur
-MOHUR_CHECKOUT=../mohur go test -run FactsAboutMohur -v ./internal/site/
+MOHUR_CHECKOUT=../mohur go test -run 'FactsAboutMohur|WhatMohurDoes|MohursPolicies' -v ./internal/site/
 ```
 
 Borte's page quotes Borte's own files — its promises, the tests that hold

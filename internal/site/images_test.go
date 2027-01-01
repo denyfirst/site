@@ -36,7 +36,14 @@ func pngShape(t *testing.T, name string, raw []byte) (width, height, colour int)
 }
 
 // ownIcon is the icon of each page that is a product's, in place of the mark.
-var ownIcon = map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg", "/mohur": "/icon-mohur.svg", "/keybash": "/icon-keybash.svg"}
+var ownIcon = map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg", "/mohur": "/icon-mohur.svg", "/mohur/privacy": "/icon-mohur.svg", "/mohur/terms": "/icon-mohur.svg", "/keybash": "/icon-keybash.svg"}
+
+// product is the page a page of a product belongs to: itself, or the one above
+// its policies.
+func product(path string) string {
+	first, _, _ := strings.Cut(strings.TrimPrefix(path, "/"), "/")
+	return "/" + first
+}
 
 // The tab icons are marks and only shapes: nothing in them can run, load or
 // link anything. The organisation's pages show its mark, and a product's page
@@ -84,7 +91,7 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 		if ownIcon[path] != "" {
 			// A browser that draws no SVG in a tab asks for /favicon.ico, the
 			// organisation's mark, unless the page names an .ico of its own.
-			links = `<link rel="icon" href="` + path + `.ico" sizes="32x32">` + "\n" + links
+			links = `<link rel="icon" href="` + product(path) + `.ico" sizes="32x32">` + "\n" + links
 		}
 		if n := strings.Count(body, `rel="icon"`); n != strings.Count(links, `rel="icon"`) || !strings.Contains(body, links) {
 			t.Errorf("%s links %d icons, not %s", path, n, links)
@@ -152,7 +159,7 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 	for path := range pages {
 		touch := "/denyfirst-touch.png"
 		if ownIcon[path] != "" {
-			touch = path + "-touch.png"
+			touch = product(path) + "-touch.png"
 		}
 		body := pageBody(t, path)
 		if strings.Count(body, `rel="apple-touch-icon"`) != 1 || !strings.Contains(body, `<link rel="apple-touch-icon" href="`+touch+`">`) {

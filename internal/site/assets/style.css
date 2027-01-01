@@ -7013,6 +7013,129 @@ input:not(:checked):hover ~ .mh-b2 { background: var(--mohur-side); }
   .dn-cards > li:hover .dn-go { transform: none; }
 }
 
+/* ── Mohur's privacy page and terms ────────────────────────────────────── */
+
+/*
+  Two texts that are Mohur's own, word for word, so only the setting is ours:
+  what the page holds on the left, where it stays in sight, and the text on the
+  right in a width that can be read. What stands in a list stands in a card.
+*/
+.lg { padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); }
+
+.lg-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46rem); gap: 1.4rem clamp(2.6rem, 6vw, 5rem); align-items: start; padding-bottom: clamp(2.2rem, 4vw, 3.2rem); border-bottom: 1px solid var(--rule); }
+
+.lg-side { display: grid; justify-items: start; gap: 1.5rem; }
+
+.lg-of { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin: 0; }
+
+.lg-of a { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; font-weight: 650; color: var(--ink); text-decoration: none; transition: color 180ms ease; }
+
+.lg-of a:hover { color: var(--link); }
+
+.lg-of img { display: block; width: 2rem; height: 2rem; border-radius: 8px; }
+
+.lg-of .badge { align-self: center; }
+
+.lg-top h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 4.3vw, 3.4rem); line-height: 1.05; }
+
+.lg-top > div:last-child > p { margin: 0 0 1rem; color: var(--ink-soft); }
+
+.lg-top > div:last-child > p:last-child { margin-bottom: 0; }
+
+.lg-top > div:last-child > .lg-when { font-size: 0.9rem; color: var(--ink-faint); }
+
+.lg-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46rem); gap: 2.4rem clamp(2.6rem, 6vw, 5rem); align-items: start; padding-top: clamp(2.2rem, 4vw, 3.2rem); }
+
+.lg-nav { position: sticky; top: 1.6rem; }
+
+.lg-tabs { display: inline-flex; gap: 0.25rem; margin: 0; padding: 0.25rem; background: var(--paper-sunk); border: 1px solid var(--rule); border-radius: 10px; }
+
+.lg-tabs a { padding: 0.45rem 0.95rem; font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; border-radius: 7px; transition: color 180ms ease; }
+
+.lg-tabs a:hover { color: var(--ink); }
+
+.lg-tabs [aria-current] { color: var(--mohur-on-accent); background: var(--accent); }
+
+.lg-list { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--rule); }
+
+.lg-list a { display: block; margin-left: -2px; padding: 0.36rem 0 0.36rem 1rem; font-size: 0.94rem; line-height: 1.35; color: var(--ink-soft); text-decoration: none; border-left: 2px solid transparent; transition: color 180ms ease, border-color 180ms ease; }
+
+.lg-list a:hover { color: var(--ink); border-left-color: var(--accent); }
+
+.lg-text { display: grid; gap: clamp(2.6rem, 5vw, 3.6rem); min-width: 0; }
+
+.lg-text section { scroll-margin-top: 1.4rem; }
+
+.lg-text h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 680; line-height: 1.2; letter-spacing: -0.022em; }
+
+.lg-text p { margin: 0; line-height: 1.62; color: var(--ink-soft); }
+
+.lg-text section > p + p { margin-top: 1rem; }
+
+.lg-text section > .lg-rows + p { margin-top: 1.4rem; }
+
+.lg-text section > p + .lg-rows { margin-top: 1.1rem; }
+
+.lg-text strong { font-weight: 650; color: var(--ink); }
+
+.lg-text a { color: var(--link); }
+
+.lg-rows { margin: 0; padding: 0; list-style: none; background: var(--rootwell-card); border: 1px solid var(--rule); border-radius: 16px; }
+
+.lg-rows > li { display: flex; gap: 1rem; padding: 1.05rem 1.4rem; scroll-margin-top: 1rem; }
+
+.lg-rows > li + li { border-top: 1px solid var(--rule); }
+
+.lg-rows > li > div { flex: 1; min-width: 0; }
+
+.lg-rows p { font-size: 0.97rem; }
+
+.lg-rows > li > .rw-mark + div { padding-top: 0.34rem; }
+
+.lg-dn { font-weight: 750; letter-spacing: -0.04em; color: var(--ink); }
+
+.lg-dn b { color: var(--brand); }
+
+.lg-promises > li { padding-block: 1.5rem; }
+
+.lg-promises h3 { margin: 0 0 0.7rem; font-size: 1.08rem; font-weight: 670; line-height: 1.3; letter-spacing: -0.012em; }
+
+.lg-promises > li > div > p + p { margin-top: 0.8rem; }
+
+.lg-proof { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--paper-sunk); border-left: 3px solid var(--accent); border-radius: 4px 8px 8px 4px; }
+
+.lg-proof p { font-size: 0.92rem; }
+
+.lg-text code { padding: 0.06rem 0.32rem; font-family: var(--mono); font-size: 0.84em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 4px; }
+
+.lg-id code { color: var(--link); }
+
+.lg-text section:target > h2,
+.lg-promises > li:target h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+
+@media (max-width: 62rem) {
+  .lg-top,
+  .lg-main { grid-template-columns: minmax(0, 1fr); }
+
+  .lg-nav { position: static; }
+
+  .lg-side { grid-template-columns: auto auto; justify-content: space-between; align-items: center; justify-items: stretch; }
+
+  .lg-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; border-left: 0; }
+
+  .lg-list a { margin-left: 0; padding: 0.6rem 0; border-left: 0; border-bottom: 1px solid var(--rule); height: 100%; }
+}
+
+@media (max-width: 34rem) {
+  .lg-rows > li { padding-inline: 1.1rem; }
+
+  .lg-side { grid-template-columns: auto; justify-content: start; justify-items: start; margin-bottom: 0.6rem; }
+
+  .lg-promises > li { flex-direction: column; gap: 0.6rem; }
+
+  .lg-rows.lg-promises > li > .rw-mark + div { padding-top: 0; }
+}
+
 /*
   What was drawn for a screen, on paper. A printer is not given a page's
   grounds, so what is told apart by one is told apart by its ink instead: a
@@ -7049,9 +7172,11 @@ input:not(:checked):hover ~ .mh-b2 { background: var(--mohur-side); }
 
   .rw-win, .rw-card, .rw-paper, .rw-phone, .bt-pass, .rw-view, .dn-rules .bt-sees > * { box-shadow: none; }
 
+  .lg-nav, .lg-tabs { display: none; }
+
   .eyebrow { break-after: avoid; }
 
-  .policy, .rules > li, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .kb-hands > div, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three, .bt-knock-one, .dn-cards > li, .dn-pgp { break-inside: avoid; }
+  .policy, .rules > li, .team-card, .slip, .sign-up, .bt-scene, .bt-gate, .kb-hands > div, .rw-win, .rw-stops, .rw-result, .rw-desk, .rw-three, .bt-knock-one, .dn-cards > li, .dn-pgp, .lg-rows > li { break-inside: avoid; }
 
   /* The front page's rules and its three stops are longer than what a sheet
      has left under their heading, so they part between their cards. */

@@ -200,6 +200,31 @@ var pages = map[string]*page{
 		IconFile:    "/mohur.ico",
 		TouchIcon:   "/mohur-touch.png",
 	},
+	// Mohur's privacy page and its terms, Mohur's own two files; see policy.go.
+	"/mohur/privacy": {
+		Title:       "Mohur privacy — denyfirst",
+		Description: "What the Mohur app and a Mohur server keep and send, and seven promises with how to check each one.",
+		Fragment:    "assets/mohur-policy.html",
+		Data:        mustPolicy("assets/mohur-privacy.md", false),
+		Owner:       "mohur",
+		Card:        "/og-mohur.png",
+		CardAlt:     "mohur. Write to your partners. No server reads a word.",
+		Icon:        "/icon-mohur.svg",
+		IconFile:    "/mohur.ico",
+		TouchIcon:   "/mohur-touch.png",
+	},
+	"/mohur/terms": {
+		Title:       "Mohur terms of use — denyfirst",
+		Description: "What Mohur may be used for, who acts when somebody breaks the terms, and where your data is.",
+		Fragment:    "assets/mohur-policy.html",
+		Data:        mustPolicy("assets/mohur-terms.md", true),
+		Owner:       "mohur",
+		Card:        "/og-mohur.png",
+		CardAlt:     "mohur. Write to your partners. No server reads a word.",
+		Icon:        "/icon-mohur.svg",
+		IconFile:    "/mohur.ico",
+		TouchIcon:   "/mohur-touch.png",
+	},
 	// Keybash's page, before its release, in the same way: it says so on its
 	// first line, and what it states about Keybash is held to Keybash's source
 	// by TestTheKeybashPagesFactsAboutKeybashHold.
