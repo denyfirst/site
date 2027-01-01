@@ -101,7 +101,7 @@ last. A new release of Rootwell changes that one name:
 ```sh
 release=$(sed -n 's/^const RootwellRelease = "\(.*\)"$/\1/p' internal/site/site.go)
 git clone --depth 1 --branch "$release" https://github.com/denyfirst/rootwell ../rootwell-release
-ROOTWELL_RELEASE_CHECKOUT=../rootwell-release go test -run RootwellsInstallLines -v ./internal/site/
+ROOTWELL_RELEASE_CHECKOUT=../rootwell-release go test -run 'RootwellsInstallLines|RootwellWindowsMenu' -v ./internal/site/
 sh scripts/try-rootwell-lines.sh ../rootwell-release/docs/install.md "$release"
 ```
 
