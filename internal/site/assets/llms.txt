@@ -11,9 +11,7 @@
 - [{{.Name}}]({{.Home}}): {{.What}}{{if not .Page}} ([llms.txt]({{.Home}}llms.txt)){{end}}
 {{- end}}
 
-## Coming soon
-
-Not available yet.
+## Not released yet
 {{range .Coming}}
 - [{{.Name}}]({{$.SiteURL}}{{.Page}}): {{.What}}
 {{- end}}

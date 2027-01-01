@@ -1,9 +1,9 @@
 <!--
   Keybash's page, before its release. It opens with three steps, from Connect
-  through Keybash to the server; then Keybash itself in a browser window, who
-  may look for a key and what they find, an hour that is asked for and ends, a
-  passkey or a code, what is written down, what stays on one's own server, and
-  six habits with what stands in their place.
+  through Keybash to the server; then Keybash itself in a browser window and on
+  a phone, who may look for a key and what they find, an hour that is asked for
+  and ends, a passkey or a code, what is written down, what stays on one's own
+  server, and seven habits with what stands in their place.
   What it says about Keybash is in Keybash's own files first, and
   TestTheKeybashPagesFactsAboutKeybashHold reads it against a checkout of it.
   Everything that can be pressed is a radio button or a checkbox under its own
@@ -385,6 +385,67 @@
           <div class="kb-task">
             <i></i><i></i><i></i><span>10:24</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--
+    The same Keybash on a phone: a terminal with the keys a phone's keyboard
+    does not have, and a Windows desktop with the whole screen as a touchpad,
+    and a server's files. Ctrl lights up and waits for C, and the four touches show what each does.
+  -->
+  <div class="kb-hand">
+    <div class="band-head">
+      <div>
+        <h3 class="band-title">On a phone too.</h3>
+      </div>
+      <p class="band-note rw-comment">The same page, in the phone&rsquo;s browser, with the keys a phone&rsquo;s own keyboard does not have.</p>
+    </div>
+    <div class="kb-hands">
+      <div class="kb-hand-ssh">
+        <h4>A terminal</h4>
+        <p class="kb-hint" aria-live="polite"><span class="kb-tap-1">Press Ctrl</span><span class="kb-tap-2">Now press C</span><span class="kb-tap-3">It stopped</span></p>
+        <div class="kb-held">
+          <div class="rw-phone kb-ph"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 51 12" aria-hidden="true"><rect y="7.6" width="2.7" height="4.4" rx="0.8"/><rect x="4" y="5.2" width="2.7" height="6.8" rx="0.8"/><rect x="8" y="2.6" width="2.7" height="9.4" rx="0.8"/><rect x="12" width="2.7" height="12" rx="0.8"/><path d="M19.4 4.6a7 7 0 0 1 9.6 0M21.4 7.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="24.2" cy="10.4" r="1.2"/><path d="M35.6 1.1h10.2a2.4 2.4 0 0 1 2.4 2.4v5a2.4 2.4 0 0 1-2.4 2.4H35.6a2.4 2.4 0 0 1-2.4-2.4v-5a2.4 2.4 0 0 1 2.4-2.4z"/><rect x="35" y="2.9" width="9.6" height="6.2" rx="1.2"/><rect x="49.6" y="4.2" width="1.4" height="3.6" rx="0.7"/></svg></i>
+            <div class="kb-ph-in">
+              <p class="kb-sbar"><b class="kb-word">keybash<span class="bt-stop">.</span></b><span class="kb-chip kb-on">SSH</span><span class="kb-at">web-01</span></p>
+              <pre class="kb-term"><span><b>web-01:~$ </b>tail -f deploy.log</span>
+<span class="kb-out">10:02 release 4.2 unpacked</span>
+<span class="kb-out">10:03 every check passed</span>
+<span class="kb-out">10:03 release 4.2 is live</span>
+<span class="kb-tap-run"><i class="kb-caret"></i></span><span class="kb-tap-end">^C</span>
+<span class="kb-tap-end"><b>web-01:~$ </b><i class="kb-caret"></i></span></pre>
+              <p class="kb-row"><span>Esc</span><span>Tab</span><span class="kb-k"><input type="radio" name="kb-tap" id="kb-tap-ctrl" value="ctrl" aria-label="Ctrl"><b>Ctrl</b></span><span><svg class="rw-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span><svg class="rw-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span><svg class="rw-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span><svg class="rw-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></p>
+              <div class="kb-board"><p><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></p><p><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></p><p><b>z</b><b>x</b><span class="kb-k"><input type="radio" name="kb-tap" id="kb-tap-c" value="c" aria-label="C"><b>c</b></span><b>v</b><b>b</b><b>n</b><b>m</b></p></div>
+            </div>
+          </div>
+          <span class="rw-over kb-tap-again"><input type="radio" name="kb-tap" id="kb-tap-ask" value="ask" checked><label class="rw-again" for="kb-tap-ask"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>
+        </div>
+      </div>
+      <div class="kb-hand-rdp">
+        <h4>A Windows desktop</h4>
+        <p class="kb-hint">The whole screen is a touchpad</p>
+        <div class="kb-side" aria-hidden="true">
+          <div class="kb-side-in"><div class="kb-desk"><div class="kb-win"><p>Bookings<i></i></p><div class="kb-roll"><ul><li><b>09:30</b>Room 2</li><li><b>11:00</b>Room 1</li><li><b>14:15</b>Room 4</li><li><b>15:00</b>Room 2</li><li><b>16:30</b>Room 3</li><li><b>17:00</b>Room 1</li></ul></div></div><div class="kb-task"><i></i><i></i><i></i><span>10:24</span></div><svg class="kb-point" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5v16l4-3.6 2.7 6 2.7-1.2-2.7-5.9h5.3z"/></svg></div></div>
+          <i class="kb-tip kb-tip-1"></i><i class="kb-tip kb-tip-2"></i>
+        </div>
+        <div class="kb-touch" role="radiogroup" aria-label="What a finger does">
+          <span class="rw-key"><input type="radio" name="kb-touch" id="kb-touch-move" value="move" checked><label for="kb-touch-move"><svg class="kb-draw" viewBox="0 0 48 48" aria-hidden="true"><path class="kb-trail" d="M9 37C12 24 20 17 29 15.5"/><circle class="kb-was" cx="8.5" cy="39" r="2.5"/><circle cx="35.5" cy="14.5" r="6.5"/></svg><span><strong>One finger</strong><small>moves the pointer</small></span></label></span><span class="rw-key"><input type="radio" name="kb-touch" id="kb-touch-tap" value="tap"><label for="kb-touch-tap"><svg class="kb-draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="6.5"/><path d="M12.3 26a11.7 11.7 0 0 1 23.4 0M6.5 26a17.5 17.5 0 0 1 35 0"/></svg><span><strong>A tap</strong><small>clicks</small></span></label></span><span class="rw-key"><input type="radio" name="kb-touch" id="kb-touch-scroll" value="scroll"><label for="kb-touch-scroll"><svg class="kb-draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="11.5" cy="24" r="6.5"/><circle cx="36.5" cy="24" r="6.5"/><path d="M24 7v34M19 12l5-5 5 5M19 36l5 5 5-5"/></svg><span><strong>Two fingers</strong><small>scroll</small></span></label></span><span class="rw-key"><input type="radio" name="kb-touch" id="kb-touch-pinch" value="pinch"><label for="kb-touch-pinch"><svg class="kb-draw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="31" r="6.5"/><circle cx="31" cy="17" r="6.5"/><path d="M10.5 37.5L5 43M5 36.5v6.5h6.5M37.5 10.5L43 5M36.5 5H43v6.5"/></svg><span><strong>A pinch</strong><small>makes it larger</small></span></label></span>
+        </div>
+      </div>
+      <div class="kb-hand-files">
+        <h4>Files</h4>
+        <p class="kb-hint" aria-live="polite"><span class="kb-send-1">Press Upload</span><span class="kb-send-2">It is on the server</span></p>
+        <div class="kb-held">
+          <div class="rw-phone kb-ph kb-pf"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 51 12" aria-hidden="true"><rect y="7.6" width="2.7" height="4.4" rx="0.8"/><rect x="4" y="5.2" width="2.7" height="6.8" rx="0.8"/><rect x="8" y="2.6" width="2.7" height="9.4" rx="0.8"/><rect x="12" width="2.7" height="12" rx="0.8"/><path d="M19.4 4.6a7 7 0 0 1 9.6 0M21.4 7.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="24.2" cy="10.4" r="1.2"/><path d="M35.6 1.1h10.2a2.4 2.4 0 0 1 2.4 2.4v5a2.4 2.4 0 0 1-2.4 2.4H35.6a2.4 2.4 0 0 1-2.4-2.4v-5a2.4 2.4 0 0 1 2.4-2.4z"/><rect x="35" y="2.9" width="9.6" height="6.2" rx="1.2"/><rect x="49.6" y="4.2" width="1.4" height="3.6" rx="0.7"/></svg></i>
+            <div class="kb-ph-in">
+              <p class="kb-pf-bar"><span><svg class="rw-i" aria-hidden="true"><use href="#i-server"/></svg></span><b>nas-01</b><small>deploy</small></p>
+              <p class="kb-pf-tools"><span><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg>Home</span><span class="kb-pf-up"><input type="radio" name="kb-send" id="kb-send-go" value="go" aria-label="Upload rack.jpg"><b><svg class="rw-i" aria-hidden="true"><use href="#i-upload"/></svg>Upload</b></span></p>
+              <ul><li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><span><b>backups</b><small>Yesterday, 09:00</small></span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-folder"/></svg><span><b>photos</b><small>Monday, 16:40</small></span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><span><b>network-plan.pdf</b><small>420 KB &middot; Monday, 16:38</small></span></li><li class="kb-pf-new"><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><span><b>rack.jpg</b><small>3.1 MB &middot; just now</small></span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><span><b>restore.sh</b><small>1.2 KB &middot; 2 December, 11:05</small></span></li><li><svg class="rw-i" aria-hidden="true"><use href="#i-file"/></svg><span><b>wiring.pdf</b><small>1.8 MB &middot; 2 December, 11:02</small></span></li></ul>
+              <p class="kb-pf-sent"><b>rack.jpg</b><small>Uploaded &middot; 3.1 MB</small><i></i></p>
+            </div>
+          </div>
+          <span class="rw-over kb-tap-again kb-send-again"><input type="radio" name="kb-send" id="kb-send-ask" value="ask" checked><label class="rw-again" for="kb-send-ask"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>
         </div>
       </div>
     </div>
@@ -889,7 +950,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
   <div class="band-head">
     <div>
       <p class="eyebrow">07 / Why Keybash</p>
-      <h2 class="band-title">Six worries fewer.</h2>
+      <h2 class="band-title">Seven worries fewer.</h2>
     </div>
     <p class="band-note rw-comment">Each row names the tests in Keybash&rsquo;s source that fail if it stops being true.</p>
   </div>
@@ -900,6 +961,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
     <li><div class="rule-main"><span class="rule-no" aria-hidden="true">04</span><div><p class="kb-usual"><s>A shared login, and a log that says &ldquo;deploy&rdquo;</s></p><h3>One record, by person.</h3><p>Who opened what, and which command they typed. A line that cannot be written down does not run, and a changed record shows where.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A command goes to the server only after its entry is written. <code>Test<wbr>Commands<wbr>Unrecorded<wbr>Never<wbr>Run</code> <code>Test<wbr>Activity<wbr>Shows<wbr>Where<wbr>It<wbr>Was<wbr>Changed</code></p></li>
     <li><div class="rule-main"><span class="rule-no" aria-hidden="true">05</span><div><p class="kb-usual"><s>One program that can reach everything</s></p><h3>It cannot wander off.</h3><p>The part that opens your servers reaches them and your own network. The kernel refuses it every other address, even if somebody breaks into it.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> An address outside is tried, and the kernel refuses it. <code>Test<wbr>Keybash<wbr>Systemd<wbr>Service<wbr>Boundary</code> <code>Test<wbr>Service<wbr>Plan<wbr>Denies<wbr>Every<wbr>Address<wbr>Outside<wbr>The<wbr>Target<wbr>Networks</code></p></li>
     <li><div class="rule-main"><span class="rule-no" aria-hidden="true">06</span><div><p class="kb-usual"><s>A stolen session cookie</s></p><h3>It opens nothing.</h3><p>A session needs a second secret, which the browser keeps for Keybash&rsquo;s address alone and never sends anywhere else.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A request with the right cookie alone gets the answer of a stranger. <code>Test<wbr>The<wbr>Cookie<wbr>Alone<wbr>Opens<wbr>Nothing</code></p></li>
+    <li><div class="rule-main"><span class="rule-no" aria-hidden="true">07</span><div><p class="kb-usual"><s>A gateway that draws every desktop itself</s></p><h3>Your own graphics card draws it.</h3><p>Windows&rsquo; picture passes through Keybash to your browser, which draws it on your device, and a terminal too. Keybash&rsquo;s server draws nothing.</p></div></div><p class="rule-proof"><span class="rule-proof-label">Held by</span> A terminal is drawn on the graphics card, and goes on without one. <code>Test<wbr>Browser<wbr>Terminal<wbr>On<wbr>The<wbr>GPU</code></p></li>
   </ol>
 </section>
 
@@ -919,6 +981,7 @@ e34b 7c01 d8a6 2f9d 480c b5e7 63fa 1e94</pre>
       <dl class="team-card-rows">
         <div><dt>Runs on</dt><dd>Your own Linux server</dd></div>
         <div><dt>Opens</dt><dd>SSH terminals, RDP desktops, files</dd></div>
+        <div><dt>From</dt><dd>A browser, on a computer or a phone</dd></div>
         <div><dt>On your servers</dt><dd>Nothing to install</dd></div>
         <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
         <div><dt>Reports to us</dt><dd>Nothing</dd></div>

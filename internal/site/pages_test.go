@@ -101,7 +101,7 @@ func TestWhatLLMsTxtStatesIsSo(t *testing.T) {
 	if !strings.Contains(body, "- [Source code](https://github.com/denyfirst)\n") {
 		t.Error("llms.txt does not lead to the organisation's source, every repository of it")
 	}
-	coming, ok := between(body, "## Coming soon\n\nNot available yet.\n", "\n## ")
+	coming, ok := between(body, "## Not released yet\n", "\n## ")
 	if !ok {
 		t.Fatal("llms.txt does not say what is coming, and that none of it is available")
 	}
