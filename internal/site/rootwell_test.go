@@ -541,6 +541,33 @@ func TestTheProductPagesStandStillWhenAsked(t *testing.T) {
 	}
 }
 
+// The window's menu is that of the Rootwell the page installs: its pages, in
+// its order. It is read at the release and not on main, which carries a page
+// for the next release before anybody can have it.
+func TestTheRootwellWindowsMenuIsTheReleases(t *testing.T) {
+	root := os.Getenv("ROOTWELL_RELEASE_CHECKOUT")
+	if root == "" {
+		t.Skip("ROOTWELL_RELEASE_CHECKOUT names no checkout of denyfirst/rootwell at " + RootwellRelease)
+	}
+	body, err := os.ReadFile(filepath.Join(root, "web", "workbench", "certificates.html"))
+	if err != nil {
+		t.Fatalf("Rootwell's page of certificates at %s: %v", RootwellRelease, err)
+	}
+	menu := func(s, item string) []string {
+		var names []string
+		for _, m := range regexp.MustCompile(item).FindAllStringSubmatch(s, -1) {
+			names = append(names, m[1])
+		}
+		return names
+	}
+	theirs, _ := between(string(body), `<div class="rail-pages">`, `<div class="rail-foot">`)
+	ours, _ := between(pageBody(t, "/rootwell"), `<fieldset class="rw-menu">`, "</fieldset>")
+	want, got := menu(theirs, `</svg>([^<]+)</a>`), menu(ours, `</svg>([^<]+)</label>`)
+	if len(want) == 0 || !slices.Equal(got, want) {
+		t.Errorf("the window's menu is %q, and that of Rootwell %s is %q", got, RootwellRelease, want)
+	}
+}
+
 // What the page says about Rootwell is what Rootwell's own files say. Its
 // repository is public, so CI clones it as it clones Porch, and a sentence
 // there that changes is seen here. Where the page says it in fewer words,
@@ -817,21 +844,6 @@ func TestTheRootwellPagesFactsAboutRootwellHold(t *testing.T) {
 		if !strings.Contains(files[c.where], c.quote) {
 			t.Errorf("Rootwell's %s no longer says %q, which the page rests on: %q", c.where, c.quote, c.page)
 		}
-	}
-
-	// The window's menu is Rootwell's own: its pages, in its order.
-	menu := func(s, item string) []string {
-		var names []string
-		for _, m := range regexp.MustCompile(item).FindAllStringSubmatch(s, -1) {
-			names = append(names, m[1])
-		}
-		return names
-	}
-	theirs, _ := between(raw(certificates), `<div class="rail-pages">`, `<div class="rail-foot">`)
-	ours, _ := between(main, `<fieldset class="rw-menu">`, "</fieldset>")
-	want, got := menu(theirs, `</svg>([^<]+)</a>`), menu(ours, `</svg>([^<]+)</label>`)
-	if len(want) != 9 || !slices.Equal(got, want) {
-		t.Errorf("the window's menu is %q, and Rootwell's is %q", got, want)
 	}
 
 	// Each test a promise is held by is in Rootwell's source, and among those
