@@ -710,17 +710,16 @@ func TestWhatWeSayIsAComment(t *testing.T) {
 	}
 }
 
-// One phone is drawn on the products' pages, and it is a phone: twice as tall
-// as it is wide, with what a phone has on its glass. A place may say how wide
-// its phone is and nothing else, so none is squat again.
 func TestTheRoundArrowStartsEveryRowAgain(t *testing.T) {
 	// It is a sign without words, so a screen reader is told what it does.
-	again := regexp.MustCompile(`<span class="rw-over"><input type="radio" name="[a-z-]+" id="([a-z-]+)" value="ask" checked><label class="rw-again" for="([a-z-]+)"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>`)
-	for _, path := range []string{"/keybash", "/rootwell", "/borte"} {
+	again := regexp.MustCompile(`<span class="rw-over(?: kb-[a-z -]+)?"><input type="radio" name="[a-z-]+" id="([a-z-]+)" value="ask" checked><label class="rw-again" for="([a-z-]+)"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>`)
+	// Two of Keybash's three phones have one as well: the turned one is at its
+	// beginning wherever it is pressed.
+	for path, want := range map[string]int{"/keybash": 4, "/rootwell": 2, "/borte": 2} {
 		page := pageBody(t, path)
 		found := again.FindAllStringSubmatch(page, -1)
-		if rows := strings.Count(page, `<ol class="rw-stops">`); len(found) != 2 || rows != 2 || strings.Count(page, "rw-again") != len(found) {
-			t.Errorf("%s: %d of %d rows can be started again", path, len(found), rows)
+		if rows := strings.Count(page, `<ol class="rw-stops">`); len(found) != want || rows != 2 || strings.Count(page, "rw-again") != len(found) {
+			t.Errorf("%s: %d things can be started again, not %d, and it has %d rows", path, len(found), want, rows)
 		}
 		for _, m := range found {
 			if m[1] != m[2] {
@@ -739,6 +738,9 @@ func TestTheRoundArrowStartsEveryRowAgain(t *testing.T) {
 	}
 }
 
+// One phone is drawn on the products' pages, and it is a phone: twice as tall
+// as it is wide, with what a phone has on its glass. A place may say how wide
+// its phone is and nothing else, so none is squat again.
 func TestThePhoneIsTheSameOneEverywhere(t *testing.T) {
 	sheet := stylesheet(t)
 	if rule := cssRule(t, sheet, ".rw-phone"); !strings.Contains(rule, "height: calc(var(--w) * 2.06);") || !strings.Contains(rule, "width: var(--w);") {
@@ -755,5 +757,14 @@ func TestThePhoneIsTheSameOneEverywhere(t *testing.T) {
 		if phones != want || lines != want {
 			t.Errorf("%s draws %d phones, %d of them with the line at the top, not %d", path, phones, lines, want)
 		}
+	}
+	// Keybash's own two are the same phone with a screen that reaches its edges,
+	// and a third is that phone on its side: as wide as they are tall.
+	body := pageBody(t, "/keybash")
+	if n := len(regexp.MustCompile(`<div class="rw-phone kb-ph(?: kb-pf)?"><i class="rw-line" aria-hidden="true"><b>10:24</b><svg`).FindAllString(body, -1)); n != 2 || strings.Count(body, `class="kb-side"`) != 1 {
+		t.Errorf("/keybash draws %d phones held upright with a screen of Keybash's, not two and one on its side", n)
+	}
+	if hands, side := cssRule(t, sheet, ".kb-hands"), cssRule(t, sheet, ".kb-side"); !strings.Contains(hands, "--kb-two: calc(var(--kb-w) * 2.06);") || !strings.Contains(side, "--kb-h: calc(var(--kb-two) / 2.06);") || !strings.Contains(side, "height: var(--kb-h);") {
+		t.Error("the phone on its side is not the size of the two held upright")
 	}
 }
