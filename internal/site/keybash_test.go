@@ -89,6 +89,7 @@ func TestKeybashsPageIsTheStylesheetAlone(t *testing.T) {
 	ids := pressed(t, main, "kb", map[string]choice{
 		"kb-go": {2, "ssh"}, "kb-page": {7, "servers"}, "kb-open": {8, "none"}, "kb-acc": {3, "deploy"}, "kb-tab": {4, "all"},
 		"kb-look": {4, "browser"}, "kb-ask": {3, "ask"}, "kb-with": {2, "passkey"}, "kb-code": {3, "ask"}, "kb-rec": {4, "terminal"},
+		"kb-tap": {3, "ask"}, "kb-touch": {4, "move"}, "kb-send": {2, "ask"},
 	})
 	sheet := comments.ReplaceAllString(stylesheet(t), "")
 	hidden := func(rule string) {
@@ -155,6 +156,25 @@ func TestKeybashsPageIsTheStylesheetAlone(t *testing.T) {
 			t.Errorf("the page has no %s", id)
 		}
 	}
+	// On a phone, Ctrl waits for C and C is not there to be pressed before it;
+	// what it stopped, what was uploaded, and the way back are not said before
+	// they are. Each of the four touches moves something of its own.
+	hidden(`.kb-hand:not(:has(#kb-tap-c:checked)) .kb-tap-end`)
+	hidden(`.kb-hand:has(#kb-tap-c:checked) .kb-tap-run`)
+	hidden(`.kb-hand:has(#kb-tap-ask:checked) #kb-tap-c`)
+	hidden(`.kb-hand:not(:has(#kb-send-go:checked)) :is(.kb-send-2, .kb-pf-new, .kb-pf-sent)`)
+	for _, want := range []string{
+		`.kb-hand:has(#kb-tap-c:checked) .kb-hand-ssh .rw-again,`,
+		`.kb-hand:has(#kb-send-go:checked) .kb-send-again .rw-again { visibility: visible; transform: none; }`,
+		`.kb-hand:has(#kb-touch-move:checked) .kb-tip-1 {`,
+		`.kb-hand:has(#kb-touch-tap:checked) .kb-roll li:nth-child(2) {`,
+		`.kb-hand:has(#kb-touch-scroll:checked) .kb-roll ul {`,
+		`.kb-hand:has(#kb-touch-pinch:checked) .kb-desk {`,
+	} {
+		if !strings.Contains(sheet, "  "+want) {
+			t.Errorf("a press on the phone changes nothing: no %q", want)
+		}
+	}
 	// Access is not there before it is given, and given is not said before it is.
 	for _, want := range []string{
 		`.kb-access:has([value="ask"]:checked) .kb-then,`,
@@ -165,8 +185,8 @@ func TestKeybashsPageIsTheStylesheetAlone(t *testing.T) {
 			t.Errorf("the page shows access before it is given: no %q", want)
 		}
 	}
-	if n := strings.Count(main, `aria-live="polite"`); n != 3 {
-		t.Errorf("%d parts of the page say that they changed, not the opening, who looks and what is written down", n)
+	if n := strings.Count(main, `aria-live="polite"`); n != 5 {
+		t.Errorf("%d parts of the page say that they changed, not the opening, a phone's terminal and files, who looks and what is written down", n)
 	}
 }
 
@@ -215,11 +235,14 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		shellAt   = "web/custody-workspace.html"
 		wordsAt   = "web/custody.mjs"
 		alertsAt  = "internal/alerts/message.go"
+		videoAt   = "docs/adr/0008-video-path.md"
+		movedAt   = "web/files.mjs"
+		narrowAt  = "web/files.css"
 		signInAt  = "web/custody-login.html"
 		sessionAt = "internal/identity/lab.go"
 	)
 	files := map[string]string{}
-	for _, name := range []string{readmeAt, guideAt, heldAt, planAt, roadAt, statusAt, freeAt, shellAt, wordsAt, signInAt, alertsAt} {
+	for _, name := range []string{readmeAt, guideAt, heldAt, planAt, roadAt, statusAt, freeAt, shellAt, wordsAt, signInAt, alertsAt, videoAt, movedAt, narrowAt} {
 		files[name] = read(name)
 	}
 	main, ok := between(pageBody(t, "/keybash"), "<main>", "</main>")
@@ -242,8 +265,8 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		t.Fatal("the Keybash page does not say why Keybash")
 	}
 	items := strings.Split(rows, `<span class="rule-no" aria-hidden="true">`)[1:]
-	if len(items) != 6 || !strings.Contains(main, `<h2 class="band-title">Six worries fewer.</h2>`) {
-		t.Fatalf("the Keybash page has %d rows, and its heading says six", len(items))
+	if len(items) != 7 || !strings.Contains(main, `<h2 class="band-title">Seven worries fewer.</h2>`) {
+		t.Fatalf("the Keybash page has %d rows, and its heading says seven", len(items))
 	}
 	var source strings.Builder
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
@@ -309,6 +332,17 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		{"Ends it and keeps them out of that account, until somebody unblocks them.", "It ends the session and blocks the person on that account in one step, until you unblock them", guideAt},
 		{"carol needs an approver's yes each time, for up to 4 hours.", "the longest time (15 minutes to 7 days; 4 hours unless changed)", guideAt},
 
+		// On a phone.
+		{"The same page, in the phone's browser, with the keys a phone's own keyboard does not have.", "On a phone or a tablet a terminal has the keys its keyboard does not", guideAt},
+		{"It stopped", "Ctrl, then C, stops a command.", guideAt},
+		{"The whole screen is a touchpad", "has the whole screen as a touchpad", guideAt},
+		{"One finger moves the pointer", "One finger moves the pointer, and a tap clicks where the pointer is.", guideAt},
+		{"A tap clicks", "a tap clicks where the pointer is", guideAt},
+		{"Two fingers scroll", "Two fingers up or down scroll.", guideAt},
+		{"A pinch makes it larger", "A pinch makes the picture larger", guideAt},
+		{"Uploaded · 3.1 MB", "Uploaded · ${bytes(file.size)}", movedAt},
+		{"420 KB · Monday, 16:38", "Phones: the name carries size and time under it", narrowAt},
+
 		// The key.
 		{"restrict,pty ssh-ed25519 AAAA", "leaves only as signatures and its line restrict,pty <key> keybash", heldAt},
 		{"Keybash makes the key itself and shows only its public half.", "the public half of its key", planAt},
@@ -365,6 +399,9 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 		{"If another answers in its place, Keybash stops before it sends a password or a signature.", "Changed server host keys stop before user authentication", heldAt},
 		{"The kernel refuses it every other address, even if somebody breaks into it.", "the kernel denies every other address to its unit", heldAt},
 		{"A request with the right cookie alone gets the answer of a stranger.", "the answer is that of someone signed out", heldAt},
+		{"which draws it on your device", "draws the desktop on the GPU, decodes its video and sends input", planAt},
+		{"Keybash's server draws nothing.", "The Keybash host does none of this work", videoAt},
+		{"From A browser, on a computer or a phone", "Managing connections is meant to work on a phone, and so are a terminal, which has the keys a phone's keyboard does not, and a desktop, whose screen is a touchpad there", planAt},
 		{"A trial on real Linux and Windows servers with Chrome, Edge, Firefox and Safari.", "real Linux and Windows servers with Chrome, Edge, Firefox and Safari", roadAt},
 		{"Licence AGPL-3.0", "It is licensed under the AGPL-3.0", readmeAt},
 		{"Free, for good", "What stays free, for good", freeAt},

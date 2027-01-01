@@ -146,11 +146,12 @@ jobs:
           git -C "${RUNNER_TEMP}/release" fetch -q --depth 1 origin "refs/tags/${release}"
           git -C "${RUNNER_TEMP}/release" checkout -q FETCH_HEAD
 
-      - name: Hold the page's lines to that release's guide
+      - name: Hold the page's lines to that release's guide, and its window's menu to its own
         run: |
-          ROOTWELL_RELEASE_CHECKOUT="${RUNNER_TEMP}/release" go test -run RootwellsInstallLines -v ./internal/site/ \
+          ROOTWELL_RELEASE_CHECKOUT="${RUNNER_TEMP}/release" go test -run 'RootwellsInstallLines|RootwellWindowsMenu' -v ./internal/site/ \
             | tee "${RUNNER_TEMP}/lines.log"
           grep -q -- '--- PASS: TestRootwellsInstallLinesAreItsOwn' "${RUNNER_TEMP}/lines.log"
+          grep -q -- '--- PASS: TestTheRootwellWindowsMenuIsTheReleases' "${RUNNER_TEMP}/lines.log"
 
       # As a reader pastes them, against what is published. The last line hands
       # what the others checked to root, and is not run.
