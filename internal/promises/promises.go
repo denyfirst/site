@@ -85,9 +85,7 @@ type Product struct {
 	// Page is this site's own page about a product, where it has one: the
 	// address the menu and llms.txt link one that is being built by, and the
 	// address of the card the front page gives it, in place of a line among
-	// the others. Empty for Porch, whose page is on its own name, and for a
-	// product being built with no page yet, which is then named and not
-	// linked.
+	// the others. Empty for Porch alone, whose page is on its own name.
 	Page string
 }
 
@@ -129,11 +127,10 @@ var Products = []Product{
 // between Borte's blue and Keybash's cyan. Keybash is the largest of the five
 // and moves to the front on the day it is released.
 //
-// A product being built has no address until this site has a page about it,
-// and that page says on its first line that it is not released. Until then a
-// link would send a reader to a promise nobody has made. Borte and Keybash have
-// theirs because their design and their undertakings were settled in their
-// source before their release; Mohur is named only.
+// A product being built is listed once this site has a page about it, and that
+// page says on its first line that it is not released. A link before that would
+// send a reader to a promise nobody has made. Each has its page because its
+// design and its undertakings were settled in its source before its release.
 //
 // A product moves to Products on the day it is released.
 var Coming = []Product{
@@ -145,6 +142,7 @@ var Coming = []Product{
 	{
 		Name: "Mohur",
 		What: "Private messages and files between organisations that each run their own server, end-to-end encrypted, with no central service.",
+		Page: "/mohur",
 	},
 	{
 		Name: "Keybash",

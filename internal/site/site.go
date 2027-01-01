@@ -108,7 +108,7 @@ type page struct {
 	SiteURL, PorchURL string
 
 	// Products is what the products menu names as released, and Coming what
-	// it names as coming soon.
+	// it names as not released yet.
 	Products, Coming []promises.Product
 
 	// Owner is whose page this is, and so whose colour its links and buttons
@@ -185,6 +185,20 @@ var pages = map[string]*page{
 		Icon:        "/icon-rootwell.svg",
 		IconFile:    "/rootwell.ico",
 		TouchIcon:   "/rootwell-touch.png",
+	},
+	// Mohur's page, before its release, in the same way: it says so on its first
+	// line, and what it states about Mohur is held to Mohur's source by
+	// TestTheMohurPagesFactsAboutMohurHold.
+	"/mohur": {
+		Title:       "Mohur — write to your partners, no server reads a word — denyfirst",
+		Description: "Mohur is a Windows app for end-to-end encrypted messages and files between organizations that each run their own server. Not released yet.",
+		Fragment:    "assets/mohur.html",
+		Owner:       "mohur",
+		Card:        "/og-mohur.png",
+		CardAlt:     "mohur. Write to your partners. No server reads a word.",
+		Icon:        "/icon-mohur.svg",
+		IconFile:    "/mohur.ico",
+		TouchIcon:   "/mohur-touch.png",
 	},
 	// Keybash's page, before its release, in the same way: it says so on its
 	// first line, and what it states about Keybash is held to Keybash's source
@@ -284,6 +298,14 @@ var files = map[string]servedFile{
 	"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "image/svg+xml"},
 	"/rootwell.ico":       {"assets/rootwell.ico", "image/x-icon"},
 	"/rootwell-touch.png": {"assets/rootwell-touch.png", "image/png"},
+
+	// Mohur's, in the same way: byte for byte the one Mohur's window and its
+	// place on the taskbar show (client/assets/mohur.svg in Mohur's repository,
+	// held here by TestTheMohurPagesFactsAboutMohurHold).
+	"/og-mohur.png":    {"assets/og-mohur.png", "image/png"},
+	"/icon-mohur.svg":  {"assets/mohur-icon.svg", "image/svg+xml"},
+	"/mohur.ico":       {"assets/mohur.ico", "image/x-icon"},
+	"/mohur-touch.png": {"assets/mohur-touch.png", "image/png"},
 
 	// Keybash's, in the same way. Keybash's own pages carry no tab icon yet;
 	// this is the one they are to have.

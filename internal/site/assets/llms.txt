@@ -15,7 +15,7 @@
 
 Not available yet.
 {{range .Coming}}
-- {{if .Page}}[{{.Name}}]({{$.SiteURL}}{{.Page}}){{else}}{{.Name}}{{end}}: {{.What}}
+- [{{.Name}}]({{$.SiteURL}}{{.Page}}): {{.What}}
 {{- end}}
 
 ## Pages
