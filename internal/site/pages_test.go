@@ -105,19 +105,13 @@ func TestWhatLLMsTxtStatesIsSo(t *testing.T) {
 	if !ok {
 		t.Fatal("llms.txt does not say what is coming, and that none of it is available")
 	}
-	links := 0
 	for _, p := range promises.Coming {
-		name := p.Name
-		if p.Page != "" {
-			name = "[" + p.Name + "](" + SiteURL + p.Page + ")"
-			links++
-		}
-		if !strings.Contains(coming, "- "+name+": "+p.What+"\n") {
-			t.Errorf("llms.txt does not name %s as coming", p.Name)
+		if !strings.Contains(coming, "- ["+p.Name+"]("+SiteURL+p.Page+"): "+p.What+"\n") {
+			t.Errorf("llms.txt does not name %s as coming, with its page", p.Name)
 		}
 	}
-	if strings.Count(coming, "](") != links {
-		t.Error("llms.txt links a coming product that has no page yet")
+	if strings.Count(coming, "](") != len(promises.Coming) {
+		t.Error("llms.txt names something as coming that the catalogue does not")
 	}
 
 	// "This site sets no cookie, loads nothing from another server, and
@@ -254,9 +248,8 @@ func frontScope(t *testing.T, name string) (does, never string) {
 }
 
 // The front page and the menu in the header name the same products, in one
-// order, and say the same about each: what can be had, and linked; a product
-// still being built that has a page here, whose card says it is not released;
-// and each other one, named as coming soon and linked nowhere.
+// order, and say the same about each: what can be had, and what is still being
+// built, whose card says it is not released. Each leads to its page.
 func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	front := pageBody(t, "/")
 	if len(promises.Coming) < 3 {
@@ -273,10 +266,7 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	}
 	for _, p := range promises.Coming {
 		all = append(all, p.Name)
-		badge[p.Name], status[p.Name] = `<span class="badge">Coming soon</span>`, "coming soon"
-		if p.Page != "" {
-			badge[p.Name], address[p.Name], status[p.Name] = `<span class="badge">Not released yet</span>`, p.Page, "not released yet"
-		}
+		badge[p.Name], address[p.Name], status[p.Name] = `<span class="badge">Not released yet</span>`, p.Page, "not released yet"
 		if what, _ := frontCard(t, p.Name); what != strings.ReplaceAll(p.What, "'", "’") {
 			t.Errorf("the front page's card for %s says %q, and the catalogue says it is for %q", p.Name, what, p.What)
 		}
@@ -299,8 +289,7 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 	named("the list of where each tool stops", `<p class="dn-edge-who"><svg class="dn-mark" aria-hidden="true"><use href="#m-[a-z]+"/></svg><span><strong>([^<]+)</strong>`, all)
 
 	// Each card carries the product's own mark, says what state it is in, and is
-	// one link to its page, over the whole of it. What has no page is no link,
-	// and shows no arrow.
+	// one link to its page, over the whole of it, with an arrow.
 	if n := strings.Count(front, "badge-live"); n != len(promises.Products) {
 		t.Errorf("%d places say that a product is available, and %d is", n, len(promises.Products))
 	}
@@ -310,12 +299,9 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 		if !strings.HasPrefix(card, `      <p class="dn-top"><svg class="dn-mark" aria-hidden="true"><use href="#m-`+mark+`"/></svg>`+badge[name]+"</p>\n") {
 			t.Errorf("the card for %s does not open on its mark and %s", name, pageText(badge[name]))
 		}
-		title, links := "<h3>"+name+"</h3>", 0
-		if address[name] != "" {
-			title, links = `<h3><a href="`+address[name]+`">`+name+"</a></h3>", 1
-		}
-		if !strings.Contains(card, title) || strings.Count(card, "<a ") != links || strings.Count(card, `class="dn-go"`) != links {
-			t.Errorf("the card for %s is not %q with %d link and as many arrows", name, title, links)
+		title := `<h3><a href="` + address[name] + `">` + name + "</a></h3>"
+		if !strings.Contains(card, title) || strings.Count(card, "<a ") != 1 || strings.Count(card, `class="dn-go"`) != 1 {
+			t.Errorf("the card for %s is not %q with that link and one arrow", name, title)
 		}
 		if !strings.Contains(front, `<use href="#m-`+mark+`"/></svg><span><strong>`+name+`</strong><small>`+status[name]+`</small></span></p>`) {
 			t.Errorf("where %s stops is said without its mark, or without that it is %s", name, status[name])
@@ -345,20 +331,14 @@ func TestTheCatalogueAndTheMenuNameTheSameProducts(t *testing.T) {
 			t.Errorf("%s: the products menu names %v, not %v", path, listed, all)
 		}
 		for _, p := range promises.Coming {
-			entry := `<li><span class="nav-menu-soon"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Coming soon</span></span></li>`
-			if p.Page != "" {
-				// A product with a page here is drawn as Porch is, and
-				// leads to that page, which says it is not released.
-				entry = `<li><a href="` + SiteURL + p.Page + `"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Not released yet</span></a></li>`
-			}
+			// Drawn as Porch is, and leads to its page here, which says it is
+			// not released.
+			entry := `<li><a href="` + SiteURL + p.Page + `"><span class="nav-menu-name">` + p.Name + `</span><span class="nav-menu-note">Not released yet</span></a></li>`
 			if !strings.Contains(menu, entry) {
 				t.Errorf("%s: the products menu does not name %s as the catalogue does", path, p.Name)
 			}
 			if strings.Contains(strings.ToLower(body), strings.ToLower(p.Name)+".denyfirst.dev") {
 				t.Errorf("%s links %s at an address of its own, which it does not have", path, p.Name)
-			}
-			if p.Page == "" && strings.Contains(body, p.Name+"</a>") {
-				t.Errorf("%s links %s, which has no page yet", path, p.Name)
 			}
 		}
 	}
@@ -469,11 +449,11 @@ func TestTheMailPolicyInTheZoneIsTheOneWeQuote(t *testing.T) {
 	}
 }
 
-// Mohur has no page here, and what the front page says it does and never does
-// is in its own README. Its repository is not public, so that is read where a
-// checkout of it is named, and held as it stands here everywhere else.
+// What the front page says Mohur does and never does is in Mohur's own README:
+// it carries files as well as messages. That is read where a checkout of Mohur
+// is named, as CI names one, and held as it stands here everywhere else.
 func TestWhatMohurDoesIsMohursOwn(t *testing.T) {
-	if does, never := frontScope(t, "Mohur"); does != "Carries messages that arrive already sealed" || never != "Lets a server read one" {
+	if does, never := frontScope(t, "Mohur"); does != "Carries messages and files already sealed" || never != "Lets a server read one" {
 		t.Errorf("the front page says Mohur %q and never %q; hold what replaced it", does, never)
 	}
 	root := os.Getenv("MOHUR_CHECKOUT")
@@ -484,8 +464,10 @@ func TestWhatMohurDoesIsMohursOwn(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if quote := "Servers carry only ciphertext"; !strings.Contains(flat(string(readme)), quote) {
-		t.Errorf("Mohur's README.md no longer says %q, which the front page rests on", quote)
+	for _, quote := range []string{"People send end-to-end encrypted one-to-one messages and files.", "Servers carry only ciphertext, and no central service is involved."} {
+		if !strings.Contains(flat(string(readme)), quote) {
+			t.Errorf("Mohur's README.md no longer says %q, which the front page rests on", quote)
+		}
 	}
 }
 
@@ -496,18 +478,17 @@ func TestTheFrontPagesMarksAreTheProductsIcons(t *testing.T) {
 	shapes := func(s string) string {
 		return strings.Join(regexp.MustCompile(`<(?:rect|path|circle)[^>]*>`).FindAllString(s, -1), "")
 	}
-	for _, name := range []string{"rootwell", "borte", "keybash"} {
+	for _, name := range []string{"rootwell", "borte", "mohur", "keybash"} {
 		mark, ok := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
 		icon := shapes(asset(t, "assets/"+name+"-icon.svg"))
 		if !ok || icon == "" || shapes(mark) != icon {
 			t.Errorf("the mark of %s in the front page is not its icon", name)
 		}
 	}
-	for _, name := range []string{"porch", "mohur"} {
-		mark, _ := between(front, `<symbol id="m-`+name+`" viewBox="0 0 32 32">`, "</symbol>")
-		if !strings.HasPrefix(mark, `<rect width="32" height="32" rx="7" fill="#16181d"/><path fill="#f0f0f2" d="`) || shapes(mark) != mark || strings.Count(mark, "<") != 3 {
-			t.Errorf("the mark of %s is not a letter and a stop on the ground the others have", name)
-		}
+	// Porch's page is on its own name, and so is its icon.
+	mark, _ := between(front, `<symbol id="m-porch" viewBox="0 0 32 32">`, "</symbol>")
+	if !strings.HasPrefix(mark, `<rect width="32" height="32" rx="7" fill="#16181d"/><path fill="#f0f0f2" d="`) || shapes(mark) != mark || strings.Count(mark, "<") != 3 {
+		t.Error("the mark of Porch is not a letter and a stop on the ground the others have")
 	}
 }
 
@@ -950,16 +931,16 @@ func TestTheFrontPagesFactsAboutPorchHold(t *testing.T) {
 
 	// What Porch checks, does and never does.
 	readme, checks := strings.Join(strings.Fields(read("README.md")), " "), strings.Join(strings.Fields(read("docs/checks.md")), " ")
-	if what, has := frontCard(t, "Porch"); what != "Checks what your servers show the outside world." || has != "TLS, web, mail, DNS, SSH and names" {
+	if what, has := frontCard(t, "Porch"); what != "Checks what your servers show the outside world, and the hosts inside your own network." || has != "TLS, web, mail, DNS, SSH and names" {
 		t.Errorf("the front page's card for Porch says %q and %q; hold what replaced it", what, has)
 	}
-	for _, quote := range []string{"| TLS |", "| Web |", "| Mail | SPF, DKIM, DMARC, MTA-STS", "| DNS | name servers, delegation, DNSSEC", "SSHFP, before any login |", "| Names |"} {
+	for _, quote := range []string{"| TLS |", "| Web |", "| Mail | SPF, DKIM, DMARC, MTA-STS", "| DNS | name servers, delegation, DNSSEC", "SSHFP, before any login |", "| Names |", "Inside your own network, an installation checks one host you name at a time, only within the ranges you list"} {
 		if !strings.Contains(readme, quote) {
 			t.Errorf("Porch's README.md no longer says %q, which the front page's card rests on", quote)
 		}
 	}
 	does, never := frontScope(t, "Porch")
-	if does != "Reads what a server shows any visitor" || never != "Tries an exploit or a password" {
+	if does != "Reads what a server shows, outside or in your network" || never != "Tries an exploit or a password" {
 		t.Errorf("the front page says Porch %q and never %q; hold what replaced it", does, never)
 	}
 	if !strings.Contains(checks, "no exploit is sent, no password is tried") {

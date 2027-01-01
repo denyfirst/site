@@ -433,7 +433,7 @@ func TestTheKeybashPagesFactsAboutKeybashHold(t *testing.T) {
 // one took the grounds of the step numbers off Borte's page, and no other test
 // saw it.
 func TestKeybashsRulesReachNoOtherPage(t *testing.T) {
-	part, ok := between(stylesheet(t), "/* ── Keybash's page", "/* ── denyfirst's front page")
+	part, ok := between(stylesheet(t), "/* ── Keybash's page", "/* ── Mohur's page")
 	if !ok {
 		t.Fatal("the stylesheet has no part for Keybash's page")
 	}

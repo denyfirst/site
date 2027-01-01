@@ -95,13 +95,46 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 
 	// Each owner's pages override four tokens with its own colours
 	// (body[data-owner="organisation"], body[data-owner="borte"],
-	// body[data-owner="rootwell"], body[data-owner="keybash"]); text is set in
-	// those there, so each owner's are held as well.
+	// body[data-owner="rootwell"], body[data-owner="mohur"],
+	// body[data-owner="keybash"]); text is set in those there, so each owner's
+	// are held as well.
 	owners := map[string]map[string]string{
 		"organisation": {"link": "brand-link", "tool": "brand", "accent": "brand-accent"},
 		"borte":        {"link": "borte-link", "tool": "borte-tool", "accent": "borte-accent"},
 		"rootwell":     {"link": "rootwell-link", "tool": "rootwell-tool", "accent": "rootwell-accent"},
+		"mohur":        {"link": "mohur-link", "tool": "mohur-tool", "accent": "mohur-link"},
 		"keybash":      {"link": "keybash-link", "tool": "keybash-tool", "accent": "keybash-accent"},
+	}
+	// Mohur's gold is a ground and never carries words, so what its page writes
+	// in the accent is held to what it writes links in, and there is none of it.
+	if regexp.MustCompile(`\.(?:mh|bt|rw)-[^{}]*\{[^}]*[\s{]color: var\(--accent\)`).MatchString(sheet) {
+		t.Error("something a page of a product may use is written in the accent, which Mohur's page cannot read")
+	}
+
+	// A person in Mohur's window is two letters in one of five colours, on
+	// that colour thinned over the card.
+	people := regexp.MustCompile(`--hue: var\(--(mohur-[a-z]+)\);`).FindAllStringSubmatch(sheet, -1)
+	if len(people) != 5 {
+		t.Errorf("the people of Mohur's window have %d colours, and this test knows five", len(people))
+	}
+	delete(used, "hue")
+	// The stop of a wordmark is part of a mark, as in its icon, and no word:
+	// Mohur's is its gold by day too, and that is the one thing set in it.
+	if n := len(regexp.MustCompile(`var\(--mohur-stop\)`).FindAllString(sheet, -1)); n != 1 || !strings.Contains(sheet, `[data-owner="mohur"] .bt-stop { color: var(--mohur-stop); }`) {
+		t.Errorf("%d things are written in the gold of Mohur's stop, which only the stop is light enough for", n)
+	}
+	delete(used, "mohur-stop")
+	for _, m := range people {
+		used[m[1]] = true
+	}
+	// What Mohur's part of the sheet writes in may stand in its window too.
+	part, _ := between(sheet, "/* ── Mohur's page", "/* ── denyfirst's front page")
+	window := map[string]bool{"mohur-tool": true, "mohur-link": true}
+	for _, m := range append(textColourPattern.FindAllStringSubmatch(part, -1), people...) {
+		window[m[1]] = true
+	}
+	if len(window) < 12 {
+		t.Errorf("found %d colours Mohur's window writes in, and there are more: the check reads too little", len(window))
 	}
 
 	for owner, overrides := range owners {
@@ -123,7 +156,12 @@ func TestEveryColourTextIsSetInIsLegible(t *testing.T) {
 					continue
 				}
 				on := []string{"paper", "paper-sunk"}
+				if owner == "mohur" && window[token] {
+					on = append(on, "mohur-paper", "mohur-side", "mohur-card")
+				}
 				switch {
+				case token == "mohur-on-accent":
+					on = []string{"mohur-accent", "mohur-accent-hover"}
 				case strings.HasPrefix(token, "term-"):
 					on = []string{"term-bg", "term-bar"}
 				case strings.HasPrefix(token, "slip-"):
@@ -222,7 +260,7 @@ func TestTheTypefaceIsServedFromHereAndIsTheOneChosen(t *testing.T) {
 	}
 	// Beside it the sheet asks for the mark at a comment, which is the mark of
 	// whose page it is: the picture that page already has in its tab.
-	want := []string{`"` + FontPath + `"`, `"/icon-denyfirst.svg"`, `"/icon-borte.svg"`, `"/icon-rootwell.svg"`, `"/icon-keybash.svg"`}
+	want := []string{`"` + FontPath + `"`, `"/icon-denyfirst.svg"`, `"/icon-borte.svg"`, `"/icon-rootwell.svg"`, `"/icon-keybash.svg"`, `"/icon-mohur.svg"`}
 	got := []string{}
 	for _, m := range regexp.MustCompile(`url\(([^)]*)\)`).FindAllStringSubmatch(sheet, -1) {
 		got = append(got, m[1])
@@ -230,7 +268,7 @@ func TestTheTypefaceIsServedFromHereAndIsTheOneChosen(t *testing.T) {
 	if !slices.Equal(got, want) {
 		t.Errorf("the stylesheet loads %v, and not %v", got, want)
 	}
-	for owner, icon := range map[string]string{"organisation": "/icon-denyfirst.svg", "borte": "/icon-borte.svg", "rootwell": "/icon-rootwell.svg", "keybash": "/icon-keybash.svg"} {
+	for owner, icon := range map[string]string{"organisation": "/icon-denyfirst.svg", "borte": "/icon-borte.svg", "rootwell": "/icon-rootwell.svg", "keybash": "/icon-keybash.svg", "mohur": "/icon-mohur.svg"} {
 		if !regexp.MustCompile(`body\[data-owner="` + owner + `"\] \{\n  --mark: +url\("` + regexp.QuoteMeta(icon) + `"\);`).MatchString(sheet) {
 			t.Errorf("a comment on a page of %s does not stand beside %s", owner, icon)
 		}
@@ -326,11 +364,11 @@ func TestTheStylesheetDrawsOnlyWhatIsHere(t *testing.T) {
 }
 
 // The organisation's pages keep the brand's red for their links and buttons;
-// Porch's violet is only Porch's card, and Borte's blue, Rootwell's graphite
-// and Keybash's cyan only their own pages and cards.
+// Porch's violet is only Porch's card, and Borte's blue, Rootwell's graphite,
+// Mohur's gold and Keybash's cyan only their own pages and cards.
 func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	sheet := stylesheet(t)
-	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte", "rootwell": "rootwell", "keybash": "keybash"} {
+	for owner, prefix := range map[string]string{"organisation": "brand", "borte": "borte", "rootwell": "rootwell", "mohur": "mohur", "keybash": "keybash"} {
 		tool := prefix + "-tool"
 		if owner == "organisation" {
 			tool = prefix
@@ -345,7 +383,7 @@ func TestTheOrganisationsPagesKeepTheBrandColour(t *testing.T) {
 	}
 	for path := range pages {
 		want := "organisation"
-		if path == "/borte" || path == "/rootwell" || path == "/keybash" {
+		if path == "/borte" || path == "/rootwell" || path == "/mohur" || path == "/keybash" {
 			want = path[1:]
 		}
 		if !strings.Contains(pageBody(t, path), `<body data-owner="`+want+`">`) {
@@ -550,7 +588,7 @@ func TestThePagesPrint(t *testing.T) {
 	}
 }
 
-// Borte's, Rootwell's and Keybash's pages and the front page are laid out by
+// The products' pages and the front page are laid out by
 // one rule. Three columns with one gap between them; what is written beside a
 // heading, where there is something to say, stands over the third, ends where
 // the heading ends and is four lines at the most; the heading of a step stands
@@ -596,8 +634,8 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 			t.Errorf("%s stands at the side at some width: %s", m[1], m[2])
 		}
 	}
-	number := regexp.MustCompile(`(?:<p class="bt-step bt-step-\d">|<h3>)<b>(\d)</b>`)
-	for path, least := range map[string]int{"/": 2, "/borte": 6, "/rootwell": 6, "/keybash": 7} {
+	number := regexp.MustCompile(`(?:<p class="bt-step (?:bt-step-|mh-s)\d">|<h3>)<b>(\d)</b>`)
+	for path, least := range map[string]int{"/": 2, "/borte": 6, "/rootwell": 6, "/keybash": 7, "/mohur": 7} {
 		body := pageBody(t, path)
 		heads, beside := strings.Split(body, `<div class="band-head">`)[1:], 0
 		for _, head := range heads {
@@ -642,7 +680,7 @@ func TestTheProductPagesStandOnOneGrid(t *testing.T) {
 // compares is set to be seen.
 func TestWhatWeSayIsAComment(t *testing.T) {
 	sheet := stylesheet(t)
-	for path, least := range map[string]int{"/": 3, "/borte": 12, "/rootwell": 12, "/keybash": 8} {
+	for path, least := range map[string]int{"/": 3, "/borte": 12, "/rootwell": 12, "/keybash": 8, "/mohur": 7} {
 		body := pageBody(t, path)
 		// One is never said straight under another: two are one, in two parts.
 		if two := regexp.MustCompile(`(?s)<(?:p|div) class="[^"]*\brw-comment\b[^"]*"[^>]*>(?:[^<]|<(?:/?(?:strong|em|span|a|code|small|b)\b)[^>]*>)*</p>\s*<(?:p|div) class="[^"]*\brw-comment\b`).FindString(body); two != "" {
@@ -689,6 +727,15 @@ func TestTheRoundArrowStartsEveryRowAgain(t *testing.T) {
 				t.Errorf("%s: the arrow presses %s, and lies over %s", path, m[2], m[1])
 			}
 		}
+	}
+	// Mohur's page has one row of stops, and the arrow that starts its opening
+	// again stands beside the window the message arrived in.
+	page := pageBody(t, "/mohur")
+	if found := again.FindAllStringSubmatch(page, -1); len(found) != 1 || found[0][1] != found[0][2] || strings.Count(page, `<ol class="rw-stops">`) != 1 {
+		t.Errorf("/mohur: %d rows of stops can be started again, not its one", len(found))
+	}
+	if !strings.Contains(page, `<span class="mh-over"><input type="radio" name="mh-hero" id="mh-hero-ready" value="ready" checked><label class="rw-again" for="mh-hero-ready"><svg class="rw-i" aria-hidden="true"><use href="#i-renew"/></svg><span class="visually-hidden">Start again</span></label></span>`) || strings.Count(page, "rw-again") != 2 {
+		t.Error("/mohur: the message in its opening cannot be sent again")
 	}
 }
 
