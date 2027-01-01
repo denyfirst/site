@@ -36,17 +36,23 @@ func pngShape(t *testing.T, name string, raw []byte) (width, height, colour int)
 }
 
 // ownIcon is the icon of each page that is a product's, in place of the mark.
-var ownIcon = map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg", "/keybash": "/icon-keybash.svg"}
+var ownIcon = map[string]string{"/borte": "/icon-borte.svg", "/rootwell": "/icon-rootwell.svg", "/mohur": "/icon-mohur.svg", "/keybash": "/icon-keybash.svg"}
 
 // The tab icons are marks and only shapes: nothing in them can run, load or
 // link anything. The organisation's pages show its mark, and a product's page
 // that product's, each once.
 func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
-	marks := map[string]struct{ file, label, stop string }{
-		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552"},
-		"/icon-borte.svg":     {"assets/borte-icon.svg", "borte", "#8fb0ff"},
-		"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "rootwell", "#959ba5"},
-		"/icon-keybash.svg":   {"assets/keybash-icon.svg", "keybash", "#22d3ee"},
+	// One family: the same square, the letter across it in the same white from
+	// 5.5 to 19.56, and the stop at 23.67, whatever the letter. Mohur's is its
+	// app's own file, byte for byte: an m is wider, so its letter begins
+	// further to the left, and its stop is a circle.
+	letter, stop := `<path fill="#f0f0f2" d="m5.5`, `<path fill="%s" d="m23.67 `
+	marks := map[string]struct{ file, label, colour, letter, stop string }{
+		"/icon-denyfirst.svg": {"assets/denyfirst.svg", "denyfirst", "#ed4552", `<path fill="#f0f0f2" d="m`, stop},
+		"/icon-borte.svg":     {"assets/borte-icon.svg", "borte", "#8fb0ff", letter, stop},
+		"/icon-rootwell.svg":  {"assets/rootwell-icon.svg", "rootwell", "#959ba5", letter, stop},
+		"/icon-mohur.svg":     {"assets/mohur-icon.svg", "mohur", "#f2b544", `<path fill="#f0f0f2" d="m`, `<circle cx="25.49" cy="19.56" r="2.49" fill="%s"/>`},
+		"/icon-keybash.svg":   {"assets/keybash-icon.svg", "keybash", "#22d3ee", letter, stop},
 	}
 	for address, m := range marks {
 		svg := strings.ToLower(asset(t, m.file))
@@ -55,15 +61,13 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 				t.Errorf("%s contains %q", m.file, banned)
 			}
 		}
-		if !strings.Contains(svg, `aria-label="`+m.label+`"`) || !strings.Contains(svg, `fill="`+m.stop+`"`) {
-			t.Errorf("%s is not %s's mark with its stop", m.file, m.label)
+		if !strings.Contains(svg, `aria-label="`+m.label+`"`) {
+			t.Errorf("%s is not %s's mark", m.file, m.label)
 		}
-		if n := strings.Count(svg, "<path"); n != 2 {
-			t.Errorf("%s draws %d paths, not a letter and a stop", m.file, n)
+		if n := strings.Count(svg, "<path") + strings.Count(svg, "<circle"); n != 2 {
+			t.Errorf("%s draws %d shapes, not a letter and a stop", m.file, n)
 		}
-		// One family: the same square, the letter from 5.5 to 19.56 across it
-		// in the same white, and the stop at 23.67, whatever the letter.
-		if !strings.Contains(svg, `<rect width="32" height="32" rx="7" fill="#16181d"/>`) || !strings.Contains(svg, `<path fill="#f0f0f2" d="m`) || !strings.Contains(svg, `<path fill="`+m.stop+`" d="m23.67 `) {
+		if !strings.Contains(svg, `<rect width="32" height="32" rx="7" fill="#16181d"/>`) || !strings.Contains(svg, m.letter) || !strings.Contains(svg, fmt.Sprintf(m.stop, m.colour)) {
 			t.Errorf("%s is not drawn on the family's square, with its stop in the family's place", m.file)
 		}
 		if res := get(t, address); res.Body.String() != asset(t, m.file) || res.Header().Get("Content-Type") != "image/svg+xml" {
@@ -93,12 +97,19 @@ func TestTheTabIconIsTheMarkAndOnlyShapes(t *testing.T) {
 			t.Errorf("the browser drawn on %s shows the product's own icon %d times, not once", path, n)
 		}
 	}
+	// Mohur is an app and not a page: each window of it drawn there carries its
+	// icon and its name on its bar, and the taskbar the icon once more.
+	page := pageBody(t, "/mohur")
+	bars := strings.Count(page, `<p class="mh-title"><img src="/icon-mohur.svg" alt="" width="16" height="16"><span>Mohur</span>`)
+	if all := strings.Count(page, `class="mh-title"`); bars == 0 || bars != all || strings.Count(page, `<img src="/icon-mohur.svg"`) != bars+1 {
+		t.Errorf("%d of the %d windows drawn on /mohur carry Mohur's own icon on their bar", bars, all)
+	}
 }
 
 // For what reads no SVG: each mark at 16, 32 and 48 pixels in an .ico, and
 // an opaque square of it at 180 for a phone's home screen.
 func TestTheFallbackIconsAreTheMarks(t *testing.T) {
-	for _, name := range []string{"denyfirst.ico", "borte.ico", "rootwell.ico", "keybash.ico"} {
+	for _, name := range []string{"denyfirst.ico", "borte.ico", "rootwell.ico", "mohur.ico", "keybash.ico"} {
 		raw := []byte(asset(t, "assets/"+name))
 		if len(raw) < 6 || binary.LittleEndian.Uint16(raw[0:]) != 0 || binary.LittleEndian.Uint16(raw[2:]) != 1 {
 			t.Fatalf("%s is not an icon file", name)
@@ -124,15 +135,15 @@ func TestTheFallbackIconsAreTheMarks(t *testing.T) {
 			t.Errorf("/%s does not serve assets/%s", name, name)
 		}
 	}
-	// The four are four marks, and none stands in for another.
+	// The five are five marks, and none stands in for another.
 	marks := map[string]bool{}
-	for _, name := range []string{"denyfirst", "borte", "rootwell", "keybash"} {
+	for _, name := range []string{"denyfirst", "borte", "rootwell", "mohur", "keybash"} {
 		marks[asset(t, "assets/"+name+".ico")] = true
 	}
-	if len(marks) != 4 {
+	if len(marks) != 5 {
 		t.Error("two of the .ico files are the same mark")
 	}
-	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png", "keybash-touch.png"} {
+	for _, name := range []string{"denyfirst-touch.png", "borte-touch.png", "rootwell-touch.png", "mohur-touch.png", "keybash-touch.png"} {
 		if w, h, c := pngShape(t, name, []byte(asset(t, "assets/"+name))); w != 180 || h != 180 || c != 2 {
 			t.Errorf("%s is %dx%d with colour type %d, want an opaque 180x180", name, w, h, c)
 		}
@@ -178,7 +189,7 @@ func TestTheSocialCardIsTheSizeThePagesState(t *testing.T) {
 		}
 		cards[m[1]] = true
 	}
-	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png", "/og-rootwell.png", "/og-keybash.png"} {
+	for _, want := range []string{"/og-denyfirst.png", "/og-borte.png", "/og-rootwell.png", "/og-mohur.png", "/og-keybash.png"} {
 		if !cards[want] {
 			t.Errorf("no page shows %s", want)
 		}

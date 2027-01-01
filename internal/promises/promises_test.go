@@ -55,9 +55,9 @@ func TestTheOrganisationsPromisesNameNoProduct(t *testing.T) {
 	}
 }
 
-// What is coming is named and described, has no address, and is not also
-// released: a product is in one list or the other.
-func TestEveryComingProductIsNamedAndUnlinked(t *testing.T) {
+// What is coming is named and described, has a page here and no address of its
+// own, and is not also released: a product is in one list or the other.
+func TestEveryComingProductIsNamedAndHasItsPage(t *testing.T) {
 	names := map[string]bool{}
 	for _, p := range Products {
 		names[p.Name] = true
@@ -67,7 +67,10 @@ func TestEveryComingProductIsNamedAndUnlinked(t *testing.T) {
 			t.Errorf("%q is not named and described in a sentence", p.Name)
 		}
 		if p.Home != "" || p.Promises != "" {
-			t.Errorf("%s is coming and has an address; there is no page to send a reader to", p.Name)
+			t.Errorf("%s is coming and has an address of its own, which is for a product that can be had", p.Name)
+		}
+		if p.Page != "/"+strings.ToLower(p.Name) {
+			t.Errorf("%s is coming and its page is %q, not one here under its name", p.Name, p.Page)
 		}
 		if names[p.Name] {
 			t.Errorf("%s is both released and coming", p.Name)

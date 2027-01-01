@@ -185,6 +185,35 @@ jobs:
             | tee "${RUNNER_TEMP}/facts.log"
           grep -q -- '--- PASS: TestTheKeybashPagesFactsAboutKeybashHold' "${RUNNER_TEMP}/facts.log"
 
+  # Mohur's page, in the same way: what it says is in Mohur's own files, and
+  # its repository is public.
+  mohur-facts:
+    name: The Mohur page's facts about Mohur hold
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the commit under test
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Check out Mohur's main branch beside it
+        run: |
+          git init -q "${RUNNER_TEMP}/mohur"
+          git -C "${RUNNER_TEMP}/mohur" remote add origin https://github.com/denyfirst/mohur.git
+          git -C "${RUNNER_TEMP}/mohur" fetch -q --depth 1 origin main
+          git -C "${RUNNER_TEMP}/mohur" checkout -q FETCH_HEAD
+
+      - name: Hold Mohur's page to them
+        run: |
+          MOHUR_CHECKOUT="${RUNNER_TEMP}/mohur" go test -run 'FactsAboutMohur|WhatMohurDoes' -v ./internal/site/ \
+            | tee "${RUNNER_TEMP}/facts.log"
+          grep -q -- '--- PASS: TestTheMohurPagesFactsAboutMohurHold' "${RUNNER_TEMP}/facts.log"
+          grep -q -- '--- PASS: TestWhatMohurDoesIsMohursOwn' "${RUNNER_TEMP}/facts.log"
+
   # The map in CONTRIBUTING.md names every package, and no package it does
   # not have. A map with a hole is worse than no map: a reader who trusts it
   # concludes the surface is smaller than it is.
