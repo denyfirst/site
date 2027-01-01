@@ -112,6 +112,13 @@ git clone --depth 1 https://github.com/denyfirst/keybash ../keybash
 KEYBASH_CHECKOUT=../keybash go test -run FactsAboutKeybash -v ./internal/site/
 ```
 
+And Mohur's page to Mohur's:
+
+```sh
+git clone --depth 1 https://github.com/denyfirst/mohur ../mohur
+MOHUR_CHECKOUT=../mohur go test -run FactsAboutMohur -v ./internal/site/
+```
+
 Borte's page quotes Borte's own files — its promises, the tests that hold
 them, its port and its licence — and one test reads them there. Borte's
 repository opens on the day Borte is released; until then a change to that

@@ -49,11 +49,7 @@
         <li><a href="{{.Home}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">{{.Note}}</span></a></li>
         {{- end}}
         {{- range .Coming}}
-        {{- if .Page}}
         <li><a href="{{$.SiteURL}}{{.Page}}"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Not released yet</span></a></li>
-        {{- else}}
-        <li><span class="nav-menu-soon"><span class="nav-menu-name">{{.Name}}</span><span class="nav-menu-note">Coming soon</span></span></li>
-        {{- end}}
         {{- end}}
       </ul>
     </div>

@@ -372,7 +372,7 @@ func TestTheBortePagesFactsAboutBorteHold(t *testing.T) {
 		{"Open connections cut", "", devices, "web/templates/devices.html"},
 		{"Left every place", "", devices, "web/templates/devices.html"},
 		{"Address held for a day", "", devices, "web/templates/devices.html"},
-		{"Set by root at install. No place goes past it.", "", places, "web/templates/places.html"},
+		{"Set by root on the server. No place goes past it.", "", places, "web/templates/places.html"},
 		{"Name people will see", "", places, "web/templates/places.html"},
 		{"it is outside the ceiling.", "is outside the ceiling", read("internal/pages/places.go"), "internal/pages/places.go"},
 		{"The chain is whole:", "", audit, "web/templates/audit.html"},
